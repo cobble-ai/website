@@ -12,6 +12,8 @@ create table if not exists waitlist (
 -- Step 1: capture and identity.
 alter table waitlist add column if not exists handle text;
 alter table waitlist add column if not exists country text;
+-- Optional: "How many videos did you post last month?" (0, 1, 2-4, 5+).
+alter table waitlist add column if not exists videos_last_month text;
 
 -- Step 2: tap-only qualification questions.
 alter table waitlist add column if not exists archive text[];

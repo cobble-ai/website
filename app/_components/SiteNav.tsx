@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { landing } from "@/content/landing";
 
 // Top-left wordmark, top-right floating pill. The pill shows at the top of the
 // page and when scrolling up; scrolling down swaps it for a compact
@@ -65,36 +66,29 @@ export default function SiteNav() {
           hidden || compact ? "pointer-events-none -translate-y-6 scale-[0.97] opacity-0" : "translate-y-0 opacity-100"
         }`}
       >
-        <a href="#features" className={`${linkClass} hidden md:inline`}>
-          Features
-        </a>
-        <a href="#why" className={`${linkClass} hidden md:inline`}>
-          Why we&apos;re building it
-        </a>
-        <a href="#founders" className={`${linkClass} hidden md:inline`}>
-          About the founders
-        </a>
-        <a href="#faq" className={`${linkClass} hidden md:inline`}>
-          FAQs
-        </a>
+        {landing.nav.map((item) => (
+          <a key={item.href} href={item.href} className={`${linkClass} hidden md:inline`}>
+            {item.label}
+          </a>
+        ))}
         <a
-          href="#waitlist"
+          href={landing.navCta.href}
           className="inline-flex h-[46px] items-center rounded-full bg-maroon px-5 py-[11px] text-[0.96rem] font-semibold text-[#f6eee5] max-lg:ring-[1.5px] max-lg:ring-inset max-lg:ring-[#141414] ring-1 ring-inset ring-[rgba(255,255,255,0.8)] lg:ring-1 shadow-none transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
-          Get early access
+          {landing.navCta.label}
         </a>
       </nav>
 
       {/* Compact CTA: shown after scrolling down. */}
       <a
-        href="#waitlist"
+        href={landing.navCta.href}
         aria-hidden={!compact}
         tabIndex={compact ? 0 : -1}
         className={`pointer-events-auto absolute top-3 right-3 inline-flex h-11 items-center rounded-full border-2 border-[#2a0d11] bg-[#f6d5bd] px-5 text-[0.95rem] font-bold text-[#2a0d11] shadow-[0_4px_0_0_#2a0d11] transition-[transform,opacity] duration-500 sm:top-4 sm:right-6 ${
           compact ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
         }`}
       >
-        Get early access
+        {landing.navCta.label}
       </a>
     </header>
   );

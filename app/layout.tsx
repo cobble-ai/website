@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
+import { landing } from "@/content/landing";
 import "./globals.css";
 
 const bricolageGrotesque = Bricolage_Grotesque({
@@ -14,9 +15,8 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
-const title = "Cobble: edit your videos in minutes";
-const description =
-  "Cobble learns your style and edits the way you would. No more wasting time on editing. A native iPhone editor for short-form video. Join the waitlist.";
+const title = landing.meta.title;
+const description = landing.meta.description;
 
 const previewImage = {
   url: "/og-preview.jpg",

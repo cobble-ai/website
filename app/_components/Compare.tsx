@@ -1,19 +1,4 @@
-// "Why Cobble?" Two cards: other AI editors (faded, crossed out) vs Cobble
-// (cartoon outline, hard shadow, like the stickers and CTA). No competitor names.
-const ROWS = [
-  {
-    them: "Edits the same way for everyone",
-    us: "Edits in your way",
-  },
-  {
-    them: "Makes you learn its way of working",
-    us: "Understands your way of working",
-  },
-  {
-    them: "Built to churn out generic content",
-    us: "Built to maximize your creativity",
-  },
-];
+import { landing, usable } from "@/content/landing";
 
 function Cross() {
   return (
@@ -36,21 +21,27 @@ function Check() {
 }
 
 export default function Compare() {
+  const copy = landing.whatsDifferent;
+  const rows = copy.rows.filter(usable);
+  if (rows.length === 0) return null;
+
   return (
-    <div className="mt-[clamp(80px,10vw,136px)]">
+    <div id="whats-different" className="scroll-mt-24 mt-[clamp(80px,10vw,136px)]">
       <h3 className="rv text-center font-display text-[clamp(1.9rem,4.2vw,3rem)] leading-[0.98] font-extrabold tracking-[-0.035em]">
-        Why <span className="hl">Cobble?</span>
+        {copy.titleBefore}
+        <span className="hl">{copy.titleHighlight}</span>
       </h3>
 
       <div className="relative mx-auto mt-[clamp(32px,4vw,48px)] grid max-w-[880px] gap-6 md:grid-cols-2 md:items-stretch md:gap-14">
-        {/* Other AI editors: faded, tilted back, crossed out. */}
         <div
           className="rv -rotate-2 rounded-[26px] border border-line bg-[#f2d3bf]/70 p-6 md:scale-[0.96] md:p-8"
           style={{ ["--i" as string]: 1 } as React.CSSProperties}
         >
-          <p className="flex h-[1.6rem] items-center font-mono text-[12px] tracking-wide text-muted uppercase">Other AI editors</p>
+          <p className="flex h-[1.6rem] items-center font-mono text-[12px] tracking-wide text-muted uppercase">
+            {copy.themLabel}
+          </p>
           <ul className="mt-6 space-y-5">
-            {ROWS.map((row) => (
+            {rows.map((row) => (
               <li key={row.them} className="flex min-h-[2.8rem] gap-3 text-[1.02rem] leading-snug text-muted/80">
                 <Cross />
                 <span className="line-through decoration-[#b08a80]/60 decoration-1">{row.them}</span>
@@ -59,7 +50,6 @@ export default function Compare() {
           </ul>
         </div>
 
-        {/* vs badge, sits between the cards. */}
         <span
           aria-hidden
           className="absolute top-1/2 left-1/2 z-10 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 rotate-6 place-items-center rounded-full border-2 border-[#2a0d11] bg-lifted font-display text-sm font-extrabold text-bone shadow-[0_3px_0_0_#2a0d11]"
@@ -67,16 +57,15 @@ export default function Compare() {
           vs
         </span>
 
-        {/* Cobble: the hero card. */}
         <div
           className="rv rotate-1 rounded-[26px] border-2 border-[#2a0d11] bg-amber p-6 shadow-[0_7px_0_0_#2a0d11] transition-[rotate] duration-300 hover:rotate-0 md:p-8"
           style={{ ["--i" as string]: 2 } as React.CSSProperties}
         >
           <p className="font-display text-[1.6rem] leading-none font-extrabold tracking-[-0.045em] text-[#2a0d11] lowercase">
-            cobble
+            {copy.usLabel}
           </p>
           <ul className="mt-6 space-y-5">
-            {ROWS.map((row) => (
+            {rows.map((row) => (
               <li key={row.us} className="flex min-h-[2.8rem] gap-3 text-[1.08rem] leading-snug font-semibold text-[#2a0d11]">
                 <Check />
                 <span>{row.us}</span>

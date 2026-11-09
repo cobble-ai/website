@@ -1,28 +1,4 @@
-// FAQ as native <details> accordions: no JS needed, keyboard and screen-reader
-// friendly. Rows are full-width hairline dividers with a plus that turns into
-// a cross when open.
-const QUESTIONS = [
-  {
-    q: "What is Cobble?",
-    a: "Cobble is an AI video editor for iPhone that learns how you edit, then cuts your reels the same way: dead air gone, best takes picked, b-roll placed.",
-  },
-  {
-    q: "How does it work?",
-    a: "Cobble learns your style. You give it clips and it edits as per your prompt. You get full control over it.",
-  },
-  {
-    q: "Is it going to replace me?",
-    a: "No. Cobble is made to maximize creativity, not replace it.",
-  },
-  {
-    q: "Which devices does it work on?",
-    a: "So far, v1 is working on iPhones, and Mac is coming soon!",
-  },
-  {
-    q: "Does it cost anything?",
-    a: "It's free during early access. Join the waitlist and we'll tell you about pricing before anything changes.",
-  },
-];
+import { landing, usable } from "@/content/landing";
 
 function Plus() {
   return (
@@ -43,20 +19,24 @@ function Plus() {
 }
 
 export default function FAQ() {
+  const copy = landing.faq;
+  const items = copy.items.filter(usable);
+  if (items.length === 0) return null;
+
   return (
     <section
       id="faq"
       className="w-full max-w-[960px] scroll-mt-8 border-t border-line pt-[clamp(88px,12vw,144px)] pb-[clamp(40px,5vw,72px)]"
     >
       <div className="text-center">
-        <p className="rv mb-3.5 text-base font-medium text-muted">FAQs</p>
+        <p className="rv mb-3.5 text-base font-medium text-muted">{copy.kicker}</p>
         <h2 className="font-display text-[clamp(2rem,5.2vw,3.5rem)] leading-[0.98] font-extrabold tracking-[-0.035em]">
-          Questions, answered.
+          {copy.title}
         </h2>
       </div>
 
       <div className="mx-auto mt-14 max-w-[720px] border-b border-line">
-        {QUESTIONS.map((item) => (
+        {items.map((item) => (
           <details key={item.q} className="rv group border-t border-line" style={{ ["--i" as string]: 1 } as React.CSSProperties}>
             <summary className="flex cursor-pointer list-none items-center justify-between gap-5 px-1 py-6 font-display text-[1.12rem] leading-[1.3] font-semibold tracking-[-0.015em] text-ink focus-visible:rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden">
               {item.q}
@@ -67,7 +47,6 @@ export default function FAQ() {
             </div>
           </details>
         ))}
-
       </div>
     </section>
   );

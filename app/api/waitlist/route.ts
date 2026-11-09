@@ -9,6 +9,7 @@ type WaitlistBody = {
   company?: unknown;
   handle?: unknown;
   country?: unknown;
+  videos_last_month?: unknown;
   archive?: unknown;
   broll_sources?: unknown;
   edit_time?: unknown;
@@ -21,6 +22,8 @@ type WaitlistBody = {
   step_reached?: unknown;
 };
 
+const VIDEOS_LAST_MONTH = new Set(["0", "1", "2-4", "5+"]);
+
 function asStringArray(value: unknown): string[] | undefined {
   if (!Array.isArray(value)) return undefined;
   return value.filter((item): item is string => typeof item === "string");
@@ -28,6 +31,16 @@ function asStringArray(value: unknown): string[] | undefined {
 
 function asString(value: unknown): string | undefined {
   return typeof value === "string" ? value : undefined;
+}
+
+function isMissingColumn(error: { message?: string; code?: string }, column: string): boolean {
+  const msg = error.message ?? "";
+  return (
+    error.code === "PGRST204" ||
+    /schema cache/i.test(msg) ||
+    new RegExp(`Could not find the '${column}' column`, "i").test(msg) ||
+    new RegExp(`column .*${column}`, "i").test(msg)
+  );
 }
 
 // No em dashes anywhere in this copy, by request. Exported so the backfill
@@ -144,6 +157,10 @@ export async function POST(request: Request) {
   if (handle !== undefined) record.handle = handle;
   const country = asString(body.country);
   if (country !== undefined) record.country = country;
+  const videosLastMonth = asString(body.videos_last_month);
+  if (videosLastMonth !== undefined && VIDEOS_LAST_MONTH.has(videosLastMonth)) {
+    record.videos_last_month = videosLastMonth;
+  }
   const archive = asStringArray(body.archive);
   if (archive !== undefined) record.archive = archive;
   const brollSources = asStringArray(body.broll_sources);
@@ -171,9 +188,28 @@ export async function POST(request: Request) {
   try {
     const supabase = getSupabaseAdmin();
 
-    const { error } = await supabase
+    let { error } = await supabase
       .from("waitlist")
       .upsert(record, { onConflict: "email" });
+
+    // Signup must not fail if the optional videos_last_month column has not
+    // been added yet. Retry once without it; do not change providers.
+    if (
+      error &&
+      record.videos_last_month !== undefined &&
+      isMissingColumn(error, "videos_last_month")
+    ) {
+      const { videos_last_month: _ignored, ...withoutVideos } = record;
+      const retry = await supabase
+        .from("waitlist")
+        .upsert(withoutVideos, { onConflict: "email" });
+      error = retry.error;
+      if (!error) {
+        console.warn(
+          "[waitlist] videos_last_month column missing; saved the rest of the row. Run supabase/schema.sql to add it.",
+        );
+      }
+    }
 
     if (error) {
       console.error("[waitlist] supabase upsert failed:", error);

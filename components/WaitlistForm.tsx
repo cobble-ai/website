@@ -2,12 +2,14 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { COUNTRIES } from "@/lib/countries";
+import { landing, type VideosLastMonth } from "@/content/landing";
 
 type Step = 1 | 2 | 3 | "choice";
 type SaveStatus = "idle" | "saving" | "error";
 
 interface FormState {
   email: string;
+  videosLastMonth: VideosLastMonth;
   handle: string;
   country: string;
   archive: string[];
@@ -116,17 +118,21 @@ function OptionButton({
   label,
   selected,
   onToggle,
+  compact = false,
 }: {
   label: string;
   selected: boolean;
   onToggle: () => void;
+  compact?: boolean;
 }) {
   return (
     <button
       type="button"
       onClick={onToggle}
       aria-pressed={selected}
-      className={`min-h-11 w-full cursor-pointer rounded-2xl border px-4 py-3 text-left text-sm leading-snug transition-colors duration-150 ${
+      className={`min-h-11 w-full cursor-pointer rounded-2xl border leading-snug transition-colors duration-150 ${
+        compact ? "px-2 py-3 text-center text-sm font-semibold" : "px-4 py-3 text-left text-sm"
+      } ${
         selected
           ? "border-transparent bg-ink text-white"
           : "border-[#141414] bg-[#e9d6c2] text-ink hover:border-ink"
@@ -167,6 +173,7 @@ export default function WaitlistForm() {
 
   const [form, setForm] = useState<FormState>({
     email: "",
+    videosLastMonth: "",
     handle: "",
     country: "",
     archive: [],
@@ -232,7 +239,16 @@ export default function WaitlistForm() {
     setErrorMessage("");
 
     try {
-      await postStep({ email, handle, country }, sourceRef.current, 1);
+      await postStep(
+        {
+          email,
+          handle,
+          country,
+          ...(form.videosLastMonth ? { videos_last_month: form.videosLastMonth } : {}),
+        },
+        sourceRef.current,
+        1,
+      );
       setForm((prev) => ({ ...prev, email, handle, country }));
       track("step_1_complete", { step: 1 });
       setStatus("idle");
@@ -304,8 +320,8 @@ export default function WaitlistForm() {
         role="status"
         className="mx-auto flex w-full max-w-md flex-col gap-1 rounded-3xl border border-line bg-card px-6 py-5 text-center"
       >
-        <p className="font-semibold text-ink">You&apos;re on the list.</p>
-        <p className="text-sm text-muted">See you when we launch!</p>
+        <p className="font-semibold text-ink">{landing.form.successTitle}</p>
+        <p className="text-sm text-muted">{landing.form.successBody}</p>
       </div>
     );
   }
@@ -364,7 +380,7 @@ export default function WaitlistForm() {
                   onClick={expand}
                   className={`${CTA_CLASS} shrink-0 sm:w-auto`}
                 >
-                  Get early access
+                  {landing.form.cta}
                 </button>
               )}
             </div>
@@ -372,6 +388,29 @@ export default function WaitlistForm() {
 
           <ExpandPanel expanded={expanded}>
             <div className="flex flex-col gap-4 pt-1">
+              <fieldset className="flex flex-col gap-2">
+                <legend className="mb-0.5 inline-block max-w-full rounded-xl bg-[rgba(246,213,189,0.92)] px-3 py-1.5 text-xs leading-snug text-[#2a0f13]">
+                  {landing.form.videosQuestion}{" "}
+                  <span className="opacity-70">(optional)</span>
+                </legend>
+                <div className="grid grid-cols-4 gap-2">
+                  {landing.form.videosChoices.map((choice) => (
+                    <OptionButton
+                      key={choice}
+                      label={choice}
+                      compact
+                      selected={form.videosLastMonth === choice}
+                      onToggle={() => {
+                        setForm((prev) => ({
+                          ...prev,
+                          videosLastMonth: prev.videosLastMonth === choice ? "" : choice,
+                        }));
+                      }}
+                    />
+                  ))}
+                </div>
+              </fieldset>
+
               <div className="flex flex-col gap-1.5">
                 <label htmlFor={handleId} className="w-fit inline-block rounded-full bg-[rgba(246,213,189,0.92)] px-3 py-1 text-[#2a0f13] text-xs">
                   Instagram or TikTok handle
@@ -430,7 +469,7 @@ export default function WaitlistForm() {
                 disabled={status === "saving"}
                 className={`${CTA_CLASS} w-full`}
               >
-                {status === "saving" ? "Saving…" : "Next"}
+                {status === "saving" ? landing.form.saving : landing.form.next}
               </button>
             </div>
           </ExpandPanel>

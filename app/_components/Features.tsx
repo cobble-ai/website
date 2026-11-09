@@ -1,5 +1,6 @@
 import Image from "next/image";
 import FeatureVideo from "./FeatureVideo";
+import { landing, usable } from "@/content/landing";
 
 // Heights (%) for the waveform. The 8s in the middle are the dead air, which
 // the animation squeezes out on a loop.
@@ -127,66 +128,101 @@ function Card({
   );
 }
 
-export default function Features() {
+function visualFor(id: string) {
+  if (id === "dead-air") {
+    return (
+      <FeatureVideo src="/demos/dead-air.mp4">
+        <Waveform />
+      </FeatureVideo>
+    );
+  }
+  if (id === "best-takes") {
+    return (
+      <FeatureVideo src="/demos/best-takes.mp4">
+        <div className="absolute inset-0">
+          <Image src="/hero/takes-best.jpg" alt="" fill sizes="(min-width: 1024px) 300px, 100vw" className="object-cover" />
+        </div>
+      </FeatureVideo>
+    );
+  }
+  if (id === "b-roll") {
+    return <BrollTimeline />;
+  }
+  if (id === "style") {
+    return (
+      <FeatureVideo src="/demos/learns-style.mp4">
+        <Meter label="pacing" value={78} />
+        <Meter label="captions" value={92} />
+        <Meter label="cuts" value={64} />
+      </FeatureVideo>
+    );
+  }
+  if (id === "mac") {
+    return (
+      <p className="font-display text-[3.2rem] leading-none font-extrabold tracking-[-0.04em] text-[#f6d5bd]">
+        Mac
+      </p>
+    );
+  }
   return (
-    <section id="features" className="rv w-full max-w-[960px] scroll-mt-8 pt-[clamp(72px,8vw,112px)] pb-[clamp(32px,4vw,56px)]">
+    <p className="font-mono text-[12px] tracking-wide text-[#cfc6bd] uppercase">Coming</p>
+  );
+}
+
+export default function Features() {
+  const copy = landing.features;
+  const worksToday = copy.worksToday.filter(usable);
+  const beingBuilt = copy.beingBuilt.filter(usable);
+
+  return (
+    <section id="features" className="rv w-full max-w-[960px] scroll-mt-24 pt-[clamp(72px,8vw,112px)] pb-[clamp(32px,4vw,56px)]">
       <h2 className="mb-7 font-display text-[clamp(2rem,5.2vw,3.5rem)] leading-[0.98] font-extrabold tracking-[-0.035em]">
-        What Cobble does.
+        {copy.title}
       </h2>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Card
-          dark="#18171a"
-          className="sm:col-span-2"
-          index={0}
-          label="Your style"
-          title="Edits that look like yours."
-          text="Show it reels you’ve made or love. It learns their pacing, cuts and captions, then edits your next one that way."
-        >
-          <FeatureVideo src="/demos/learns-style.mp4">
-            <Meter label="pacing" value={78} />
-            <Meter label="captions" value={92} />
-            <Meter label="cuts" value={64} />
-          </FeatureVideo>
-        </Card>
 
-        <Card
-          dark="#0f0e11"
-          index={1}
-          label="Best takes"
-          title="Your best take, picked for you."
-          text="Said a line five times? It keeps the strongest one, so you skip the scrubbing."
-        >
-          <FeatureVideo src="/demos/best-takes.mp4">
-            <div className="absolute inset-0">
-              <Image src="/hero/takes-best.jpg" alt="" fill sizes="(min-width: 1024px) 300px, 100vw" className="object-cover" />
-            </div>
-          </FeatureVideo>
-        </Card>
+      {worksToday.length > 0 ? (
+        <>
+          <h3 className="mb-4 font-mono text-[12px] tracking-wide text-lifted uppercase">
+            {copy.worksTodayTitle}
+          </h3>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {worksToday.map((item, index) => (
+              <Card
+                key={item.id}
+                dark="#191919"
+                index={index}
+                label={item.label}
+                title={item.title}
+                text={item.text}
+              >
+                {visualFor(item.id)}
+              </Card>
+            ))}
+          </div>
+        </>
+      ) : null}
 
-        <Card
-          dark="#191919"
-          className="lg:col-span-2"
-          index={2}
-          label="Dead air"
-          title="Pauses gone in one pass."
-          text="Type “cut dead air.” It cuts the silences but keeps the dramatic pauses you meant."
-        >
-          <FeatureVideo src="/demos/dead-air.mp4">
-            <Waveform />
-          </FeatureVideo>
-        </Card>
-
-        <Card
-          dark="#191919"
-          className="sm:col-span-2 lg:col-span-1"
-          index={3}
-          label="B-roll"
-          title="B-roll right where it fits."
-          text="Clips you already shot land on the timeline, right over the line they belong to."
-        >
-          <BrollTimeline />
-        </Card>
-      </div>
+      {beingBuilt.length > 0 ? (
+        <>
+          <h3 className="mt-12 mb-4 font-mono text-[12px] tracking-wide text-lifted uppercase">
+            {copy.beingBuiltTitle}
+          </h3>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {beingBuilt.map((item, index) => (
+              <Card
+                key={item.id}
+                dark={item.id === "style" ? "#18171a" : "#191919"}
+                index={index}
+                label={item.label}
+                title={item.title}
+                text={item.text}
+              >
+                {visualFor(item.id)}
+              </Card>
+            ))}
+          </div>
+        </>
+      ) : null}
     </section>
   );
 }
