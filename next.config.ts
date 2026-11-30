@@ -3,6 +3,7 @@ import path from "node:path";
 
 const nextConfig: NextConfig = {
   agentRules: false,
+  devIndicators: false,
   turbopack: {
     root: path.join(__dirname),
   },

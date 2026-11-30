@@ -47,3 +47,7 @@ next-env.d.ts
 # archived files kept locally, not part of the published site
 /_archive/
 /public/index.html
+
+# TestFlight send log from scripts/send-testflight.ts. Contains email addresses.
+/scripts/testflight-send-log.json
+/scripts/testflight-send-log.json.tmp
