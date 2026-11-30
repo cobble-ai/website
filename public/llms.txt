@@ -33,3 +33,4 @@ Cobble is built for creators who make short-form video for Instagram Reels, TikT
 
 - [Home and waitlist](https://www.cobble.video): what Cobble does and how to get early access
 - [Privacy policy](https://www.cobble.video/privacy): how Cobble handles user data
+- [Support](https://www.cobble.video/support): questions or problems, peter@cobble.video

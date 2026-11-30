@@ -202,6 +202,7 @@ export const landing = {
   footer: {
     brand: "Cobble",
     privacy: "Privacy policy",
+    support: "Support",
     builtBy: "Built in public by Sid and Peter",
   },
 

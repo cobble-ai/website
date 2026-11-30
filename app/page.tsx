@@ -125,12 +125,20 @@ export default function Home() {
       <footer className="rv relative z-10 border-t border-white/10">
         <div className="mx-auto flex w-full max-w-[960px] flex-wrap justify-between gap-3 px-5 py-6 text-sm text-[#f6d5bd]/80">
           <span>{landing.footer.brand}</span>
-          <Link
-            href="/privacy"
-            className="underline underline-offset-4 hover:text-bone"
-          >
-            {landing.footer.privacy}
-          </Link>
+          <span className="flex gap-4">
+            <Link
+              href="/privacy"
+              className="underline underline-offset-4 hover:text-bone"
+            >
+              {landing.footer.privacy}
+            </Link>
+            <Link
+              href="/support"
+              className="underline underline-offset-4 hover:text-bone"
+            >
+              {landing.footer.support}
+            </Link>
+          </span>
           <span>{landing.footer.builtBy}</span>
         </div>
       </footer>
