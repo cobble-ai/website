@@ -36,7 +36,7 @@ loadEnv({
 });
 
 const FROM = "Peter <peter@cobble.video>";
-const REPLY_TO = ["peterz6633@gmail.com", "operations.cobble@gmail.com"];
+const REPLY_TO = ["peter@cobble.video"];
 const SUBJECT = "You can try Cobble now";
 const DOMAIN = "cobble.video";
 // Apex cobble.video 308s to www. One-click unsubscribe is a POST, and some

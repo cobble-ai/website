@@ -209,16 +209,11 @@ export const landing = {
   form: {
     emailLabel: "Email",
     cta: "Get early access",
-    next: "Next",
     saving: "Saving…",
-    videosQuestion: "How many videos did you post last month?",
-    videosChoices: ["0", "1", "2-4", "5+"] as const,
     successTitle: "You're on the list.",
     successBody: "See you when we launch!",
   },
 };
-
-export type VideosLastMonth = (typeof landing.form.videosChoices)[number] | "";
 
 export function usable<T extends Record<string, unknown>>(item: T): boolean {
   return Object.values(item).every((value) => typeof value !== "string" || open(value));
