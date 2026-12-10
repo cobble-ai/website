@@ -50,7 +50,7 @@ export default function SmoothAnchors() {
       if (!el) return;
       event.preventDefault();
       let y = el.getBoundingClientRect().top + window.scrollY;
-      y -= id === "#waitlist" ? window.innerHeight * 0.3 : 16;
+      y -= id === "#get-the-app" ? window.innerHeight * 0.3 : 16;
       glide(Math.max(0, Math.round(y)));
     };
 

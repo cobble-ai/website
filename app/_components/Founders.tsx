@@ -73,28 +73,9 @@ export default function Founders() {
         </div>
 
         <div className="space-y-5 text-lg leading-relaxed text-muted">
-          {landing.founders.paragraphs.filter(hasNoPlaceholder).map((paragraph) => {
-            const marker = landing.founders.signupLink;
-            const at = paragraph.indexOf(marker);
-            return (
-              <p key={paragraph}>
-                {at === -1 ? (
-                  paragraph
-                ) : (
-                  <>
-                    {paragraph.slice(0, at)}
-                    <a
-                      href="#waitlist"
-                      className="font-semibold text-ink underline decoration-lifted decoration-2 underline-offset-4 hover:decoration-ink"
-                    >
-                      {marker}
-                    </a>
-                    {paragraph.slice(at + marker.length)}
-                  </>
-                )}
-              </p>
-            );
-          })}
+          {landing.founders.paragraphs.filter(hasNoPlaceholder).map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
           <p className="rv flex flex-wrap gap-2.5 pt-1">
             {HANDLES.map((handle) => (
               <a

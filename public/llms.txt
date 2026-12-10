@@ -1,6 +1,6 @@
 # Cobble
 
-> Cobble is an AI video editor for solo content creators. It learns how you edit, then edits your next short-form videos the way you would: cutting dead air, picking your best takes, adding your B-roll and music. Cobble is currently in early access (waitlist).
+> Cobble is an AI video editor for solo content creators. It learns how you edit, then edits your next short-form videos the way you would: cutting dead air, picking your best takes, adding your B-roll and music. Cobble comes to the App Store for iPhone on 15 December 2026.
 
 Cobble is built for creators who make short-form video for Instagram Reels, TikTok and YouTube Shorts. Editing a single reel often takes hours, and most AI editors produce generic, sloppy results. Cobble is different because it adapts to each creator's own editing style instead of applying the same template to everyone.
 
@@ -20,8 +20,10 @@ Cobble is built for creators who make short-form video for Instagram Reels, TikT
 
 ## Status and pricing
 
-- Stage: early access, join the waitlist at https://www.cobble.video
-- Pricing: not yet announced
+- Availability: on the App Store for iPhone from 15 December 2026
+- Free: 3 AI videos a month, unlimited editing by hand, export in HD with a small Cobble mark
+- Pro: $19.99/month, or $119.99/year (save 50%): 50 AI videos a month, no watermark, up to 4K
+- Subscriptions are bought in the app through the App Store. Prices in US dollars; the App Store shows local prices.
 
 ## Company
 
@@ -31,6 +33,7 @@ Cobble is built for creators who make short-form video for Instagram Reels, TikT
 
 ## Pages
 
-- [Home and waitlist](https://www.cobble.video): what Cobble does and how to get early access
+- [Home](https://www.cobble.video): what Cobble does, and pricing
 - [Privacy policy](https://www.cobble.video/privacy): how Cobble handles user data
 - [Support](https://www.cobble.video/support): questions or problems, peter@cobble.video
+- [Terms](https://www.cobble.video/terms): terms of use

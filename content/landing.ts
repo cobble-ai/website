@@ -3,7 +3,7 @@
 //
 // landing-copy.md was not in the repo. Copy below is the honest rewrite of
 // the current page, using the original product brief (own clips only, ask
-// then fix by hand, iPhone, waitlist). Lines that would need unfilled
+// then fix by hand, iPhone). Lines that would need unfilled
 // data stay in SKIPPED and are not rendered.
 
 export function hasNoPlaceholder(text: string): boolean {
@@ -16,6 +16,12 @@ function open(text: string): boolean {
 
 export const SHOW_BEFORE_AFTER = false;
 
+// LAUNCH-DAY SWITCH. false: the site says "Coming to the App Store on
+// 15 December" and offers the email signup. true: the site shows the App
+// Store badge (linking to APP_STORE_URL) and hides the email signup.
+export const APP_STORE_LIVE = false;
+export const APP_STORE_URL = "https://apps.apple.com/app/id6821470021";
+
 export const SKIPPED = [
   "landing-copy.md (file was not in the repo; this file is the copy source instead)",
   "Before/after media: [before.mp4]",
@@ -27,16 +33,24 @@ export const landing = {
   meta: {
     title: "Cobble: edit your reels by just asking",
     description:
-      "Import your clips. Say what you want. Fix anything by hand. Cobble is a native iPhone editor for short-form video. Join the waitlist.",
+      "Import your clips. Say what you want. Fix anything by hand. Cobble is a native iPhone editor for short-form video.",
   },
 
   nav: [
     { href: "#how-it-works", label: "How it works" },
     { href: "#whats-different", label: "What's different" },
     { href: "#features", label: "Features" },
+    { href: "#pricing", label: "Pricing" },
     { href: "#founders", label: "Founders" },
   ],
-  navCta: { href: "#waitlist", label: "Get early access" },
+  navCta: APP_STORE_LIVE
+    ? { href: APP_STORE_URL, label: "Get the app" }
+    : { href: "#get-the-app", label: "Get an email" },
+
+  launch: {
+    comingSoon: "Coming to the App Store on 15\u00a0December",
+    badgeAlt: "Download on the App Store",
+  },
 
   hero: {
     lines: [
@@ -44,8 +58,7 @@ export const landing = {
       ["by", "just", "asking."],
     ],
     subhead: "Import your clips. Say what you want. Fix anything by hand.",
-    finePrint: "For iPhone. We only email you about Cobble.",
-    privacy: "Privacy",
+    finePrint: "For iPhone.",
   },
 
   problem: {
@@ -157,9 +170,8 @@ export const landing = {
     paragraphs: [
       "We're Sid and Peter. Despite being based 11,000 kilometers away from each other, we're building Cobble together.",
       "We're 15. We've been making content for a couple of years, and we're building Cobble so creators don't have to spend the evening on a timeline.",
-      "Follow us, and join the waitlist.",
+      "Follow along as we build it.",
     ],
-    signupLink: "join the waitlist",
     handles: [
       { label: "@peter__ishere", href: "https://www.instagram.com/peter__ishere/" },
       { label: "@buildwsid", href: "https://www.instagram.com/buildwsid/" },
@@ -187,31 +199,47 @@ export const landing = {
         q: "Which devices does it work on?",
         a: "v1 is on iPhone. Mac is being built.",
       },
-      {
-        q: "Does it cost anything?",
-        a: "It's free during early access. We'll tell you about pricing before anything changes.",
-      },
     ],
   },
 
-  cta: {
-    title: "Get early access.",
-    subhead: "Join the waitlist and we'll email you when Cobble is ready.",
+  pricing: {
+    title: "Pricing",
+    plans: [
+      {
+        name: "Free",
+        price: "",
+        points: ["3 AI videos a month", "Unlimited editing by hand", "Export in HD with a small Cobble mark"],
+      },
+      {
+        name: "Pro",
+        price: "$19.99/month, or $119.99/year (save 50%)",
+        points: ["50 AI videos a month", "No watermark", "Up to 4K"],
+      },
+    ],
+    howToBuy: "Subscriptions are bought in the app through the App Store.",
+    currencyNote: "Prices in US dollars. The App Store shows the price in your local currency.",
   },
+
+  cta: APP_STORE_LIVE
+    ? { title: "Get Cobble.", subhead: "Cobble is on the App Store for iPhone." }
+    : { title: "Get an email when it's out.", subhead: "Cobble comes to the App Store on 15\u00a0December. Leave your email and we'll tell you when it's there." },
+  signupFinePrint: "We only email you about Cobble.",
+  privacy: "Privacy",
 
   footer: {
     brand: "Cobble",
     privacy: "Privacy policy",
     support: "Support",
+    terms: "Terms",
     builtBy: "Built in public by Sid and Peter",
   },
 
   form: {
     emailLabel: "Email",
-    cta: "Get early access",
+    cta: "Email me",
     saving: "Saving…",
-    successTitle: "You're on the list.",
-    successBody: "See you when we launch!",
+    successTitle: "Thanks, you're set.",
+    successBody: "We'll email you when Cobble is on the App Store.",
   },
 };
 

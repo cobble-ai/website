@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 import { landing } from "@/content/landing";
 
 // Top-left wordmark, top-right floating pill. The pill shows at the top of the
-// page and when scrolling up; scrolling down swaps it for a compact
-// "Join the waitlist" button, which scrolls to the form.
+// page and when scrolling up; scrolling down swaps it for a compact copy of
+// the nav CTA (email signup before launch, the App Store after).
 const linkClass =
   "rounded-sm text-[0.96rem] font-semibold text-ink underline-offset-4 whitespace-nowrap hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink";
 

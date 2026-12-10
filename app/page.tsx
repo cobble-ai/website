@@ -10,9 +10,11 @@ import SmoothAnchors from "./_components/SmoothAnchors";
 import SiteNav from "./_components/SiteNav";
 import Doodles from "./_components/Doodles";
 import Reveal from "./_components/Reveal";
+import Pricing from "./_components/Pricing";
 import WaitlistForm from "@/components/WaitlistForm";
+import LaunchBadge from "@/components/LaunchBadge";
 import Link from "next/link";
-import { landing } from "@/content/landing";
+import { APP_STORE_LIVE, landing } from "@/content/landing";
 
 export default function Home() {
   return (
@@ -52,18 +54,12 @@ export default function Home() {
           </span>
         </p>
 
-        <div id="waitlist" style={{ ["--i" as string]: 5 } as React.CSSProperties} className="rv w-full max-w-[640px] max-sm:max-w-full scroll-mt-24">
-          <WaitlistForm />
+        <div style={{ ["--i" as string]: 5 } as React.CSSProperties} className="rv flex w-full justify-center">
+          <LaunchBadge />
         </div>
 
         <p style={{ ["--i" as string]: 6 } as React.CSSProperties} className="rv mt-4 text-center text-[0.9rem] leading-normal text-[#f6d5bd]">
-          {landing.hero.finePrint}{" "}
-          <Link
-            href="/privacy"
-            className="text-[#f6d5bd] underline decoration-[#f6d5bd] underline-offset-2 hover:decoration-[#f6d5bd]/70"
-          >
-            {landing.hero.privacy}
-          </Link>
+          {landing.hero.finePrint}
         </p>
 
         <div className="mt-[180px] max-sm:mt-12 w-full">
@@ -103,22 +99,39 @@ export default function Home() {
 
         <Features />
         <BeforeAfter />
+        <Pricing />
         <Founders />
         <FAQ />
 
         <section
-          id="get-early-access"
-          className="rv relative flex w-full max-w-[960px] scroll-mt-8 flex-col items-center pt-[clamp(160px,20vw,300px)] pb-[clamp(72px,9vw,112px)] text-center"
+          className="rv relative flex w-full max-w-[960px] flex-col items-center pt-[clamp(160px,20vw,300px)] pb-[clamp(72px,9vw,112px)] text-center"
         >
-          <h2 className="font-display text-[clamp(2.3rem,6vw,4.2rem)] leading-[0.95] font-extrabold tracking-[-0.04em]">
+          <h2 id="get-the-app" className="font-display text-[clamp(2.3rem,6vw,4.2rem)] leading-[0.95] font-extrabold tracking-[-0.04em]">
             <span className="hl">{landing.cta.title}</span>
           </h2>
           <p className="rv mt-5 max-w-md text-lg text-[#f6d5bd]">
             {landing.cta.subhead}
           </p>
-          <div className="mt-8 w-full max-w-[560px]">
-            <WaitlistForm />
-          </div>
+          {APP_STORE_LIVE ? (
+            <div className="mt-8">
+              <LaunchBadge />
+            </div>
+          ) : (
+            <>
+              <div className="mt-8 w-full max-w-[560px]">
+                <WaitlistForm />
+              </div>
+              <p className="text-center text-[0.9rem] leading-normal text-[#f6d5bd]">
+                {landing.signupFinePrint}{" "}
+                <Link
+                  href="/privacy"
+                  className="text-[#f6d5bd] underline decoration-[#f6d5bd] underline-offset-2 hover:decoration-[#f6d5bd]/70"
+                >
+                  {landing.privacy}
+                </Link>
+              </p>
+            </>
+          )}
         </section>
       </main>
 
@@ -137,6 +150,12 @@ export default function Home() {
               className="underline underline-offset-4 hover:text-bone"
             >
               {landing.footer.support}
+            </Link>
+            <Link
+              href="/terms"
+              className="underline underline-offset-4 hover:text-bone"
+            >
+              {landing.footer.terms}
             </Link>
           </span>
           <span>{landing.footer.builtBy}</span>
