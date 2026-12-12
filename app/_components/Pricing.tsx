@@ -62,7 +62,8 @@ export default function Pricing() {
         </div>
       </div>
 
-      <p className="rv mt-8 text-center text-[1.05rem] text-ink">{copy.howToBuy}</p>
+      <p className="rv mt-8 text-center text-[1.05rem] font-semibold text-ink">{copy.introOffer}</p>
+      <p className="rv mt-2 text-center text-[1.05rem] text-ink">{copy.howToBuy}</p>
       <p className="rv mt-2 text-center text-sm text-muted">{copy.currencyNote}</p>
     </section>
   );

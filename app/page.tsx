@@ -14,9 +14,19 @@ import Pricing from "./_components/Pricing";
 import WaitlistForm from "@/components/WaitlistForm";
 import LaunchBadge from "@/components/LaunchBadge";
 import Link from "next/link";
-import { APP_STORE_LIVE, landing } from "@/content/landing";
+import Proof from "./_components/Proof";
+import Closing from "./_components/Closing";
+import { landing } from "@/content/landing";
+import { isLive } from "@/content/launch";
 
-export default function Home() {
+// Rendered per request; APP_STORE_LIVE in content/launch.ts picks the before-
+// or after-launch version. ?state=live / ?state=pre preview either one.
+export const dynamic = "force-dynamic";
+
+export default async function Home({ searchParams }: PageProps<"/">) {
+  const live = isLive((await searchParams).state);
+  const cta = live ? landing.cta.live : landing.cta.pre;
+
   return (
     <div className="relative overflow-x-clip bg-paper text-ink">
       <IntroAnimation />
@@ -24,12 +34,12 @@ export default function Home() {
       <div aria-hidden className="page-glow" />
       <div aria-hidden className="page-glow-bottom" />
 
-      <SiteNav />
+      <SiteNav live={live} />
       <Doodles />
       <Reveal />
 
 
-      <main className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center px-7 sm:px-5 pt-[clamp(180px,22vw,260px)] pb-24 short:pt-[180px]">
+      <main className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center px-7 sm:px-5 pt-[clamp(180px,22vw,260px)] max-sm:pt-[136px] pb-24 short:pt-[150px]">
         <h1 className="rvh m-0 mx-auto w-full -translate-x-[2%] text-center font-display text-[clamp(2.3rem,9vw,5.9rem)] max-sm:text-[2.3rem] leading-[0.95] font-extrabold tracking-[-0.04em]">
           {landing.hero.lines.map((line, lineIndex) => (
             <span key={line.join(" ")} className="block w-full whitespace-nowrap max-sm:whitespace-normal text-center">
@@ -48,21 +58,21 @@ export default function Home() {
           ))}
         </h1>
 
-        <p style={{ ["--i" as string]: 4 } as React.CSSProperties} className="rv mx-auto mt-[22px] mb-[30px] max-w-[30rem] text-center text-[clamp(1.08rem,2vw,1.25rem)] max-sm:text-[0.98rem] max-sm:mt-4 max-sm:mb-6 font-medium text-[#f6e8d8] [text-shadow:0_1px_12px_rgba(30,8,12,0.5)]">
+        <p style={{ ["--i" as string]: 4 } as React.CSSProperties} className="rv mx-auto mt-[22px] mb-[30px] max-w-[30rem] sm:max-w-[36rem] text-center text-[clamp(1.08rem,2vw,1.25rem)] max-sm:text-[0.98rem] max-sm:mt-4 max-sm:mb-6 font-medium text-[#f6e8d8] [text-shadow:0_1px_12px_rgba(30,8,12,0.5)]">
           <span className="sm:block">
             {landing.hero.subhead}
           </span>
         </p>
 
         <div style={{ ["--i" as string]: 5 } as React.CSSProperties} className="rv flex w-full justify-center">
-          <LaunchBadge />
+          <LaunchBadge live={live} />
         </div>
 
         <p style={{ ["--i" as string]: 6 } as React.CSSProperties} className="rv mt-4 text-center text-[0.9rem] leading-normal text-[#f6d5bd]">
           {landing.hero.finePrint}
         </p>
 
-        <div className="mt-[180px] max-sm:mt-12 w-full">
+        <div className="mt-[clamp(72px,7vw,100px)] max-sm:mt-12 w-full">
           <HeroVisual />
         </div>
 
@@ -97,24 +107,27 @@ export default function Home() {
           <Compare />
         </section>
 
+        <Proof />
         <Features />
         <BeforeAfter />
         <Pricing />
         <Founders />
         <FAQ />
+        <Closing live={live} />
 
         <section
-          className="rv relative flex w-full max-w-[960px] flex-col items-center pt-[clamp(160px,20vw,300px)] pb-[clamp(72px,9vw,112px)] text-center"
+          id="get-the-app-section"
+          className="rv relative flex w-full max-w-[960px] flex-col items-center pt-[clamp(96px,12vw,180px)] pb-[clamp(72px,9vw,112px)] text-center"
         >
           <h2 id="get-the-app" className="font-display text-[clamp(2.3rem,6vw,4.2rem)] leading-[0.95] font-extrabold tracking-[-0.04em]">
-            <span className="hl">{landing.cta.title}</span>
+            <span className="hl">{cta.title}</span>
           </h2>
           <p className="rv mt-5 max-w-md text-lg text-[#f6d5bd]">
-            {landing.cta.subhead}
+            {cta.subhead}
           </p>
-          {APP_STORE_LIVE ? (
+          {live ? (
             <div className="mt-8">
-              <LaunchBadge />
+              <LaunchBadge live />
             </div>
           ) : (
             <>

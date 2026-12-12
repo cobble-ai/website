@@ -6,6 +6,8 @@
 // then fix by hand, iPhone). Lines that would need unfilled
 // data stay in SKIPPED and are not rendered.
 
+import { LINKS } from "./launch";
+
 export function hasNoPlaceholder(text: string): boolean {
   return !/\[[^[\]]+\]/.test(text);
 }
@@ -16,11 +18,11 @@ function open(text: string): boolean {
 
 export const SHOW_BEFORE_AFTER = false;
 
-// LAUNCH-DAY SWITCH. false: the site says "Coming to the App Store on
-// 15 December" and offers the email signup. true: the site shows the App
-// Store badge (linking to APP_STORE_URL) and hides the email signup.
-export const APP_STORE_LIVE = false;
-export const APP_STORE_URL = "https://apps.apple.com/app/id6821470021";
+// LAUNCH-DAY SWITCH: APP_STORE_LIVE in content/launch.ts; pages call
+// isLive() per request. Before: "Coming to the
+// App Store on 15 December" and the email signup. After: the App Store badge
+// (linking to APP_STORE_URL) and no email signup.
+export const APP_STORE_URL = LINKS.APP_STORE_URL;
 
 export const SKIPPED = [
   "landing-copy.md (file was not in the repo; this file is the copy source instead)",
@@ -43,9 +45,8 @@ export const landing = {
     { href: "#pricing", label: "Pricing" },
     { href: "#founders", label: "Founders" },
   ],
-  navCta: APP_STORE_LIVE
-    ? { href: APP_STORE_URL, label: "Get the app" }
-    : { href: "#get-the-app", label: "Get an email" },
+  // Before launch only. After launch the nav shows the App Store badge.
+  navCta: { href: "#get-the-app", label: "Get an email" },
 
   launch: {
     comingSoon: "Coming to the App Store on 15\u00a0December",
@@ -94,19 +95,19 @@ export const landing = {
   whatsDifferent: {
     titleBefore: "What's ",
     titleHighlight: "different",
-    themLabel: "Other AI editors",
+    themLabel: "Template editors",
     usLabel: "cobble",
     rows: [
       {
-        them: "Stock footage and generated clips",
+        them: "Built around stock clips and templates",
         us: "Your clips only",
       },
       {
-        them: "The same edit for everyone",
+        them: "Pick a template, then fit your video to it",
         us: "You ask, then you can fix it",
       },
       {
-        them: "Built to finish without you",
+        them: "The template decides the look",
         us: "Built so you stay in control",
       },
     ],
@@ -115,7 +116,7 @@ export const landing = {
   features: {
     title: "What Cobble does",
     worksTodayTitle: "Works today",
-    beingBuiltTitle: "Being built",
+    beingBuiltTitle: "Coming soon",
     worksToday: [
       {
         id: "dead-air",
@@ -135,6 +136,12 @@ export const landing = {
         title: "B-roll from clips you already shot.",
         text: "Your own clips land on the timeline, over the line they belong to. No stock library.",
       },
+      {
+        id: "captions",
+        label: "Captions",
+        title: "Captions from what you said.",
+        text: "Ask for captions and Cobble adds them to your video. Change any of them by hand.",
+      },
     ],
     beingBuilt: [
       {
@@ -150,6 +157,28 @@ export const landing = {
         text: "v1 is on iPhone. Mac is next.",
       },
     ],
+  },
+
+  // Between the problem section and the features. The section only shows
+  // once videoSrc is set (drop the file in public/proof/ and put its path
+  // here); in local dev an empty slot is drawn so you can see where it goes.
+  // Quotes: up to 2, each hidden while its text is empty.
+  proof: {
+    line: "This reel was edited in Cobble in about 5\u00a0minutes.",
+    videoSrc: "",
+    posterSrc: "",
+    videoLabel: "A reel edited in Cobble",
+    quotes: [
+      { text: "", name: "", handle: "" },
+      { text: "", name: "", handle: "" },
+    ],
+  },
+
+  // After the FAQ.
+  closing: {
+    title: "Edit your next reel by just asking",
+    freeToStart: "Free to start",
+    preLaunch: "Launching December\u00a015",
   },
 
   beforeAfter: {
@@ -175,8 +204,9 @@ export const landing = {
     handles: [
       { label: "@peter__ishere", href: "https://www.instagram.com/peter__ishere/" },
       { label: "@buildwsid", href: "https://www.instagram.com/buildwsid/" },
-      { label: "@_trycobble", href: "https://www.instagram.com/_trycobble/" },
-    ],
+      { label: "@_trycobble", href: LINKS.IG_URL },
+      { label: "@cobble_vid on X", href: LINKS.X_URL },
+    ].filter((handle) => handle.href),
   },
 
   faq: {
@@ -216,13 +246,15 @@ export const landing = {
         points: ["50 AI videos a month", "No watermark", "Up to 4K"],
       },
     ],
+    introOffer: "New subscribers may get their first month for $9.99.",
     howToBuy: "Subscriptions are bought in the app through the App Store.",
     currencyNote: "Prices in US dollars. The App Store shows the price in your local currency.",
   },
 
-  cta: APP_STORE_LIVE
-    ? { title: "Get Cobble.", subhead: "Cobble is on the App Store for iPhone." }
-    : { title: "Get an email when it's out.", subhead: "Cobble comes to the App Store on 15\u00a0December. Leave your email and we'll tell you when it's there." },
+  cta: {
+    live: { title: "Get Cobble.", subhead: "Cobble is on the App Store for iPhone." },
+    pre: { title: "Get an email when it's out.", subhead: "Cobble comes to the App Store on 15\u00a0December. Leave your email and we'll tell you when it's there." },
+  },
   signupFinePrint: "We only email you about Cobble.",
   privacy: "Privacy",
 

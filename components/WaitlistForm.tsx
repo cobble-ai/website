@@ -18,7 +18,19 @@ function track(event: string, data?: Record<string, unknown>) {
 }
 
 // Email only: type it, press the button, you're on the list.
-export default function WaitlistForm() {
+// Props are optional; without them this is the homepage form. `source`, when
+// given, is saved as the row's source instead of ?src= / "direct".
+export default function WaitlistForm({
+  source,
+  ctaLabel = landing.form.cta,
+  successTitle = landing.form.successTitle,
+  successBody = landing.form.successBody,
+}: {
+  source?: string;
+  ctaLabel?: string;
+  successTitle?: string;
+  successBody?: string;
+} = {}) {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [status, setStatus] = useState<SaveStatus>("idle");
@@ -64,7 +76,7 @@ export default function WaitlistForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: trimmed,
-          source: sourceRef.current,
+          source: source ?? sourceRef.current,
           submitted_at: new Date().toISOString(),
           step_reached: 1,
         }),
@@ -90,8 +102,8 @@ export default function WaitlistForm() {
         role="status"
         className="mx-auto flex w-full max-w-md flex-col gap-1 rounded-3xl border border-line bg-card px-6 py-5 text-center"
       >
-        <p className="font-semibold text-ink">{landing.form.successTitle}</p>
-        <p className="text-sm text-muted">{landing.form.successBody}</p>
+        <p className="font-semibold text-ink">{successTitle}</p>
+        {successBody ? <p className="text-sm text-muted">{successBody}</p> : null}
       </div>
     );
   }
@@ -132,7 +144,7 @@ export default function WaitlistForm() {
           disabled={status === "saving"}
           className={`${CTA_CLASS} shrink-0 sm:w-auto`}
         >
-          {status === "saving" ? landing.form.saving : landing.form.cta}
+          {status === "saving" ? landing.form.saving : ctaLabel}
         </button>
       </div>
 

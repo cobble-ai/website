@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { landing } from "@/content/landing";
+import { AppStoreBadge } from "@/components/LaunchBadge";
 
 // Top-left wordmark, top-right floating pill. The pill shows at the top of the
 // page and when scrolling up; scrolling down swaps it for a compact copy of
-// the nav CTA (email signup before launch, the App Store after).
+// the nav CTA (email signup before launch, the App Store badge after).
 const linkClass =
   "rounded-sm text-[0.96rem] font-semibold text-ink underline-offset-4 whitespace-nowrap hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink";
 
-export default function SiteNav() {
+export default function SiteNav({ live = false }: { live?: boolean }) {
   const [hidden, setHidden] = useState(false); // pill is hidden (scrolled down)
   const [compact, setCompact] = useState(false); // show compact CTA instead
 
@@ -71,15 +72,30 @@ export default function SiteNav() {
             {item.label}
           </a>
         ))}
+        {live ? (
+          <AppStoreBadge size="sm" />
+        ) : (
         <a
           href={landing.navCta.href}
           className="inline-flex h-[46px] items-center rounded-full bg-maroon px-5 py-[11px] text-[0.96rem] font-semibold text-[#f6eee5] max-lg:ring-[1.5px] max-lg:ring-inset max-lg:ring-[#141414] ring-1 ring-inset ring-[rgba(255,255,255,0.8)] lg:ring-1 shadow-none transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           {landing.navCta.label}
         </a>
+        )}
       </nav>
 
       {/* Compact CTA: shown after scrolling down. */}
+      {live ? (
+        <div
+          aria-hidden={!compact}
+          inert={!compact}
+          className={`pointer-events-auto absolute top-3 right-3 transition-[transform,opacity] duration-500 sm:top-4 sm:right-6 ${
+            compact ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
+          }`}
+        >
+          <AppStoreBadge size="sm" />
+        </div>
+      ) : (
       <a
         href={landing.navCta.href}
         aria-hidden={!compact}
@@ -90,6 +106,7 @@ export default function SiteNav() {
       >
         {landing.navCta.label}
       </a>
+      )}
     </header>
   );
 }

@@ -43,6 +43,12 @@ export default function SupportPage() {
           Subscriptions.
         </p>
 
+        <h2 className={h2}>I have an offer code</h2>
+        <p>
+          In Cobble, go to Settings &gt; Cobble Pro &gt; Redeem a code. Or, in
+          the App Store app, tap your profile, then Redeem Gift Card or Code.
+        </p>
+
         <h2 className={h2}>How do I turn off the AI?</h2>
         <p>
           In Cobble, go to Settings &gt; Use Cobble&apos;s AI. The editor keeps

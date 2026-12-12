@@ -148,6 +148,19 @@ function visualFor(id: string) {
   if (id === "b-roll") {
     return <BrollTimeline />;
   }
+  if (id === "captions") {
+    // Static mock of captions over your own clip, in the hero phone's style.
+    return (
+      <div className="absolute inset-0">
+        <Image src="/hero/clip-1.jpg" alt="" fill sizes="(min-width: 640px) 460px, 100vw" className="object-cover opacity-80" />
+        <div className="absolute inset-x-0 bottom-[22%] flex justify-center gap-[0.35em] px-4 font-display text-[1.7rem] leading-none font-extrabold tracking-[-0.02em] [text-shadow:0_2px_0_#000,0_0_12px_rgba(0,0,0,0.6)]">
+          <span className="text-white">edit</span>
+          <span className="text-white">by</span>
+          <span className="text-[#ffe14d]">asking</span>
+        </div>
+      </div>
+    );
+  }
   if (id === "style") {
     return (
       <FeatureVideo src="/demos/learns-style.mp4">
@@ -185,7 +198,7 @@ export default function Features() {
           <h3 className="mb-4 font-mono text-[12px] tracking-wide text-lifted uppercase">
             {copy.worksTodayTitle}
           </h3>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             {worksToday.map((item, index) => (
               <Card
                 key={item.id}

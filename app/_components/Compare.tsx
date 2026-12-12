@@ -42,9 +42,9 @@ export default function Compare() {
           </p>
           <ul className="mt-6 space-y-5">
             {rows.map((row) => (
-              <li key={row.them} className="flex min-h-[2.8rem] gap-3 text-[1.02rem] leading-snug text-muted/80">
+              <li key={row.them} className="flex min-h-[2.8rem] gap-3 text-[1.02rem] leading-snug text-muted">
                 <Cross />
-                <span className="line-through decoration-[#b08a80]/60 decoration-1">{row.them}</span>
+                <span className="line-through decoration-[#8a6a62]/70 decoration-1">{row.them}</span>
               </li>
             ))}
           </ul>

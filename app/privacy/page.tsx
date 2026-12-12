@@ -25,7 +25,7 @@ export default function PrivacyPage() {
       <h1 className="mt-12 font-display text-4xl leading-none font-extrabold tracking-[-0.03em]">
         Privacy
       </h1>
-      <p className="mt-3 text-sm text-muted">Last updated: 11 December 2026</p>
+      <p className="mt-3 text-sm text-muted">Last updated: 13 December 2026</p>
 
       <div className="mt-6 space-y-4 text-base leading-relaxed text-ink">
         <p>
@@ -99,6 +99,22 @@ export default function PrivacyPage() {
           attach, with your app version, device model and plan. We use it only
           to reply and improve Cobble, and delete attached frames after 90
           days.
+        </p>
+
+        <h3 className={h3}>Usage stats</h3>
+        <p>
+          Cobble sends anonymous usage stats, such as which screens you reach
+          and whether an edit finishes, with a separate random ID. Never your
+          videos, the words in them, file names, projects or anything you
+          type. They help us see where Cobble needs work. Turn them off in
+          Settings &gt; Share anonymous usage stats.
+        </p>
+
+        <h3 className={h3}>Questions in the app</h3>
+        <p>
+          If you answer one of Cobble&apos;s occasional questions (how likely
+          you are to recommend it, or how you&apos;d feel without it), we
+          receive your answer and any note you add, with your app version.
         </p>
 
         <h3 className={h3}>Crash reports</h3>
