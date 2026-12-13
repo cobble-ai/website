@@ -65,11 +65,17 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         </p>
 
         <div style={{ ["--i" as string]: 5 } as React.CSSProperties} className="rv flex w-full justify-center">
-          <LaunchBadge live={live} />
+          {live ? (
+            <LaunchBadge live />
+          ) : (
+            <div className="w-full max-w-[560px]">
+              <WaitlistForm source="hero" ctaLabel={landing.hero.waitlistCta} />
+            </div>
+          )}
         </div>
 
-        <p style={{ ["--i" as string]: 6 } as React.CSSProperties} className="rv mt-4 text-center text-[0.9rem] leading-normal text-[#f6d5bd]">
-          {landing.hero.finePrint}
+        <p style={{ ["--i" as string]: 6 } as React.CSSProperties} className={`rv text-center text-[0.9rem] leading-normal text-[#f6d5bd] ${live ? "mt-4" : "mt-1"}`}>
+          {live ? landing.hero.finePrint : landing.hero.launchLine}
         </p>
 
         <div className="mt-[clamp(72px,7vw,100px)] max-sm:mt-12 w-full">

@@ -60,6 +60,9 @@ export const landing = {
     ],
     subhead: "Import your clips. Say what you want. Fix anything by hand.",
     finePrint: "For iPhone.",
+    // Before launch: the hero shows the email form with these.
+    waitlistCta: "Join waitlist",
+    launchLine: "Launching on 15\u00a0December",
   },
 
   problem: {
