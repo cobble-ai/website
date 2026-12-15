@@ -12,7 +12,7 @@ import Doodles from "./_components/Doodles";
 import Reveal from "./_components/Reveal";
 import Pricing from "./_components/Pricing";
 import WaitlistForm from "@/components/WaitlistForm";
-import LaunchBadge from "@/components/LaunchBadge";
+import BadgeWithQr from "@/components/AppStoreQr";
 import Link from "next/link";
 import Proof from "./_components/Proof";
 import Closing from "./_components/Closing";
@@ -66,7 +66,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
 
         <div style={{ ["--i" as string]: 5 } as React.CSSProperties} className="rv flex w-full justify-center">
           {live ? (
-            <LaunchBadge live />
+            <BadgeWithQr />
           ) : (
             <div className="w-full max-w-[560px]">
               <WaitlistForm source="hero" ctaLabel={landing.hero.waitlistCta} />
@@ -133,7 +133,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           </p>
           {live ? (
             <div className="mt-8">
-              <LaunchBadge live />
+              <BadgeWithQr inline />
             </div>
           ) : (
             <>
