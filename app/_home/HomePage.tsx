@@ -2,6 +2,7 @@
 import Link from "next/link";
 import "./home.css";
 import { Download, StickyDownload } from "./Download";
+import { hasNoPlaceholder, landing } from "@/content/landing";
 import { FAQ, FOUNDERS, LINKS, MEDIA, PLANS, PRICING_NOTES, PROOF, REQUIRES } from "./constants";
 import { LabVideo } from "./LabVideo";
 import { PhoneFrame } from "./PhoneFrame";
@@ -16,6 +17,35 @@ import { ReelStill } from "./ReelStill";
 const REEL_POSTER = MEDIA.reel.poster;
 
 const PETER = FOUNDERS.people[1];
+
+// The founders' two photos 11,000 km apart, joined by a dashed flight path
+// with a dot travelling between them (same drawing as the live site's).
+const ARC = "M70 168 Q220 -10 370 168";
+function Distance() {
+  return (
+    <div className="f-distance" role="img" aria-label={landing.founders.distanceAria}>
+      <svg aria-hidden="true" viewBox="0 0 440 220">
+        <path d={ARC} fill="none" stroke="#2a0d11" strokeOpacity="0.12" strokeWidth="10" strokeLinecap="round" />
+        <path className="founder-dash" d={ARC} fill="none" stroke="#2a0d11" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="2 12" />
+        <g className="founder-dot">
+          <circle r="11" fill="#a3303f" opacity="0.25">
+            <animateMotion dur="3.6s" repeatCount="indefinite" path={ARC} keyPoints="0;1;1" keyTimes="0;0.85;1" calcMode="linear" />
+          </circle>
+          <circle r="5.5" fill="#a3303f" stroke="#fdeee2" strokeWidth="2">
+            <animateMotion dur="3.6s" repeatCount="indefinite" path={ARC} keyPoints="0;1;1" keyTimes="0;0.85;1" calcMode="linear" />
+          </circle>
+        </g>
+      </svg>
+      {FOUNDERS.people.map((p, i) => (
+        <div className={`f-photo f-photo-${i + 1}`} key={p.name}>
+          <span className="founder-ring" aria-hidden="true" />
+          <img src={p.photo} alt="" width={120} height={120} loading="lazy" />
+        </div>
+      ))}
+      <span className="f-sticker">{landing.founders.distance}</span>
+    </div>
+  );
+}
 
 const BEATS = [
   {
@@ -150,24 +180,25 @@ export function HomePage() {
             </p>
           </section>
 
-          {/* ---------- Founders ---------- */}
-          <section className="c-founders" aria-labelledby="c-founders-title">
-            <h2 className="lab-sr" id="c-founders-title">
-              Who made this
-            </h2>
-            <div className="c-faces">
-              {FOUNDERS.people.map((p) => (
-                <img key={p.name} src={p.photo} alt={p.name} width={360} height={360} loading="lazy" />
-              ))}
+          {/* ---------- Founders: the live site's layout and words ---------- */}
+          <section className="c-founders" id="founders" aria-labelledby="c-founders-title">
+            <div>
+              <h2 className="f-title" id="c-founders-title">
+                {landing.founders.titleBefore}
+                <span className="hl">{landing.founders.titleHighlight}</span>
+              </h2>
+              <Distance />
             </div>
-            <div className="c-note">
-              <p>
-                We&apos;re two creators building Cobble from {FOUNDERS.distance}, one in India and one in Auckland.
-                We&apos;ve made content for a couple of years, and we&apos;re building Cobble so you don&apos;t spend
-                the evening on a timeline.
-              </p>
-              <p className="c-names">
-                <a href={FOUNDERS.people[0].instagram}>Sid</a> and <a href={PETER.instagram}>Peter</a>
+            <div className="f-words">
+              {landing.founders.paragraphs.filter(hasNoPlaceholder).map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              <p className="f-handles">
+                {landing.founders.handles.map((handle) => (
+                  <a key={handle.href} href={handle.href} target="_blank" rel="noopener noreferrer">
+                    {handle.label}
+                  </a>
+                ))}
               </p>
             </div>
           </section>
@@ -195,7 +226,6 @@ export function HomePage() {
         </main>
 
         <footer className="c-foot">
-          <span className="c-mark c-mark-foot">cobble</span>
           <nav className="c-foot-links" aria-label="Footer">
             <a href={LINKS.privacy}>Privacy</a>
             <a href={LINKS.support}>Support</a>
@@ -203,6 +233,9 @@ export function HomePage() {
             <a href={LINKS.x}>X</a>
             <a href={LINKS.instagram}>Instagram</a>
           </nav>
+          <p className="c-bigtype" aria-hidden="true">
+            Cobble
+          </p>
         </footer>
 
         <StickyDownload heroId="c-hero" className="c-sdb" />
