@@ -53,9 +53,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       style={{ ["--font-jetbrains" as string]: "ui-monospace" } as React.CSSProperties}
     >
       <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
+        {/* intro-pending holds the old home page's reveals until its intro has
+            played; that page now lives at /classic, so only it gets the class. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: '(function(){var d=document.documentElement;d.classList.add("js");if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){d.classList.add("intro-pending")}})()',
+            __html: '(function(){var d=document.documentElement;d.classList.add("js");if(location.pathname==="/classic"&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){d.classList.add("intro-pending")}})()',
           }}
         />
         {children}

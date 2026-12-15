@@ -1,0 +1,908 @@
+/* Home page styles (lab Version C, "Short"). Imported by app/_home/HomePage.tsx.
+   Every rule is scoped under .lab-root / .lab-c, so nothing here can change
+   /classic, /privacy, /terms, /support or /launch.
+   Loud maroon ground, huge heavy bone type, one live phone, one amber button. */
+
+/* The root layout hides the scrollbar site-wide and paints the body peach.
+   On this page: normal scrollbar, and the body takes the page's ground. */
+html:has(.lab-root) {
+  scrollbar-width: auto;
+}
+html:has(.lab-root)::-webkit-scrollbar {
+  display: initial;
+}
+body:has(.lab-c) {
+  background: #7a1626;
+}
+
+.lab-root {
+  flex: 1;
+  min-width: 0;
+}
+.lab-root *,
+.lab-root *::before,
+.lab-root *::after {
+  box-sizing: border-box;
+}
+
+/* Shared behaviour pieces carry no look of their own. These few rules are
+   function, not style. */
+.lab-root .lab-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+/* ---------- PhoneFrame geometry (no look: colours come from variables) ---------- */
+.lab-root .pf {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 9 / 19.5;
+  border-radius: 15.5% / 7.15%;
+  background: var(--pf-body, #0b0b0c);
+  box-shadow: 0 0 0 1px var(--pf-edge, #2a2a2e);
+}
+.lab-root .pf-screen {
+  position: absolute;
+  inset: 2.6cqw;
+  border-radius: 13cqw;
+  overflow: hidden;
+  background: var(--pf-screen, #000);
+  /* Safari: clip children of a rounded, transformed box */
+  isolation: isolate;
+}
+.lab-root .pf-island {
+  position: absolute;
+  top: 2.6cqw;
+  left: 50%;
+  width: 29cqw;
+  height: 8.4cqw;
+  border-radius: 99px;
+  background: #000;
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.lab-root .sdb {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  transform: translateY(110%);
+  transition: transform 0.28s ease;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.lab-root .sdb[data-show="true"] {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-root .sdb { transition: none; }
+}
+
+.lab-c {
+  --c-ground: #7a1626;
+  --c-deep: #4c1620;
+  --c-deeper: #33080f;
+  --c-bone: #eae0cc;
+  --c-bone-2: rgba(234, 224, 204, 0.86);
+  --c-amber: #ffb224;
+  --c-amber-hot: #ffc24d;
+  --c-ink: #2a0910;
+  --c-pad: clamp(20px, 4.4vw, 72px);
+  --c-phone-w: clamp(250px, 23.5vw, 372px);
+  /* Headline size: three lines on desktop, kept short enough for a laptop screen. */
+  --c-h1: min(8.3vw, 14.2svh);
+  --c-nav-h: 76px;
+  --c-gap: clamp(72px, 8vw, 120px);
+
+  background: var(--c-ground);
+  color: var(--c-bone);
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.lab-c a {
+  color: inherit;
+  text-decoration: none;
+}
+.lab-c p,
+.lab-c h1,
+.lab-c h2,
+.lab-c h3,
+.lab-c ol,
+.lab-c ul {
+  margin: 0;
+  padding: 0;
+}
+.lab-c :focus-visible {
+  outline: 3px solid var(--c-amber);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.lab-c .c-skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 12px 16px;
+  background: var(--c-amber);
+  color: var(--c-ink);
+  font-weight: 800;
+  border-radius: 12px;
+}
+.lab-c .c-skip:focus {
+  top: 12px;
+}
+
+/* ---------- Wordmark ---------- */
+.lab-c .c-mark {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--c-amber);
+}
+
+/* ---------- Nav ---------- */
+.lab-c .c-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: var(--c-nav-h);
+  padding: 0 var(--c-pad);
+  background: var(--c-ground);
+}
+.lab-c .c-mark {
+  margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.lab-c .c-links {
+  display: flex;
+  gap: 6px;
+}
+.lab-c .c-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font-weight: 600;
+  font-size: 17px;
+  border-radius: 12px;
+}
+.lab-c .c-links a:hover {
+  background: rgba(0, 0, 0, 0.16);
+}
+
+/* ---------- The amber button (shared control, C's look) ---------- */
+.lab-c .dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--c-amber);
+  color: var(--c-ink);
+  font: inherit;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 0 0 #c77d00, 0 14px 30px -10px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    background-color 0.14s ease;
+}
+.lab-c .dl-btn:hover {
+  background: var(--c-amber-hot);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 0 #c77d00, 0 18px 34px -10px rgba(0, 0, 0, 0.6);
+}
+.lab-c .dl-btn:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 0 #c77d00, 0 6px 14px -8px rgba(0, 0, 0, 0.5);
+}
+.lab-c .dl-apple {
+  width: 17px;
+  height: 20px;
+  margin-top: -3px;
+  flex: none;
+}
+.lab-root .lab-c .c-dl-nav.dl {
+  display: flex;
+  align-items: center;
+}
+.lab-c .c-dl-nav .dl-btn {
+  min-height: 46px;
+  padding: 0 18px;
+  font-size: 15px;
+  border-radius: 14px;
+  box-shadow: 0 4px 0 0 #c77d00;
+}
+.lab-c .c-dl-nav .dl-btn:hover {
+  box-shadow: 0 6px 0 0 #c77d00;
+}
+.lab-c .c-dl-nav .dl-btn:active {
+  box-shadow: 0 0 0 0 #c77d00;
+  transform: translateY(4px);
+}
+
+/* iPhone: one big button, nothing beside it. */
+.lab-c .dl[data-platform="ios"] .dl-btn {
+  min-height: 58px;
+  font-size: 18px;
+  padding: 0 28px;
+}
+
+/* Android */
+.lab-c .dl[data-platform="android"] {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 360px);
+}
+.lab-c .dl-note {
+  font-weight: 800;
+  font-size: 18px;
+}
+
+/* ---------- First screen ---------- */
+.lab-c .c-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--c-phone-w) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: clamp(28px, 4vw, 72px);
+  padding: clamp(4px, 1.2vw, 24px) var(--c-pad) 0;
+  position: relative;
+  /* The poster is exactly one screen. The phone runs off its bottom edge and
+     the next block starts there (look parent). The reel's picture sits in the
+     top two-thirds of the frame, so the crop only loses the wooden table.
+     min-height keeps at least ~70% of the phone on short screens. */
+  height: calc(100svh - var(--c-nav-h));
+  min-height: calc(var(--c-h1) * 2.7 + var(--c-phone-w) * 1.2);
+  overflow: clip;
+}
+.lab-c .c-h1 {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+  justify-self: center;
+  max-width: 10.6em;
+  text-align: center;
+  text-wrap: balance;
+  font-weight: 800;
+  font-size: var(--c-h1);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  color: var(--c-bone);
+  /* a dark halo where the type crosses the phone, so it never sinks into the video */
+  text-shadow: 0 0.02em 0.08em rgba(40, 4, 12, 0.35);
+}
+.lab-c .c-h1 {
+  animation: c-rise 460ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes c-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.28em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lab-c .c-phone-wrap {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  position: relative;
+  z-index: 1;
+  /* tuck the phone up behind the bottom of the second line */
+  margin-top: calc(var(--c-h1) * -0.22);
+}
+.lab-c .c-phone {
+  width: 100%;
+  --pf-body: #0b0b0c;
+  --pf-edge: #3a0f18;
+  box-shadow:
+    0 0 0 1px #3a0f18,
+    0 40px 80px -30px rgba(20, 0, 6, 0.8),
+    0 10px 30px -10px rgba(20, 0, 6, 0.5);
+}
+.lab-c .c-phone-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lab-c .c-hero-text {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: end;
+  align-self: start;
+  display: grid;
+  justify-items: end;
+  gap: 18px;
+  max-width: 320px;
+  margin-top: clamp(24px, 3vw, 52px);
+}
+.lab-c .c-sub {
+  font-weight: 600;
+  font-size: clamp(21px, 2vw, 32px);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  text-align: right;
+  text-wrap: balance;
+}
+.lab-c .c-sub strong {
+  font-weight: 800;
+}
+/* Peter's proof line: small, with his photo, right under the sub-line. */
+.lab-c .c-proof {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 290px;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: left;
+  color: var(--c-bone-2);
+}
+.lab-c .c-proof img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.lab-c .c-hero-dl {
+  grid-column: 3;
+  grid-row: 2;
+  justify-self: start;
+  align-self: start;
+  width: 100%;
+  max-width: 360px;
+  margin-top: clamp(24px, 3vw, 52px);
+}
+
+/* ---------- Three beats: one solid deep block the hero phone tucks into ---------- */
+.lab-c .c-beats {
+  position: relative;
+  z-index: 1;
+  background: var(--c-deep);
+  /* the block casts a soft shadow up onto the cropped phone, so the phone
+     reads as tucked behind it rather than sliced off */
+  box-shadow: 0 -18px 36px -18px rgba(20, 0, 6, 0.7);
+  padding: clamp(56px, 6vw, 96px) var(--c-pad) clamp(64px, 7vw, 110px);
+}
+.lab-c .c-beat-row {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.6vw, 44px);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.lab-c .c-beat-media {
+  aspect-ratio: 5 / 4;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #111;
+  box-shadow: 0 30px 60px -30px rgba(20, 0, 6, 0.8);
+}
+.lab-c .c-beat-media video,
+.lab-c .c-beat-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lab-c .c-beat-line {
+  margin-top: 22px;
+  font-weight: 800;
+  font-size: clamp(28px, 2.9vw, 42px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+.lab-c .c-beat-sub {
+  margin-top: 10px;
+  font-size: clamp(18px, 1.35vw, 21px);
+  line-height: 1.35;
+  color: var(--c-bone-2);
+}
+
+/* ---------- Section headings ---------- */
+.lab-c .c-h2 {
+  font-weight: 800;
+  font-size: clamp(48px, 5.4vw, 88px);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+/* ---------- Pricing ---------- */
+.lab-c .c-pricing {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--c-gap) var(--c-pad) 0;
+  scroll-margin-top: var(--c-nav-h);
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 2fr);
+  column-gap: clamp(24px, 3.4vw, 56px);
+  align-items: start;
+}
+.lab-c .c-pricing-title {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  padding-top: clamp(20px, 2.4vw, 40px);
+}
+.lab-c .c-plans {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.lab-c .c-plan {
+  padding: clamp(24px, 2.8vw, 40px);
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+}
+.lab-c .c-plan-free {
+  background: var(--c-bone);
+  color: var(--c-ink);
+}
+.lab-c .c-plan-pro {
+  background: var(--c-deeper);
+  color: var(--c-bone);
+}
+.lab-c .c-plan-name {
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: -0.03em;
+}
+.lab-c .c-price {
+  margin-top: 6px;
+  font-weight: 800;
+  font-size: clamp(64px, 6.6vw, 104px);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+.lab-c .c-price-note {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 19px;
+}
+.lab-c .c-plan-list {
+  list-style: none;
+  margin-top: 22px;
+  display: grid;
+  gap: 6px;
+  font-size: 18px;
+  line-height: 1.35;
+}
+.lab-c .c-plan-offer {
+  margin-top: 20px;
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--c-amber);
+}
+.lab-c .c-fine {
+  grid-column: 2;
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--c-bone-2);
+}
+
+/* ---------- Founders ---------- */
+.lab-c .c-founders {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--c-gap) var(--c-pad) 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+.lab-c .c-faces {
+  display: flex;
+}
+.lab-c .c-faces img {
+  width: clamp(120px, 13vw, 200px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 28px;
+  display: block;
+}
+.lab-c .c-faces img + img {
+  margin-left: -18px;
+  box-shadow: -10px 0 0 0 var(--c-ground);
+}
+.lab-c .c-note {
+  max-width: 820px;
+  display: grid;
+  gap: 16px;
+  font-weight: 600;
+  font-size: clamp(22px, 2.15vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.lab-c .c-names {
+  font-weight: 400;
+  font-size: clamp(19px, 1.5vw, 22px);
+  letter-spacing: 0;
+}
+.lab-c .c-names a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+  display: inline-block;
+  min-height: 44px;
+  line-height: 44px;
+}
+
+/* ---------- Last screen: FAQ on the left, the closing button on the right ---------- */
+.lab-c .c-end {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--c-gap) var(--c-pad) clamp(72px, 8vw, 120px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: center;
+  scroll-margin-top: var(--c-nav-h);
+}
+.lab-c .c-faq {
+  display: grid;
+  gap: 8px;
+}
+.lab-c .c-q {
+  border-radius: 18px;
+  background: rgba(30, 2, 8, 0.32);
+}
+.lab-c .c-q summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 12px 22px;
+  font-weight: 800;
+  font-size: clamp(19px, 1.6vw, 24px);
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  border-radius: 18px;
+}
+.lab-c .c-q summary::-webkit-details-marker {
+  display: none;
+}
+.lab-c .c-q-sign {
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.lab-c .c-q-sign::before,
+.lab-c .c-q-sign::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.2s ease;
+}
+.lab-c .c-q-sign::after {
+  transform: rotate(90deg);
+}
+.lab-c .c-q[open] .c-q-sign::after {
+  transform: rotate(0deg);
+}
+.lab-c .c-q p {
+  padding: 0 22px 20px;
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--c-bone-2);
+  max-width: 62ch;
+}
+
+.lab-c .c-close {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+}
+.lab-c .c-close-title {
+  font-weight: 800;
+  font-size: clamp(60px, 7.2vw, 124px);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  max-width: 5.6em;
+}
+.lab-c .c-close-sub {
+  margin-top: 16px;
+  margin-bottom: 30px;
+  font-weight: 600;
+  font-size: 20px;
+}
+
+/* ---------- Footer ---------- */
+.lab-c .c-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 28px var(--c-pad) 36px;
+  background: var(--c-deeper);
+}
+.lab-c .c-mark-foot {
+  margin-right: 0;
+  font-size: 26px;
+}
+.lab-c .c-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4px;
+}
+.lab-c .c-foot-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--c-bone);
+  border-radius: 10px;
+}
+.lab-c .c-foot-links a:hover:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* Sticky bar on phones */
+.lab-c .c-sdb {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: var(--c-deeper);
+  box-shadow: 0 -10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+.lab-c .sdb-name {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  font-size: 24px;
+  color: var(--c-amber);
+}
+.lab-c .sdb-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 14px;
+  background: var(--c-amber);
+  color: var(--c-ink);
+  font-weight: 800;
+  font-size: 16px;
+}
+
+/* ---------- Tablet and below: the poster stacks ---------- */
+@media (max-width: 959px) {
+  .lab-c {
+    --c-h1: min(10.4vw, 9svh);
+  }
+  .lab-c .c-hero {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    min-height: calc(var(--c-h1) * 3.6 + 300px + var(--c-phone-w) * 1.4);
+  }
+  .lab-c .c-h1 {
+    grid-column: 1;
+  }
+  .lab-c .c-hero-text {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: center;
+    justify-items: center;
+    gap: 14px;
+    max-width: 30ch;
+    margin-top: clamp(16px, 3vw, 28px);
+  }
+  .lab-c .c-sub {
+    text-align: center;
+  }
+  .lab-c .c-hero-dl {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: center;
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(20px, 3vw, 32px);
+  }
+  .lab-c .c-phone-wrap {
+    grid-column: 1;
+    grid-row: 4;
+    width: var(--c-phone-w);
+    margin-top: clamp(28px, 5vw, 48px);
+  }
+  .lab-c .c-pricing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lab-c .c-pricing-title,
+  .lab-c .c-plans,
+  .lab-c .c-fine {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .lab-c .c-pricing-title {
+    padding-top: 0;
+    margin-bottom: 24px;
+  }
+  .lab-c .c-end {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(56px, 9vw, 88px);
+  }
+  .lab-c .c-close {
+    justify-items: center;
+    text-align: center;
+  }
+  .lab-c .dl[data-platform="android"] {
+    justify-items: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 760px) {
+  .lab-c {
+    --c-h1: 11.6vw;
+    --c-phone-w: min(68vw, 300px);
+    --c-nav-h: 64px;
+    --c-gap: 72px;
+  }
+  .lab-c .c-nav {
+    position: relative;
+    gap: 4px;
+  }
+  .lab-c .c-hero {
+    min-height: calc(var(--c-h1) * 3.6 + 260px + var(--c-phone-w) * 1.45);
+  }
+  .lab-c .c-mark {
+    font-size: 28px;
+  }
+  .lab-c .c-links a {
+    font-size: 16px;
+    padding: 0 10px;
+  }
+  .lab-root.lab-root .lab-c .c-dl-nav {
+    display: none;
+  }
+  .lab-c .c-h1 {
+    line-height: 0.88;
+  }
+  .lab-c .c-hero-text {
+    margin-top: 14px;
+    gap: 12px;
+  }
+  .lab-c .c-sub {
+    font-size: 19px;
+    max-width: 22ch;
+  }
+  .lab-c .c-proof {
+    font-size: 14px;
+    max-width: 300px;
+  }
+  .lab-c .c-proof img {
+    width: 34px;
+    height: 34px;
+  }
+  .lab-c .c-hero-dl {
+    margin-top: 18px;
+  }
+  .lab-c .c-phone-wrap {
+    margin-top: 26px;
+  }
+
+  /* The three beats stay one row: swipe sideways, the next one peeks in. */
+  .lab-c .c-beats {
+    padding: 48px 0 56px;
+  }
+  .lab-c .c-beat-row {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--c-pad);
+    padding: 0 var(--c-pad) 8px;
+    scrollbar-width: none;
+  }
+  .lab-c .c-beat-row::-webkit-scrollbar {
+    display: none;
+  }
+  .lab-c .c-beat {
+    flex: 0 0 80%;
+    scroll-snap-align: start;
+  }
+  .lab-c .c-beat-media {
+    border-radius: 18px;
+  }
+  .lab-c .c-beat-line {
+    margin-top: 16px;
+  }
+  .lab-c .c-beat-sub {
+    font-size: 17px;
+  }
+
+  .lab-c .c-plans {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .lab-c .c-plan {
+    padding: 22px 22px 24px;
+    border-radius: 24px;
+  }
+  .lab-c .c-plan-name {
+    font-size: 22px;
+  }
+  .lab-c .c-price {
+    font-size: 64px;
+  }
+  .lab-c .c-price-note {
+    font-size: 17px;
+  }
+  .lab-c .c-plan-list {
+    margin-top: 14px;
+    font-size: 17px;
+    gap: 2px;
+  }
+  .lab-c .c-plan-offer {
+    margin-top: 14px;
+    font-size: 17px;
+  }
+  .lab-c .c-founders {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .lab-c .c-close-title {
+    font-size: 60px;
+  }
+  .lab-c .c-foot {
+    padding-bottom: calc(36px + 76px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-c .c-h1 {
+    animation: none;
+  }
+  .lab-c .dl-btn,
+  .lab-c .c-q-sign::before,
+  .lab-c .c-q-sign::after {
+    transition: none;
+  }
+}
+
