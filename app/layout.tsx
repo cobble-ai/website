@@ -20,7 +20,9 @@ const previewImage = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://cobble.video"),
+  // www is the canonical host: cobble.video 308-redirects to it, and crawlers
+  // won't follow a redirect for a preview image.
+  metadataBase: new URL("https://www.cobble.video"),
   title,
   description,
   openGraph: {

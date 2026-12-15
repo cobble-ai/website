@@ -38,6 +38,13 @@ export const landing = {
       "Import your clips. Say what you want. Fix anything by hand. Cobble is a native iPhone editor for short-form video.",
   },
 
+  // Home page link preview (X, iMessage, WhatsApp, Slack, LinkedIn).
+  share: {
+    title: "Cobble: An AI that edits videos like you do in 5 minutes",
+    description: "The iPhone video editor that edits your own footage when you ask. Free to download.",
+    imageAlt: "Cobble: An AI that edits videos like you do in 5 minutes. An iPhone playing a frame from a Cobble reel.",
+  },
+
   nav: [
     { href: "#how-it-works", label: "How it works" },
     { href: "#whats-different", label: "What's different" },

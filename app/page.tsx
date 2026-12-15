@@ -18,6 +18,36 @@ import Proof from "./_components/Proof";
 import Closing from "./_components/Closing";
 import { landing } from "@/content/landing";
 import { isLive } from "@/content/launch";
+import type { Metadata } from "next";
+
+// Link-preview card for the home page. Absolute URL on www (the host that
+// doesn't redirect) so X, iMessage, WhatsApp, Slack and LinkedIn fetch it.
+// Bump ?v= when the image changes so they drop their cached copy.
+const { title: shareTitle, description: shareDescription, imageAlt } = landing.share;
+const shareImage = {
+  url: "https://www.cobble.video/og-home.png?v=2",
+  width: 1200,
+  height: 630,
+  alt: imageAlt,
+};
+
+export const metadata: Metadata = {
+  description: shareDescription,
+  openGraph: {
+    title: shareTitle,
+    description: shareDescription,
+    url: "https://www.cobble.video",
+    type: "website",
+    siteName: "Cobble",
+    images: [shareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: shareTitle,
+    description: shareDescription,
+    images: [shareImage],
+  },
+};
 
 // Rendered per request; APP_STORE_LIVE in content/launch.ts picks the before-
 // or after-launch version. ?state=live / ?state=pre preview either one.
