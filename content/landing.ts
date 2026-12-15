@@ -245,7 +245,7 @@ export const landing = {
       },
       {
         name: "Pro",
-        price: "$19.99/month, or $119.99/year (save 50%)",
+        price: "$19.99/month, or $149.99/year",
         points: ["50 AI videos a month", "No watermark", "Up to 4K"],
       },
     ],

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import { landing } from "@/content/landing";
 import "./globals.css";
 
@@ -7,12 +7,6 @@ const bricolageGrotesque = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
   weight: ["400", "600", "800"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  weight: ["400", "500"],
 });
 
 const title = landing.meta.title;
@@ -53,7 +47,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${bricolageGrotesque.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${bricolageGrotesque.variable} h-full antialiased`}
+      style={{ ["--font-jetbrains" as string]: "ui-monospace" } as React.CSSProperties}
     >
       <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
         <script
