@@ -14,7 +14,7 @@ export const LINKS = {
 //        email signup.
 // true:  the App Store badge, linking to LINKS.APP_STORE_URL, everywhere.
 // "auto": switches on its own at LAUNCH_AT below.
-export const APP_STORE_LIVE: boolean | "auto" = false;
+export const APP_STORE_LIVE: boolean | "auto" = true;
 
 // 9:01 PM NZT on Tue 15 Dec 2026 = 12:01 AM PT = 08:01 UTC. Used by the
 // /launch countdown, and by APP_STORE_LIVE = "auto".
