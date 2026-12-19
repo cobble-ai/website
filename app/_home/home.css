@@ -1,3 +1,6 @@
+/* Tokens and fonts first; @import keeps them in this page's own stylesheet. */
+@import "./brand.css";
+
 /* Home page styles (lab Version C, "Short"), in brand v2. Imported by
    app/_home/HomePage.tsx after ./brand.css (the tokens and fonts).
    Every rule is scoped under .lab-root / .lab-c, so nothing here can change

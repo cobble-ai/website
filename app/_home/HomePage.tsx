@@ -1,6 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- small local stills, sized in CSS */
 import Link from "next/link";
-import "./brand.css";
 import "./home.css";
 import { AsciiRise } from "./AsciiRise";
 import { Download, StickyDownload } from "./Download";
@@ -20,6 +19,13 @@ import { ReelStill } from "./ReelStill";
 const REEL_POSTER = MEDIA.reel.poster;
 
 const PETER = FOUNDERS.people[1];
+
+// The two fonts the first screen paints with. Without this the browser only
+// finds them after the CSS arrives, which delayed first paint (Lighthouse).
+const FIRST_SCREEN_FONTS = [
+  "/fonts/nunito-latin-900-normal.woff2",
+  "/fonts/geist-sans-latin-400-normal.woff2",
+];
 
 // The founders' two photos 11,000 km apart, joined by a dashed flight path
 // with a dot travelling between them (same drawing as the live site's).
@@ -75,6 +81,9 @@ export function HomePage() {
   const [free, pro] = PLANS;
   return (
     <div className="lab-root">
+      {FIRST_SCREEN_FONTS.map((href) => (
+        <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
+      ))}
       <div className="lab-c">
         <a className="c-skip" href="#c-main">
           Skip to content

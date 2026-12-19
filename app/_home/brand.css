@@ -1,7 +1,8 @@
 /* Brand v2 on the website: the tokens from docs/brand/tokens.css (the source
    of truth) plus the self-hosted fonts they name. Fonts live in /public/fonts
    (SIL Open Font License, licence files beside them); nothing loads from a
-   font CDN. Imported by the home page and the 404 page. */
+   font CDN. @imported by app/_home/home.css and app/not-found.css, so each page gets
+   them inside its own stylesheet (no extra render-blocking file). */
 @import "../../docs/brand/tokens.css";
 
 @font-face {

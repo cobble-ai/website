@@ -1,4 +1,6 @@
 /* 404 page, brand v2. Tokens and fonts come from app/_home/brand.css. */
+@import "./_home/brand.css";
+
 body:has(.nf) {
   background: var(--bg);
 }
