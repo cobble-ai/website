@@ -49,9 +49,9 @@ function Distance() {
 
 const BEATS = [
   {
-    line: "Drop in your takes.",
+    line: "Drop in your clips.",
     sub: "It keeps the best one of each line.",
-    media: { kind: "video" as const, ...MEDIA.bestTakes, label: "Cobble's takes screen: five takes of one line, the best one picked" },
+    media: { kind: "video" as const, ...MEDIA.bestTakes, label: "Cobble's clips screen: five clips of one line, the best one picked" },
     pos: "50% 0%",
   },
   {

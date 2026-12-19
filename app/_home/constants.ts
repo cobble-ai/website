@@ -55,7 +55,7 @@ export const PRICING_NOTES = {
 
 // The only numbers allowed anywhere on the page.
 export const PROOF = {
-  peter: "My reel about leaving school: 20 takes in, 5 minutes of editing.",
+  peter: "My reel about leaving school: 20 clips in, 5 minutes of editing.",
 } as const;
 
 export const REQUIRES = "iPhone · iOS 26 or later";
