@@ -1,6 +1,8 @@
 /* eslint-disable @next/next/no-img-element -- small local stills, sized in CSS */
 import Link from "next/link";
+import "./brand.css";
 import "./home.css";
+import { AsciiRise } from "./AsciiRise";
 import { Download, StickyDownload } from "./Download";
 import { hasNoPlaceholder, landing } from "@/content/landing";
 import { FAQ, FOUNDERS, LINKS, MEDIA, PLANS, PRICING_NOTES, PROOF, REQUIRES } from "./constants";
@@ -8,8 +10,9 @@ import { LabVideo } from "./LabVideo";
 import { PhoneFrame } from "./PhoneFrame";
 import { ReelStill } from "./ReelStill";
 
-// The home page: lab Version C ("Short"). Say it once, big, and get out of
-// the way. All styles live in ./home.css under .lab-c.
+// The home page: lab Version C ("Short"), in brand v2 (docs/brand/brand.md).
+// Say it once, big, and get out of the way. Tokens and fonts: ./brand.css;
+// all other styles live in ./home.css under .lab-c.
 
 // The hero reel's poster: a frame with both screens and a caption on them
 // (the reel's first frame is an empty table), so the phone already shows the
@@ -25,13 +28,13 @@ function Distance() {
   return (
     <div className="f-distance" role="img" aria-label={landing.founders.distanceAria}>
       <svg aria-hidden="true" viewBox="0 0 440 220">
-        <path d={ARC} fill="none" stroke="#2a0d11" strokeOpacity="0.12" strokeWidth="10" strokeLinecap="round" />
-        <path className="founder-dash" d={ARC} fill="none" stroke="#2a0d11" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="2 12" />
+        <path className="f-arc" d={ARC} fill="none" strokeOpacity="0.16" strokeWidth="10" strokeLinecap="round" />
+        <path className="f-arc founder-dash" d={ARC} fill="none" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="2 12" />
         <g className="founder-dot">
-          <circle r="11" fill="#a3303f" opacity="0.25">
+          <circle className="f-dot" r="11" opacity="0.25">
             <animateMotion dur="3.6s" repeatCount="indefinite" path={ARC} keyPoints="0;1;1" keyTimes="0;0.85;1" calcMode="linear" />
           </circle>
-          <circle r="5.5" fill="#a3303f" stroke="#fdeee2" strokeWidth="2">
+          <circle className="f-dot f-dot-core" r="5.5" strokeWidth="2">
             <animateMotion dur="3.6s" repeatCount="indefinite" path={ARC} keyPoints="0;1;1" keyTimes="0;0.85;1" calcMode="linear" />
           </circle>
         </g>
@@ -103,21 +106,27 @@ export function HomePage() {
                 <span>{PROOF.peter}</span>
               </p>
             </div>
-            <div className="c-hero-dl">
+            <div className="c-hero-dl" id="c-hero-dl">
               <Download layout="panel" className="c-dl c-dl-hero" />
             </div>
-            <div className="c-phone-wrap">
-              <PhoneFrame className="c-phone">
-                <LabVideo
-                  src={MEDIA.reel.src}
-                  poster={REEL_POSTER}
-                  className="c-phone-video"
-                  eager
-                  label="A finished reel edited in Cobble"
-                />
-              </PhoneFrame>
-              <ReelStill selector=".lab-c .c-phone-video" at={3.5} />
+            <div className="c-phone-col">
+              <AsciiRise className="c-ascii" />
+              <div className="c-phone-wrap">
+                <PhoneFrame className="c-phone">
+                  <LabVideo
+                    src={MEDIA.reel.src}
+                    poster={REEL_POSTER}
+                    className="c-phone-video"
+                    eager
+                    label="A finished reel edited in Cobble"
+                  />
+                </PhoneFrame>
+                <ReelStill selector=".lab-c .c-phone-video" at={3.5} />
+              </div>
+              {/* The mascot sits on the phone's top edge, peeking over the corner. */}
+              <img className="c-mascot" src="/brand/mascot/happy-large.svg" alt="" width={404} height={340} />
             </div>
+            <span className="dither c-hero-dither" aria-hidden="true" />
           </section>
 
           {/* ---------- Three beats ---------- */}
@@ -217,7 +226,7 @@ export function HomePage() {
                 </details>
               ))}
             </div>
-            <div className="c-close">
+            <div className="c-close" id="c-close">
               <h2 className="c-close-title">Free to download.</h2>
               <p className="c-close-sub">{REQUIRES}</p>
               <Download layout="panel" className="c-dl c-dl-close" />
@@ -233,12 +242,15 @@ export function HomePage() {
             <a href={LINKS.x}>X</a>
             <a href={LINKS.instagram}>Instagram</a>
           </nav>
-          <p className="c-bigtype" aria-hidden="true">
-            Cobble
-          </p>
+          <div className="c-bigtype-wrap">
+            <span className="dither c-foot-dither" aria-hidden="true" />
+            <p className="c-bigtype" aria-hidden="true">
+              Cobble
+            </p>
+          </div>
         </footer>
 
-        <StickyDownload heroId="c-hero" className="c-sdb" />
+        <StickyDownload heroId="c-hero-dl" closeId="c-close" className="c-sdb" />
       </div>
     </div>
   );

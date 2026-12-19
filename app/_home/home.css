@@ -1,11 +1,16 @@
-/* Home page styles (lab Version C, "Short"). Imported by app/_home/HomePage.tsx.
+/* Home page styles (lab Version C, "Short"), in brand v2. Imported by
+   app/_home/HomePage.tsx after ./brand.css (the tokens and fonts).
    Every rule is scoped under .lab-root / .lab-c, so nothing here can change
    /classic, /privacy, /terms, /support or /launch.
-   One maroon (#4C1620) for the nav, hero and footer. The hero fades down into
-   bone for the body, and the footer fades back up into maroon. */
+   Every colour, font, radius and easing comes from the tokens in
+   docs/brand/tokens.css. One page colour (--bg) the whole way down; cards are
+   --surface-1 / --surface-2; one solid-orange button per screen. */
 
+html:has(.lab-c) {
+  color-scheme: dark;
+}
 body:has(.lab-c) {
-  background: #4c1620;
+  background: var(--bg);
 }
 
 .lab-root {
@@ -80,26 +85,19 @@ body:has(.lab-c) {
 }
 
 .lab-c {
-  --c-ground: #4c1620;
-  --c-deep: #4c1620;
-  --c-deeper: #33080f;
-  --c-bone: #eae0cc;
-  --c-bone-2: rgba(234, 224, 204, 0.86);
-  --c-amber: #ffb224;
-  --c-amber-hot: #ffc24d;
-  --c-ink: #2a0910;
-  --c-ink-2: rgba(42, 9, 16, 0.74);
   --c-pad: clamp(20px, 4.4vw, 72px);
   --c-phone-w: clamp(250px, 23.5vw, 372px);
-  /* Headline size: three lines on desktop, kept short enough for a laptop screen. */
-  --c-h1: min(7.2vw, 12.5svh);
+  /* Headline size: two or three lines on desktop, short enough for a laptop. */
+  --c-h1: min(6.2vw, 11svh);
   --c-nav-h: 76px;
   --c-gap: clamp(72px, 8vw, 120px);
-  --c-hero-gap: clamp(28px, 4.5svh, 56px);
+  /* room between the headline and the phone, where the ASCII rises */
+  /* 9 rows of 11px Geist Mono at line-height 1.15 */
+  --c-ascii-h: 116px;
 
-  background: var(--c-bone);
-  color: var(--c-ink);
-  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -113,18 +111,35 @@ body:has(.lab-c) {
 .lab-c h2,
 .lab-c h3,
 .lab-c ol,
-.lab-c ul {
+.lab-c ul,
+.lab-c pre {
   margin: 0;
   padding: 0;
 }
 .lab-c :focus-visible {
-  outline: 3px solid var(--c-amber);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
 }
-/* Amber doesn't show on bone: focus rings in the body are maroon. */
-.lab-c main > section:not(.c-hero) :focus-visible {
-  outline-color: var(--c-ground);
+.lab-c ::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Display type: Nunito 900 (the font-display token) */
+.lab-c .c-mark,
+.lab-c .c-h1,
+.lab-c .c-beat-line,
+.lab-c .c-h2,
+.lab-c .c-price,
+.lab-c .f-title,
+.lab-c .f-sticker,
+.lab-c .c-close-title,
+.lab-c .c-bigtype,
+.lab-c .sdb-name {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  letter-spacing: var(--display-tracking);
 }
 
 .lab-c .c-skip {
@@ -133,10 +148,10 @@ body:has(.lab-c) {
   top: -60px;
   z-index: 100;
   padding: 12px 16px;
-  background: var(--c-amber);
-  color: var(--c-ink);
-  font-weight: 800;
-  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  border-radius: var(--radius-button);
 }
 .lab-c .c-skip:focus {
   top: 12px;
@@ -144,11 +159,9 @@ body:has(.lab-c) {
 
 /* ---------- Wordmark ---------- */
 .lab-c .c-mark {
-  font-weight: 800;
-  letter-spacing: -0.045em;
   font-size: 30px;
   line-height: 1;
-  color: var(--c-amber);
+  color: var(--text);
 }
 
 /* ---------- Nav ---------- */
@@ -161,8 +174,7 @@ body:has(.lab-c) {
   gap: 28px;
   height: var(--c-nav-h);
   padding: 0 var(--c-pad);
-  background: var(--c-ground);
-  color: var(--c-bone);
+  background: var(--bg);
 }
 .lab-c .c-mark {
   margin-right: auto;
@@ -179,15 +191,18 @@ body:has(.lab-c) {
   align-items: center;
   min-height: 44px;
   padding: 0 12px;
-  font-weight: 600;
-  font-size: 17px;
-  border-radius: 12px;
+  font-size: 16px;
+  color: var(--text-muted);
+  border-radius: var(--radius-control);
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 .lab-c .c-links a:hover {
-  background: rgba(0, 0, 0, 0.16);
+  color: var(--text);
+  background: var(--surface-1);
 }
 
-/* ---------- The amber button (shared control, C's look) ---------- */
+/* ---------- Buttons ---------- */
+/* The one solid-orange button: accent fill, dark text, never white on orange. */
 .lab-c .dl-btn {
   display: inline-flex;
   align-items: center;
@@ -196,29 +211,21 @@ body:has(.lab-c) {
   min-height: 52px;
   padding: 0 24px;
   border: 0;
-  border-radius: 16px;
-  background: var(--c-amber);
-  color: var(--c-ink);
+  border-radius: var(--radius-button);
+  background: var(--accent);
+  color: var(--on-accent);
   font: inherit;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 17px;
-  letter-spacing: -0.01em;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 6px 0 0 #c77d00, 0 14px 30px -10px rgba(0, 0, 0, 0.55);
-  transition:
-    transform 0.14s ease,
-    box-shadow 0.14s ease,
-    background-color 0.14s ease;
+  transition: transform var(--dur) var(--ease), filter var(--dur) var(--ease);
 }
 .lab-c .dl-btn:hover {
-  background: var(--c-amber-hot);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 0 0 #c77d00, 0 18px 34px -10px rgba(0, 0, 0, 0.6);
+  filter: brightness(1.07);
 }
 .lab-c .dl-btn:active {
-  transform: translateY(5px);
-  box-shadow: 0 1px 0 0 #c77d00, 0 6px 14px -8px rgba(0, 0, 0, 0.5);
+  transform: scale(0.98);
 }
 .lab-c .dl-apple {
   width: 17px;
@@ -234,15 +241,17 @@ body:has(.lab-c) {
   min-height: 46px;
   padding: 0 18px;
   font-size: 15px;
-  border-radius: 14px;
-  box-shadow: 0 4px 0 0 #c77d00;
 }
-.lab-c .c-dl-nav .dl-btn:hover {
-  box-shadow: 0 6px 0 0 #c77d00;
+/* On an iPhone or iPad the hero's own button is the orange one, so the nav
+   button steps down to the secondary style (surface-1 with a line border). */
+.lab-c .c-dl-nav[data-platform="ios"] .dl-btn {
+  background: var(--surface-1);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
-.lab-c .c-dl-nav .dl-btn:active {
-  box-shadow: 0 0 0 0 #c77d00;
-  transform: translateY(4px);
+.lab-c .c-dl-nav[data-platform="ios"] .dl-btn:hover {
+  filter: none;
+  background: var(--surface-2);
 }
 
 /* iPhone: one big button, nothing beside it. */
@@ -259,13 +268,27 @@ body:has(.lab-c) {
   width: min(100%, 360px);
 }
 .lab-c .dl-note {
-  font-weight: 800;
   font-size: 18px;
+  color: var(--text);
+}
+
+/* Desktop: Apple's badge and the QR code (components/AppStoreQr, shared with
+   /classic). Its label, speech line and QR modules are re-coloured here. */
+.lab-c .dl[data-platform="desktop"] p {
+  color: var(--text-muted);
+}
+.lab-c .dl[data-platform="desktop"] p[aria-hidden] {
+  color: var(--text);
+  text-shadow: none;
+}
+.lab-c .dl[data-platform="desktop"] svg[aria-label^="QR"] path {
+  fill: var(--bg);
 }
 
 /* ---------- First screen ---------- */
-/* Headline on its own row with room above it, then sub-line | phone | button.
-   The phone runs on below the fold and fades out as the maroon fades into bone. */
+/* Headline on its own row, then sub-line | phone | download. The ASCII rises
+   in the gap above the phone; the dither glows up from the bottom behind it.
+   The phone (the product) stays the biggest thing on screen. */
 .lab-c .c-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--c-phone-w) minmax(0, 1fr);
@@ -273,29 +296,27 @@ body:has(.lab-c) {
   column-gap: clamp(28px, 4vw, 72px);
   padding: clamp(28px, 6svh, 72px) var(--c-pad) 0;
   position: relative;
-  color: var(--c-bone);
-  background: linear-gradient(180deg, var(--c-ground) 0%, var(--c-ground) 66%, var(--c-bone) 100%);
+  isolation: isolate;
+  background: var(--bg);
 }
 .lab-c .c-h1 {
   grid-column: 1 / -1;
   grid-row: 1;
+  position: relative;
+  z-index: 2;
   justify-self: center;
   max-width: 10.8em;
   text-align: center;
   text-wrap: balance;
-  font-weight: 800;
   font-size: var(--c-h1);
-  line-height: 0.9;
-  letter-spacing: -0.05em;
-  color: var(--c-bone);
+  line-height: 0.98;
+  color: var(--bone);
+  animation: c-snap var(--dur) var(--ease) both;
 }
-.lab-c .c-h1 {
-  animation: c-rise 460ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-@keyframes c-rise {
+@keyframes c-snap {
   from {
     opacity: 0;
-    transform: translateY(0.28em);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -303,54 +324,115 @@ body:has(.lab-c) {
   }
 }
 
-.lab-c .c-phone-wrap {
+.lab-c .c-phone-col {
   grid-column: 2;
   grid-row: 2;
   position: relative;
-  margin-top: var(--c-hero-gap);
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: var(--c-phone-w);
+  justify-self: center;
+}
+.lab-c .c-ascii {
+  height: var(--c-ascii-h);
+  /* wider than the phone; centred on it, overflowing both sides */
+  width: max-content;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-self: center;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 1.15;
+  white-space: pre;
+  color: var(--text);
+  opacity: 0.5;
+  /* fade out at the sides and the top, strongest where it meets the phone */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  pointer-events: none;
+  user-select: none;
+  animation: c-ascii-in var(--dur) var(--ease) 120ms both;
+}
+@keyframes c-ascii-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 0.5; transform: none; }
+}
+.lab-c .c-phone-wrap {
+  position: relative;
+  width: 100%;
   /* show the top ~70% of the phone, fading out at the bottom */
   height: calc(var(--c-phone-w) * 1.5);
   overflow: clip;
-  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 97%);
-  mask-image: linear-gradient(180deg, #000 45%, transparent 97%);
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 98%);
+  mask-image: linear-gradient(180deg, #000 55%, transparent 98%);
 }
 .lab-c .c-phone {
   width: 100%;
-  --pf-body: #0b0b0c;
-  --pf-edge: #3a0f18;
-  box-shadow:
-    0 0 0 1px #3a0f18,
-    0 40px 80px -30px rgba(20, 0, 6, 0.8),
-    0 10px 30px -10px rgba(20, 0, 6, 0.5);
+  --pf-body: #0b0b0b;
+  --pf-edge: var(--line);
+  --pf-screen: var(--footage-bg);
+  box-shadow: 0 0 0 1px var(--line), 0 40px 80px -30px rgba(0, 0, 0, 0.7);
 }
 .lab-c .c-phone-video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  background: var(--footage-bg);
+}
+/* The mascot (large file: it is drawn above 96px) sits on the phone's top
+   edge at the right corner, peeking over it. One small settle when it lands. */
+.lab-c .c-mascot {
+  position: absolute;
+  z-index: 3;
+  width: clamp(104px, 9.5vw, 136px);
+  height: auto;
+  right: calc(clamp(104px, 9.5vw, 136px) * -0.42);
+  /* its body's bottom (5% above the image's bottom) on the phone's top edge */
+  top: calc(var(--c-ascii-h) - clamp(104px, 9.5vw, 136px) * 0.84 * 0.95 + 4px);
+  animation: c-settle var(--dur) var(--ease) 280ms both;
+  pointer-events: none;
+}
+@keyframes c-settle {
+  from { transform: translateY(-10px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.lab-c .c-hero-dither {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  bottom: 0;
+  width: min(100%, calc(var(--c-phone-w) * 3));
+  height: calc(var(--c-phone-w) * 1.3);
+  transform: translateX(-50%);
 }
 
 .lab-c .c-hero-text {
   grid-column: 1;
   grid-row: 2;
+  position: relative;
+  z-index: 2;
   justify-self: end;
   align-self: start;
   display: grid;
   justify-items: end;
   gap: 18px;
   max-width: 320px;
-  margin-top: calc(var(--c-hero-gap) + clamp(16px, 4svh, 56px));
+  margin-top: calc(var(--c-ascii-h) + clamp(16px, 4svh, 48px));
 }
 .lab-c .c-sub {
-  font-weight: 600;
-  font-size: clamp(21px, 2vw, 32px);
-  line-height: 1.18;
-  letter-spacing: -0.015em;
+  font-size: clamp(21px, 2vw, 30px);
+  line-height: 1.22;
   text-align: right;
   text-wrap: balance;
+  color: var(--text-muted);
 }
 .lab-c .c-sub strong {
-  font-weight: 800;
+  font-weight: inherit;
+  color: var(--text);
 }
 /* Peter's proof line: small, with his photo, right under the sub-line. */
 .lab-c .c-proof {
@@ -358,11 +440,10 @@ body:has(.lab-c) {
   align-items: center;
   gap: 10px;
   max-width: 290px;
-  font-weight: 600;
   font-size: 15px;
-  line-height: 1.3;
+  line-height: 1.35;
   text-align: left;
-  color: var(--c-bone-2);
+  color: var(--text-muted);
 }
 .lab-c .c-proof img {
   flex: none;
@@ -374,14 +455,23 @@ body:has(.lab-c) {
 .lab-c .c-hero-dl {
   grid-column: 3;
   grid-row: 2;
+  position: relative;
+  z-index: 2;
   justify-self: start;
   align-self: start;
   width: 100%;
   max-width: 360px;
-  margin-top: calc(var(--c-hero-gap) + clamp(16px, 4svh, 56px));
+  margin-top: calc(var(--c-ascii-h) + clamp(16px, 4svh, 48px));
 }
 
-/* ---------- Three beats, on bone ---------- */
+/* Wide screens: the headline runs two lines, so the phone stays the biggest thing. */
+@media (min-width: 960px) {
+  .lab-c .c-h1 {
+    max-width: 14em;
+  }
+}
+
+/* ---------- Three beats: plain surface-1 cards ---------- */
 .lab-c .c-beats {
   position: relative;
   padding: clamp(32px, 4vw, 64px) var(--c-pad) clamp(16px, 2vw, 32px);
@@ -390,16 +480,20 @@ body:has(.lab-c) {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 2.6vw, 44px);
+  gap: clamp(16px, 2vw, 28px);
   max-width: 1400px;
   margin: 0 auto;
 }
+.lab-c .c-beat {
+  padding: 12px 12px 24px;
+  border-radius: var(--radius-card);
+  background: var(--surface-1);
+}
 .lab-c .c-beat-media {
   aspect-ratio: 5 / 4;
-  border-radius: 22px;
+  border-radius: 12px;
   overflow: hidden;
-  background: #111;
-  box-shadow: 0 30px 60px -30px rgba(42, 9, 16, 0.55);
+  background: var(--footage-bg);
 }
 .lab-c .c-beat-media video,
 .lab-c .c-beat-media img {
@@ -409,25 +503,23 @@ body:has(.lab-c) {
   object-fit: cover;
 }
 .lab-c .c-beat-line {
-  margin-top: 22px;
-  font-weight: 800;
-  font-size: clamp(28px, 2.9vw, 42px);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  margin: 22px 12px 0;
+  font-size: clamp(26px, 2.6vw, 38px);
+  line-height: 1;
+  color: var(--text);
 }
 .lab-c .c-beat-sub {
-  margin-top: 10px;
-  font-size: clamp(18px, 1.35vw, 21px);
-  line-height: 1.35;
-  color: var(--c-ink-2);
+  margin: 10px 12px 0;
+  font-size: clamp(17px, 1.3vw, 19px);
+  line-height: 1.4;
+  color: var(--text-muted);
 }
 
 /* ---------- Section headings ---------- */
 .lab-c .c-h2 {
-  font-weight: 800;
-  font-size: clamp(48px, 5.4vw, 88px);
-  line-height: 0.9;
-  letter-spacing: -0.05em;
+  font-size: clamp(48px, 5.4vw, 84px);
+  line-height: 0.98;
+  color: var(--text);
 }
 
 /* ---------- Pricing ---------- */
@@ -454,56 +546,52 @@ body:has(.lab-c) {
 }
 .lab-c .c-plan {
   padding: clamp(24px, 2.8vw, 40px);
-  border-radius: 30px;
+  border-radius: var(--radius-feature);
   display: flex;
   flex-direction: column;
 }
 .lab-c .c-plan-free {
-  background: #fff8ec;
-  color: var(--c-ink);
-  box-shadow: 0 20px 50px -30px rgba(42, 9, 16, 0.35);
+  background: var(--surface-1);
 }
 .lab-c .c-plan-pro {
-  background: var(--c-ground);
-  color: var(--c-bone);
+  background: var(--surface-2);
 }
 .lab-c .c-plan-name {
-  font-weight: 800;
-  font-size: 26px;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--text);
 }
 .lab-c .c-price {
-  margin-top: 6px;
-  font-weight: 800;
-  font-size: clamp(64px, 6.6vw, 104px);
-  line-height: 0.9;
-  letter-spacing: -0.06em;
+  margin-top: 8px;
+  font-size: clamp(60px, 6.2vw, 96px);
+  line-height: 0.95;
+  color: var(--text);
 }
 .lab-c .c-price-note {
   margin-top: 10px;
-  font-weight: 600;
-  font-size: 19px;
+  font-size: 18px;
+  color: var(--text);
 }
 .lab-c .c-plan-list {
   list-style: none;
   margin-top: 22px;
   display: grid;
   gap: 6px;
-  font-size: 18px;
-  line-height: 1.35;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--text-muted);
 }
 .lab-c .c-plan-offer {
   margin-top: 20px;
-  font-weight: 800;
-  font-size: 18px;
-  line-height: 1.25;
-  color: var(--c-amber);
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--accent);
 }
 .lab-c .c-fine {
   grid-column: 2;
   margin-top: 14px;
   font-size: 15px;
-  color: var(--c-ink-2);
+  color: var(--text-muted);
 }
 
 /* ---------- Founders: the live site's layout (title + the 11,000 km arc on
@@ -518,10 +606,14 @@ body:has(.lab-c) {
   align-items: center;
 }
 .lab-c .f-title {
-  font-weight: 800;
   font-size: clamp(44px, 5.6vw, 76px);
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+  line-height: 0.98;
+  color: var(--text);
+}
+/* the global .hl outline is for the old peach page; here the word is bone */
+.lab-c .f-title .hl {
+  color: var(--bone);
+  text-shadow: none;
 }
 .lab-c .f-distance {
   position: relative;
@@ -537,6 +629,15 @@ body:has(.lab-c) {
   height: 100%;
   overflow: visible;
 }
+.lab-c .f-arc {
+  stroke: var(--text-muted);
+}
+.lab-c .f-dot {
+  fill: var(--accent);
+}
+.lab-c .f-dot-core {
+  stroke: var(--bg);
+}
 .lab-c .f-photo {
   position: absolute;
   width: clamp(84px, 10vw, 112px);
@@ -550,7 +651,7 @@ body:has(.lab-c) {
   position: absolute;
   inset: -8px;
   border-radius: 50%;
-  border: 2px dashed rgba(163, 48, 63, 0.5);
+  border: 2px dashed var(--line);
 }
 .lab-c .f-photo img {
   position: relative;
@@ -558,31 +659,27 @@ body:has(.lab-c) {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  border: 4px solid #fff;
+  border: 4px solid var(--surface-2);
   object-fit: cover;
-  box-shadow: 0 10px 24px -10px rgba(42, 13, 17, 0.55);
 }
 .lab-c .f-sticker {
   position: absolute;
   top: 22%;
   left: 50%;
   transform: translateX(-50%) rotate(-4deg);
-  padding: 6px 16px;
-  border: 2px solid var(--c-ink);
+  padding: 7px 16px;
   border-radius: 999px;
-  background: var(--c-amber);
-  color: var(--c-ink);
-  font-weight: 800;
+  background: var(--surface-2);
+  color: var(--text);
   font-size: clamp(15px, 1.6vw, 18px);
   white-space: nowrap;
-  box-shadow: 0 4px 0 0 var(--c-ink);
 }
 .lab-c .f-words {
   display: grid;
   gap: 20px;
-  font-size: 19px;
+  font-size: 18px;
   line-height: 1.6;
-  color: var(--c-ink-2);
+  color: var(--text-muted);
 }
 .lab-c .f-handles {
   display: flex;
@@ -590,22 +687,22 @@ body:has(.lab-c) {
   gap: 10px;
   padding-top: 4px;
 }
+/* secondary buttons: surface-1 with a line border */
 .lab-c .f-handles a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   padding: 0 16px;
-  border: 1.5px solid var(--c-ink);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.45);
-  color: var(--c-ink);
+  border-radius: var(--radius-button);
+  background: var(--surface-1);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
   font-weight: 600;
-  font-size: 16px;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  font-size: 15px;
+  transition: background-color var(--dur) var(--ease);
 }
 .lab-c .f-handles a:hover {
-  background: var(--c-ink);
-  color: #fff;
+  background: var(--surface-2);
 }
 
 /* ---------- Last screen: FAQ on the left, the closing button on the right ---------- */
@@ -624,8 +721,11 @@ body:has(.lab-c) {
   gap: 8px;
 }
 .lab-c .c-q {
-  border-radius: 18px;
-  background: rgba(76, 22, 32, 0.08);
+  border-radius: var(--radius-card);
+  background: var(--surface-1);
+}
+.lab-c .c-q[open] {
+  background: var(--surface-2);
 }
 .lab-c .c-q summary {
   list-style: none;
@@ -635,11 +735,11 @@ body:has(.lab-c) {
   gap: 16px;
   min-height: 64px;
   padding: 12px 22px;
-  font-weight: 800;
-  font-size: clamp(19px, 1.6vw, 24px);
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-size: clamp(18px, 1.5vw, 21px);
+  color: var(--text);
   cursor: pointer;
-  border-radius: 18px;
+  border-radius: var(--radius-card);
 }
 .lab-c .c-q summary::-webkit-details-marker {
   display: none;
@@ -647,8 +747,9 @@ body:has(.lab-c) {
 .lab-c .c-q-sign {
   position: relative;
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
 }
 .lab-c .c-q-sign::before,
 .lab-c .c-q-sign::after {
@@ -656,11 +757,11 @@ body:has(.lab-c) {
   position: absolute;
   left: 0;
   top: 7px;
-  width: 18px;
-  height: 4px;
+  width: 16px;
+  height: 1.8px;
   border-radius: 2px;
   background: currentColor;
-  transition: transform 0.2s ease;
+  transition: transform var(--dur) var(--ease);
 }
 .lab-c .c-q-sign::after {
   transform: rotate(90deg);
@@ -670,9 +771,9 @@ body:has(.lab-c) {
 }
 .lab-c .c-q p {
   padding: 0 22px 20px;
-  font-size: 18px;
-  line-height: 1.45;
-  color: var(--c-ink-2);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--text-muted);
   max-width: 62ch;
 }
 
@@ -682,31 +783,23 @@ body:has(.lab-c) {
   align-content: center;
 }
 .lab-c .c-close-title {
-  font-weight: 800;
-  font-size: clamp(60px, 7.2vw, 124px);
-  line-height: 0.88;
-  letter-spacing: -0.055em;
+  font-size: clamp(56px, 6.8vw, 116px);
+  line-height: 0.95;
   max-width: 5.6em;
-}
-.lab-c .c-close .dl[data-platform="desktop"] p {
-  color: var(--c-ink);
-}
-.lab-c .c-close .dl[data-platform="desktop"] p[aria-hidden] {
-  color: var(--c-ground);
-  text-shadow: none;
+  color: var(--bone);
 }
 .lab-c .c-close-sub {
   margin-top: 16px;
   margin-bottom: 30px;
-  font-weight: 600;
-  font-size: 20px;
+  font-size: 19px;
+  color: var(--text-muted);
 }
 
-/* ---------- Footer: fades from bone into maroon, links, then a large-type "Cobble" ---------- */
+/* ---------- Footer: links, then the big wordmark with the dither glow
+   behind it (behind the wordmark only, never the links) ---------- */
 .lab-c .c-foot {
-  padding: clamp(120px, 14vw, 220px) var(--c-pad) clamp(12px, 2vw, 32px);
-  background: linear-gradient(180deg, var(--c-bone) 0, var(--c-ground) clamp(120px, 14vw, 220px));
-  color: var(--c-bone);
+  padding: clamp(72px, 9vw, 140px) var(--c-pad) 0;
+  background: var(--bg);
   overflow: hidden;
 }
 .lab-c .c-foot-links {
@@ -720,22 +813,31 @@ body:has(.lab-c) {
   align-items: center;
   min-height: 44px;
   padding: 0 12px;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--c-bone);
-  border-radius: 10px;
+  font-size: 15px;
+  color: var(--text-muted);
+  border-radius: var(--radius-control);
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 .lab-c .c-foot-links a:hover {
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  background: var(--surface-1);
+}
+.lab-c .c-bigtype-wrap {
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(16px, 3vw, 40px);
+  padding-bottom: clamp(12px, 2vw, 32px);
+}
+.lab-c .c-foot-dither {
+  position: absolute;
+  z-index: -1;
+  inset: 10% 0 0;
 }
 .lab-c .c-bigtype {
-  margin: clamp(8px, 2vw, 24px) 0 0;
   text-align: center;
-  font-weight: 800;
-  font-size: 27vw;
-  line-height: 0.86;
-  letter-spacing: -0.06em;
-  color: var(--c-bone);
+  font-size: 26vw;
+  line-height: 0.9;
+  color: var(--bone);
   user-select: none;
 }
 
@@ -746,24 +848,21 @@ body:has(.lab-c) {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-  background: var(--c-deeper);
-  box-shadow: 0 -10px 30px -10px rgba(0, 0, 0, 0.5);
+  background: var(--surface-1);
 }
 .lab-c .sdb-name {
-  font-weight: 800;
-  letter-spacing: -0.045em;
   font-size: 24px;
-  color: var(--c-amber);
+  color: var(--text);
 }
 .lab-c .sdb-btn {
   display: inline-flex;
   align-items: center;
   min-height: 46px;
   padding: 0 18px;
-  border-radius: 14px;
-  background: var(--c-amber);
-  color: var(--c-ink);
-  font-weight: 800;
+  border-radius: var(--radius-button);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
   font-size: 16px;
 }
 
@@ -771,6 +870,7 @@ body:has(.lab-c) {
 @media (max-width: 959px) {
   .lab-c {
     --c-h1: min(10.4vw, 9svh);
+    --c-ascii-h: 116px;
   }
   .lab-c .c-hero {
     grid-template-columns: minmax(0, 1fr);
@@ -799,12 +899,14 @@ body:has(.lab-c) {
     justify-content: center;
     margin-top: clamp(20px, 3vw, 32px);
   }
-  .lab-c .c-phone-wrap {
+  .lab-c .c-phone-col {
     grid-column: 1;
     grid-row: 4;
     width: var(--c-phone-w);
+    margin-top: 8px;
+  }
+  .lab-c .c-phone-wrap {
     height: calc(var(--c-phone-w) * 1.35);
-    margin-top: clamp(28px, 5vw, 48px);
   }
   .lab-c .c-founders {
     grid-template-columns: minmax(0, 1fr);
@@ -843,6 +945,7 @@ body:has(.lab-c) {
     --c-phone-w: min(68vw, 300px);
     --c-nav-h: 64px;
     --c-gap: 72px;
+    --c-ascii-h: 96px;
   }
   .lab-c .c-nav {
     position: relative;
@@ -857,9 +960,6 @@ body:has(.lab-c) {
   }
   .lab-root.lab-root .lab-c .c-dl-nav {
     display: none;
-  }
-  .lab-c .c-h1 {
-    line-height: 0.88;
   }
   .lab-c .c-hero-text {
     margin-top: 14px;
@@ -880,8 +980,13 @@ body:has(.lab-c) {
   .lab-c .c-hero-dl {
     margin-top: 18px;
   }
-  .lab-c .c-phone-wrap {
-    margin-top: 26px;
+  .lab-c .c-ascii {
+    font-size: 9px;
+  }
+  .lab-c .c-mascot {
+    width: 96px;
+    right: -26px;
+    top: calc(var(--c-ascii-h) - 96px * 0.84 * 0.95 + 4px);
   }
 
   /* The three beats stay one row: swipe sideways, the next one peeks in. */
@@ -890,7 +995,7 @@ body:has(.lab-c) {
   }
   .lab-c .c-beat-row {
     display: flex;
-    gap: 14px;
+    gap: 12px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
@@ -902,17 +1007,14 @@ body:has(.lab-c) {
     display: none;
   }
   .lab-c .c-beat {
-    flex: 0 0 80%;
+    flex: 0 0 82%;
     scroll-snap-align: start;
-  }
-  .lab-c .c-beat-media {
-    border-radius: 18px;
   }
   .lab-c .c-beat-line {
     margin-top: 16px;
   }
   .lab-c .c-beat-sub {
-    font-size: 17px;
+    font-size: 16px;
   }
 
   .lab-c .c-plans {
@@ -921,25 +1023,25 @@ body:has(.lab-c) {
   }
   .lab-c .c-plan {
     padding: 22px 22px 24px;
-    border-radius: 24px;
+    border-radius: var(--radius-card);
   }
   .lab-c .c-plan-name {
-    font-size: 22px;
+    font-size: 20px;
   }
   .lab-c .c-price {
-    font-size: 64px;
+    font-size: 60px;
   }
   .lab-c .c-price-note {
     font-size: 17px;
   }
   .lab-c .c-plan-list {
     margin-top: 14px;
-    font-size: 17px;
+    font-size: 16px;
     gap: 2px;
   }
   .lab-c .c-plan-offer {
     margin-top: 14px;
-    font-size: 17px;
+    font-size: 16px;
   }
   .lab-c .c-founders {
     gap: 32px;
@@ -948,21 +1050,22 @@ body:has(.lab-c) {
     font-size: 17px;
   }
   .lab-c .c-close-title {
-    font-size: 60px;
+    font-size: 56px;
   }
   .lab-c .c-foot {
     padding-bottom: 76px;
   }
 }
 
+/* Reduced motion: everything in its final place, no movement
+   (tokens.css also turns off every animation and transition). */
 @media (prefers-reduced-motion: reduce) {
-  .lab-c .c-h1 {
+  .lab-c .c-h1,
+  .lab-c .c-ascii,
+  .lab-c .c-mascot {
     animation: none;
   }
-  .lab-c .dl-btn,
-  .lab-c .c-q-sign::before,
-  .lab-c .c-q-sign::after {
-    transition: none;
+  .lab-c .c-ascii {
+    opacity: 0.5;
   }
 }
-

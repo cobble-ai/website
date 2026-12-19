@@ -6,28 +6,40 @@ import { usePlatform } from "./DownloadCta";
 import type { Platform } from "./platform";
 
 // Phones only: a slim download bar that appears at the bottom after the hero
-// has scrolled out of view, and hides again near the page's closing button so
-// two buttons never sit on top of each other.
+// has scrolled out of view, and hides again while the page's closing button
+// (closeId) is on screen, so two orange buttons never show at once.
 // Class names: .sdb (data-show="true|false")  .sdb-name  .sdb-btn
 export function StickyDownloadBar({
   heroId,
+  closeId,
   initialPlatform,
   className,
 }: {
   heroId: string;
+  closeId?: string;
   initialPlatform: Platform;
   className?: string;
 }) {
   const platform = usePlatform(initialPlatform);
-  const [show, setShow] = useState(false);
+  const [heroGone, setHeroGone] = useState(false);
+  const [closeShown, setCloseShown] = useState(false);
+  const show = heroGone && !closeShown;
 
   useEffect(() => {
     const hero = document.getElementById(heroId);
     if (!hero) return;
-    const io = new IntersectionObserver(([entry]) => setShow(!entry.isIntersecting), { threshold: 0 });
+    const io = new IntersectionObserver(([entry]) => setHeroGone(!entry.isIntersecting), { threshold: 0 });
     io.observe(hero);
-    return () => io.disconnect();
-  }, [heroId]);
+    const close = closeId ? document.getElementById(closeId) : null;
+    const io2 = close
+      ? new IntersectionObserver(([entry]) => setCloseShown(entry.isIntersecting), { threshold: 0 })
+      : null;
+    if (close && io2) io2.observe(close);
+    return () => {
+      io.disconnect();
+      io2?.disconnect();
+    };
+  }, [heroId, closeId]);
 
   if (platform !== "ios") return null;
 

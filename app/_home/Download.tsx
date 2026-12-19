@@ -15,8 +15,9 @@ export async function Download(props: Props) {
 }
 
 // Slim bar pinned to the bottom of phones once the element with the given id
-// (the hero) has scrolled away.
-export async function StickyDownload({ heroId, className }: { heroId: string; className?: string }) {
+// (the hero) has scrolled away, and hidden again while the closing button
+// (closeId) is on screen.
+export async function StickyDownload({ heroId, closeId, className }: { heroId: string; closeId?: string; className?: string }) {
   const platform = await getPlatform();
-  return <StickyDownloadBar heroId={heroId} className={className} initialPlatform={platform} />;
+  return <StickyDownloadBar heroId={heroId} closeId={closeId} className={className} initialPlatform={platform} />;
 }
