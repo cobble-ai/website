@@ -7,7 +7,7 @@ import { HomePage } from "./_home/HomePage";
 // Bump ?v= when the image changes so they drop their cached copy.
 const { title: shareTitle, description: shareDescription, imageAlt } = landing.share;
 const shareImage = {
-  url: "https://www.cobble.video/og-home.png?v=2",
+  url: "https://www.cobble.video/og-brand-v2.png?v=3",
   width: 1200,
   height: 630,
   alt: imageAlt,

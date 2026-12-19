@@ -42,7 +42,7 @@ export const landing = {
   share: {
     title: "Cobble: An AI that edits videos like you do in 5 minutes",
     description: "The iPhone video editor that edits your own footage when you ask. Free to download.",
-    imageAlt: "Cobble: An AI that edits videos like you do in 5 minutes. An iPhone playing a frame from a Cobble reel.",
+    imageAlt: "Cobble: An AI that edits videos like you do in 5 minutes. The Cobble mascot, a smiling cobblestone.",
   },
 
   nav: [
