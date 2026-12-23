@@ -143,11 +143,11 @@
 .n1-faq details p { padding: 0 0 24px 22px; color: var(--text-muted); max-width: 64ch; }
 
 .n1-end { margin-top: clamp(88px, 9vw, 128px); padding: 0 var(--edge); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px clamp(32px, 6vw, 96px); align-items: center; overflow: hidden; }
-.n1-end h2 { font-size: clamp(44px, 6.1vw, 96px); line-height: 0.98; max-width: 11ch; }
+.n1-end h2 { font-size: clamp(44px, min(6.7vw, 11.6svh), 108px); line-height: 0.98; max-width: 9.6em; }
 .n1-end p { font-size: clamp(19px, 1.75vw, 26px); font-weight: 500; margin: 24px 0 28px; }
 .n1-end p span { display: inline-block; }
 .n1-end .vdl-qr-note { font-size: inherit; font-weight: 400; margin: 0; }
-.n1-end .n1-phone { width: 300px; }
+.n1-end .n1-phone { width: clamp(200px, 26svh, 300px); }
 
 .n1-mark { padding: 0 var(--edge); }
 .n1-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px 32px; flex-wrap: wrap; padding: 20px var(--edge) 32px; border-top: 1px solid var(--line); }

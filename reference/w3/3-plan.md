@@ -91,3 +91,14 @@ Worst first (from the review and my own look):
 3. The reel had black bars.
 
 Fixed: The room steps back in light mode and the face comes out with its hair, ears and chin. The wall folds into a timeline and your scroll plays it. New recordings of the Mac editor where every shot fills the frame. The page ends on the magnifying glass.
+
+## Independent review 4 (24 Dec, 01:05, a new reviewer)
+Scores: Wow 4, Great to look at 4, Clarity 4, Product as hero 4, Texture 4, Craft 3, On brand 4, Conversion 4, Phone 4, Light 3. Total 38.
+
+## Round 7 (24 Dec, 01:35)
+Worst first (from the review and my own look):
+1. The ask screen was a photo of a phone and hard to read.
+2. The developing edge was a hard, blocky line, and gave dark pictures a yellow cast.
+3. The columns didn't line up from section to section.
+
+Fixed: The ask screen is a clean copy of the real one. The picture now grows out of the dots smoothly. One column line for the whole page. The Mac section shows one edit made by hand.

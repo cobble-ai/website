@@ -99,3 +99,14 @@ Worst first (from the review and my own look):
 3. The weeks at the end were empty circles.
 
 Fixed: The check now finds a clearly wrong clip (Peter pulling a face instead of drawing) and swaps it. The view moves in on the plan and the picture. Words become solid letters once the dots have settled. The 18 weeks show the covers of his real posts. A section after the film shows the iPhone app. Play, pause and replay tested.
+
+## Independent review 4 (24 Dec, 01:05, a new reviewer)
+Scores: Wow 4, Great to look at 4, Clarity 4, Product as hero 4, Texture 4, Craft 3, On brand 4, Conversion 4, Phone 4, Light 4. Total 39.
+
+## Round 7 (24 Dec, 01:35)
+Worst first (from the review and my own look):
+1. You couldn't see which clip was wrong, or who fixed it.
+2. The clips lost their link to the plan once they were in the timeline.
+3. It wasn't clear what happens on the computer and what happens on the phone.
+
+Fixed: The wrong clip gets a frame while the rest dim, and the app's own button "Use the plan" swaps it. Plan lines sit under the clips. Each caption says where it happens. The app shows sooner and larger.

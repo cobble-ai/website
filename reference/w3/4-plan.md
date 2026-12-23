@@ -86,3 +86,14 @@ Worst first (from the review and my own look):
 3. The map at the end didn't work on phones.
 
 Fixed: New recording: one difference, one press, seven of seven. The story cards are rebuilt larger, each with a real frame, and one gets picked. The phone map is two columns with a name over each picture. First screens reworked for phones and tablets. The page says why the clips already have captions.
+
+## Independent review 4 (24 Dec, 01:05, a new reviewer)
+Scores: Wow 4, Great to look at 3, Clarity 4, Product as hero 4, Texture 4, Craft 3, On brand 4, Conversion 4, Phone 3, Light 4. Total 37.
+
+## Round 7 (24 Dec, 01:35)
+Worst first (from the review and my own look):
+1. Pulling back at the end showed pieces too small to read.
+2. Two stops were on screen at once, so the eye had nowhere to rest.
+3. The check showed a problem but not its fix.
+
+Fixed: The pieces move under their own names for the last map. Neighbouring stops fade while one is being read. The check swaps the wrong clip for the right one. The iPhone app sits beside the last headline.

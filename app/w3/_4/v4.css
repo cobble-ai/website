@@ -173,6 +173,8 @@
   .n4-at { position: static; width: 100%; }
   .n4-at:has(> h2) { margin-top: 88px; }
   .n4-piece { opacity: 1; }
+  .n4-at[data-away] { opacity: 1 !important; }
+  .n4-world [data-map] { transform: none !important; }
   .n4-piece video { max-height: 80vh; width: auto; max-width: 100%; }
   .n4-board { display: grid; grid-template-columns: minmax(0, 1fr) min(288px, 42%); gap: 14px 24px; grid-auto-flow: dense; order: 0; }
   .n4-line { grid-column: 1; height: auto; min-height: 80px; }

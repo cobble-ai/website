@@ -89,3 +89,14 @@ Worst first (from the review and my own look):
 3. The dotted faces were stretched into columns nobody could read.
 
 Fixed: The five clips now fold into a small block of dotted faces you can recognise. "Then just say what to change" plays one real line three ways: first cut, "Make this line pop", "Use big, bold red captions". The three steps stand side by side. One set of numbers. The reel can be paused. The QR code is a small note under the button. The founders' age is off the page until Peter says which one is right.
+
+## Independent review 4 (24 Dec, 01:05, a new reviewer)
+Scores: Wow 4, Great to look at 3, Clarity 5, Product as hero 4, Texture 4, Craft 3, On brand 4, Conversion 5, Phone 4, Light 4. Total 40.
+
+## Round 7 (24 Dec, 01:35)
+Worst first (from the review and my own look):
+1. The filmed app screens looked rough and tilted beside the App Store ones.
+2. The first screen's strip of clips left gaps at some window sizes.
+3. The last screen didn't fit: the headline sat under the bar.
+
+Fixed: Add and Ask are now clean copies of the real app screens. The strip's height follows the window. The big 0:37 clock has its sentence beside it. The last screen fits in one window.
