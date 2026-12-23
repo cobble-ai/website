@@ -1,0 +1,305 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useReducedMotion, useScrub, useTheme, useWebGL } from "../_shared/hooks";
+import { MAIN, OUT, OVER, SECONDS, STILLS } from "./clips";
+import { Renderer } from "./renderer";
+
+const SRC = "/w3/dev/clips.webp"; // 8 across, 288 x 216 each
+const [TW, TH] = [288, 216];
+const LINES = ["Hook", "1", "2", "3", "4", "5", "End"];
+const USED = new Set([...MAIN, ...OVER].map((c) => c[2]));
+
+const clamp = (x: number) => Math.min(1, Math.max(0, x));
+const ss = (a: number, b: number, v: number) => {
+  const t = clamp((v - a) / (b - a));
+  return t * t * (3 - 2 * t);
+};
+const out3 = (x: number) => 1 - (1 - clamp(x)) ** 3;
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/** Where each part of the section starts and ends, as shares of its scroll. */
+const AT = { dev: 0.3, left: [0.34, 0.4], fold: [0.4, 0.56], up: [0.55, 0.62], play: 0.62, grow: [0.68, 0.8] } as const;
+
+// The centerpiece. The clips of one real project develop on a wall. Cobble's cut
+// happens in front of you: each clip flies to the place it has in that cut (from the
+// project itself, see clips.ts), the one it left out stays behind as dots, and the reel
+// comes up, plays once and takes the screen.
+export function Cut() {
+  const root = useRef<HTMLElement>(null);
+  const wall = useRef<HTMLCanvasElement>(null);
+  const cut = useRef<HTMLCanvasElement>(null);
+  const reel = useRef<HTMLVideoElement>(null);
+  const v = useRef(0);
+  const paint = useRef<() => void>(() => {});
+  const [beat, setBeat] = useState(0);
+  const [state, setState] = useState<"playing" | "paused" | "ended">("paused");
+  const webgl = useWebGL();
+  const reduced = useReducedMotion();
+  const theme = useTheme();
+  const live = webgl === true && !reduced;
+  const still = webgl === false || reduced;
+
+  useEffect(() => {
+    const c = wall.current;
+    const el = root.current;
+    if (!c || !el || webgl === null) return;
+    let r: Renderer | null = null;
+    let [cols, rows, N] = [9, 5, 45];
+    // On a phone the clip it left out sits higher up, clear of the timeline.
+    let swap = OUT;
+    const at = (i: number) => (i === OUT ? swap : i === swap ? OUT : i);
+    let dots: Float32Array | null = null; // the clip it left out, as tones
+    const im = new Image();
+    im.src = SRC;
+    const board = document.createElement("canvas");
+    const from = (g: CanvasRenderingContext2D, i: number, x: number, y: number, w: number, h: number) => {
+      // The middle of the still, cropped to the shape it has right now.
+      const k = Math.max(w / TW, h / TH);
+      const [iw, ih] = [w / k, h / k];
+      g.drawImage(im, (i % 8) * TW + (TW - iw) / 2, Math.floor(i / 8) * TH + (TH - ih) * 0.45, iw, ih, x, y, w, h);
+    };
+    const lay = () => {
+      const w = el.clientWidth;
+      if (!im.naturalWidth || !w) return;
+      const phone = w < 800;
+      const room = window.innerHeight - 68 - (phone ? 232 : 176);
+      rows = phone ? 6 : 5;
+      cols = Math.min(Math.floor(STILLS / rows), Math.max(phone ? 3 : 6, Math.round((rows * w * 3) / 4 / room)));
+      N = cols * rows;
+      swap = phone ? cols * 2 - 1 : OUT;
+      const cw = w / cols;
+      const ch = Math.min((cw * 3) / 4, room / rows);
+      c.style.height = `${rows * ch}px`;
+      const s = Math.min(1.5, window.devicePixelRatio || 1);
+      board.width = Math.round(w * s);
+      board.height = Math.round(rows * ch * s);
+      const g = board.getContext("2d")!;
+      for (let i = 0; i < N; i++) {
+        const x0 = Math.round((i % cols) * cw * s);
+        const y0 = Math.round(Math.floor(i / cols) * ch * s);
+        from(g, at(i), x0, y0, Math.round(((i % cols) + 1) * cw * s) - x0, Math.round((Math.floor(i / cols) + 1) * ch * s) - y0);
+      }
+      if (!dots) {
+        const t = document.createElement("canvas");
+        [t.width, t.height] = [40, 30];
+        const q = t.getContext("2d", { willReadFrequently: true })!;
+        from(q, OUT, 0, 0, 40, 30);
+        const d = q.getImageData(0, 0, 40, 30).data;
+        dots = Float32Array.from({ length: 1200 }, (_, i) => (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255);
+      }
+      if (!live) {
+        [c.width, c.height] = [board.width, board.height];
+        c.getContext("2d")!.drawImage(board, 0, 0);
+        return;
+      }
+      const macro = cw / (cw < 130 ? 15 : 22);
+      if (!r) r = new Renderer(c, { macro, faint: theme === "light" ? 0.7 : 0.45, gain: 1.5 });
+      r.macro = macro;
+      r.opt.cells = [cols, rows];
+      r.resize(2);
+      r.source(board);
+      draw();
+    };
+    // Everything after the wall: plain pictures moving on a 2D canvas.
+    const edit = () => {
+      const t = cut.current;
+      const vid = reel.current;
+      if (!t || !vid || !live || !im.naturalWidth) return;
+      const now = v.current;
+      const [w, h] = [t.clientWidth, t.clientHeight];
+      const phone = w < 800;
+      const cs = getComputedStyle(el);
+      const on = now > AT.left[0];
+      t.style.visibility = on ? "visible" : "hidden";
+      const edge = parseFloat(getComputedStyle(el.querySelector(".n3-say")!).paddingLeft);
+      const tw = w - edge * 2;
+      const th = phone ? 44 : 66;
+      const ty = parseFloat(c.style.height) - (phone ? 6 : 0) - th * 2 - 4;
+      const labels = phone ? 20 : 26;
+
+      // The reel: up out of the timeline, then as large as the screen allows.
+      const up = out3((now - AT.up[0]) / (AT.up[1] - AT.up[0]));
+      const g2 = ss(AT.grow[0], AT.grow[1], now);
+      const ph = ty - labels - (phone ? 16 : 24);
+      const top = phone ? 168 : 8;
+      const bh = Math.min(h - top - (phone ? 76 : 24), ((phone ? w - edge * 2 : w * 0.4) * 16) / 9);
+      const bw = (bh * 9) / 16;
+      const sc = mix((ph / bh) * (0.9 + 0.1 * up), 1, g2);
+      vid.style.width = `${bw}px`;
+      vid.style.height = `${bh}px`;
+      vid.style.transform = `translate(${(w - bw * sc) / 2}px, ${mix(8 + ph * 0.1 * (1 - up), top, g2)}px) scale(${sc})`;
+      vid.style.opacity = String(up);
+      el.style.setProperty("--reel", `${bw}px`);
+      if (now > AT.play) {
+        if (!vid.dataset.began) {
+          vid.dataset.began = "1";
+          vid.currentTime = 0;
+          vid.play().catch(() => {});
+        }
+      } else if (now < AT.up[0] && vid.dataset.began) {
+        delete vid.dataset.began;
+        vid.pause();
+      } else if (now > AT.fold[0] - 0.1 && vid.preload === "none") vid.preload = "auto";
+      if (!on) return;
+
+      const s = Math.min(2, window.devicePixelRatio || 1);
+      if (t.width !== Math.round(w * s) || t.height !== Math.round(h * s)) [t.width, t.height] = [Math.round(w * s), Math.round(h * s)];
+      const g = t.getContext("2d")!;
+      g.setTransform(s, 0, 0, s, 0, 0);
+      const [bg, muted, accent] = ["--bg", "--text-muted", theme === "light" ? "--accent-text" : "--accent"].map((n) => cs.getPropertyValue(n).trim());
+      g.fillStyle = bg;
+      g.fillRect(0, 0, w, h);
+      const cw = w / cols;
+      const ch = parseFloat(c.style.height) / rows;
+      const cell = (i: number) => [(at(i) % cols) * cw, Math.floor(at(i) / cols) * ch] as const;
+      const q = (now - AT.fold[0]) / (AT.fold[1] - AT.fold[0]);
+      const leave = ss(AT.left[0], AT.left[1], now);
+      const stay = 1 - (phone ? up : ss(AT.grow[0] - 0.02, AT.grow[0] + 0.03, now));
+
+      // What stays behind: doubles of a shot fade; the line that wasn't in the plan turns to dots.
+      for (let i = 0; i < N; i++) {
+        const [x, y] = cell(i);
+        if (i === OUT) {
+          g.globalAlpha = stay;
+          from(g, i, x, y, cw, ch);
+          g.fillStyle = bg;
+          g.fillRect(x, y, cw * leave, ch);
+          g.save();
+          g.beginPath();
+          g.rect(x, y, cw * leave, ch);
+          g.clip();
+          g.fillStyle = accent;
+          g.beginPath();
+          const d = cw / 40;
+          for (let k = 0; k < 1200; k++) {
+            const tone = theme === "light" ? (1 - dots![k]) ** 1.3 : dots![k] ** 1.2;
+            const rad = Math.sqrt(tone) * d * 0.52;
+            const [cx, cy] = [x + ((k % 40) + 0.5) * d, y + (Math.floor(k / 40) + 0.5) * d];
+            if (rad < 0.35 || cy > y + ch) continue;
+            g.moveTo(cx + rad, cy);
+            g.arc(cx, cy, rad, 0, 7);
+          }
+          g.fill();
+          g.restore();
+          if (q > 0.5) {
+            g.globalAlpha = stay * ss(0.5, 0.8, q);
+            g.font = `500 ${phone ? 14 : 16}px ${cs.fontFamily}`;
+            g.fillStyle = muted;
+            g.fillText("Left out", x, y + ch + (phone ? 20 : 24));
+          }
+        } else if (q < 0.5 || !USED.has(i)) {
+          g.globalAlpha = USED.has(i) ? (q <= 0 ? 1 : 0) : 1 - clamp(q * 3);
+          if (g.globalAlpha > 0) from(g, i, x, y, cw, ch);
+        }
+      }
+      g.globalAlpha = 1;
+
+      const gone = ss(AT.grow[0], AT.grow[0] + 0.06, now); // the timeline makes room for the reel
+      if (q > 0 && gone < 1) {
+        g.globalAlpha = 1 - gone;
+        const fly = (items: typeof MAIN, y1: number, wait: number) =>
+          items.forEach(([sec, len, i], n) => {
+            const k = out3((q - wait - (n / items.length) * 0.45) / 0.4);
+            const [x0, y0] = cell(i % N);
+            const x = mix(x0, edge + (sec / SECONDS) * tw, k);
+            const y = mix(y0, y1, k);
+            const bw2 = mix(cw, Math.max(2, (len / SECONDS) * tw - 1.5), k);
+            const bh2 = mix(ch, th, k);
+            // A long clip repeats its picture, like on any timeline.
+            const one = Math.max(bh2 * (4 / 3), Math.min(bw2, bh2 * 1.4));
+            for (let a = 0; a < bw2 - 0.5; a += one) from(g, i, x + a, y, Math.min(one, bw2 - a), bh2);
+          });
+        fly(OVER, ty, 0.15);
+        fly(MAIN, ty + th + 4, 0);
+        g.font = `500 ${phone ? 13 : 15}px ${cs.fontFamily}`;
+        g.fillStyle = muted;
+        g.globalAlpha = (1 - gone) * ss(0.75, 1, q);
+        MAIN.forEach(([sec], n) => g.fillText(LINES[n], edge + (sec / SECONDS) * tw, ty - 9));
+        g.globalAlpha = (1 - gone) * up;
+        g.fillStyle = theme === "light" ? accent : cs.getPropertyValue("--accent").trim();
+        g.fillRect(edge + clamp((vid.dataset.began ? vid.currentTime : 0) / SECONDS) * tw - 1, ty - 6, 2, th * 2 + 16);
+        g.globalAlpha = 1;
+      }
+    };
+    let raf = 0;
+    const tick = () => {
+      raf = 0;
+      edit();
+      if (reel.current && !reel.current.paused && v.current < AT.grow[1]) raf = requestAnimationFrame(tick);
+    };
+    const draw = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+      if (!r || v.current > AT.left[0] + 0.02) return;
+      const p = clamp(v.current / AT.dev);
+      const spread = 6;
+      r.raise((x, y) => (p * (N + spread - cols) + cols + spread * 0.6 - (Math.floor(y * rows) * cols + Math.floor(x * cols))) / spread); // the first row is clean on arrival
+      r.draw();
+    };
+    paint.current = draw;
+    const start = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        start.disconnect();
+        if (im.complete && im.naturalWidth) lay();
+        else im.onload = lay;
+      },
+      { rootMargin: "600px" },
+    );
+    start.observe(el);
+    window.addEventListener("resize", lay);
+    return () => {
+      start.disconnect();
+      cancelAnimationFrame(raf);
+      im.onload = null;
+      window.removeEventListener("resize", lay);
+      paint.current = () => {};
+      r?.dispose();
+    };
+  }, [live, webgl, theme]);
+
+  const onScrub = useCallback((at: number) => {
+    v.current = at;
+    setBeat(at < AT.left[0] ? 0 : at < AT.grow[0] - 0.01 ? 1 : 2);
+    paint.current();
+  }, []);
+  useScrub(root, onScrub);
+
+  const toggle = () => {
+    const m = reel.current;
+    if (!m) return;
+    if (m.ended) m.currentTime = 0;
+    if (m.paused) m.play().then(() => paint.current()).catch(() => {});
+    else m.pause();
+  };
+
+  const say = (i: number) => ({ "data-on": still || beat === i || undefined });
+  return (
+    <section className="n3-cut" ref={root} data-still={still || undefined} aria-label="How a cut is made">
+      <div className="n3-wall">
+        <canvas ref={wall} key={`${theme}${live}`} role="img" aria-label="Stills from Peter's clips: talking to camera on a driveway, and shots of a morning at his desk" />
+        {live && <canvas ref={cut} className="n3-table" aria-hidden="true" />}
+        <div className="n3-say" {...say(0)}>
+          <h2>Thirteen clips go in.</h2>
+          <p>Eight of Peter talking, five of b-roll, no order. On day 1 of building Cobble, one 20 second reel took him three hours. “Almost none of that is filming,” he said.</p>
+        </div>
+        <div className="n3-say" {...say(1)}>
+          <h2>Twelve make the cut.</h2>
+          <p>Cobble puts his lines in the order of the plan, then finds shots to go over them. The one it left out wasn’t in the plan.</p>
+        </div>
+        <div className="n3-final" {...say(2)}>
+          <h2>
+            <span>Out comes</span> <span>a reel.</span>
+          </h2>
+          <div>
+            <p>Cobble cut this one on a Mac, from Peter’s clips. Post yours, then film the next one.</p>
+            <button type="button" className="n3-quiet" onClick={toggle}>
+              {state === "playing" ? "Pause" : state === "ended" ? "Play it again" : "Play"}
+            </button>
+          </div>
+        </div>
+        <video ref={reel} src="/w3/dev/reel.mp4" poster="/w3/dev/reel.jpg" width={810} height={1440} muted playsInline preload="none" onPlay={() => setState("playing")} onPause={(e) => setState(e.currentTarget.ended ? "ended" : "paused")} onEnded={() => setState("ended")} aria-label="The finished reel: Peter talks to camera about leaving school, over shots of his morning" />
+      </div>
+    </section>
+  );
+}

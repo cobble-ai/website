@@ -91,7 +91,7 @@ export function Scene({ title, cues, stages, still }: { title: ReactNode; cues: 
       if (on) el.dataset.on = "";
       else delete el.dataset.on;
     });
-    if (root.current) root.current.dataset.beat = at >= AT.app && at < AT.reel ? "app" : at >= AT.fix && at < AT.fixed + 0.02 ? "fix" : "";
+    if (root.current) root.current.dataset.beat = at >= AT.app && at < AT.reel ? "app" : at >= AT.fix && at < AT.go ? "fix" : "";
     const v = video.current;
     if (!v) return;
     if (at > 0.45 && v.preload === "none") v.preload = "auto";
@@ -138,14 +138,14 @@ export function Scene({ title, cues, stages, still }: { title: ReactNode; cues: 
         </div>
         <ol className="n2-cues">
           {cues.map((c) => (
-            <li key={c.id} data-from={c.from} data-to={c.to}>
-              {c.where && <em>{c.where}</em>}
+            <li key={c.id} data-plays={c.plays || undefined} data-from={c.from} data-to={c.to}>
               <p>
                 <span>{c.text}</span>
               </p>
+              {c.where && <em>{c.where}</em>}
               {c.note && <small>{c.note}</small>}
               {c.press && (
-                <button type="button" className="n2-press" data-from={AT.press} data-to="2" onClick={() => go(AT.fixed - 0.004)}>
+                <button type="button" className="n2-press" data-from={AT.press} data-to="2" onClick={() => go(AT.fixed)}>
                   {c.press}
                 </button>
               )}

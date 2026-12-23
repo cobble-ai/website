@@ -16,7 +16,7 @@
 .n1 h1 { font-size: clamp(42px, 5.9vw, 88px); line-height: 0.98; }
 .n1 h1 span { display: block; }
 .n1-hero-row { display: flex; align-items: start; justify-content: space-between; gap: 24px 48px; margin: clamp(18px, 1.8vw, 26px) 0 clamp(20px, 1.9vw, 28px); }
-.n1-hero-row > p { font-size: clamp(18px, 1.6vw, 23px); line-height: 1.4; max-width: 46ch; color: var(--text); font-weight: 500; text-wrap: balance; }
+.n1-hero-row > p { font-size: clamp(18px, 1.6vw, 23px); line-height: 1.4; max-width: min(46ch, 640px); color: var(--text); font-weight: 500; text-wrap: balance; }
 .n1-hero-row > div { flex: none; }
 .n1-free { font-size: 15px; line-height: 1.4; color: var(--text-muted); margin-top: 12px !important; }
 .n1-free span { white-space: nowrap; }
@@ -52,21 +52,18 @@
 .n1-pic { position: relative; height: 100%; border-radius: var(--radius-m); overflow: hidden; background: var(--surface-1); }
 .n1-pic video, .n1-pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .n1-pic video { object-fit: cover; object-position: 50% 50%; transition: opacity 420ms var(--ease-snap), clip-path 420ms var(--ease-snap); clip-path: inset(0 0 0 0); max-width: none; }
-.n1-pic canvas { object-fit: cover; opacity: 0; }
+.n1-pic canvas { object-fit: cover; object-position: 50% 84%; opacity: 0; }
 .n1-cell[data-gone] canvas { opacity: 1; }
 .n1-saying { display: none; }
-.n1-kept video { object-position: 53.5% 50%; }
+.n1-kept video { object-position: 57% 50%; }
 /* The good one ends up on a phone, on its side: an outline, nothing on the picture. */
 .n1-kept .n1-pic { border: 0 solid var(--surface-2); transition: border-width 900ms var(--ease-snap), border-radius 900ms var(--ease-snap); }
 [data-open] .n1-kept .n1-pic { border-width: 9px; border-radius: 56px; }
-.n1-kept::before, .n1-kept::after { content: ""; position: absolute; height: 4px; background: var(--surface-2); opacity: 0; transition: opacity var(--dur-base) var(--ease-snap) 700ms; }
-.n1-kept::before { top: -4px; left: 16%; width: 13%; border-radius: 3px 3px 0 0; }
-.n1-kept::after { bottom: -4px; left: 20%; width: 9%; border-radius: 0 0 3px 3px; }
-[data-open] .n1-kept::before, [data-open] .n1-kept::after { opacity: 1; }
 .n1-cell[data-gone] video { clip-path: inset(0 0 0 100%); }
 .n1-cell figcaption { position: absolute; top: 100%; left: 0; right: 0; padding-top: 10px; font-size: 15px; line-height: 1.35; color: var(--text-muted); transition: opacity var(--dur-base) var(--ease-snap), color var(--dur-base) var(--ease-snap); }
 .n1-cell[data-now] figcaption { color: var(--text); }
 .n1-cell[data-gone] figcaption, [data-open] figcaption { opacity: 0; }
+.n1-strip-foot p { max-width: 640px; text-wrap: pretty; }
 .n1-strip-foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 56px; color: var(--text-muted); font-size: 15px; min-height: 44px; }
 .n1-quiet { min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-l); background: var(--surface-2); color: var(--text); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap; }
 .n1-strip-foot .n1-quiet { transition: opacity var(--dur-base) var(--ease-snap); }
@@ -75,7 +72,7 @@
 /* Sections */
 .n1-sec { padding: clamp(88px, 9vw, 128px) var(--edge) 0; }
 .n1-h2 { font-size: clamp(34px, 4.4vw, 64px); line-height: 1.02; max-width: 18ch; }
-.n1-note { color: var(--text-muted); font-size: 14px; line-height: 1.5; max-width: 68ch; }
+.n1-note { text-wrap: pretty; color: var(--text-muted); font-size: 14px; line-height: 1.5; max-width: 68ch; }
 
 .n1-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: clamp(32px, 4vw, 48px) !important; }
 .n1-steps li > :is(.ps, img) { width: 100%; height: auto; aspect-ratio: 680 / 840; object-fit: cover; border-radius: var(--radius-xl); }
@@ -84,13 +81,15 @@
 .n1-steps li > p { font-size: 17px; line-height: 1.5; max-width: 38ch; text-wrap: pretty; }
 
 /* What Peter said, and what it did to the line. */
-.n1-ask { margin-top: clamp(32px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.62fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
-.n1-ask-list { display: grid; border-bottom: 1px solid var(--line); }
-.n1-ask-list button { min-height: 88px; padding: 16px 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text-muted); font: inherit; font-size: clamp(21px, 2.1vw, 30px); line-height: 1.15; letter-spacing: -0.015em; font-weight: 600; text-align: left; text-wrap: balance; cursor: pointer; transition: color var(--dur-base) var(--ease-snap); }
-.n1-ask-list button[aria-pressed="true"], .n1-ask-list button:hover { color: var(--text); }
-.n1-side { position: relative; aspect-ratio: 1060 / 596; border: 9px solid var(--surface-2); border-radius: 56px; overflow: hidden; background: var(--footage-bg); }
-.n1-side video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
-.n1-side video[data-on] { visibility: visible; }
+.n1-ask { margin-top: clamp(32px, 4vw, 48px) !important; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.n1-ask button { display: grid; justify-items: end; gap: 16px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.n1-ask span { display: flex; align-items: center; min-height: 52px; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
+/* His words, in a chat bubble like the app's. */
+.n1-ask .n1-said { padding: 0 20px; border-radius: 26px 26px 8px 26px; background: var(--surface-2); transform-origin: 100% 100%; transition: opacity var(--dur-base) var(--ease-snap), transform var(--dur-base) var(--ease-snap); }
+.n1-ask .n1-was { justify-self: start; }
+.n1-ask video { display: block; width: 100%; height: auto; aspect-ratio: 900 / 676; object-fit: cover; border-radius: var(--radius-xl); background: var(--footage-bg); transition: opacity var(--dur-base) var(--ease-snap); }
+.n1-ask li:not([data-on]) .n1-said { opacity: 0; transform: scale(0.92); }
+.n1-ask li:not([data-on]) video { opacity: 0.35; }
 .n1-ask + .n1-note { margin-top: 24px; }
 
 .n1-clock { margin-top: 32px; }
@@ -176,12 +175,13 @@
   .n1-strip[data-open] .n1-kept { transition: all 520ms var(--ease-snap) 480ms; }
   .n1-strip[data-open] .n1-kept { width: var(--w); height: calc(var(--w) * 0.5625); left: 0; top: calc(var(--w) * 0.2975); }
   .n1-cell figcaption { display: none; }
-  .n1-strip-foot { margin-top: 12px; flex-direction: column; align-items: start; gap: 12px; }
+  .n1-strip-foot p { max-width: 640px; text-wrap: pretty; }
+.n1-strip-foot { margin-top: 12px; flex-direction: column; align-items: start; gap: 12px; }
 
   .n1-steps { gap: 40px; }
-  .n1-ask-list { order: 1; }
-  .n1-ask-list button { min-height: 60px; }
-  .n1-side { border-width: 5px; border-radius: 28px; }
+  .n1-ask { gap: 32px; }
+  .n1-ask button { gap: 12px; }
+  .n1-ask span { font-size: 18px; }
   .n1-end { grid-template-columns: minmax(0, 1fr); }
   .n1-end .n1-phone { width: 250px; justify-self: center; }
   .n1-links { gap: 0 12px; }

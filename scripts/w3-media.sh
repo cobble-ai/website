@@ -37,15 +37,13 @@ done
 # --- The app in his hand, same demo. Close on the phone, above the demo's own captions.
 
 # The real app screens, cropped to the part being talked about.
-for v in "1-first-cut tl 133 1656 940 772" "4-captions cap 133 710 940 860" "6-export out 133 1486 940 570" "2-best-takes first 133 950 940 1161"; do set -- $v
+for v in "1-first-cut tl 133 1656 940 772" "4-captions cap 133 710 940 860" "6-export out 133 1486 940 570" "1-first-cut first 133 616 940 1161"; do set -- $v
 node -e 'const [s,o,l,t,w,h]=process.argv.slice(1);require("sharp")(`assets-in/appstore/${s}.png`).extract({left:+l,top:+t,width:+w,height:+h}).webp({quality:90}).toFile(`public/w3/ui/${o}.webp`)' $1 $2 $3 $4 $5 $6; done
-# Before/after of one line in the app's preview (picture only).
-cut DgKvDvxsQDm 58.8 0.6 "crop=1050:590:4:256,scale=1060:596" 23 demo/line-before 15
-cut DgKvDvxsQDm 68.70 1.3 "crop=1060:596:10:220" 23 demo/line-pop 15
-cut DgKvDvxsQDm 87.40 1.3 "crop=1060:596:10:226" 23 demo/line-red 15
-still DgKvDvxsQDm 59.35 "crop=1050:590:4:256,scale=1060:596" demo/line-before
-still DgKvDvxsQDm 69.3 "crop=1060:596:10:220" demo/line-pop
-still DgKvDvxsQDm 88.32 "crop=1060:596:10:226" demo/line-red
+# Before/after of one line in the app's preview (picture only). All three stop on the same moment.
+cut DgKvDvxsQDm 58.8 0.6 "crop=784:588:138:257,scale=900:-2" 21 demo/line-before 15
+cut DgKvDvxsQDm 68.72 0.42 "crop=784:588:148:222,scale=900:-2" 21 demo/line-pop 15
+cut DgKvDvxsQDm 87.46 0.36 "crop=784:588:148:228,scale=900:-2" 21 demo/line-red 15
+for v in before pop red; do ffmpeg -v error -y -sseof -0.05 -i $OUT/demo/line-$v.mp4 -frames:v 1 -q:v 3 $OUT/demo/line-$v.jpg; done
 
 # --- Screens of the app that is in the App Store today (inside of the drawn phone only).
 for n in 3-ask-cobble:ask; do

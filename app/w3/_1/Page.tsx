@@ -47,7 +47,7 @@ export default function V1Page() {
       <main>
         <section className="n1-hero" aria-labelledby="h1">
           <h1 id="h1">
-            You said it ten times. <span>Cobble keeps the good one.</span>
+            You said it six times. <span>Cobble keeps the good one.</span>
           </h1>
           <div className="n1-hero-row">
             <p>Cobble is the iPhone app that cuts your clips into a reel. It picks the best ones, takes out the pauses and adds the captions.</p>
@@ -73,19 +73,19 @@ export default function V1Page() {
             Then just say what to change.
           </h2>
           <Ask />
-          <p className="n1-note">One line of Peter’s reel, filmed on his phone. He asked out loud, Cobble changed it.</p>
+          <p className="n1-note">The same half second of Peter’s reel, filmed off his phone. He asked out loud, and Cobble changed it.</p>
         </section>
 
         <section className="n1-sec" aria-labelledby="gone-h">
           <h2 id="gone-h" className="n1-h2">
-            The dots are what’s gone.
+            {APP_FACTS.before} seconds in. {APP_FACTS.after} out.
           </h2>
           <Seconds>
             <p>
-              {APP_FACTS.before} seconds went in, {APP_FACTS.after} came out. Cobble cut {APP_FACTS.stumbles} stumbles and put the captions on. Nobody dragged a thing.
+              Cobble found {APP_FACTS.stumbles} stumbles, cut them out and put the captions on. Nobody dragged a thing.
             </p>
           </Seconds>
-          <p className="n1-note">One mark is one second. The numbers are from the app’s own “Your first cut is ready” screen in our App Store pictures. Yours will be different.</p>
+          <p className="n1-note">One mark is one second. The dots are what it cut, moved to the end. The numbers come from the app’s own “first cut” screen; yours will be different.</p>
         </section>
 
         <section className="n1-sec n1-hand" aria-labelledby="hand-h">

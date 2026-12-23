@@ -37,6 +37,8 @@
 .n2-cues em { display: block; font-style: normal; font-size: 15px; line-height: 1.4; color: var(--text-muted); }
 .n2-cues button { min-height: 44px; margin-top: 8px; padding: 0 18px; border: 0; border-radius: var(--radius-l); background: var(--surface-2); color: var(--text); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
 .n2-cues li:has(button) { bottom: 66px; }
+/* The reel gets the room: its line and its button share a row. */
+@media (min-width: 761px) { .n2-cues li[data-plays] { bottom: 62px; display: flex; align-items: center; justify-content: center; gap: 20px; } .n2-cues li[data-plays] :is(p, button) { margin: 0; } }
 /* The app's own button, in its own colours. */
 .n2-cues .n2-press { background: var(--text); color: var(--bg); font-weight: 600; transition: scale var(--dur-fast) var(--ease-snap), opacity var(--dur-fast) var(--ease-snap); }
 .n2-cues .n2-press[data-on] { scale: 0.94; opacity: 0.7; }

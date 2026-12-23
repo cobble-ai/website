@@ -3,7 +3,7 @@
 .n3 h1, .n3 h2 { font-family: var(--font-display); font-weight: 900; letter-spacing: var(--display-tracking); margin: 0; text-wrap: balance; }
 .n3 h2 { font-size: clamp(38px, 5vw, 72px); line-height: 1; }
 .n3 p { margin: 0; text-wrap: pretty; }
-.n3 section > p, .n3-say p, .n3-out p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; }
+.n3 section > p, .n3-say p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; }
 
 .n3-top { position: sticky; top: 0; height: 0; z-index: 20; display: flex; justify-content: space-between; align-items: start; }
 .n3-top::before { content: ""; position: absolute; inset: 0 0 auto; height: 68px; background: var(--bg); opacity: 0; transition: opacity var(--dur-base) var(--ease-snap); }
@@ -31,15 +31,31 @@
 .n3 .vdl-qr-note { margin: 0; }
 .n3-band p { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.4; max-width: 38ch; margin: 28px 0; }
 
-.n3-sheet { height: 460vh; margin-top: var(--sec); }
-.n3-wall { position: sticky; top: 0; height: 100svh; padding-top: 68px; display: flex; flex-direction: column; overflow: hidden; }
-.n3-wall canvas { width: 100%; height: 64svh; flex: none; display: block; }
-.n3-wall .n3-cut { position: absolute; left: 0; top: 68px; opacity: 0; }
-.n3-say { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px var(--gap); align-items: center; padding: 0 var(--edge); }
-.n3-say p { max-width: 52ch; }
-.n3-sheet[data-still] { height: auto; }
-.n3-sheet[data-still] .n3-wall { position: static; height: auto; }
-.n3-sheet[data-still] .n3-say { padding-block: 40px; }
+/* One project, from clips to reel. */
+.n3-cut { height: 780vh; margin-top: var(--sec); }
+.n3-wall { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.n3-wall > canvas { position: absolute; left: 0; top: 68px; width: 100%; display: block; }
+.n3-wall > .n3-table { height: calc(100svh - 68px); visibility: hidden; }
+.n3-wall > video { position: absolute; left: 0; top: 68px; transform-origin: 0 0; opacity: 0; object-fit: cover; border-radius: var(--radius-xl); background: var(--footage-bg); max-width: none; }
+.n3-say { position: absolute; left: 0; right: 0; bottom: 0; height: 176px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px var(--gap); align-items: center; padding: 0 var(--edge); }
+.n3-say p { max-width: 54ch; }
+.n3-say, .n3-final { opacity: 0; visibility: hidden; transition: opacity 160ms var(--ease-snap), visibility 160ms; }
+:is(.n3-say, .n3-final)[data-on] { opacity: 1; visibility: visible; transition: opacity 240ms var(--ease-snap) 140ms, visibility 0ms 140ms; }
+/* The headline stands on both sides of the reel. */
+.n3-final { position: absolute; inset: 68px 0 0; padding: 0 var(--edge); display: grid; grid-template-columns: minmax(0, 1fr) var(--reel, 30vw) minmax(0, 1fr); gap: 0 clamp(24px, 3vw, 48px); align-content: center; }
+.n3-final h2 { display: contents; }
+.n3-final h2 span { font-size: clamp(36px, 4.5vw, 84px); line-height: 0.95; white-space: nowrap; }
+.n3-final h2 span:first-child { grid-column: 1; text-align: right; }
+.n3-final h2 span:last-child { grid-column: 3; }
+.n3-final > div { grid-column: 3; margin-top: 24px; }
+.n3-final p { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.45; max-width: 26ch; margin-bottom: 20px; }
+.n3-quiet { min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-l); background: var(--surface-2); color: var(--text); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
+.n3-cut[data-still] { height: auto; }
+.n3-cut[data-still] :is(.n3-wall, .n3-say, .n3-final, .n3-wall > canvas, .n3-wall > video) { position: static; height: auto; }
+.n3-cut[data-still] .n3-say { padding-block: 32px; }
+.n3-cut[data-still] .n3-final { display: block; padding-top: 48px; }
+.n3-cut[data-still] .n3-final h2 { display: block; }
+.n3-cut[data-still] .n3-wall > video { opacity: 1; width: min(420px, 100vw - 2 * var(--edge)); height: auto; margin: 32px var(--edge) 0; }
 
 .n3-dev { position: relative; overflow: hidden; background: var(--bg); }
 .n3-dev img, .n3-dev video, .n3-dev canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -58,17 +74,6 @@
 .n3-ask .n3-dev { outline: 1px solid var(--line); outline-offset: -1px; width: min(100%, 68svh); height: auto; justify-self: start; border-radius: var(--radius-xl); }
 .n3 .n3-small { font-size: 15px; color: var(--text-muted); margin: 16px 0 0; }
 .n3-dev[data-dark] { background: var(--footage-bg); }
-
-/* The payoff: held still while it comes out, then it plays. */
-.n3-out { height: 230vh; margin-top: var(--sec); }
-.n3-out-in { position: sticky; top: 0; height: 100svh; padding: 84px var(--edge) 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: center; }
-.n3-out-in > div:first-child { max-width: 560px; }
-.n3-out .n3-dev { height: 100%; max-height: calc(100svh - 108px); width: auto; justify-self: start; border-radius: var(--radius-xl); }
-.n3-out h2 { font-size: clamp(48px, 7.5vw, 112px); line-height: 0.95; }
-.n3-out p { margin-top: 24px; max-width: 34ch; }
-.n3-again { position: absolute; left: 50%; bottom: 24px; translate: -50% 0; min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-l); background: var(--surface-2); color: var(--text); font: inherit; font-size: 15px; font-weight: 500; white-space: nowrap; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity var(--dur-base) var(--ease-snap); }
-.n3-again[data-on] { opacity: 1; pointer-events: auto; }
-@media (prefers-reduced-motion: reduce) { .n3-out { height: auto; } .n3-out-in { position: static; } }
 
 .n3-faq { padding: var(--sec) var(--edge) 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--gap); align-items: start; }
 .n3-faq details { border-top: 1px solid var(--line); }
@@ -90,7 +95,7 @@
 
 @media (max-width: 860px) {
   .n3-pin { height: 185svh; }
-  .n3-sheet { margin-top: 32px; }
+  .n3-cut { margin-top: 32px; height: 700vh; }
   .n3-hero { display: flex; flex-direction: column; }
   .n3-pic { flex: 1; min-height: 0; margin-top: 64px; }
   .n3-band { padding: 16px var(--edge) 20px; gap: 12px; }
@@ -101,14 +106,16 @@
   .n3 .n3-mac { display: none; }
   .n3 .n3-mac-s { display: block; }
   .n3 h1 { font-size: 15vw; }
-  .n3-say { grid-template-columns: 1fr; align-content: center; }
+  .n3-say { grid-template-columns: 1fr; align-content: center; height: 232px; }
+  .n3-say p { font-size: 17px; }
+  .n3-final { display: block; padding-top: 12px; align-content: start; }
+  .n3-final h2 { display: block; font-size: 40px; }
+  .n3-final h2 span { font-size: inherit; }
+  .n3-final > div { margin-top: 8px; }
+  .n3-final p { font-size: 17px; max-width: none; margin: 0; }
+  .n3-final .n3-quiet { position: absolute; left: var(--edge); bottom: 20px; }
   .n3-faq { grid-template-columns: 1fr; }
   .n3-ask .n3-dev { width: 100%; height: auto; }
-  .n3-out-in { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 16px; padding-top: 80px; }
-  .n3-out-in > div:first-child { justify-self: start; }
-  .n3-out .n3-dev { justify-self: center; max-height: none; max-width: 100%; }
-  .n3-out h2 { font-size: 40px; }
-  .n3-out p { margin-top: 8px; font-size: 16px; }
 }
 
 /* The lost page */
