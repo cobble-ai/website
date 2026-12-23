@@ -17,14 +17,10 @@ still(){ # src time filter out
 # --- "Pov: your app launches in 2 days" (13 Dec). 4:3 picture, no text on it.
 DAY="crop=1064:798:8:566"
 cut Dg4pt1jvIbm 0 16.0 "$DAY,scale=960:720" 24 day/reel 12
-cut Dg4pt1jvIbm 0 16.0 "$DAY,scale=480:360" 28 day/reel-s 12
 still Dg4pt1jvIbm 2.05 "$DAY,scale=960:720" day/reel
 
 # --- "I just left school" (27 Oct). 16:9 picture, his captions on it.
 LEFT="crop=1080:608:0:656"
-cut De_zhchzRbR 0 28.6 "$LEFT" 24 left/reel 15
-cut De_zhchzRbR 5.1 2.70 "$LEFT" 22 left/kept 15
-still De_zhchzRbR 6.9 "$LEFT" left/kept
 still De_zhchzRbR 1.6 "$LEFT" left/reel
 
 # --- The raw footage of that reel, from his own demo (25 Nov): one line, five fumbles.
@@ -47,8 +43,8 @@ still DgKvDvxsQDm 28.6 "$P" demo/add
 still DgKvDvxsQDm 31.9 "$P" demo/asks
 still DgKvDvxsQDm 35.2 "$P3" demo/cut
 # The real app screens, cropped to the part being talked about.
-for v in "editor tl 0 1186 940 772" "captions cap 0 240 940 860" "export out 0 1016 940 570"; do set -- $v
-node -e 'const [s,o,l,t,w,h]=process.argv.slice(1);require("sharp")(`public/w3/ui/${s}.webp`).extract({left:+l,top:+t,width:+w,height:+h}).webp({quality:90}).toFile(`public/w3/ui/${o}.webp`)' $1 $2 $3 $4 $5 $6; done
+for v in "1-first-cut tl 133 1656 940 772" "4-captions cap 133 710 940 860" "6-export out 133 1486 940 570"; do set -- $v
+node -e 'const [s,o,l,t,w,h]=process.argv.slice(1);require("sharp")(`assets-in/appstore/${s}.png`).extract({left:+l,top:+t,width:+w,height:+h}).webp({quality:90}).toFile(`public/w3/ui/${o}.webp`)' $1 $2 $3 $4 $5 $6; done
 # Before/after of one line in the app's preview (picture only).
 cut DgKvDvxsQDm 66.42 1.3 "crop=1060:596:10:246" 23 demo/line-before 15
 cut DgKvDvxsQDm 68.70 1.3 "crop=1060:596:10:220" 23 demo/line-pop 15
@@ -58,7 +54,7 @@ still DgKvDvxsQDm 69.3 "crop=1060:596:10:220" demo/line-pop
 still DgKvDvxsQDm 88.32 "crop=1060:596:10:226" demo/line-red
 
 # --- Screens of the app that is in the App Store today (inside of the drawn phone only).
-for n in 1-first-cut:editor 2-best-takes:ready 3-ask-cobble:ask 4-captions:captions 5-your-style:style 6-export:export; do
+for n in 2-best-takes:ready 3-ask-cobble:ask; do
   node -e 'require("sharp")(process.argv[1]).extract({left:133,top:470,width:940,height:2036}).webp({quality:86}).toFile(process.argv[2])' "assets-in/appstore/${n%%:*}.png" "$OUT/ui/${n##*:}.webp"
 done
 
@@ -95,9 +91,6 @@ for t in 0.6 1.6 2.6 3.3 4.1 4.8 6.9 7.6 8.3 9.0 9.8 10.6 11.2 11.9 12.6 13.6 14
   ffmpeg -v error -y -ss $t -i assets-in/instagram/DdDyyMxpeB0.mp4 -frames:v 1 -vf "crop=1080:1440:0:180,scale=240:320" "$W/$(printf %02d $n).png"; n=$((n+1))
 done
 ffmpeg -v error -y -i "$W/%02d.png" -vf "tile=8x6" -frames:v 1 -q:v 5 public/w3/dev/wall.jpg
-# The reel the founders say was edited in Cobble (public/hero/main.mp4), cropped to its two phones.
-# The two edits of one line, at the moment they rest on.
-for a in pop red; do ffmpeg -v error -y -ss 0.22 -i public/w3/demo/line-$a.mp4 -frames:v 1 -q:v 3 public/w3/dev/$a.jpg; done
 
 # The same sheet at full size, for /w3/2 on wide screens.
 ffmpeg -nostdin -v error -y -i public/w3/day/s/%02d.jpg -vf "scale=480:360,tile=8x8" -frames:v 1 -q:v 5 assets-in/sheet-l.jpg
@@ -116,3 +109,8 @@ ffmpeg -nostdin -v error -y -ss 0.42 -i $R/export-dark.mp4 -vf "scale=810:-2,fps
 printf "file '%s'\nfile '%s'\n" "$PWD/public/w3/demo/asks.mp4" "$PWD/public/w3/demo/cut.mp4" > /tmp/w3-ask.txt
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i /tmp/w3-ask.txt $V -crf 21 -g 30 $O/ask.mp4
 for f in mac mac-s reel ask; do ffmpeg -nostdin -v error -y -i $O/$f.mp4 -frames:v 1 -q:v 4 $O/$f.jpg; done
+
+# /w3/2: the real Mac app with the "2 days" reel and its six lines in it.
+node -e 'require("sharp")("assets-in/w3-app/day/plan-tab-full.png").resize(2400).webp({quality:80}).toFile("public/w3/day/app.webp")'
+# The page uses nine of the 58 stills on their own; the rest are only in the sheets.
+for f in public/w3/day/s/*.jpg; do case $(basename $f .jpg) in 00|01|04|05|11|12|16|29|41) ;; *) rm $f ;; esac; done

@@ -10,13 +10,13 @@ export const DAY = {
   title: "Pov: your app launches in 2 days",
   posted: "2026-12-13",
   src: "/w3/day/reel.mp4",
-  small: "/w3/day/reel-s.mp4",
   poster: "/w3/day/reel.jpg",
   sheet: "/w3/day/sheet.jpg",
   duration: 16,
 } as const;
 
-/** Every shot change in it, in seconds (ffmpeg scene detection at 0.12). 58 shots. */
+/** The shot changes ffmpeg finds in it (scene detection at 0.12), in seconds. 58 clips.
+ *  It misses about seven quick ones, so never write "58 shots" as a fact. */
 export const DAY_CUTS: readonly number[] = [
   0, 0.48, 0.84, 1.16, 1.52, 1.84, 2.16, 2.4, 2.68, 2.92, 3.4, 3.8, 4.04, 4.28, 4.6, 4.88, 5.36, 5.6, 5.84, 6.12, 6.36, 6.6, 6.84, 7.12,
   7.32, 7.56, 7.8, 8.04, 8.28, 8.76, 9, 9.24, 9.72, 9.92, 10.12, 10.56, 10.92, 11.08, 11.28, 11.48, 11.88, 12.08, 12.28, 12.48, 12.68,
@@ -26,11 +26,8 @@ export const dayShot = (i: number) => `/w3/day/s/${String(i).padStart(2, "0")}.j
 
 /** Peter's reel "I'm 16 and I just left school to build a startup", 27 Oct 2026. */
 export const LEFT = {
-  src: "/w3/left/reel.mp4",
   poster: "/w3/left/reel.jpg",
   duration: 28.6,
-  kept: "/w3/left/kept.mp4",
-  keptPoster: "/w3/left/kept.jpg",
   /** The reel from the kept line to the end (23.5 s), and a still of the line. */
   on: "/w3/left/on.mp4",
   onPoster: "/w3/left/kept-face.webp",
