@@ -1,5 +1,5 @@
 /* /w3/3 "Rendered in characters". Tokens only. */
-.n3 { --edge: max(clamp(20px, 4vw, 56px), calc((100vw - 1200px) / 2)); overflow-x: clip; }
+.n3 { --edge: max(clamp(20px, 4vw, 56px), calc((100vw - 1200px) / 2)); --gap: clamp(28px, 5vw, 72px); --sec: clamp(96px, 9vw, 128px); overflow-x: clip; }
 .n3 h1, .n3 h2 { font-family: var(--font-display); font-weight: 900; letter-spacing: var(--display-tracking); margin: 0; text-wrap: balance; }
 .n3 h2 { font-size: clamp(38px, 5vw, 72px); line-height: 1; }
 .n3 p { margin: 0; text-wrap: pretty; }
@@ -16,7 +16,7 @@
 
 .n3-pin { height: 210svh; }
 .n3-pin[data-still] { height: auto; }
-.n3-hero { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr); }
+.n3-hero { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: calc(50vw + var(--gap) / 2) minmax(0, 1fr); }
 .n3-pic { position: relative; grid-column: 2; grid-row: 1; background: var(--bg); overflow: hidden; cursor: crosshair; touch-action: pan-y; }
 .n3-pic video, .n3-pic img, .n3-pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .n3-pic video, .n3-pic img { object-fit: cover; object-position: 50% 55%; opacity: 0; }
@@ -28,15 +28,14 @@
 .n3-cue b { font-weight: inherit; }
 .n3-band .n3-cue { font-size: 15px; color: var(--text-muted); margin: 22px 0 0; }
 .n3 h1 { font-size: clamp(52px, min(6.7vw, 15svh), 112px); line-height: 0.92; margin-left: -0.04em; }
-.n3-band .n3-now { font-size: 15px; margin: 12px 0 0; }
 .n3 .vdl-qr-note { margin: 0; }
-.n3-band p { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.4; max-width: 34ch; margin-bottom: 24px; }
+.n3-band p { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.4; max-width: 38ch; margin: 28px 0; }
 
-.n3-sheet { height: 460vh; margin-top: 96px; }
+.n3-sheet { height: 460vh; margin-top: var(--sec); }
 .n3-wall { position: sticky; top: 0; height: 100svh; padding-top: 68px; display: flex; flex-direction: column; overflow: hidden; }
 .n3-wall canvas { width: 100%; height: 64svh; flex: none; display: block; }
 .n3-wall .n3-cut { position: absolute; left: 0; top: 68px; opacity: 0; }
-.n3-say { flex: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px clamp(24px, 5vw, 90px); align-items: center; padding: 0 var(--edge); }
+.n3-say { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px var(--gap); align-items: center; padding: 0 var(--edge); }
 .n3-say p { max-width: 52ch; }
 .n3-sheet[data-still] { height: auto; }
 .n3-sheet[data-still] .n3-wall { position: static; height: auto; }
@@ -47,22 +46,22 @@
 .n3-dev img, .n3-dev video { object-fit: cover; opacity: 0; }
 .n3-dev[data-clean] img, .n3-dev[data-clean] video { opacity: 1; }
 
-.n3-app { padding: clamp(96px, 9vw, 128px) var(--edge) 0; }
-.n3-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 20px clamp(28px, 5vw, 90px); align-items: end; margin-bottom: clamp(32px, 4vw, 60px); }
+.n3-app { padding: var(--sec) var(--edge) 0; }
+.n3-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px var(--gap); align-items: end; margin-bottom: clamp(32px, 4vw, 60px); }
 .n3-head p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; max-width: 44ch; }
 .n3-app .n3-dev { border-radius: var(--radius-l); outline: 1px solid var(--line); outline-offset: -1px; }
 .n3-mac { max-height: calc(100svh - 110px); margin: 0 auto; }
 .n3 .n3-mac-s { display: none; }
 
-.n3-ask { padding: clamp(96px, 9vw, 128px) var(--edge) 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: clamp(28px, 5vw, 90px); align-items: center; }
+.n3-ask { padding: var(--sec) var(--edge) 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: center; }
 .n3-ask p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; margin-top: 26px; max-width: 38ch; }
-.n3-ask .n3-dev { height: min(86svh, 62vw); width: auto; max-width: 100%; justify-self: start; border-radius: var(--radius-xl); }
+.n3-ask .n3-dev { width: min(100%, 68svh); height: auto; justify-self: start; border-radius: var(--radius-xl); }
 .n3 .n3-small { font-size: 15px; color: var(--text-muted); margin: 16px 0 0; }
 .n3-dev[data-dark] { background: var(--footage-bg); }
 
 /* The payoff: held still while it comes out, then it plays. */
-.n3-out { height: 230vh; margin-top: clamp(96px, 9vw, 128px); }
-.n3-out-in { position: sticky; top: 0; height: 100svh; padding: 84px var(--edge) 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.n3-out { height: 230vh; margin-top: var(--sec); }
+.n3-out-in { position: sticky; top: 0; height: 100svh; padding: 84px var(--edge) 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: center; }
 .n3-out-in > div:first-child { max-width: 560px; }
 .n3-out .n3-dev { height: 100%; max-height: calc(100svh - 108px); width: auto; justify-self: start; border-radius: var(--radius-xl); }
 .n3-out h2 { font-size: clamp(48px, 7.5vw, 112px); line-height: 0.95; }
@@ -71,7 +70,7 @@
 .n3-again[data-on] { opacity: 1; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) { .n3-out { height: auto; } .n3-out-in { position: static; } }
 
-.n3-faq { padding: clamp(96px, 9vw, 128px) var(--edge) 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 32px clamp(28px, 5vw, 90px); align-items: start; }
+.n3-faq { padding: var(--sec) var(--edge) 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--gap); align-items: start; }
 .n3-faq details { border-top: 1px solid var(--line); }
 .n3-faq details:last-child { border-bottom: 1px solid var(--line); }
 .n3-faq summary { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: clamp(18px, 1.5vw, 21px); font-weight: 500; cursor: pointer; list-style: none; }
@@ -80,7 +79,7 @@
 .n3-faq details[open] summary::after { content: "-"; }
 .n3-faq details p { padding: 0 0 26px; color: var(--text-muted); font-size: 17px; line-height: 1.5; }
 
-.n3-end { padding: clamp(96px, 9vw, 128px) var(--edge); display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 90px); align-items: center; }
+.n3-end { padding: var(--sec) var(--edge); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: center; }
 .n3-end h2 { font-size: clamp(52px, 7.4vw, 112px); line-height: 0.95; max-width: 6.4ch; margin-bottom: 32px; }
 .n3-end .n3-dev { border-radius: var(--radius-xl); width: 100%; }
 .n3-pin[data-done] .n3-cue { visibility: hidden; }
@@ -91,6 +90,7 @@
 
 @media (max-width: 860px) {
   .n3-pin { height: 185svh; }
+  .n3-sheet { margin-top: 32px; }
   .n3-hero { display: flex; flex-direction: column; }
   .n3-pic { flex: 1; min-height: 0; margin-top: 64px; }
   .n3-band { padding: 16px var(--edge) 20px; gap: 12px; }

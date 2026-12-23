@@ -46,7 +46,7 @@ export function Wall({ children }: { children: ReactNode }) {
       const cw = w / cols;
       const ch = (cw * 4) / 3;
       c.style.height = `${rows * ch}px`;
-      k = cw < 110 ? 7 : 10;
+      k = cw < 110 ? 13 : 20;
       const s = Math.min(1.5, window.devicePixelRatio || 1);
       board.width = Math.round(w * s);
       board.height = Math.round(rows * ch * s);
@@ -65,8 +65,9 @@ export function Wall({ children }: { children: ReactNode }) {
         c.getContext("2d")!.drawImage(board, 0, 0);
         return;
       }
-      if (!r) r = new Renderer(c, { macro: cw / k, faint: 0.35 });
+      if (!r) r = new Renderer(c, { macro: cw / k, who: [0.5, 0.42, 0.34, 0.36], faint: theme === "light" ? 0.7 : 0.4 });
       r.macro = cw / k;
+      r.opt.cells = [cols, rows];
       r.resize(2);
       r.source(board);
       draw();

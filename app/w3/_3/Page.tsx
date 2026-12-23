@@ -18,33 +18,32 @@ export default function V3Page() {
         <section aria-labelledby="h1">
           <Hero>
             <div className="n3-band">
-              <h1 id="h1">Your footage, developed.</h1>
               <div>
-                <p>Cobble is a video editor. Give it your raw clips and it cuts them into a reel with you.</p>
+                <h1 id="h1">Your footage, developed.</h1>
+                <p>Cobble is a video editor. Give it your raw clips and it cuts them into a reel with you. On iPhone now. On a Mac, it works with your own Claude.</p>
                 <div data-main-cta="" className="w3-cta">
                   <Download id="hero-dl" />
                 </div>
-                <p className="n3-now">On iPhone now. On a Mac, it works with your own Claude.</p>
-                <p className="n3-cue">
-                  <span>Move over the picture, or just scroll.</span>
-                  <b>Scroll to develop it.</b>
-                </p>
               </div>
+              <p className="n3-cue">
+                <span>Move over the picture, or just scroll.</span>
+                <b>Scroll to develop it.</b>
+              </p>
             </div>
           </Hero>
         </section>
 
         <Wall>
-          <h2 id="wall-h">Three hours, for a 20 second reel.</h2>
-          <p>“Almost none of that is filming,” Peter said on day 1 of building Cobble. Most of it was deciding what clip goes where. So Cobble does that part first.</p>
+          <h2 id="wall-h">Three hours, by hand.</h2>
+          <p>That’s what one 20 second reel took Peter, on day 1 of building Cobble. “Almost none of that is filming,” he said. Most of it was deciding what clip goes where. So Cobble does that part first.</p>
         </Wall>
 
         <section className="n3-ask" aria-labelledby="ask-h">
-          <Develop src="/w3/dev/ask.mp4" poster="/w3/dev/ask.jpg" alt="Peter's phone: Cobble asks how much of him and how much movement, he answers, and the first cut plays" width={680} height={840} order="down" from={0.95} to={0.16} />
+          <Develop src="/w3/dev/ask.mp4" poster="/w3/dev/ask.jpg" alt="Cobble on iPhone asks how much you want on camera and how much the picture should move. Two taps, Make the cut, and the first cut is ready: 0:44 to 0:37" width={680} height={840} order="down" from={0.95} to={0.16} dark />
           <div>
             <h2 id="ask-h">It asks. Then it cuts.</h2>
             <p>How much of you? How much movement? Tap an answer, or let Cobble decide. Then say what to change, or change it by hand.</p>
-            <p className="n3-small">Cobble on iPhone, out now. Filmed on Peter’s.</p>
+            <p className="n3-small">Cobble on iPhone, out now.</p>
           </div>
         </section>
 
@@ -89,7 +88,7 @@ export default function V3Page() {
           <Develop src="/w3/dev/glass.mp4" poster="/w3/dev/glass.jpg" alt="Peter looks through a magnifying glass at the camera" width={1080} height={850} order="down" from={0.9} to={0.3} />
         </section>
       </main>
-      <FooterMark as="chars" />
+      <FooterMark as="dots" />
       <footer className="n3-foot">
         <nav aria-label="Footer">
           {FOOTER_LINKS.map((l) => (

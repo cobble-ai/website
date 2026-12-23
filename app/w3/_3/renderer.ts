@@ -21,6 +21,7 @@ uniform float light;   // 1 = light mode
 uniform float gain;
 uniform vec3 ink, bg;
 uniform float macro;
+uniform vec2 cells;    // a board of pictures: how many across and down (1, 1 = one picture)
 uniform vec4 who;       // where the person is in the picture (x, y, half width, half height); 0 = nobody
 uniform float faint;   // how strong the ink is before anything has developed
 vec2 cover(vec2 u){ return (u-.5)*fit + .5 + focus; }
@@ -36,7 +37,7 @@ float tone(vec2 c, float s){
   float v = smoothstep(.05, .82/gain, a + (a-n)*1.3);
   // On a light page a dark room would be a wall of ink. The room steps back so the person stands out.
   if(light>.5 && who.z>0.){
-    vec2 q = cover(c);
+    vec2 q = fract(cover(c)*cells);
     float head = length((q-who.xy)/who.zw), body = length((q-vec2(who.x+.04, who.y+who.w*2.05))/vec2(who.z*2.15, who.w*1.25));
     float me = 1.-smoothstep(.92, 1.12, min(head, body));
     return mix(pow(1.-v, 1.7)*.3, pow(1.-smoothstep(.02,.62,a+(a-n)*1.5), 1.1), me);
@@ -52,6 +53,12 @@ float glyph(vec2 px, float s, float l){
   float a = texture(atlas, vec2((k+clamp(f.x,.02,.98))/10., f.y)).r;
   return a * mix(.55,1.,v) * l;
 }
+// Development at a point, smoothed between cells, so the clean edge is a curve and not steps.
+float devAt(vec2 px){
+  vec2 q = px/macro - .5; vec2 i = floor(q), f = q-i;
+  vec2 a = clamp(i, vec2(0.), grid-1.), b = clamp(i+1., vec2(0.), grid-1.);
+  return mix(mix(texture(dev,(a+.5)/grid).r, texture(dev,(vec2(b.x,a.y)+.5)/grid).r, f.x), mix(texture(dev,(vec2(a.x,b.y)+.5)/grid).r, texture(dev,(b+.5)/grid).r, f.x), f.y);
+}
 void main(){
   vec2 px = uv*res;
   vec2 m = floor(px/macro);
@@ -62,17 +69,20 @@ void main(){
   vec3 c;
   if(d < .26) c = mix(bg, ink, glyph(px, macro, mix(faint, 1., smoothstep(0., .2, d))));
   else if(d < .52) c = mix(bg, ink, glyph(px, macro*.5, 1.));
-  else if(d < .80){
+  else if(d < 1.){
+    // Dots of ink, and then the picture itself comes through in dots that grow until they touch.
     float s = macro/3.; vec2 g = floor(px/s); vec2 f = fract(px/s)-.5;
     float v = tone((g+.5)*s/res, s);
     float r = sqrt(v)*.5; float aa = 1./s;
     c = mix(bg, ink, smoothstep(r+aa*.6, r-aa*.6, length(f)) * step(.08,r));
+    float R = smoothstep(.62, .98, devAt((g+.5)*s)) * .78;
+    c = mix(c, clean, smoothstep(R+aa*.6, R-aa*.6, length(f)) * step(.04,R));
   } else c = clean;
   o = vec4(c,1.);
 }`;
 
 export type Source = HTMLVideoElement | HTMLImageElement | HTMLCanvasElement;
-export type RendererOptions = { gain?: number; focusX?: number; focusY?: number; macro?: number; faint?: number; who?: [number, number, number, number]; /** Draw on black in both modes: for the app's own dark screens. */ dark?: boolean };
+export type RendererOptions = { gain?: number; focusX?: number; focusY?: number; macro?: number; faint?: number; who?: [number, number, number, number]; cells?: [number, number]; /** Draw on black in both modes: for the app's own dark screens. */ dark?: boolean };
 
 export class Renderer {
   readonly gl: WebGL2RenderingContext;
@@ -92,7 +102,7 @@ export class Renderer {
   macro: number;
   constructor(
     readonly canvas: HTMLCanvasElement,
-    private opt: RendererOptions = {},
+    readonly opt: RendererOptions = {},
   ) {
     const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "low-power" });
     if (!gl) throw new Error("no webgl2");
@@ -116,7 +126,7 @@ export class Renderer {
     const loc = gl.getAttribLocation(this.prog, "p");
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    for (const n of ["vid", "atlas", "dev", "res", "fit", "focus", "grid", "light", "gain", "ink", "bg", "macro", "faint", "who"]) this.u[n] = gl.getUniformLocation(this.prog, n);
+    for (const n of ["vid", "atlas", "dev", "res", "fit", "focus", "grid", "light", "gain", "ink", "bg", "macro", "faint", "who", "cells"]) this.u[n] = gl.getUniformLocation(this.prog, n);
     const tex = (filter: number) => {
       const t = gl.createTexture()!;
       gl.bindTexture(gl.TEXTURE_2D, t);
@@ -248,7 +258,8 @@ export class Renderer {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, this.cols, this.rows, 0, gl.RED, gl.UNSIGNED_BYTE, this.bytes);
     const cs = getComputedStyle(this.canvas);
     const hex = (n: string) => {
-      const v = cs.getPropertyValue(n).trim();
+      let v = cs.getPropertyValue(n).trim();
+      if (v.length === 4) v = `#${v[1]}${v[1]}${v[2]}${v[2]}${v[3]}${v[3]}`;
       return [1, 3, 5].map((i) => parseInt(v.slice(i, i + 2), 16) / 255) as [number, number, number];
     };
     const bg = hex(this.opt.dark ? "--footage-bg" : "--bg");
@@ -263,6 +274,7 @@ export class Renderer {
     gl.uniform1f(u.macro, this.macro);
     gl.uniform1f(u.faint, this.opt.faint ?? 1);
     gl.uniform4f(u.who, ...(this.opt.who ?? [0, 0, 0, 0]));
+    gl.uniform2f(u.cells, ...(this.opt.cells ?? [1, 1]));
     // The grid may not divide the picture exactly; sample it in cells, not in uv.
     gl.uniform1f(u.light, isLight ? 1 : 0);
     gl.uniform1f(u.gain, this.opt.gain ?? 1.25);
