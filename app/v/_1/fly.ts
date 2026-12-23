@@ -74,7 +74,8 @@ export function fly({ canvas, from, to, color, font, duration = 520, spread = 26
     canvas.width = Math.round(cr.width * dpr);
     canvas.height = Math.round(cr.height * dpr);
   }
-  const ps: P[] = from.map(({ box, ch }, i) => {
+  const doubled = from.flatMap((f) => [f, { box: f.box, ch: SOFT[Math.floor(Math.random() * SOFT.length)] }]);
+  const ps: P[] = doubled.map(({ box, ch }, i) => {
     const sx = box.x + box.w / 2 - cr.left;
     const sy = box.y + box.h / 2 - cr.top;
     const tx = to.x - cr.left + 4 + Math.random() * Math.max(1, to.w - 8);
@@ -84,7 +85,7 @@ export function fly({ canvas, from, to, color, font, duration = 520, spread = 26
       sx, sy, tx, ty,
       cx: (sx + tx) / 2 + (Math.random() - 0.5) * 40,
       cy: Math.min(sy, ty) - lift - Math.random() * 30,
-      delay: (i / Math.max(1, from.length)) * spread,
+      delay: (i / Math.max(1, doubled.length)) * spread + (i % 2) * 40,
       dur: duration * (0.8 + Math.random() * 0.4),
     };
   });

@@ -85,6 +85,15 @@ export function HeroTeaser() {
           <Resolve className="ht-resolve" src={LINE.poster} go={stage === "resolving"} cols={24} rows={43} color="var(--accent-text)" step={130} />
         </div>
       </div>
+      <a
+        className="ht-more"
+        href="#try"
+        data-on={stage === "clip"}
+        onClick={() => window.dispatchEvent(new Event("v1-make"))}
+      >
+        Now make the whole cut
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </a>
     </div>
   );
 }

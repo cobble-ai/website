@@ -105,7 +105,7 @@ export function TryIt({ cta }: { cta: ReactNode }) {
           from: charBoxes(src),
           to: { x: r.left, y: r.top, w: r.width, h: r.height },
           color,
-          font: '500 13px "Geist Mono", ui-monospace, monospace',
+          font: '500 15px "Geist Mono", ui-monospace, monospace',
           duration: 460,
           spread: 160,
           lift: 40,
@@ -144,6 +144,13 @@ export function TryIt({ cta }: { cta: ReactNode }) {
       v.play().catch(() => {});
     }
   }, [phase, reduced, finish, setHead, total]);
+
+  // The hero's "Make the whole cut" link scrolls here and presses the button.
+  useEffect(() => {
+    const go = () => window.setTimeout(() => void make(), reduced ? 0 : 650);
+    window.addEventListener("v1-make", go);
+    return () => window.removeEventListener("v1-make", go);
+  }, [make, reduced]);
 
   // After the cut: tap a plan line to jump the phone to it. Mid-build, a tap
   // jumps straight to the end state first (M6).
@@ -271,11 +278,15 @@ export function TryIt({ cta }: { cta: ReactNode }) {
               ) : null}
             </p>
           )}
+          <div className="t-cta" hidden={phase !== "done"}>
+            {cta}
+          </div>
         </div>
       </div>
 
       <div className="t-right">
         <div className="t-phone-wrap">
+          <div className="t-floor dither" aria-hidden="true" />
           <div className="t-phone" aria-label="The cut, playing in a phone">
             <div className="t-screen">
               <video
@@ -318,9 +329,6 @@ export function TryIt({ cta }: { cta: ReactNode }) {
             ? "Replay with our real reel, edited in Cobble. Tap a plan line to jump to its part."
             : "Our real reel, edited in Cobble, split by its plan."}
         </p>
-        <div className="t-cta" hidden={phase !== "done"}>
-          {cta}
-        </div>
       </div>
 
       <div className="t-track" ref={track} aria-hidden="true">

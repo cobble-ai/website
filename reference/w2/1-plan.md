@@ -36,3 +36,39 @@ Hero phone: seg-2 clip (poster seg-2.jpg). Centerpiece: seg thumbnails, reel.mp4
 
 ## Light mode
 Plan panel is white (surface-1) on off-white; characters use accent-text; dither 70%; phone frame surface-2; footage stays black.
+
+## Rounds
+
+Rounds 1–4 were the first build (shots in `reference/w2-shots/1/round-1…4`): fixed a Tailwind class clash (`h-screen`) that blew the hero phone up to 900 px, and rebuilt the phone layout of the centerpiece twice until the plan, the timeline and the phone were all in view during the build.
+
+### Round 5
+Scores: Wow 3 · Edge 4 · Clarity 4 · Product 4 · Craft 3 · Brand 4 · Restraint 4 · Conversion 4 · Phone 3 · Light 4.
+Worst 3:
+1. The centerpiece is too small to wow: thin characters, small slots, a flat ending.
+2. The hero doesn't lead into the centerpiece.
+3. On phones the hero phone sits low and the headline is four lines.
+
+### Round 6
+Fixed:
+- Two characters per letter, 15 px, slots 88 px tall.
+- At "done", a dither floor rises under the phone (05-texture: "cut ready").
+- Under the hero phone, a quiet "Now make the whole cut" link scrolls to the centerpiece and presses the button.
+- The headline is three lines on phones and on desktop.
+
+Scores: Wow 4 · Edge 4 · Clarity 4 · Product 4 · Craft 3 · Brand 4 · Restraint 4 · Conversion 4 · Phone 3 · Light 4.
+Worst 3:
+1. At 1440×900 the centerpiece doesn't fit one screen; the timeline is cut off.
+2. The dither floor runs under the caption text (X2).
+3. The download button appears under the phone and pushes the timeline down.
+
+### Round 7–8
+Fixed:
+- One-line section head; phone 264 px.
+- The floor stops at the phone.
+- The download button now appears where "Make the cut" was, so the one orange stays in the same place.
+
+Scores: Wow 4 · Edge 5 · Clarity 4 · Product 4 · Craft 4 · Brand 4 · Restraint 4 · Conversion 5 · Phone 4 · Light 4.
+Worst 3 (open):
+1. Wow needs a stronger end beat. The reel playing is the payoff, but the moment it starts could land harder.
+2. Between lines the phone screen goes black for about 150 ms.
+3. On phones the phone is below the timeline, half off screen at the end.
