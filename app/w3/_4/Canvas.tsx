@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import { useReducedMotion, useScrub, useTheme } from "../_shared/hooks";
-import { CUT_AT, FAR, LINES, PHONE, WIDE, camera, clamp, ease, slot, span, tile, turn, type Layout } from "./world";
+import { CUT_AT, FAR, LINES, PHONE, WIDE, camera, clamp, ease, slot, span, tile, turn, words, type Layout } from "./world";
 
 const RAMP = " .:-=+*#%@";
 const MONO = '"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace';
@@ -57,7 +57,7 @@ export function Canvas({ children }: { children: ReactNode }) {
       window.dispatchEvent(new CustomEvent("n4-far", { detail: p > FAR }));
     }
     stage.toggleAttribute("data-out", p > 0.01);
-    const map = l === WIDE ? ease(span(p, 0.9557, 0.9805)) : 0;
+    const map = l === WIDE ? ease(span(p, 0.9628, 0.9836)) : 0;
     w.style.setProperty("--map", String(map));
     // On the way back to the map every piece moves under its name, and grows.
     if (l === WIDE)
@@ -161,7 +161,7 @@ export function Canvas({ children }: { children: ReactNode }) {
       // The line keeps its bend and grows a straight end.
       const pts: Pt[] = [...Array.from({ length: Math.round(far) }, (_, j): Pt => (l === WIDE ? [fx + side * (out - j * 10), fy] : [fx, fy + side * (out - j * 10)])), ...base];
       // Phones: one word above and one below at a time. Wide: all six, a beat apart.
-      const t = l === WIDE ? clamp(go * 1.5 - i * 0.08) : clamp(go * 3 - (i % 3) * 0.95);
+      const t = l === WIDE ? clamp(go * 1.5 - i * 0.08) : clamp(go * 3.6 - (i % 3) * 1.3);
       if (t <= 0 || t >= 1) return line(pts, 1);
       const at = pts[Math.floor((l === WIDE ? 0.24 + t * 0.4 : 0.2 + t * 0.55) * (n + far))];
       const [x, y] = [X(at[0]), Y(at[1])];
@@ -172,7 +172,6 @@ export function Canvas({ children }: { children: ReactNode }) {
     });
     g.globalAlpha = 1;
     // A line becomes a shot: its letters break up, fly across and fill the frame.
-    const b = l.board;
     LINES.forEach((ln, i) => {
       const t = turn(p, i);
       const el = w.querySelector<HTMLElement>(`[data-line="${i}"]`);
@@ -186,6 +185,7 @@ export function Canvas({ children }: { children: ReactNode }) {
       const at = s.letters[i];
       if (!at?.length) return;
       const box = slot(l, i);
+      const fs = words(l, i).fs;
       const [cw, ch] = [box.w / COLS, box.h / ROWS];
       const isLight = theme === "light";
       // A dark clip would be a solid block of ink on the light page: hold the average down.
@@ -203,8 +203,10 @@ export function Canvas({ children }: { children: ReactNode }) {
           const [sx, sy, letter] = at[src];
           const dx = box.x + (x + 0.5) * cw;
           const dy = box.y + (y + 0.5) * ch;
-          const px = X(sx + (dx - sx) * f);
-          const py = Y(sy + (dy - sy) * f - Math.sin(f * 3.14) * (l === WIDE ? 26 : 0) * (rnd - 0.3));
+          // The first line has a heading above it: its letters go sideways first, then spread.
+          const [fx, fy] = l === WIDE && i === 0 ? [Math.pow(f, 0.6), f * f * f] : [f, f];
+          const px = X(sx + (dx - sx) * fx);
+          const py = Y(sy + (dy - sy) * fy - Math.sin(f * 3.14) * (l === WIDE && i ? 26 : 0) * (rnd - 0.3));
           if (!seen(px, py) || (n >= at.length && f < 0.05)) continue;
           const glyph = f < 0.6 ? letter : RAMP[Math.floor(clamp(v, 0, 0.999) * 10)];
           const toDot = span(t, 0.74, 0.9);
@@ -213,7 +215,7 @@ export function Canvas({ children }: { children: ReactNode }) {
             g.arc(px, py, Math.sqrt(clamp(v)) * cw * 0.5 * k, 0, 7);
             g.fill();
           } else {
-            const size = b.fs + (Math.max(6, ch * (isLight ? 1.3 : 1.15)) - b.fs) * Math.min(1, f * 5);
+            const size = fs + (Math.max(6, ch * (isLight ? 1.3 : 1.15)) - fs) * Math.min(1, f * 5);
             g.font = f < 0.2 ? `500 ${size * k}px ${css.fontFamily}` : `${isLight ? 700 : 500} ${size * k}px ${MONO}`;
             g.fillText(glyph, px, py);
           }
@@ -233,7 +235,7 @@ export function Canvas({ children }: { children: ReactNode }) {
       // On phones the sources stand clear of whatever height the first screen has.
       if (small)
         world.current?.querySelectorAll<HTMLElement>("[data-src]").forEach((el, i) => {
-          const top = i < 3 ? -half - 154 + [16, 0, 10][i] : half + [30, 44, 22][i - 3];
+          const top = i < 3 ? -half - (window.innerWidth < 500 ? 154 : 190) + [16, 0, 10][i] : half + [30, 44, 22][i - 3];
           // Moved with translate, so nothing counts as a layout shift.
           el.style.translate = `0px ${top - parseFloat(el.style.getPropertyValue("--my"))}px`;
         });

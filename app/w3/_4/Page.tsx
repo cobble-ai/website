@@ -9,7 +9,7 @@ import { Bar } from "./Bar";
 import { Chat } from "./Chat";
 import { Film } from "./Film";
 import { Mascot } from "../../v/_shared/Mascot";
-import { LINES, MAP, PHONE, SPOT, WIDE, slot, wordsAt } from "./world";
+import { LINES, MAP, PHONE, SPOT, WIDE, slot, words } from "./world";
 import "./v4.css";
 
 type Box = [x: number, y: number, w: number];
@@ -41,13 +41,13 @@ const SOURCES = [
 ];
 /** Names on the map at the end: one word for each stop on the way. */
 const NAMES: [string, number, number][] = [
-  ["You", -704, -600],
-  ["Story", 860, -600],
-  ["Script", 2520, -600],
-  ["Clips", 2520, 1110],
-  ["Cut", 1240, 1110],
-  ["Check", 380, 1110],
-  ["Reel", -460, 1110],
+  ["1. You", -704, -600],
+  ["2. Story", 860, -600],
+  ["3. Script", 2520, -600],
+  ["4. Clips", 2520, 1110],
+  ["5. Cut", 1240, 1110],
+  ["6. Check", 380, 1110],
+  ["7. Reel", -460, 1110],
 ];
 /** The three angles from the recording, word for word, set larger than the app has them. */
 const ANGLES = [
@@ -61,7 +61,7 @@ const SHOTS = [
   ["4", 4, "B-roll", "hands typing on the keyboard"],
   ["5", 5, "Face on top, screen below", "pencil in the notebook"],
 ] as const;
-const M = PHONE.board;
+const box = (b: { x: number; y: number; w: number }): Box => [b.x, b.y, b.w];
 
 export default function V4Page() {
   return (
@@ -77,7 +77,7 @@ export default function V4Page() {
             <Chat />
             <div className="n4-hero-cta w3-cta" data-main-cta="">
               <Download id="hero-dl" />
-              <p>The editor is on iPhone now. The planning runs on your computer, with your own Claude.</p>
+              <p>On iPhone today: cuts your clips, adds the captions. The planning runs on your computer, with your own Claude.</p>
             </div>
           </div>
           {SOURCES.map((s) => (
@@ -87,10 +87,10 @@ export default function V4Page() {
             </At>
           ))}
 
-          <At d={[800, -326, 900]} m={[-167, 712, 334]} at={0.162} className="n4-piece">
+          <At d={[804, -326, 900]} m={[-167, 712, 334]} at={0.162} className="n4-piece">
             <Head h="It finds the story" p="Three ways into what you told it. Pick one, mix two, or say no." />
           </At>
-          <At d={[800, -160, 1320]} m={[-167, 846, 334]} at={0.16} className="n4-piece n4-cards" data-map={SPOT.cards.join()}>
+          <At d={[804, -160, 1312]} m={[-167, 846, 334]} at={0.16} className="n4-piece n4-cards" data-map={SPOT.cards.join()}>
             {ANGLES.map((a, i) => (
               <article key={a.t} data-pick={i === 0 || undefined} data-at={i === 0 ? 0.228 : undefined}>
                 <img src={a.src} alt="" width={720} height={406} />
@@ -102,7 +102,7 @@ export default function V4Page() {
             ))}
           </At>
 
-          <At d={[2210, -250, 480]} m={[-167, 1570, 334]}>
+          <At d={[2204, -250, 480]} m={[-167, 1570, 334]}>
             <Head h="It writes it in your words" p="A hook, five lines and an end. Every one gets a shot." />
           </At>
           <At d={[2762, -382, 660]} m={[-167, 1706, 334]} at={0.285} className="n4-piece n4-script" data-map={SPOT.script.join()} data-video="" data-until="0.43">
@@ -122,18 +122,21 @@ export default function V4Page() {
             </ul>
           </At>
 
-          <At d={[2270, 706, 640]} m={[-167, 2310, 334]}>
-            <Head h="Every line gets its clip" p="These come from a reel Peter already posted, so his captions are on them." />
+          <At d={[2204, 850, 410]} m={[-167, 2272, 334]}>
+            <Head h="Every line gets its clip" p="A line from the script, and the moment he says it. His captions are on it because he’d already posted these." />
+          </At>
+          <At d={[3096, 2048, 420]} m={[0, 0, 0]} className="n4-lg n4-note">
+            <p>Seven lines, seven clips. Anything that doesn’t fit the plan stays out.</p>
           </At>
           <div className="n4-board">
             {LINES.map((l, i) => (
-              <At key={l.n} d={[2270, wordsAt(WIDE, i) - 60, i === 6 ? 1200 : 640]} m={[M.x, wordsAt(PHONE, i) - 28, 334]} className="n4-line" data-line={String(i)} data-order={String(i)}>
+              <At key={l.n} d={box(words(WIDE, i))} m={box(words(PHONE, i))} className="n4-line" data-line={String(i)} data-order={String(i)}>
                 <span>{l.n}</span>
                 <p>{l.t}</p>
               </At>
             ))}
             {LINES.map((l, i) => (
-              <At key={l.n} d={[slot(WIDE, i).x, slot(WIDE, i).y, slot(WIDE, i).w]} m={[M.x, M.y + i * M.step, M.w]} className="n4-slot" data-slot={String(i)} data-map={SPOT.slot(i).join()}>
+              <At key={l.n} d={box(slot(WIDE, i))} m={box(slot(PHONE, i))} className="n4-slot" data-slot={String(i)} data-map={SPOT.slot(i).join()}>
                 <video src={`/w3/canvas/l${i}.mp4`} poster={`/w3/canvas/l${i}.jpg`} aria-label={`The clip for: ${l.t}`} width={720} height={406} muted playsInline preload="none" />
               </At>
             ))}
@@ -144,40 +147,40 @@ export default function V4Page() {
             ))}
           </div>
 
-          <At d={[776, 2480, 380]} m={[-167, 4490, 334]} at={0.745} className="n4-piece">
+          <At d={[804, 2480, 330]} m={[-167, 4490, 334]} at={0.7861} className="n4-piece">
             <Head h="Then it cuts" p="Best clips, pauses out, in the order you planned." />
           </At>
-          <At d={[WIDE.app.x, WIDE.app.y, WIDE.app.w]} m={[PHONE.app.x, PHONE.app.y, PHONE.app.w]} at={0.6944} className="n4-piece n4-cut n4-lg" data-map={SPOT.cut.join()} data-video="" data-play="0.7476" data-until="0.8229">
+          <At d={[WIDE.app.x, WIDE.app.y, WIDE.app.w]} m={[PHONE.app.x, PHONE.app.y, PHONE.app.w]} at={0.7437} className="n4-piece n4-cut n4-lg" data-map={SPOT.cut.join()} data-video="" data-play="0.7883" data-until="0.8515">
             <Film name="cut" w={1440} h={1084} alt="Cobble's editor on a Mac, playing the cut: seven clips on the timeline, under the plan" />
           </At>
-          <At d={[WIDE.app.x, WIDE.app.y, WIDE.app.w]} m={[PHONE.app.x, PHONE.app.y, PHONE.app.w]} at={0.6944} className="n4-piece n4-cut n4-sm" data-video="" data-play="0.7476" data-until="0.8229">
+          <At d={[WIDE.app.x, WIDE.app.y, WIDE.app.w]} m={[PHONE.app.x, PHONE.app.y, PHONE.app.w]} at={0.7437} className="n4-piece n4-cut n4-sm" data-video="" data-play="0.7883" data-until="0.8515">
             <Film name="cut-s" w={900} h={1276} alt="Cobble's editor on a Mac, playing the cut: seven clips on the timeline, under the plan" />
           </At>
 
-          <At d={[-640, 2306, 470]} m={[-167, 5220, 334]}>
+          <At d={[-596, 2306, 450]} m={[-167, 5220, 334]}>
             <Head h="It checks its own work" p="Line 4 was meant to be b‑roll, and it got his face. One press, and all seven match." />
           </At>
-          <At d={[-640, 2648, 470]} m={[-167, 5384, 334]} at={0.8007} className="n4-piece n4-crop" data-scrub="0.8273,0.8627,1.2,3.2">
+          <At d={[-596, 2648, 450]} m={[-167, 5384, 334]} at={0.8328} className="n4-piece n4-crop" data-scrub="0.8552,0.8848,1.2,3.2">
             <Film name="check" ready w={880} h={520} alt="Cobble's check: line 4 shows his face where the plan says b-roll. One press on Use the plan, and all seven lines match." />
           </At>
-          <At d={[-110, 2262, 390]} m={[-167, 5602, 160]} at={0.8007} className="n4-piece n4-ba" data-map={SPOT.check.join()}>
+          <At d={[-94, 2262, 392]} m={[-167, 5602, 160]} at={0.8328} className="n4-piece n4-ba" data-map={SPOT.check.join()}>
             <p>Line 4 in the cut</p>
             <img src="/w3/canvas/check-a.jpg" alt="Line 4 before: Peter's face" width={438} height={730} loading="lazy" />
           </At>
-          <At d={[300, 2262, 390]} m={[7, 5602, 160]} at={0.8007} className="n4-piece n4-ba" data-map={SPOT.fixed.join()}>
+          <At d={[324, 2262, 392]} m={[7, 5602, 160]} at={0.8328} className="n4-piece n4-ba" data-map={SPOT.fixed.join()}>
             <p>Line 4 in the plan</p>
-            <img data-at="0.8475" src="/w3/canvas/check-b.jpg" alt="Line 4 after: a hand typing on a keyboard" width={396} height={660} loading="lazy" />
+            <img data-at="0.8721" src="/w3/canvas/check-b.jpg" alt="Line 4 after: a hand typing on a keyboard" width={396} height={660} loading="lazy" />
           </At>
 
-          <At d={[-2060, 2450, 400]} m={[-167, 5940, 334]}>
+          <At d={[-2080, 2450, 420]} m={[-167, 5940, 334]}>
             <Head h="You post it" p="Peter makes Cobble. These are his clips, cut by it. Now film the next one." />
           </At>
-          <At d={[-1590, 2222, 440]} m={[-131, 6106, 262]} at={0.8866} className="n4-reel n4-piece" data-map={SPOT.reel.join()} data-video="" data-until="1.1">
+          <At d={[-1590, 2222, 440]} m={[-131, 6106, 262]} at={0.9049} className="n4-reel n4-piece" data-map={SPOT.reel.join()} data-video="" data-until="1.1">
             <Mascot mood="wow" size={84} className="n4-m" />
             <Film name="reel" w={810} h={1440} alt="The finished reel Cobble cut from Peter's clips" />
           </At>
           {/* The plan again, each line lit while the reel says it. */}
-          <At d={[-1090, 2256, 380]} m={[0, 0, 0]} at={0.8937} className="n4-piece n4-said">
+          <At d={[-1108, 2256, 340]} m={[0, 0, 0]} at={0.9108} className="n4-piece n4-said">
             <ol>
               {LINES.map((l) => (
                 <li key={l.n} data-from={l.from}>

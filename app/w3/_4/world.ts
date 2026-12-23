@@ -19,9 +19,8 @@ export type Layout = {
   cams: Cam[];
   /** The dotted route, as points; it draws itself along with the scroll. */
   route: { pts: [number, number][]; a: number; b: number; /** Only on the map at the end. */ map?: boolean }[];
-  /** Plan board: first tile's corner, tile size, row step, and the words (their
-   *  middle measured from the tile's top, and the type size). */
-  board: { x: number; y: number; w: number; h: number; step: number; ty: number; fs: number };
+  /** Plan board: first tile's corner, tile size and row step. */
+  board: { x: number; y: number; w: number; h: number; step: number };
   /** The app's window at the cut, and where its timeline has each of the seven
    *  clips (left and right, as shares of the window's width). */
   app: { x: number; y: number; w: number; h: number; top: number; bottom: number; clips: readonly (readonly [number, number])[] };
@@ -29,11 +28,10 @@ export type Layout = {
   vh: number;
 };
 
-/** When each line turns into its shot: the first one slowly, the last one large. */
-const TURNS = [[0.418, 0.06], [0.478, 0.034], [0.506, 0.034], [0.534, 0.034], [0.562, 0.034], [0.59, 0.034], [0.624, 0.05]] as const;
+/** When each line turns into its shot: the first slowly, the middle five in a
+ *  quick volley, the last one large. */
+const TURNS = [[0.442, 0.046], [0.532, 0.042], [0.549, 0.042], [0.566, 0.042], [0.583, 0.042], [0.6, 0.042], [0.68, 0.046]] as const;
 export const turn = (p: number, i: number) => clamp((p - TURNS[i][0]) / TURNS[i][1]);
-/** The camera goes down the board row by row, and holds while a line turns. */
-const rows = (at: (i: number) => Omit<Cam, "p">): Cam[] => TURNS.flatMap(([a, len], i) => [{ p: i ? a + 0.004 : 0.435, ...at(i) }, { p: a + len * (i < 6 ? 0.6 : 1.3), ...at(i) }]);
 
 export const WIDE: Layout = {
   vw: 1440,
@@ -47,33 +45,38 @@ export const WIDE: Layout = {
     { p: 0.265, x: 1460, y: 0, s: 1 },
     { p: 0.315, x: 2860, y: 0, s: 1 },
     { p: 0.39, x: 2860, y: 0, s: 1 },
-    ...rows((i) => ({ x: 2860, y: i === 6 ? 3052 : 1130 + i * 292 + (i ? 60 : -30), s: 1 })),
-    { p: 0.7343, x: 1460, y: 2600, s: 1 },
-    { p: 0.7919, x: 1460, y: 2600, s: 1 },
-    { p: 0.8317, x: 60, y: 2600, s: 1 },
-    { p: 0.8804, x: 60, y: 2600, s: 1 },
-    { p: 0.9159, x: -1424, y: 2610, s: 1 },
-    { p: 0.9513, x: -1424, y: 2610, s: 1 },
-    { p: 0.9841, x: 1440, y: 794, s: 0.255 },
+    { p: 0.43, x: 2860, y: 1090, s: 1 },
+    { p: 0.496, x: 2860, y: 1090, s: 1 },
+    { p: 0.522, x: 2860, y: 2010, s: 1 },
+    { p: 0.65, x: 2860, y: 2010, s: 1 },
+    { p: 0.672, x: 2860, y: 2936, s: 1 },
+    { p: 0.735, x: 2860, y: 2936, s: 1 },
+    { p: 0.7772, x: 1460, y: 2600, s: 1 },
+    { p: 0.8255, x: 1460, y: 2600, s: 1 },
+    { p: 0.8588, x: 60, y: 2600, s: 1 },
+    { p: 0.8997, x: 60, y: 2600, s: 1 },
+    { p: 0.9295, x: -1424, y: 2610, s: 1 },
+    { p: 0.9592, x: -1424, y: 2610, s: 1 },
+    { p: 0.9867, x: 1440, y: 794, s: 0.255 },
     { p: 1, x: 1440, y: 794, s: 0.255 },
   ],
   route: [
     { pts: [[410, 112], [788, 112]], a: 0.12, b: 0.19 },
-    { pts: [[2062, 96], [2750, 96]], a: 0.265, b: 0.315 },
-    { pts: [[3200, 434], [3200, 890]], a: 0.39, b: 0.435 },
-    { pts: [[2250, 2600], [2174, 2600]], a: 0.69, b: 0.7254 },
-    { pts: [[764, 2600], [706, 2600]], a: 0.7919, b: 0.8229 },
-    { pts: [[-656, 2600], [-704, 2600]], a: 0.8804, b: 0.9114 },
-    { pts: [[728, 60], [846, 60]], a: 0.98, b: 0.994, map: true },
-    { pts: [[2374, -160], [2506, -160]], a: 0.98, b: 0.994, map: true },
-    { pts: [[3180, 500], [3180, 1284]], a: 0.98, b: 0.994, map: true },
-    { pts: [[2504, 1620], [2374, 1620]], a: 0.98, b: 0.994, map: true },
-    { pts: [[1226, 1500], [1134, 1500]], a: 0.98, b: 0.994, map: true },
-    { pts: [[366, 1500], [196, 1500]], a: 0.98, b: 0.994, map: true },
-    { pts: [[-474, 1800], [-840, 1000], [-840, 60], [-722, 60]], a: 0.98, b: 1, map: true },
+    { pts: [[2130, 96], [2750, 96]], a: 0.265, b: 0.315 },
+    { pts: [[3088, 434], [3088, 838]], a: 0.39, b: 0.43 },
+    { pts: [[2204, 2600], [2130, 2600]], a: 0.74, b: 0.7697 },
+    { pts: [[764, 2600], [706, 2600]], a: 0.8255, b: 0.8515 },
+    { pts: [[-656, 2600], [-704, 2600]], a: 0.8997, b: 0.9257 },
+    { pts: [[728, 60], [846, 60]], a: 0.9832, b: 0.995, map: true },
+    { pts: [[2374, -160], [2506, -160]], a: 0.9832, b: 0.995, map: true },
+    { pts: [[3180, 500], [3180, 1284]], a: 0.9832, b: 0.995, map: true },
+    { pts: [[2504, 1620], [2374, 1620]], a: 0.9832, b: 0.995, map: true },
+    { pts: [[1226, 1500], [1134, 1500]], a: 0.9832, b: 0.995, map: true },
+    { pts: [[366, 1500], [196, 1500]], a: 0.9832, b: 0.995, map: true },
+    { pts: [[-474, 1800], [-840, 1000], [-840, 60], [-722, 60]], a: 0.9832, b: 1, map: true },
   ],
-  board: { x: 2960, y: 900, w: 480, h: 270, step: 292, ty: 135, fs: 34 },
-  app: { x: 1196, y: 2242, w: 960, h: 723, top: 0.8635, bottom: 0.928, clips: [[232, 430], [433, 574], [577, 730], [732, 828], [831, 938], [941, 1073], [1076, 1162]].map(([a, b]) => [a / 1440, b / 1440] as const) },
+  board: { x: 2660, y: 850, w: 856, h: 482, step: 0 },
+  app: { x: 1180, y: 2248, w: 936, h: 705, top: 0.8635, bottom: 0.928, clips: [[232, 430], [433, 574], [577, 730], [732, 828], [831, 938], [941, 1073], [1076, 1162]].map(([a, b]) => [a / 1440, b / 1440] as const) },
 };
 
 /** Where each piece moves to on the map at the end (left, top, width), so the
@@ -85,7 +88,7 @@ export const SPOT = {
   check: [380, 1300, 350],
   fixed: [752, 1300, 350],
   reel: [-460, 1300, 640],
-  slot: (i: number) => [2520 + (i % 3) * 372, 1300 + Math.floor(i / 3) * 218, 356],
+  slot: (i: number) => [2520 + (i % 4) * 280, 1300 + Math.floor(i / 4) * 168, 266],
 } as const;
 
 /** The map at the end, on phones: name, picture, left, top. Two columns, with the
@@ -112,31 +115,33 @@ export const PHONE: Layout = {
     { p: 0.265, x: 0, y: 950, s: 1 },
     { p: 0.31, x: 0, y: 1870, s: 1 },
     { p: 0.39, x: 0, y: 1870, s: 1 },
-    ...rows((i) => ({ x: 0, y: 2664 + Math.min(i, 5.3) * 276, s: 1 })),
-    { p: 0.7254, x: 0, y: 4765, s: 1 },
-    { p: 0.783, x: 0, y: 4765, s: 1 },
-    { p: 0.8184, x: 0, y: 5510, s: 1 },
-    { p: 0.8689, x: 0, y: 5510, s: 1 },
-    { p: 0.9026, x: 0, y: 6220, s: 1 },
-    { p: 0.938, x: 0, y: 6220, s: 1 },
+    { p: 0.435, x: 0, y: 2556, s: 1 },
+    ...TURNS.map(([a, len], i) => ({ p: a + len * 0.7, x: 0, y: i ? 2664 + Math.min(i, 5.3) * 276 : 2566, s: 1 })),
+    { p: 0.735, x: 0, y: 2664 + 5.3 * 276, s: 1 },
+    { p: 0.7697, x: 0, y: 4765, s: 1 },
+    { p: 0.818, x: 0, y: 4765, s: 1 },
+    { p: 0.8477, x: 0, y: 5510, s: 1 },
+    { p: 0.89, x: 0, y: 5510, s: 1 },
+    { p: 0.9183, x: 0, y: 6220, s: 1 },
+    { p: 0.948, x: 0, y: 6220, s: 1 },
     // Back far enough to see where it all came from, then in on the map.
-    { p: 0.961, x: 0, y: 6700, s: 0.42 },
-    { p: 0.9823, x: 0, y: 7380, s: 1 },
+    { p: 0.9673, x: 0, y: 6700, s: 0.42 },
+    { p: 0.9852, x: 0, y: 7380, s: 1 },
     { p: 1, x: 0, y: 7380, s: 1 },
   ],
   // Each line starts and stops clear of the piece above it and the name below it.
   route: [
     { pts: [[0, 604], [0, 698]], a: 0.12, b: 0.18 },
     { pts: [[0, 1260], [0, 1554]], a: 0.265, b: 0.31 },
-    { pts: [[0, 2262], [0, 2300]], a: 0.39, b: 0.43 },
-    { pts: [[0, 4290], [0, 4474]], a: 0.7449, b: 0.7609 },
-    { pts: [[0, 5112], [0, 5206]], a: 0.783, b: 0.8096 },
-    { pts: [[0, 5870], [0, 5926]], a: 0.8689, b: 0.8937 },
-    { pts: [[0, 6574], [0, 7070]], a: 0.938, b: 0.9663 },
+    { pts: [[0, 2226], [0, 2256]], a: 0.39, b: 0.43 },
+    { pts: [[0, 4290], [0, 4474]], a: 0.786, b: 0.7995 },
+    { pts: [[0, 5112], [0, 5206]], a: 0.818, b: 0.8403 },
+    { pts: [[0, 5870], [0, 5926]], a: 0.89, b: 0.9108 },
+    { pts: [[0, 6574], [0, 7070]], a: 0.948, b: 0.9717 },
     // Down the middle of the map.
-    { pts: [[0, 7080], [0, 7380], [0, 7696]], a: 0.9601, b: 0.9956 },
+    { pts: [[0, 7080], [0, 7380], [0, 7696]], a: 0.9665, b: 0.9963 },
   ],
-  board: { x: -167, y: 2538, w: 334, h: 188, step: 276, ty: -50, fs: 18 },
+  board: { x: -167, y: 2538, w: 334, h: 188, step: 276 },
   app: { x: -167, y: 4622, w: 334, h: 474, top: 0.9436, bottom: 0.9937, clips: [[4, 214], [217, 366], [370, 531], [533, 635], [637, 751], [754, 894], [896, 987]].map(([a, b]) => [a / 1000, b / 1000] as const) },
 };
 
@@ -153,13 +158,22 @@ export function camera(l: Layout, p: number) {
   return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, s: a.s * Math.pow(b.s / a.s, t) };
 }
 
-/** Where line i's clip goes. On wide screens the last one fills the screen. */
+/** Where line i's clip goes. On wide screens: one large, five in a grid, and the
+ *  last one fills the screen. */
 export function slot(l: Layout, i: number) {
   const b = l.board;
-  return l === WIDE && i === 6 ? { x: 2240, y: b.y + 6 * b.step + 116, w: 1240, h: 698 } : { x: b.x, y: b.y + i * b.step, w: b.w, h: b.h };
+  if (l !== WIDE || i === 0) return { x: b.x, y: b.y + i * b.step, w: b.w, h: b.h };
+  if (i === 6) return { x: 2240, y: 2654, w: 1240, h: 698 };
+  return { x: 2204 + ((i - 1) % 3) * 446, y: 1650 + Math.floor((i - 1) / 3) * 384, w: 420, h: 236 };
 }
-/** The middle of line i's words. */
-export const wordsAt = (l: Layout, i: number) => l.board.y + i * l.board.step + (l === WIDE && i === 6 ? 60 : l.board.ty);
+/** Where line i's words stand: left, top, width, type size. */
+export function words(l: Layout, i: number) {
+  const s = slot(l, i);
+  if (l !== WIDE) return { x: s.x, y: s.y - 78, w: s.w, fs: 18 };
+  if (i === 0) return { x: 2204, y: 1130, w: 410, fs: 34 };
+  if (i === 6) return { x: 2240, y: 2576, w: 1200, fs: 38 };
+  return { x: s.x, y: s.y + s.h + 14, w: s.w, fs: 24 };
+}
 
 /** Clip i on the board (q = 0) and on the app's own timeline (q = 1). */
 export function tile(l: Layout, i: number, q: number) {
@@ -171,6 +185,6 @@ export function tile(l: Layout, i: number, q: number) {
   return { x: mix(b.x, a.x + c0 * a.w), y: mix(b.y, a.y + a.top * a.h), w: mix(b.w, (c1 - c0) * a.w), h: mix(b.h, (a.bottom - a.top) * a.h) };
 }
 /** The clips leave the board for the reel. */
-export const CUT_AT = [0.69, 0.7431] as const;
+export const CUT_AT = [0.74, 0.7845] as const;
 /** From here the big download button is out of the picture (or tiny). */
 export const FAR = 0.045;

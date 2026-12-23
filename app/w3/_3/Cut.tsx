@@ -223,7 +223,7 @@ export function Cut() {
     };
     const draw = () => {
       if (!raf) raf = requestAnimationFrame(tick);
-      if (!r || v.current > AT.fold[0] + 0.01) return;
+      if (!r || (left && v.current > AT.fold[0] + 0.01)) return;
       const p = clamp(v.current / AT.dev);
       const spread = 6;
       const out = at(OUT);
