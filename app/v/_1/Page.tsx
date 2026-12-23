@@ -4,7 +4,6 @@ import { Mascot } from "../_shared/Mascot";
 import { ThemeToggle } from "../_shared/ThemeToggle";
 import { DownloadMoment } from "./DownloadMoment";
 import { DropZone } from "./DropZone";
-import { HeroTeaser } from "./HeroTeaser";
 import { TryIt } from "./TryIt";
 import "./v1.css";
 
@@ -33,46 +32,37 @@ export default function V1Page() {
         <section className="v1-hero" id="top">
           <div className="v1-hero-words">
             <h1 className="v1-h1">Write the plan. Cobble makes the cut.</h1>
-            <p className="v1-lede">
-              Cobble is an iPhone video editor. Give it your clips and your plan, and it builds the cut line by line.
-            </p>
-            <Download id="hero-dl" />
+            <div className="v1-hero-side">
+              <p className="v1-lede">
+                Cobble is an iPhone video editor. Give it your clips and your plan, and it builds the cut line by line.
+                Here it builds our own reel.
+              </p>
+              <Download id="hero-dl" />
+            </div>
           </div>
-          <HeroTeaser />
+          <div className="v1-hero-try" id="try">
+            <TryIt cta={<Download kind="secondary" label="Get Cobble for your plan" showQr={false} />} />
+          </div>
           <p className="v1-proof">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/hero/founder-2.jpg" alt="" width={32} height={32} />
-              <span>
-                Peter, co-founder: “{PROOF_LINE.replace(/^My /, "my ")}”
-              </span>
-            </p>
-
-        </section>
-
-        <section className="v1-try" id="try" aria-labelledby="try-h">
-          <div className="v1-try-head">
-            <h2 id="try-h" className="v1-h2">
-              Press it. Watch a plan become a cut.
-            </h2>
-            <p className="v1-sub">
-              Cobble matches each line of your plan to the clip you shot for it, builds the cut, then checks it against the plan.
-              Here it is with our own reel.
-            </p>
-          </div>
-          <TryIt cta={<Download label="Get Cobble for your plan" showQr={false} />} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/hero/founder-2.jpg" alt="" width={32} height={32} />
+            <span>
+              Peter, co-founder: “{PROOF_LINE.replace(/^My /, "my ")}”
+            </span>
+          </p>
         </section>
 
         <section className="v1-facts" aria-label="What to know">
           <div>
-            <h3>Your clips only.</h3>
+            <h2>Your clips only.</h2>
             <p>No stock footage. Nothing generated.</p>
           </div>
           <div>
-            <h3>It asks when it isn&apos;t sure.</h3>
+            <h2>It asks when it isn&apos;t sure.</h2>
             <p>A tiny question instead of a guess.</p>
           </div>
           <div>
-            <h3>Fix anything by hand.</h3>
+            <h2>Fix anything by hand.</h2>
             <p>Every cut stays yours to change.</p>
           </div>
         </section>

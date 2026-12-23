@@ -84,12 +84,6 @@ export function TryIt({ cta }: { cta: ReactNode }) {
     const v = video.current;
     if (v) v.preload = "auto";
     setPhase("building");
-    // Phones: bring the whole stage (plan, timeline, phone) into view first.
-    if (window.matchMedia("(max-width: 899px)").matches) {
-      const top = (canvas.current?.parentElement?.getBoundingClientRect().top ?? 0) + window.scrollY - 72;
-      window.scrollTo({ top, behavior: "smooth" });
-      await new Promise((res) => setTimeout(res, 450));
-    }
     const color = cssVar("--accent-text");
     for (let i = 0; i < N; i++) {
       if (!alive()) return;
@@ -144,12 +138,37 @@ export function TryIt({ cta }: { cta: ReactNode }) {
     }
   }, [phase, reduced, finish, setHead, total]);
 
-  // The hero's "Make the whole cut" link scrolls here and presses the button.
+  // The cut makes itself once, when the stage is first on screen; the button
+  // only starts it sooner. Reduced motion: the finished cut, still (M11).
+  const started = useRef(false);
   useEffect(() => {
-    const go = () => window.setTimeout(() => void make(), reduced ? 0 : 650);
-    window.addEventListener("v1-make", go);
-    return () => window.removeEventListener("v1-make", go);
-  }, [make, reduced]);
+    const el = canvas.current?.parentElement;
+    if (!el) return;
+    if (reduced) {
+      if (phase !== "idle") return;
+      started.current = true;
+      // Reduced motion shows the end state at once; nothing animates.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      finish(0);
+      return;
+    }
+    if (started.current) return;
+    let t = 0;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting || started.current) return;
+        started.current = true;
+        io.disconnect();
+        t = window.setTimeout(() => void make(), 900);
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(t);
+    };
+  }, [reduced, finish, make, phase]);
 
   // After the cut: tap a plan line to jump the phone to it. Mid-build, a tap
   // jumps straight to the end state first (M6).
@@ -268,7 +287,7 @@ export function TryIt({ cta }: { cta: ReactNode }) {
             </button>
           ) : (
             <p className="t-status" aria-live="polite">
-              <span className="t-mono">{status}</span>
+              <span className="t-status-text">{status}</span>
               {phase === "done" ? (
                 <button type="button" className="t-replay" onClick={replay}>
                   Replay
