@@ -82,6 +82,7 @@
 .n2-still li > div[data-n="1"] { grid-template-columns: minmax(0, 480px); justify-content: center; }
 .n2-still img { width: 100%; height: auto; border-radius: var(--radius-s); }
 .n2-still p { font-size: clamp(21px, 2.1vw, 32px); font-weight: 500; line-height: 1.35; margin: 24px auto 0; max-width: 34ch; text-wrap: balance; }
+.n2-still em { display: block; margin-top: 10px; font-size: 15px; font-style: normal; font-weight: 400; line-height: 1.4; color: var(--text-muted); }
 .n2-still > video { width: min(960px, 100%); height: auto; border-radius: var(--radius-m); }
 .n2-still-weeks { display: grid; grid-template-columns: repeat(13, 1fr); gap: 10px; width: min(620px, 100%); }
 .n2-still-weeks i { aspect-ratio: 1; border-radius: 50%; border: 2px dotted var(--text-muted); }

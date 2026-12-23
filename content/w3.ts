@@ -31,6 +31,8 @@ export const LEFT = {
   /** The reel from the kept line to the end (23.5 s), and a still of the line. */
   on: "/w3/left/on.mp4",
   onPoster: "/w3/left/kept-face.webp",
+  /** The same line, whole, for the page that stands still. */
+  onStill: "/w3/left/kept-still.webp",
   /** When the kept line starts in the reel. */
   keptAt: 5.1,
 } as const;

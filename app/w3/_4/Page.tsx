@@ -23,12 +23,12 @@ function At({ d, m, at, className, children, ...rest }: { d: Box; m: Box; at?: n
     </div>
   );
 }
-function Head({ h, p, mine }: { h: string; p: string; /** Not a step on the computer. */ mine?: boolean }) {
+function Head({ h, p, mine, note = "Coming next, on your computer" }: { h: string; p: string; /** Not a step on the computer. */ mine?: boolean; note?: string }) {
   return (
     <>
       <h2>{h}</h2>
       <p>{p}</p>
-      {!mine && <small>Coming next, on your computer</small>}
+      {!mine && <small>{note}</small>}
     </>
   );
 }
@@ -110,10 +110,10 @@ export default function V4Page() {
             ))}
           </At>
 
-          <At d={[2204, -250, 480]} m={[-167, 1570, 334]}>
+          <At d={[-656, 950, 480]} m={[-167, 1570, 334]}>
             <Head h="It writes it in your words" p="A hook, five lines and an end. Every one gets a shot." />
           </At>
-          <At d={[2762, -382, 660]} m={[-167, 1706, 334]} at={0.285} className="n4-piece n4-script" data-step="3" data-map={SPOT.script.join()} data-video="" data-until="0.43">
+          <At d={[-98, 818, 660]} m={[-167, 1706, 334]} at={0.285} className="n4-piece n4-script" data-step="3" data-map={SPOT.script.join()} data-video="" data-until="0.43">
             <Film name="script" w={1036} h={1278} alt="Cobble writing the script: seven lines, each with a shot under it" />
           </At>
           {/* The same screen for phones, where the recording would be too small to read. */}
@@ -130,10 +130,10 @@ export default function V4Page() {
             </ul>
           </At>
 
-          <At d={[2204, 850, 410]} m={[-167, 2290, 334]}>
+          <At d={[804, 960, 410]} m={[-167, 2290, 334]}>
             <Head h="Every line gets its clip" p="A line from the script, and the moment Peter says it." />
           </At>
-          <At d={[3096, 2048, 420]} m={[0, 0, 0]} className="n4-lg n4-note">
+          <At d={[1696, 2158, 420]} m={[0, 0, 0]} className="n4-lg n4-note">
             <p>Seven lines, each with its clip. Next, Cobble cuts them, and checks them against the plan.</p>
           </At>
           <div className="n4-board">
@@ -155,8 +155,8 @@ export default function V4Page() {
             ))}
           </div>
 
-          <At d={[804, 2480, 330]} m={[-167, 4490, 334]} at={0.785} className="n4-piece">
-            <Head h="Then it cuts" p="Best clips, pauses out, in the order you planned." />
+          <At d={[2204, 2590, 330]} m={[-167, 4472, 334]} at={0.785} className="n4-piece">
+            <Head h="Then it cuts" p="Best clips, pauses out, in the order you planned." note="Cutting is on iPhone today. Cutting to a plan is coming next, on your computer." />
           </At>
           <At d={[WIDE.app.x, WIDE.app.y, WIDE.app.w]} m={[PHONE.app.x, PHONE.app.y, PHONE.app.w]} at={0.7437} className="n4-piece n4-cut n4-lg" data-step="5" data-map={SPOT.cut.join()} data-video="" data-play="0.7883" data-until="0.8515">
             <Film name="cut" w={1440} h={1084} alt="Cobble's editor on a Mac, playing the cut: seven clips on the timeline, under the plan" />
@@ -167,26 +167,26 @@ export default function V4Page() {
             <i className="n4-empty" data-at={String(CUT_AT[1])} aria-hidden="true" />
           </At>
 
-          <At d={[-596, 2306, 450]} m={[-167, 5220, 334]}>
+          <At d={[3604, 2416, 450]} m={[-167, 5220, 334]}>
             <Head h="It checks its own work" p="Line 4 was meant to be b‑roll, and it got his face. One press, and all seven match." />
           </At>
-          <At d={[-596, 2648, 450]} m={[-167, 5384, 334]} at={0.8328} className="n4-piece n4-crop" data-scrub="0.8552,0.8848,1.2,3.2,1.9,2.65">
+          <At d={[3604, 2758, 450]} m={[-167, 5384, 334]} at={0.8328} className="n4-piece n4-crop" data-scrub="0.8552,0.8848,1.2,3.2,1.9,2.65">
             <Film name="check" ready w={880} h={520} alt="Cobble's check: line 4 shows his face where the plan says b-roll. One press on Use the plan, and all seven lines match." />
           </At>
-          <At d={[-596, 2776, 450]} m={[-167, 5516, 334]} at={0.8848} className="n4-piece n4-seven">
+          <At d={[3604, 2886, 450]} m={[-167, 5516, 334]} at={0.8848} className="n4-piece n4-seven">
             <p>7 of 7 match.</p>
           </At>
-          <At d={[-94, 2262, 392]} m={[-167, 5602, 160]} at={0.8328} className="n4-piece n4-ba" data-step="6" data-map={SPOT.check.join()}>
+          <At d={[4106, 2372, 392]} m={[-167, 5602, 160]} at={0.8328} className="n4-piece n4-ba" data-step="6" data-map={SPOT.check.join()}>
             <p>Before: his face</p>
             <Later src="/w3/canvas/check-a.jpg" alt="Line 4 before: Peter's face" width={438} height={730} />
           </At>
-          <At d={[324, 2262, 392]} m={[7, 5602, 160]} at={0.8328} className="n4-piece n4-ba" data-step="6" data-map={SPOT.fixed.join()}>
+          <At d={[4524, 2372, 392]} m={[7, 5602, 160]} at={0.8328} className="n4-piece n4-ba" data-step="6" data-map={SPOT.fixed.join()}>
             <p>After: as planned</p>
             <span data-at="0.866">B‑roll: hands typing on the keyboard</span>
             <Later data-at="0.8721" src="/w3/canvas/check-b.jpg" alt="Line 4 after: a hand typing on a keyboard" width={396} height={660} />
           </At>
 
-          <At d={[-2080, 2480, 420]} m={[-167, 5940, 334]}>
+          <At d={[5088, 2590, 420]} m={[-167, 5940, 334]}>
             <Head mine h="Your reel is ready" p="Peter makes Cobble. These are his clips, cut by it. Post it, then film the next one." />
           </At>
           <At d={[...REEL]} m={[-131, 6106, 262]} at={0.9049} className="n4-reel n4-piece" data-map={SPOT.reel.join()} data-video="" data-until="1.1">
@@ -194,7 +194,7 @@ export default function V4Page() {
             <Film name="reel" still="reel-still" w={810} h={1440} alt="The finished reel Cobble cut from Peter's clips" />
           </At>
           {/* The plan again, each line lit while the reel says it. */}
-          <At d={[-1108, 2322, 340]} m={[0, 0, 0]} at={0.9108} className="n4-piece n4-said">
+          <At d={[6060, 2432, 340]} m={[0, 0, 0]} at={0.9108} className="n4-piece n4-said">
             <ol>
               {LINES.map((l) => (
                 <li key={l.n} data-from={l.from}>

@@ -4,14 +4,16 @@ import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import { useReducedMotion, useScrub, useTheme } from "../_shared/hooks";
 import { CUT_AT, FAR, LINES, LIT, OUT, TAIL, PHONE, WIDE, camera, clamp, ease, mapAt, slot, span, tile, turn, words, type Layout } from "./world";
 
+type Pt = [number, number];
 const RAMP = " .:-=+*#%@";
 const MONO = '"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace';
 const COLS = 40;
 const ROWS = 22;
+/** The two large clips get more, so their characters stay small enough to make a picture. */
+const grid = (l: Layout, i: number): Pt => (l === WIDE && i === 6 ? [72, 40] : l === WIDE && i === 0 ? [54, 30] : [COLS, ROWS]);
 /** The same for the reel on the first screen. */
 const [OC, OR] = [30, 53];
 
-type Pt = [number, number];
 /** Where each printed letter stands, in canvas pixels, given where the canvas's zero point is. */
 function measure(el: HTMLElement, zero: DOMRect): [number, number, string][] {
   const z = el.getBoundingClientRect().width / el.offsetWidth || 1;
@@ -253,7 +255,8 @@ export function Canvas({ children }: { children: ReactNode }) {
           if (path === "hop") g.globalAlpha = Math.abs(f * 2 - 1);
           const px = X(sx + (dx - sx) * fx);
           const py = Y(sy + (dy - sy) * fy - Math.sin(f * 3.14) * (path === "sway" ? 26 : 0) * (rnd - 0.3));
-          if (!seen(px, py) || (n >= at.length && f < 0.05)) continue;
+          // In the dense ones the extra letters only show once they're on their way, or the words turn into a scribble.
+          if (!seen(px, py) || (n >= at.length && f < (cols > COLS ? 0.3 : 0.05))) continue;
           const glyph = f < 0.6 ? letter : RAMP[Math.floor(clamp(v, 0, 0.999) * 10)];
           const toDot = span(t, 0.74, 0.9);
           if (toDot > rnd) {
@@ -278,7 +281,7 @@ export function Canvas({ children }: { children: ReactNode }) {
         el.toggleAttribute("data-spent", t > 0.12);
         el.toggleAttribute("data-flying", t > 0 && t < 0.8);
       }
-      fly(t, s.tones[i], s.letters[i], slot(l, i), COLS, ROWS, words(l, i).fs, l === WIDE ? (i ? "sway" : "bend") : "line");
+      fly(t, s.tones[i], s.letters[i], slot(l, i), ...grid(l, i), words(l, i).fs, l === WIDE ? (i ? "sway" : "bend") : "line");
     });
     // The same thing once on the first screen, by itself: what you told it becomes the reel.
     if (s.told) {
@@ -403,7 +406,7 @@ export function Canvas({ children }: { children: ReactNode }) {
         if (live && st.current) done(Array.from({ length: cols * rows }, (_, n) => (d[n * 4] * 0.3 + d[n * 4 + 1] * 0.59 + d[n * 4 + 2] * 0.11) / 255));
       }, () => {});
     };
-    const lines = LINES.map((_, i) => read(`/w3/canvas/l${i}.jpg`, COLS, ROWS, (t) => (st.current!.tones[i] = t)));
+    const lines = LINES.map((_, i) => read(`/w3/canvas/l${i}.jpg`, ...grid(window.innerWidth < 1000 ? PHONE : WIDE, i), (t) => (st.current!.tones[i] = t)));
     // The first screen tells its story by itself, once: a moment to read, then two and a half seconds.
     let raf = 0;
     const wide = window.innerWidth >= 1000;

@@ -54,7 +54,7 @@ const MOMENTS: Record<string, Moment[]> = {
     ...both({ name: "web", step: depth(0.02, 0.2), every: 320 }),
     ...both({ name: "lines", step: depth(0.42, 0.735), every: 320 }),
     ...both({ name: "cut-and-check", step: depth(0.735, 0.9), every: 320 }),
-    { name: "loop", step: depth(0.92, 1), every: 320 },
+    { name: "loop", step: depth(0.892, 1), every: 320 },
   ],
 };
 const SCREENS = [[375, 812], [768, 1024], [1280, 800], [1440, 900]] as const;

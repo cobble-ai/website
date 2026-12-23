@@ -58,6 +58,7 @@
 .n1-pic .n1-face { display: none; }
 .n1-saying { display: none; }
 .n1-kept video { object-position: 57% 50%; }
+.n1-kept[data-raw] video { object-position: 12% 50%; }
 /* The good one ends up on a phone, on its side: an outline, nothing on the picture. */
 .n1-kept .n1-pic { border: 0 solid var(--surface-2); transition: border-width 560ms var(--ease-snap), border-radius 560ms var(--ease-snap); }
 [data-open] .n1-kept .n1-pic { border-width: 9px; border-radius: 56px; }
@@ -173,7 +174,8 @@
   .n1-five { display: none; }
   .n1-cell { width: calc((var(--w) - 16px) / 3); height: calc(var(--w) * 0.38 - 4px); left: calc(var(--i) * (var(--w) + 8px) / 3); top: 0; }
   .n1-cell:nth-child(n + 4) { left: calc((var(--i) - 3) * (var(--w) + 8px) / 3); top: calc(var(--w) * 0.38 + 4px); }
-  .n1-strip:not([data-open]) .n1-kept video { object-position: 74% 50%; }
+  .n1-strip:not([data-open]) .n1-kept:not([data-raw]) video { object-position: 74% 50%; }
+  .n1-strip .n1-kept[data-raw] video { object-position: 50% 82%; }
   .n1-strip[data-open] .n1-cell { width: calc((var(--w) - 32px) / 5); height: calc(var(--w) * 0.22 - 8px); left: calc(var(--i) * (var(--w) + 8px) / 5); top: 0; }
   /* The five go out together and come back as one row; then the good one opens. Nothing crosses. */
   .n1-strip[data-open] .n1-cell { transition: none; animation: n1-row 520ms var(--ease-snap) both; }
@@ -202,6 +204,7 @@
   .n1-faces { width: 100%; }
   .n1-free { font-size: 14px; letter-spacing: -0.01em; }
   .n1-hero-row { gap: 18px; }
+  .n1-hero-row > .n1-hero-cta { width: 100%; }
   [data-open] .n1-kept .n1-pic { border-width: 5px; border-radius: 28px; }
   .n1-plans article { padding: 24px; }
   .n1-clock-top > span { font-size: 40vw; }

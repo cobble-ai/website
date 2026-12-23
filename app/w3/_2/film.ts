@@ -351,7 +351,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     to.set([TL_X + XS[i], 0, 0], i * 3);
     // The later ones slide away to the right first, then the first row settles where it is.
     // The quick cuts come up in between once the six are down.
-    how.set([widthAt(i), s >= 0 ? (s < (phone ? 2 : 3) ? 0.3 : (5 - s) * 0.03) : 0.52 + (i / 57) * 0.12], i * 2);
+    how.set([widthAt(i), s >= 0 ? (s < (phone ? 2 : 3) ? 0.21 : (5 - s) * 0.03) : 0.62 + (i / 57) * 0.14], i * 2);
   }
   ig.setAttribute("cell", new THREE.InstancedBufferAttribute(cell, 1));
   ig.setAttribute("a", new THREE.InstancedBufferAttribute(from, 3));

@@ -19,6 +19,7 @@ export function Strip() {
   const [now, setNow] = useState(-1); // which clip is playing
   const [gone, setGone] = useState(0); // how many have turned into dots
   const [open, setOpen] = useState(false); // the good one has opened out
+  const [raw, setRaw] = useState(true); // the good one still shows its own still, not the reel
   const [ended, setEnded] = useState(false);
   const [playing, setPlaying] = useState(false);
   const vids = useRef<(HTMLVideoElement | null)[]>([]);
@@ -93,6 +94,7 @@ export function Strip() {
     await wait(620); // the fifth has turned into dots before anything moves
     if (!mine()) return;
     setOpen(true);
+    setRaw(false);
     if (r) {
       r.currentTime = 0;
       await wait(MOVE); // its captions only start once the frame has its shape
@@ -149,9 +151,9 @@ export function Strip() {
             <figcaption>“{f.said}”</figcaption>
           </figure>
         ))}
-        <figure className="n1-cell n1-kept" data-now={openNow || undefined}>
+        <figure className="n1-cell n1-kept" data-raw={(raw && !openNow) || undefined} data-now={openNow || undefined}>
           <div className="n1-pic">
-            <video ref={reel} src={LEFT.on} poster={LEFT.onPoster} muted playsInline preload="none" width={1080} height={608} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setEnded(true)} aria-label={`The good one, playing on into the finished reel. Peter says: ${KEPT_LINE}`} />
+            <video ref={reel} src={LEFT.on} poster={reduced ? LEFT.onStill : LEFT.onPoster} muted playsInline preload="none" width={1080} height={608} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setEnded(true)} aria-label={`The good one, playing on into the finished reel. Peter says: ${KEPT_LINE}`} />
           </div>
           <figcaption>
             <b aria-hidden={!openNow}>The good one, in the finished reel.</b>

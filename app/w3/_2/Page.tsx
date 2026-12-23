@@ -19,7 +19,7 @@ const CUES: Cue[] = [
   { id: "list", where: COMPUTER, from: 0.178, to: AT.slots, text: "It becomes a plan, shot by shot." },
   { id: "slots", where: COMPUTER, from: AT.slots, to: AT.clips, text: "Every line gets a place to land." },
   { id: "clips", where: "With your phone", from: AT.clips, to: AT.cut, text: "You film it. Your clips fill the gaps." },
-  { id: "tl", where: COMPUTER, from: AT.cut, to: AT.fix - 0.012, text: "Cobble cuts them in the order you planned, with quick shots in between." },
+  { id: "tl", where: "Cutting is on iPhone today. Cutting to a plan is coming next, on your computer", from: AT.cut, to: AT.fix - 0.012, text: "Cobble cuts them in the order you planned, with quick shots in between." },
   { id: "check", where: COMPUTER, from: AT.fix - 0.012, to: AT.press + 0.008, text: "Then it checks the cut. This clip doesn’t match line 5.", press: "Use the plan" },
   { id: "fix", where: COMPUTER, from: AT.press + 0.008, to: AT.go + 0.004, text: "One press puts the right one in." },
   { id: "rest", where: COMPUTER, from: AT.go + 0.004, to: 0.674, text: "Then on, to the last line." },
@@ -38,8 +38,8 @@ const STAGES: Stage[] = [
 ];
 // The still version, for reduced motion and for browsers with no WebGL.
 const BOARD = [
-  { s: [29], t: "“Pov: your app launches in 2 days.” You pick an idea, and it becomes a plan, shot by shot." },
-  { s: [0, 1, 4, 11, 29, 41], t: "You film it. Every clip goes under its line." },
+  { s: [29], t: "“Pov: your app launches in 2 days.” You pick an idea, and it becomes a plan, shot by shot.", where: COMPUTER },
+  { s: [0, 1, 4, 11, 29, 41], t: "You film it. Every clip goes under its line.", where: "With your phone" },
 ];
 const STILL_HERO = [5, 0, 1, 16, 4, 41];
 
@@ -78,12 +78,18 @@ export default function V2Page() {
                         <img key={i} src={dayShot(i)} alt="" width={480} height={360} loading="lazy" />
                       ))}
                     </div>
-                    <p>{b.t}</p>
+                    <p>
+                      {b.t}
+                      {b.where && <em>{b.where}</em>}
+                    </p>
                   </li>
                 ))}
                 <li>
                   <img src="/w3/day/app.webp" alt="Cobble on a computer: six planned lines, each ticked, beside the reel and its timeline" width={2400} height={1500} loading="lazy" />
-                  <p>Cobble lays them down in order, then checks the cut against the plan.</p>
+                  <p>
+                    Cobble lays them down in order, then checks the cut against the plan.
+                    <em>Cutting is on iPhone today. Cutting to a plan is coming next, on your computer</em>
+                  </p>
                 </li>
               </ol>
               <video src="/w3/day/reel.mp4" poster="/w3/day/reel.jpg" width={960} height={720} controls muted playsInline preload="none" aria-label="The finished reel: Pov, your app launches in 2 days" />

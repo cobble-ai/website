@@ -1,6 +1,7 @@
 // Where everything sits on the canvas, in canvas pixels, for wide screens and
 // for phones. The camera flies between stations; p is the scroll, 0 to 1.
-// Wide: the stations make a loop, so the last picture is the whole route.
+// Wide: two rows. The box and the story on top, then script, clips, cut, check and
+// reel from left to right, so the last picture is the board you just crossed.
 /** `from`: when the line starts in the finished reel, in seconds. */
 export const LINES = [
   { n: "Hook", t: "I’m 16 and I just dropped out to build a startup.", from: 0 },
@@ -37,8 +38,8 @@ export const turn = (p: number, i: number) => clamp((p - TURNS[i][0]) / TURNS[i]
 export const OUT = [424, -262, 278] as const;
 
 /** The finished reel on wide screens (left, top, width), and the camera in front of it. */
-export const REEL = [-1572, 2312, 392] as const;
-const POST = { x: -1424, y: 2610 };
+export const REEL = [5596, 2422, 392] as const;
+const POST = { x: 5744, y: 2720 };
 
 export const WIDE: Layout = {
   vw: 1440,
@@ -50,32 +51,32 @@ export const WIDE: Layout = {
     { p: 0.135, x: 0, y: 0, s: 0.8 },
     { p: 0.19, x: 1460, y: 0, s: 1 },
     { p: 0.265, x: 1460, y: 0, s: 1 },
-    { p: 0.315, x: 2860, y: 0, s: 1 },
-    { p: 0.39, x: 2860, y: 0, s: 1 },
-    { p: 0.43, x: 2860, y: 1090, s: 1 },
-    { p: 0.496, x: 2860, y: 1090, s: 1 },
-    { p: 0.522, x: 2860, y: 2010, s: 1 },
-    { p: 0.65, x: 2860, y: 2010, s: 1 },
-    { p: 0.672, x: 2860, y: 2936, s: 1 },
-    { p: 0.735, x: 2860, y: 2936, s: 1 },
-    { p: 0.7772, x: 1460, y: 2600, s: 1 },
-    { p: 0.8255, x: 1460, y: 2600, s: 1 },
-    { p: 0.8588, x: 60, y: 2600, s: 1 },
-    { p: 0.8997, x: 60, y: 2600, s: 1 },
-    { p: 0.9295, x: -1424, y: 2610, s: 1 },
-    { p: 0.9592, x: -1424, y: 2610, s: 1 },
+    { p: 0.32, x: 0, y: 1200, s: 1 },
+    { p: 0.39, x: 0, y: 1200, s: 1 },
+    { p: 0.43, x: 1460, y: 1200, s: 1 },
+    { p: 0.496, x: 1460, y: 1200, s: 1 },
+    { p: 0.522, x: 1460, y: 2120, s: 1 },
+    { p: 0.65, x: 1460, y: 2120, s: 1 },
+    { p: 0.672, x: 1460, y: 3046, s: 1 },
+    { p: 0.735, x: 1460, y: 3046, s: 1 },
+    { p: 0.7772, x: 2886, y: 2710, s: 1 },
+    { p: 0.8255, x: 2886, y: 2710, s: 1 },
+    { p: 0.8588, x: 4260, y: 2710, s: 1 },
+    { p: 0.8997, x: 4260, y: 2710, s: 1 },
+    { p: 0.9295, x: 5744, y: 2720, s: 1 },
+    { p: 0.9592, x: 5744, y: 2720, s: 1 },
     { p: 0.9867, x: 1528, y: 495, s: 0.29 },
     { p: 1, x: 1528, y: 495, s: 0.29 },
   ],
   route: [
     { pts: [[716, 112], [788, 112]], a: 0.12, b: 0.19 },
-    { pts: [[2130, 96], [2750, 96]], a: 0.265, b: 0.315 },
-    { pts: [[3088, 434], [3088, 838]], a: 0.39, b: 0.43 },
-    // From here the board runs back to the left. The line turns first, so you see it coming,
-    // and passes under everything: never through a word.
-    { pts: [[2196, 3004], [962, 3004], [962, 2730]], a: 0.738, b: 0.7772 },
-    { pts: [[986, 3004], [-380, 3004], [-380, 2900]], a: 0.8225, b: 0.8588 },
-    { pts: [[-356, 3004], [-960, 3004], [-960, 2936]], a: 0.8967, b: 0.9295 },
+    // Down to the second row, like the end of a line of writing.
+    { pts: [[1460, 380], [1460, 640], [-416, 640], [-416, 900]], a: 0.265, b: 0.32 },
+    { pts: [[602, 1410], [1236, 1410]], a: 0.39, b: 0.43 },
+    // It passes under everything: never through a word.
+    { pts: [[2104, 3114], [2370, 3114], [2370, 2910]], a: 0.738, b: 0.7772 },
+    { pts: [[2394, 3114], [3820, 3114], [3820, 3044]], a: 0.8225, b: 0.8588 },
+    { pts: [[3844, 3114], [5300, 3114], [5300, 2960]], a: 0.8967, b: 0.9295 },
     // On the map one line runs through all seven, into the reel. Here a and b count along the last screen of scroll.
     { pts: [[730, -20], [880, -20]], a: 0, b: 0.08, map: true },
     { pts: [[1574, 90], [1574, 440]], a: 0.1, b: 0.17, map: true },
@@ -86,8 +87,8 @@ export const WIDE: Layout = {
     { pts: [[1450, 1090], [1526, 1090]], a: 0.58, b: 0.62, map: true },
     { pts: [[2350, 1090], [2500, 1090]], a: 0.68, b: 0.75, map: true },
   ],
-  board: { x: 2660, y: 850, w: 856, h: 482, step: 0 },
-  app: { x: 1180, y: 2248, w: 936, h: 705, top: 0.8635, bottom: 0.928, clips: [[232, 430], [433, 574], [577, 730], [732, 828], [831, 938], [941, 1073], [1076, 1162]].map(([a, b]) => [a / 1440, b / 1440] as const) },
+  board: { x: 1260, y: 960, w: 856, h: 482, step: 0 },
+  app: { x: 2580, y: 2358, w: 936, h: 705, top: 0.8635, bottom: 0.928, clips: [[232, 430], [433, 574], [577, 730], [732, 828], [831, 938], [941, 1073], [1076, 1162]].map(([a, b]) => [a / 1440, b / 1440] as const) },
 };
 
 /** Where each piece moves to on the map at the end (left, top, width), so the
@@ -144,7 +145,7 @@ export const PHONE: Layout = {
   route: [
     { pts: [[0, 604], [0, 676]], a: 0.12, b: 0.18 },
     { pts: [[0, 1260], [0, 1530]], a: 0.265, b: 0.31 },
-    { pts: [[0, 4290], [0, 4450]], a: 0.786, b: 0.7995 },
+    { pts: [[0, 4290], [0, 4430]], a: 0.786, b: 0.7995 },
     { pts: [[0, 5112], [0, 5180]], a: 0.818, b: 0.8403 },
     { pts: [[0, 6574], [0, 7060]], a: 0.948, b: 0.9717 },
     // On the map: down past all six, into the reel.
@@ -196,15 +197,15 @@ export function camera(l: Layout, p: number) {
 export function slot(l: Layout, i: number) {
   const b = l.board;
   if (l !== WIDE || i === 0) return { x: b.x, y: b.y + i * b.step, w: b.w, h: b.h };
-  if (i === 6) return { x: 2240, y: 2654, w: 1240, h: 698 };
-  return { x: 2204 + ((i - 1) % 3) * 446, y: 1650 + Math.floor((i - 1) / 3) * 384, w: 420, h: 236 };
+  if (i === 6) return { x: 840, y: 2764, w: 1240, h: 698 };
+  return { x: 804 + ((i - 1) % 3) * 446, y: 1760 + Math.floor((i - 1) / 3) * 384, w: 420, h: 236 };
 }
 /** Where line i's words stand: left, top, width, type size. */
 export function words(l: Layout, i: number) {
   const s = slot(l, i);
   if (l !== WIDE) return { x: s.x, y: s.y - 78, w: s.w, fs: 18 };
-  if (i === 0) return { x: 2204, y: 1130, w: 410, fs: 34 };
-  if (i === 6) return { x: 2240, y: 2576, w: 1200, fs: 38 };
+  if (i === 0) return { x: 804, y: 1240, w: 410, fs: 34 };
+  if (i === 6) return { x: 840, y: 2686, w: 1200, fs: 38 };
   return { x: s.x, y: s.y + s.h + 14, w: s.w, fs: 24 };
 }
 

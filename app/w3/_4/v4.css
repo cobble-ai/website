@@ -9,7 +9,7 @@
 .n4-at { position: absolute; left: var(--x); top: var(--y); width: var(--w); }
 .n4 .n4-at h2 { font-size: 58px; line-height: 1; }
 .n4-at h2 + p { font-size: 22px; line-height: 1.45; color: var(--text-muted); margin-top: 12px; max-width: 42ch; text-wrap: balance; }
-.n4-at > small { display: block; margin-top: 12px; font-size: 18px; line-height: 1; color: var(--text-muted); }
+.n4-at > small { display: block; margin-top: 12px; font-size: 18px; line-height: 1.25; color: var(--text-muted); }
 
 .n4-bar { position: sticky; top: 0; height: 64px; margin-bottom: -64px; background: var(--bg); z-index: 20; display: flex; justify-content: space-between; align-items: start; }
 .n4-bar > a { font-family: var(--font-display); font-weight: 900; font-size: 26px; letter-spacing: -0.03em; text-decoration: none; padding: 12px var(--edge); }
@@ -130,7 +130,7 @@
 .n4-names { opacity: var(--map, 0); font-family: var(--font-display); font-weight: 900; letter-spacing: var(--display-tracking); pointer-events: none; }
 .n4-names > * { position: absolute; white-space: nowrap; line-height: 1; }
 .n4-names b { font-size: 112px; }
-.n4-names strong { left: -716px; top: 1530px; font-size: 270px; font-weight: 900; }
+.n4-names strong { opacity: calc(var(--map, 0) * 4 - 3); left: -716px; top: 1530px; font-size: 270px; font-weight: 900; }
 
 /* The last screen: the phone the button leads to, the words, and the wordmark, all in one view. */
 .n4-end { max-width: 1120px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 64px) 24px; display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: clamp(32px, 7vw, 104px); align-items: center; }

@@ -9,9 +9,9 @@ export function useCtaAway(): boolean {
   useEffect(() => {
     const vis = new Map<Element, boolean>();
     const io = new IntersectionObserver((es) => {
-      es.forEach((e) => vis.set(e.target, e.intersectionRatio > 0.6));
+      es.forEach((e) => vis.set(e.target, e.intersectionRatio > 0.25));
       setAway(![...vis.values()].some(Boolean));
-    }, { rootMargin: "-68px 0px 0px", threshold: [0, 0.6] }); // under the bar counts as gone
+    }, { rootMargin: "-68px 0px 0px", threshold: [0, 0.25] }); // under the bar counts as gone
     document.querySelectorAll("[data-main-cta]").forEach((el) => io.observe(el.querySelector(".vdl-btn") ?? el)) /* the button itself, not the code under it */;
     return () => io.disconnect();
   }, []);

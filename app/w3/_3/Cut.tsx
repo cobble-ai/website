@@ -159,7 +159,7 @@ export function Cut() {
       }
       if (!phone)
         MAIN.forEach(([sec, len], n) => {
-          g.globalAlpha = alpha * ss(0.7, 1, (q - LEAVE(n)) / FLY);
+          g.globalAlpha = alpha * (alpha === 1 && q === 1 ? 1 : ss(1.15, 1.4, (q - LEAVE(n)) / FLY)); // once its clips have landed
           g.fillStyle = n === says ? lit : muted;
           g.fillText(LINES[n], edge + (sec / SECONDS) * tw, ty - 9, (len / SECONDS) * tw - 6);
         });
@@ -343,7 +343,7 @@ export function Cut() {
   const onScrub = useCallback((at: number) => {
     v.current = at;
     const small = window.innerWidth < 861; // there the words wait for the reel to pass
-    setBeat(at < AT.fold[0] ? 0 : at < AT.grow[0] + (small ? 0.008 : -0.01) ? 1 : at < AT.grow[0] + (small ? 0.072 : 0.03) ? 3 : 2);
+    setBeat(at < AT.fold[0] ? 0 : at < AT.grow[0] + (small ? 0.008 : -0.01) ? 1 : at < AT.grow[0] + (small ? 0.054 : 0.03) ? 3 : 2);
     paint.current();
   }, []);
   useScrub(root, onScrub);
