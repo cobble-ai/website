@@ -1,0 +1,7 @@
+/* The footer's wordmark (WEB10): the word on a dither floor. */
+.w3-mark { position: relative; width: 100%; height: clamp(120px, 15vw, 190px); overflow: hidden; }
+.w3-mark canvas { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--dither-dot); }
+.w3-mark span { position: absolute; left: 50%; translate: -50% 0; bottom: -0.02em; font-family: var(--font-display); font-weight: 900; font-size: clamp(88px, 11vw, 128px); line-height: 1; letter-spacing: var(--display-tracking); color: var(--text); }
+/* The QR code is a small note under the button (WEB7). */
+.w3-cta .vdl { flex-direction: column; align-items: flex-start; gap: 14px; }
+.w3-cta[data-mid] .vdl { align-items: center; }

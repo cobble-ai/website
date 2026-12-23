@@ -21,6 +21,7 @@ uniform float light;   // 1 = light mode
 uniform float gain;
 uniform vec3 ink, bg;
 uniform float macro;
+uniform vec4 who;       // where the person is in the picture (x, y, half width, half height); 0 = nobody
 uniform float faint;   // how strong the ink is before anything has developed
 vec2 cover(vec2 u){ return (u-.5)*fit + .5 + focus; }
 float lum(vec2 u){ vec3 c = texture(vid, clamp(cover(u),0.001,.999)).rgb; return dot(c, vec3(.3,.59,.11)); }
@@ -33,6 +34,13 @@ float tone(vec2 c, float s){
   vec2 d = s*2.2/res;
   float n = .25*(lum(c+vec2(d.x,0.))+lum(c-vec2(d.x,0.))+lum(c+vec2(0.,d.y))+lum(c-vec2(0.,d.y)));
   float v = smoothstep(.05, .82/gain, a + (a-n)*1.3);
+  // On a light page a dark room would be a wall of ink. The room steps back so the person stands out.
+  if(light>.5 && who.z>0.){
+    vec2 q = cover(c);
+    float head = length((q-who.xy)/who.zw), body = length((q-vec2(who.x+.04, who.y+who.w*2.05))/vec2(who.z*2.15, who.w*1.25));
+    float me = 1.-smoothstep(.92, 1.12, min(head, body));
+    return mix(pow(1.-v, 1.7)*.3, pow(1.-smoothstep(.02,.62,a+(a-n)*1.5), 1.1), me);
+  }
   return light>.5 ? pow(1.-v, 1.5) : pow(v, 1.5); // ink where the picture is dark on a light page, where it's bright on a dark one
 }
 float hash(vec2 q){ return fract(sin(dot(q, vec2(41.3,289.1)))*43758.5453); }
@@ -64,7 +72,7 @@ void main(){
 }`;
 
 export type Source = HTMLVideoElement | HTMLImageElement | HTMLCanvasElement;
-export type RendererOptions = { gain?: number; focusX?: number; focusY?: number; macro?: number; faint?: number; /** Draw on black in both modes: for the app's own dark screens. */ dark?: boolean };
+export type RendererOptions = { gain?: number; focusX?: number; focusY?: number; macro?: number; faint?: number; who?: [number, number, number, number]; /** Draw on black in both modes: for the app's own dark screens. */ dark?: boolean };
 
 export class Renderer {
   readonly gl: WebGL2RenderingContext;
@@ -108,7 +116,7 @@ export class Renderer {
     const loc = gl.getAttribLocation(this.prog, "p");
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    for (const n of ["vid", "atlas", "dev", "res", "fit", "focus", "grid", "light", "gain", "ink", "bg", "macro", "faint"]) this.u[n] = gl.getUniformLocation(this.prog, n);
+    for (const n of ["vid", "atlas", "dev", "res", "fit", "focus", "grid", "light", "gain", "ink", "bg", "macro", "faint", "who"]) this.u[n] = gl.getUniformLocation(this.prog, n);
     const tex = (filter: number) => {
       const t = gl.createTexture()!;
       gl.bindTexture(gl.TEXTURE_2D, t);
@@ -133,7 +141,7 @@ export class Renderer {
     c.fillStyle = "#000";
     c.fillRect(0, 0, a.width, a.height);
     c.fillStyle = "#fff";
-    c.font = `700 ${CH}px "Geist Mono", ui-monospace, monospace`;
+    c.font = `700 ${CH}px "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace`;
     c.textAlign = "center";
     c.textBaseline = "middle";
     [...RAMP].forEach((ch, i) => c.fillText(ch, CW * (i + 0.5), CH * 0.53));
@@ -202,6 +210,20 @@ export class Renderer {
     for (let y = 0; y < this.rows; y++) for (let x = 0; x < this.cols; x++) this.dev[y * this.cols + x] = Math.min(1, Math.max(0, f((x + 0.5) / this.cols, (y + 0.5) / this.rows)));
   }
 
+  /** Raises cells by where they are in the picture (0 to 1), however it's cropped. */
+  raisePic(f: (x: number, y: number) => number) {
+    const src = this.src;
+    if (!src) return;
+    const va = src instanceof HTMLVideoElement ? src.videoWidth / src.videoHeight : src.width / src.height;
+    if (!va) return;
+    const ca = this.w / this.h;
+    const fx = ca > va ? 1 : ca / va;
+    const fy = ca > va ? va / ca : 1;
+    const ox = ((1 - fx) / 2) * (this.opt.focusX ?? 0);
+    const oy = ((1 - fy) / 2) * (this.opt.focusY ?? 0);
+    this.raise((u, v) => f((u - 0.5) * fx + 0.5 + ox, (v - 0.5) * fy + 0.5 + oy));
+  }
+
   average() {
     let s = 0;
     for (const v of this.dev) s += v;
@@ -240,6 +262,7 @@ export class Renderer {
     gl.uniform2f(u.grid, this.cols, this.rows);
     gl.uniform1f(u.macro, this.macro);
     gl.uniform1f(u.faint, this.opt.faint ?? 1);
+    gl.uniform4f(u.who, ...(this.opt.who ?? [0, 0, 0, 0]));
     // The grid may not divide the picture exactly; sample it in cells, not in uv.
     gl.uniform1f(u.light, isLight ? 1 : 0);
     gl.uniform1f(u.gain, this.opt.gain ?? 1.25);

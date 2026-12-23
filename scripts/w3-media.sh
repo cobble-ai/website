@@ -78,19 +78,20 @@ echo cuts done
 # --- "Serial underachiever" (9 Sep), for /w3/3: the globe and the magnifying glass.
 # Cropped to the part of the picture with no captions on it.
 mkdir -p $OUT/dev
-cut DdDyyMxpeB0 29.70 1.04 "crop=1080:850:0:530" 23 dev/glass 6
+cut DdDyyMxpeB0 29.70 0.92 "crop=1080:850:0:530" 23 dev/glass 6
 
 # The same reel from the kept line on, for the hero of /w3/1.
 cut De_zhchzRbR 5.1 23.5 "$LEFT" 27 left/on 15
 still De_zhchzRbR 6.0 "$LEFT" left/kept-face
 
 # --- /w3/3: the wall. 48 frames of the 9 Sep reel (its cream title cards left
-# out), 3:4 crops with the captions Peter put on them. 8 x 6 cells of 240x320.
+# out), 3:4 crops with the captions Peter put on them. 8 x 6 cells of 300x400.
 W=$(mktemp -d); n=0
-for t in 0.6 1.6 2.6 3.3 4.1 4.8 6.9 7.6 8.3 9.0 9.8 10.6 11.2 11.9 12.6 13.6 14.4 15.0 15.6 16.4 18.9 19.8 20.6 21.4 22.3 23.2 24.2 25.0 25.8 26.6 27.3 28.0 28.7 29.8 30.4 31.5 32.6 33.7 34.4 35.0 35.7 36.7 37.6 38.4 40.0 40.9 41.9 42.8; do
-  ffmpeg -v error -y -ss $t -i assets-in/instagram/DdDyyMxpeB0.mp4 -frames:v 1 -vf "crop=1080:1440:0:180,scale=240:320" "$W/$(printf %02d $n).png"; n=$((n+1))
+for t in 0.6 1.6 2.6 3.3 4.1 4.8 5.4 6.9 7.6 8.3 9.0 9.8 10.6 11.2 11.9 12.6 13.6 14.4 15.0 15.6 16.4 18.9 19.8 22.9 23.2 23.7 24.2 25.0 25.8 26.6 27.3 28.0 28.7 29.8 30.4 31.5 32.6 33.7 34.4 35.0 35.7 36.7 37.6 38.4 40.0 40.9 41.9 42.8; do
+  ffmpeg -v error -y -ss $t -i assets-in/instagram/DdDyyMxpeB0.mp4 -frames:v 1 -vf "crop=1080:1440:0:180,scale=300:400" "$W/$(printf %02d $n).png"; n=$((n+1))
 done
-ffmpeg -v error -y -i "$W/%02d.png" -vf "tile=8x6" -frames:v 1 -q:v 5 public/w3/dev/wall.jpg
+ffmpeg -v error -y -i "$W/%02d.png" -vf "tile=8x6" -frames:v 1 assets-in/wall.png
+node -e 'require("sharp")("assets-in/wall.png").webp({quality:72}).toFile("public/w3/dev/wall.webp")'
 
 # The same sheet at full size, for /w3/2 on wide screens.
 ffmpeg -nostdin -v error -y -i public/w3/day/s/%02d.jpg -vf "scale=480:360,tile=8x8" -frames:v 1 -q:v 5 assets-in/sheet-l.jpg

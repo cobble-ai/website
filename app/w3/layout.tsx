@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { THEME_SCRIPT } from "../v/_shared/ThemeToggle";
 import "../v/_shared/base.css";
+import "./_shared/w3.css";
 
 // Four drafts of the home page, for Peter to compare. Not linked from
 // anywhere and not indexed. Brief: prompts/w3-four-directions.md.

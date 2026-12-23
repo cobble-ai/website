@@ -7,6 +7,9 @@ import { Renderer } from "./renderer";
 // The first picture. It arrives as characters. Moving over it (or dragging a
 // finger, or scrolling) develops it. When most of it is clean, the rest
 // follows and the clip plays once more, clean.
+/** His head in the clip, as shares of its width and height. */
+const FACE = { x: 0.42, y: 0.5, w: 0.24, h: 0.33 };
+
 /** The picture is pinned while it develops, so it's seen whole and clean before the
  *  page moves on. The words beside it come in as children. */
 export function Hero({ children }: { children?: ReactNode }) {
@@ -27,7 +30,7 @@ export function Hero({ children }: { children?: ReactNode }) {
     if (!live || !cv || !v || !box) return;
     let r: Renderer;
     try {
-      r = new Renderer(cv, { gain: 1.7, focusY: 0.1 });
+      r = new Renderer(cv, { gain: 1.7, focusY: 0.1, who: [FACE.x, FACE.y, FACE.w, FACE.h] });
     } catch {
       return;
     }
@@ -45,12 +48,14 @@ export function Hero({ children }: { children?: ReactNode }) {
         const k = Math.min(1, (performance.now() - finishing) / 1100);
         r.raise((x) => k * 2.2 - x * 1.2);
         dirty = true;
-        if (k >= 1) done = true;
+        if (k >= 1) {
+          done = true;
+          if (pin.current) pin.current.dataset.done = "";
+        }
       }
       if (intro) {
         const k = Math.min(1, Math.max(0, (performance.now() - intro) / 1300));
-        const R = (r.w < 600 ? 0.34 : 0.31) * k;
-        r.raise((x, y) => 1.5 - (Math.hypot((x - 0.42) * (r.w / r.h), y - 0.55) / Math.max(0.001, R)) * 1.2);
+        r.raisePic((x, y) => k * 1.95 - Math.hypot((x - FACE.x) / FACE.w, (y - FACE.y) / FACE.h) * 1.3);
         dirty = true;
         if (k >= 1) intro = 0;
       }
@@ -93,7 +98,7 @@ export function Hero({ children }: { children?: ReactNode }) {
       const p = Math.min(1, Math.max(0, -b.top / room));
       if (p <= 0) return;
       // From the face outwards.
-      r.raise((x, y) => p * 2.3 - Math.hypot(x - 0.42, y - 0.5) * 1.6);
+      r.raisePic((x, y) => 0.65 + p * 2.9 - Math.hypot((x - FACE.x) / FACE.w, (y - FACE.y) / FACE.h) * (1.3 - p * 0.55));
       if (p >= 1) finish();
       paint();
     };

@@ -1,9 +1,9 @@
 import { Download } from "../../v/_shared/Download";
 import { ThemeToggle } from "../../v/_shared/ThemeToggle";
+import { FooterMark } from "../_shared/FooterMark";
 import { FAQ, FOOTER_LINKS } from "../_shared/facts";
 import { Bar } from "./Bar";
 import { Develop } from "./Develop";
-import { DotMascot } from "./DotMascot";
 import { Hero } from "./Hero";
 import { Wall } from "./Wall";
 import "./v3.css";
@@ -12,7 +12,7 @@ export default function V3Page() {
   return (
     <div className="v-root n3" id="top">
       <Bar>
-        <Download label="Get Cobble" showQr={false} />
+        <Download label="Get the iPhone app" showQr={false} />
       </Bar>
       <main>
         <section aria-labelledby="h1">
@@ -21,7 +21,7 @@ export default function V3Page() {
               <h1 id="h1">Your footage, developed.</h1>
               <div>
                 <p>Cobble is a video editor. Give it your raw clips and it cuts them into a reel with you.</p>
-                <div data-main-cta="">
+                <div data-main-cta="" className="w3-cta">
                   <Download id="hero-dl" />
                 </div>
                 <p className="n3-now">On iPhone now. On a Mac, it works with your own Claude.</p>
@@ -80,13 +80,16 @@ export default function V3Page() {
         </section>
 
         <section className="n3-end" aria-labelledby="end-h">
-          <DotMascot />
-          <h2 id="end-h">What did you film?</h2>
-          <div data-main-cta="">
-            <Download id="end-dl" />
+          <div>
+            <h2 id="end-h">What did you film?</h2>
+            <div data-main-cta="" className="w3-cta">
+              <Download id="end-dl" />
+            </div>
           </div>
+          <Develop src="/w3/dev/glass.mp4" poster="/w3/dev/glass.jpg" alt="Peter looks through a magnifying glass at the camera" width={1080} height={850} order="down" from={0.9} to={0.3} />
         </section>
       </main>
+      <FooterMark as="chars" />
       <footer className="n3-foot">
         <nav aria-label="Footer">
           {FOOTER_LINKS.map((l) => (
