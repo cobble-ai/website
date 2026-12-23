@@ -128,7 +128,7 @@ export function Canvas({ children }: { children: ReactNode }) {
     w.querySelectorAll<HTMLElement>("[data-scrub]").forEach((el) => {
       const v = el.querySelector("video");
       const [a, b, t0, t1, cutA, cutB] = el.dataset.scrub!.split(",").map(Number);
-      el.toggleAttribute("data-done", p >= a + (b - a) * 0.72); // the panel closes up once there's nothing left in it
+      el.toggleAttribute("data-done", p >= a + (b - a) * 0.6); // the panel closes up once there's nothing left in it
       if (!v || p < a - 0.12 || p > b + 0.12) return;
       if (v.preload !== "auto") v.preload = "auto";
       // The app's own second of thinking is skipped.

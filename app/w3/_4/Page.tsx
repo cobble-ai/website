@@ -133,8 +133,8 @@ export default function V4Page() {
             </ul>
           </At>
 
-          <At d={[804, 960, 410]} m={[-167, 2290, 334]}>
-            <Head h="Every line gets its clip" p="A line from the script, and the moment Peter says it. He makes Cobble, and these are his clips." />
+          <At d={[804, 960, 410]} m={[-167, 2272, 334]}>
+            <Head h="Every line gets its clip" p="A line from the script, and the moment Peter says it. He makes Cobble." />
           </At>
           <At d={[1696, 2158, 420]} m={[0, 0, 0]} className="n4-lg n4-note">
             <p>Seven lines, each with its clip. Next, Cobble cuts them, and checks them against the plan.</p>

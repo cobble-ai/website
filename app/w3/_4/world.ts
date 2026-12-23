@@ -60,9 +60,9 @@ export const WIDE: Layout = {
     { p: 0.672, x: 1460, y: 3046, s: 1 },
     { p: 0.735, x: 1460, y: 3046, s: 1 },
     // Half way, back far enough to see all seven clips go across into the app: it is one board.
-    { p: 0.753, x: 2280, y: 2450, s: 0.42 },
-    { p: 0.7715, x: 2280, y: 2450, s: 0.42 },
-    { p: 0.7825, x: 2886, y: 2710, s: 1 },
+    { p: 0.753, x: 2230, y: 2530, s: 0.47 },
+    { p: 0.7725, x: 2230, y: 2530, s: 0.47 },
+    { p: 0.7835, x: 2886, y: 2710, s: 1 },
     { p: 0.8255, x: 2886, y: 2710, s: 1 },
     { p: 0.8588, x: 4260, y: 2710, s: 1 },
     { p: 0.8997, x: 4260, y: 2710, s: 1 },
@@ -76,8 +76,8 @@ export const WIDE: Layout = {
     // Down to the second row, like the end of a line of writing.
     { pts: [[1460, 380], [1460, 640], [-416, 640], [-416, 900]], a: 0.265, b: 0.32 },
     { pts: [[602, 1410], [1236, 1410]], a: 0.39, b: 0.43 },
-    // It passes under everything: never through a word.
-    { pts: [[2104, 3114], [2370, 3114], [2370, 2910]], a: 0.738, b: 0.7772 },
+    // It passes under everything: never through a word. It comes once the clips are in: never over one.
+    { pts: [[2104, 3114], [2370, 3114], [2370, 2910]], a: 0.7835, b: 0.795 },
     { pts: [[2394, 3114], [3820, 3114], [3820, 3044]], a: 0.8225, b: 0.8588 },
     { pts: [[3844, 3114], [5300, 3114], [5300, 2960]], a: 0.8967, b: 0.9295 },
     // On the map one line runs through all seven, into the reel. Here a and b count along the last screen of scroll.
@@ -136,8 +136,8 @@ export const PHONE: Layout = {
     { p: 0.75, x: 0, y: 3560, s: 0.6 },
     // Then down beside them, into the app.
     { p: 0.764, x: 0, y: 4640, s: 0.6 },
-    { p: 0.7735, x: 0, y: 4640, s: 0.6 },
-    { p: 0.7835, x: 0, y: 4765, s: 1 },
+    { p: 0.7785, x: 0, y: 4640, s: 0.6 },
+    { p: 0.788, x: 0, y: 4765, s: 1 },
     { p: 0.818, x: 0, y: 4765, s: 1 },
     { p: 0.8477, x: 0, y: 5510, s: 1 },
     { p: 0.89, x: 0, y: 5510, s: 1 },
@@ -235,7 +235,7 @@ type Pt = [number, number];
  *  row, and they all go down one lane, under the app, and up into the timeline. One behind the
  *  other, so no clip ever covers another. `gate` is where the lane starts. */
 const LANE = {
-  wide: { w: 214, h: 120, apart: 330, x: 2262, gate: 2560, under: 3140, bend: 70 },
+  wide: { w: 262, h: 147, apart: 372, x: 2262, gate: 2560, under: 3140, bend: 70 },
   phone: { w: 108, h: 61, apart: 142, x: 238, gate: 4288, under: 5142, bend: 34 },
 } as const;
 const mid = (b: { x: number; y: number; w: number; h: number }): Pt => [b.x + b.w / 2, b.y + b.h / 2];

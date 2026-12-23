@@ -10,6 +10,9 @@ const [TW, TH] = [288, 216];
 /** What he says in each line, in a word or three. */
 const LINES = ["I just dropped out", "worst decision", "23 users", "all in", "leaving school", "documenting", "day one"];
 
+/** The same lines, whole: the script stands beside the reel on a wide screen. */
+const SCRIPT = ["I’m 16 and I just dropped out to build a startup.", "Most of my friends think this is the worst decision I’ve ever made.", "My last startup got 23 users, and then I shut it down.", "But this time I’m going all in.", "I’m literally leaving school for my new startup.", "So I’ll be documenting everything to see who’s right.", "That was day one. Follow me."];
+
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const ss = (a: number, b: number, v: number) => {
   const t = clamp((v - a) / (b - a));
@@ -229,6 +232,11 @@ export function Cut() {
           vid.currentTime = MAIN[n][0] + Math.min(0.9, MAIN[n][1] / 2);
         }
       } else if (now > AT.fold[0] - 0.1 && vid.preload === "none") vid.preload = "auto";
+      // The script beside it: the line whose clips just landed is lit, then the line the reel is on.
+      const lit = vid.dataset.began ? lineOf(vid.currentTime) : Number(vid.dataset.line ?? -1);
+      el.style.setProperty("--ph", `${ph}px`);
+      el.style.setProperty("--side", `${(w - (ph * 9) / 16) / 2}px`);
+      el.querySelectorAll(".n3-script li").forEach((li, i) => li.toggleAttribute("data-now", i === lit));
       if (!on) return;
 
       const s = Math.min(2, window.devicePixelRatio || 1);
@@ -285,7 +293,7 @@ export function Cut() {
       const gone = ss(AT.grow[0], AT.grow[0] + 0.03, now); // the timeline makes room for the reel
       if (q > 0 && gone < 1) {
         g.globalAlpha = 1 - gone;
-        track(g, cs, q, 1 - gone, edge, tw, th, ty, cell, [cw, ch], vid.dataset.began || vid.dataset.line ? vid.currentTime : -1, [(w + (ph * 9) / 16) / 2 + 40, Math.max(0, (w - (ph * 9) / 16) / 2 - edge - 40 - cw), Math.max(ch + 210, ph - ch - 76)]);
+        track(g, cs, q, 1 - gone, edge, tw, th, ty, cell, phone ? [64, 44] : [cw, ch], vid.dataset.began || vid.dataset.line ? vid.currentTime : -1, [(w + (ph * 9) / 16) / 2 + 40, Math.max(0, (w - (ph * 9) / 16) / 2 - edge - 40 - cw), Math.max(ch + 210, ph - ch - 76)]);
         g.globalAlpha = (1 - gone) * up;
         g.fillStyle = theme === "light" ? accent : cs.getPropertyValue("--accent").trim();
         g.fillRect(edge + clamp((vid.dataset.began || vid.dataset.line ? vid.currentTime : 0) / SECONDS) * tw - 1, ty - 6, 2, th * 2 + 16);
@@ -371,6 +379,11 @@ export function Cut() {
           <h2>Cobble cuts them.</h2>
           <p>One line of his script at a time, with the b‑roll laid over it. One clip stays out: it wasn’t in the script. This is on a Mac, coming next.</p>
         </div>
+        <ol className="n3-script" {...say(1)}>
+          {SCRIPT.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ol>
         <div className="n3-final" {...say(2)}>
           <h2>
             <span>Out comes</span> <span>a reel.</span>

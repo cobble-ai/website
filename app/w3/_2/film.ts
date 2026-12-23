@@ -351,7 +351,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     to.set([TL_X + XS[i], 0, 0], i * 3);
     // The later ones slide away to the right first, then the first row settles where it is.
     // The quick cuts come up in between once the six are down.
-    how.set([widthAt(i), s >= 0 ? (s < (phone ? 2 : 3) ? 0.21 : (5 - s) * 0.03) : 0.62 + (i / 57) * 0.14], i * 2);
+    how.set([widthAt(i), s >= 0 ? (s < (phone ? 2 : 3) ? 0.21 : (5 - s) * 0.03) : 0.43 + (i / 57) * 0.24], i * 2);
   }
   ig.setAttribute("cell", new THREE.InstancedBufferAttribute(cell, 1));
   ig.setAttribute("a", new THREE.InstancedBufferAttribute(from, 3));
@@ -374,12 +374,14 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
         l = vec3(l.x*cos(turn), l.y, -l.x*sin(turn));
         vec3 q = mix(a,b,f); q.y = mix(a.y,b.y,how.y>.2?f:smoothstep(.72,1.,f)); vX=b.x+(uv.x-.5)*size.x;
         float up=vOff*f*(1.-smoothstep(.5,1.,uFix)); q.y += .2*up; q.z += .7*vOff*max(up,uFocus)*(1.-g); q=mix(q,(uApp*vec4(c.xy,.03,1.)).xyz,g); l=mix(l,mat3(uApp)*l,g); vShow = uShow; vPick = vSix*uKeep;
-        vWrong=vOff*step(.985,f)*step(uFix,.5);
+        vWrong=vOff*step(.985,f);
         gl_Position=projectionMatrix*modelViewMatrix*vec4(q+l,1.); vY=gl_Position.y/gl_Position.w; vSx=gl_Position.x/gl_Position.w; }`,
     fragmentShader: `
       uniform vec4 uWin; uniform float uLane; varying float vSx; uniform sampler2D uSheet,uPicks; uniform float uSharp; uniform float uPlay,uLight,uOut; uniform vec3 uDot,uBg,uFrame; uniform float uFocus,uFix; varying vec2 vUv,vAll; varying float vCell,vShow,vX,vPick,vY,vG,vWrong,vOff,vSix,vF;
-      vec3 pic(vec2 u){ float id=vWrong>.5?${WRONG}.:vCell;
-        if(uSharp>.5 && vSix>.5){ float k=vWrong>.5?6.:${PICKED.map((s, i) => `id==${s}.?${i}.:`).join("")}0.; return texture2D(uPicks,(vec2(mod(k,4.),1.-floor(k/4.))+clamp(u,.002,.998))/vec2(4.,2.)).rgb; }
+      // The wrong clip leaves clean, wiped from left to right; what is behind the edge is the right one.
+      bool old(){ return vWrong>.5 && vAll.x>uFix*2.4; }
+      vec3 pic(vec2 u){ bool w=old(); float id=w?${WRONG}.:vCell;
+        if(uSharp>.5 && vSix>.5){ float k=w?6.:${PICKED.map((s, i) => `id==${s}.?${i}.:`).join("")}0.; return texture2D(uPicks,(vec2(mod(k,4.),1.-floor(k/4.))+clamp(u,.002,.998))/vec2(4.,2.)).rgb; }
         vec2 g=vec2(mod(id,8.),7.-floor(id/8.)); return texture2D(uSheet,(g+clamp(u,.004,.996))/8.).rgb; }
       void main(){
         // Once the app has opened, clips only show in its timeline, never over its other panels.
@@ -392,8 +394,8 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
         float ready = uPlay<0. ? vShow : smoothstep(vX-.5,vX+.1,uPlay+(h-.5)*.7);
         if(uPlay>=0.) ready = max(ready, step(fract(sin(dot(floor(vUv*n)+1.,vec2(39.3,11.1)))*4e4)+.001, vPick*1.02));
         ready = max(ready, vOff*smoothstep(.2,1.,uFocus)*1.02);
-        // The wrong one breaks into dots, and the dots come back as the right one.
-        if(vOff>.5 && uFix>0.) ready = step(h+.02, max(1.-uFix*2.6, (uFix-.56)*2.5));
+        // The right one starts as dots, like every clip.
+        if(vOff>.5 && uFix>0.) ready = old() ? 1. : step(h+.02, (uFix-.46)*2.1);
         vec3 col = mix(mix(uBg,mix(uDot,mix(q,uDot,.25),uLight),dot_),clean,step(.5,ready));
         // The quick cuts stay behind the six. While the check has stopped on one clip, all
         // the rest step back and it gets a line around it.
@@ -704,7 +706,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   // First close, just ahead of the playhead and looking back along the clips. Then square
   // on to the strip, with the playhead under the middle of the picture above it.
   // In between it stops, square on to the clip that is off.
-  const row = (ph: boolean) => (ph ? [TL_X + 2, 1, 24, TL_X + 2, -0.3, 0] : [TL_X + 6, 1, 14, TL_X + 5.4, -0.3, 0]);
+  const row = (ph: boolean) => (ph ? [TL_X + 1.1, 0.8, 17.5, TL_X + 1.1, -0.3, 0] : [TL_X + 5, 0.9, 11.4, TL_X + 4.4, -0.3, 0]);
   const ride = (x: number, back = 1, stop = 0) => {
     const [w, h] = [canvas.clientWidth || 1440, canvas.clientHeight || 900];
     const v = viewer(w, h);

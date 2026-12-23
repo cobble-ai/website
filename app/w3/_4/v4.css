@@ -176,6 +176,8 @@
 /* Where each clip will land, until it does. */
 .n4-slot::before { content: ""; position: absolute; inset: 0; border: 2px dotted var(--dither-dot); border-radius: var(--radius-m); }
 .n4-slot[data-on]:not([data-gone])::before { opacity: 0; }
+/* An empty place steps back once its clip has left. */
+.n4-slot[data-gone]::before { opacity: 0.4; transition: opacity 600ms var(--ease-snap) 200ms; }
 .n4-slot video { position: relative; opacity: 0; }
 .n4-slot[data-on]:not([data-gone]) video { opacity: 1; }
 .n4-slot video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-m); }
