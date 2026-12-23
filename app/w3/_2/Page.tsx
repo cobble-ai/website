@@ -21,10 +21,11 @@ const CUES: Cue[] = [
   { id: "clips", where: "With your phone", from: AT.clips, to: AT.cut, text: "You film it. Your clips fill the gaps." },
   { id: "tl", where: COMPUTER, from: AT.cut, to: AT.fix - 0.006, text: "Cobble cuts them together, in the order you planned." },
   { id: "check", where: COMPUTER, from: AT.fix - 0.006, to: AT.press + 0.008, text: "Then it checks the cut. This clip doesn’t match line 5.", press: "Use the plan" },
-  { id: "fix", where: COMPUTER, from: AT.press + 0.008, to: AT.end + 0.02, text: "One press, and the right one is in." },
-  { id: "app", where: COMPUTER, from: 0.69, to: AT.grow + 0.012, text: "Here it is in the real app. Six lines planned, six lines ticked.", note: "We worked this plan back from a reel Peter had already finished." },
+  { id: "fix", where: COMPUTER, from: AT.press + 0.008, to: AT.go + 0.004, text: "One press, and the right one is in." },
+  { id: "rest", where: COMPUTER, from: AT.go + 0.004, to: 0.684, text: "The other five were already right." },
+  { id: "app", where: COMPUTER, from: 0.684, to: AT.grow + 0.012, text: "Here it is in the real app. Six lines planned, six lines ticked.", note: "We worked this plan back from a reel Peter had already finished." },
   { id: "post", from: AT.grow + 0.012, to: AT.again, text: "That’s your reel. Post it.", plays: true },
-  { id: "weeks", from: AT.again, to: 1.1, text: `Then do it again. Peter posted in ${posted} of the last 26 weeks.` },
+  { id: "weeks", from: AT.again, to: 1.1, text: `Then do it again. Peter, who makes Cobble, posted in ${posted} of the last 26 weeks.` },
 ];
 const STAGES: Stage[] = [
   { label: "Idea", at: 0.115, from: -1 },
@@ -91,13 +92,13 @@ export default function V2Page() {
                   <i key={d} data-on={n > 0 || undefined} />
                 ))}
               </div>
-              <p>Post it. Then do it again. Peter posted in {posted} of the last 26 weeks.</p>
+              <p>Post it. Then do it again. Peter, who makes Cobble, posted in {posted} of the last 26 weeks.</p>
             </>
           }
         />
 
         <section className="n2-now" aria-labelledby="now-h">
-          <img src="/w3/ui/ask.webp" alt="Cobble on iPhone. Someone asks: Make the opening punchier. Cobble answers: Cut the slow lead-in so it opens on your first line, and added a quick zoom on it." width={940} height={2036} loading="lazy" />
+          <img src="/w3/ui/editor.webp" alt="Cobble on iPhone: a clip with its captions, and the timeline under it" width={940} height={2036} loading="lazy" />
           <div>
             <h2 id="now-h">The cut and the captions are on your iPhone today.</h2>
             <p>Drop in your clips and Cobble makes the first cut. Then ask for changes, or move anything by hand.</p>
@@ -106,24 +107,8 @@ export default function V2Page() {
 
         <section className="n2-credits" aria-labelledby="cr-h">
           <h2 id="cr-h">Credits</h2>
-          <dl>
-            <div>
-              <dt>Footage</dt>
-              <dd>Peter’s, all of it. No stock, nothing generated. “Pov: your app launches in 2 days”, 13 December.</dd>
-            </div>
-            <div>
-              <dt>Shot list and timeline</dt>
-              <dd>Worked back from the finished reel for this page: 58 clips and six lines, laid out in the real app.</dd>
-            </div>
-            <div>
-              <dt>The brains</dt>
-              <dd>Your own Claude, on your own computer.</dd>
-            </div>
-            <div>
-              <dt>Final cut</dt>
-              <dd>You. Always.</dd>
-            </div>
-          </dl>
+          <p>Everything you saw is Peter’s own footage. No stock, nothing generated.</p>
+          <p>For this page we worked the plan back from a finished reel, “Pov: your app launches in 2 days”, and laid it out in the real app.</p>
         </section>
 
         <section className="n2-faq" aria-labelledby="faq-h">
@@ -143,6 +128,7 @@ export default function V2Page() {
           <div className="w3-cta" data-mid="" data-main-cta="">
             <Download id="end-dl" />
           </div>
+          <p>On iPhone today it cuts your clips and adds the captions.</p>
         </section>
       </main>
       <FooterMark />

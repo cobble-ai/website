@@ -1,3 +1,5 @@
+import { DAY, DAY_CUTS } from "@/content/w3";
+
 // Numbers the scene (film.ts, loaded later) and the page's own text both need.
 
 /** The shot list, and which clip on the timeline each line became. */
@@ -11,6 +13,8 @@ export const PLAN = [
 ] as const;
 /** This one sits out of line until the check reaches it. */
 export const OFF = 29;
+/** The clip Cobble finds under line 5 at first: Peter pulling a face, not drawing. */
+export const WRONG = 16;
 export const SHOTS = 58;
 /** The six planned clips stand full size on the timeline; the quick cuts between them are slivers. */
 const PICKS: readonly number[] = PLAN.map((l) => l.shot);
@@ -69,4 +73,28 @@ export function passes(shot: number) {
   let p: number = AT.ride;
   while (p < AT.end && headAt(p) < XS[shot] + 1.4) p += 0.001;
   return Number(p.toFixed(3));
+}
+/** Which clip a moment of the reel belongs to. */
+export function shotOf(t: number) {
+  let i = DAY_CUTS.length - 1;
+  while (i > 0 && DAY_CUTS[i] > t + 0.012) i--;
+  return i;
+}
+/** The moment of the reel under the playhead. Until it is put right, the wrong clip plays its own. */
+export function timeAt(p: number) {
+  const x = headAt(p);
+  let i = 0;
+  while (i < SHOTS - 1 && x > XS[i] + widthAt(i) / 2 + 0.035) i++;
+  const f = Math.min(0.96, Math.max(0.04, (x - XS[i]) / widthAt(i) + 0.5));
+  if (i === OFF && p < AT.press + 0.012) i = WRONG;
+  return DAY_CUTS[i] + ((DAY_CUTS[i + 1] ?? DAY.duration) - DAY_CUTS[i]) * f;
+}
+/** Where the picture stands while the playhead runs under it, in pixels: over the timeline, beside the plan. */
+export function viewer(w: number, h: number) {
+  const phone = w < 761;
+  const tall = phone ? Math.min(130, Math.max(88, 0.15 * h)) : 0.17 * h; // the strip
+  const ph = phone ? Math.min(h - 402 - tall, (w - 40) * 0.75) : Math.min(0.83 * h - 348, 0.42 * w);
+  const top = phone ? 160 : 88;
+  const gap = phone ? 18 : 26;
+  return { x: w / 2 + (phone ? 0 : 119), y: top + ph / 2, w: (ph * 4) / 3, h: ph, strip: top + ph + gap + tall / 2, tall };
 }

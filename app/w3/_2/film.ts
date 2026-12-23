@@ -4,7 +4,7 @@
 // instanced quad per shot, plus one quad for the reel). Nothing moves by itself.
 import * as THREE from "three";
 import { DAY, DAY_CUTS, POST_WEEKS } from "@/content/w3";
-import { AT, OFF, PLAN, SHOTS as N_SHOTS, WIDE, XS, headAt, widthAt } from "./plan";
+import { AT, OFF, PLAN, SHOTS as N_SHOTS, WIDE, WRONG, XS, headAt, shotOf, timeAt, viewer, widthAt } from "./plan";
 
 const GLYPHS = "•.:-=+*#%@"; // 0 is the dot; the rest is the ramp
 const K = 7; // formations
@@ -40,8 +40,6 @@ const weekPos = (w: number, phone: boolean) => {
 };
 // The real app (public/w3/day/app.webp, 2880 wide as recorded): where things are on it.
 const APP = { w: 2880, h: 1800, view: [1280, 276.5, 855, 641.5], row: [934, 1304, 283], pps: 101.125, phone: [1128, 160, 1160, 1624], plan: [592, 232, 1566, 880] } as const;
-/** The clip Cobble finds under line 5 at first: Peter pulling a face, not drawing. */
-const WRONG = 16;
 /** Which week the reel at the end went up in, and the covers of the others. */
 const REEL_WEEK = POST_WEEKS.findIndex(([d]) => d === "2026-12-07");
 const POSTED = POST_WEEKS.flatMap(([, n], w) => (n > 0 ? [w] : []));
@@ -151,19 +149,23 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     hide(1, n, 0, 0, -30);
   }
   // 2: the shot list.
-  const LIST_Y = phone ? 1.4 : 0.55;
-  const listLines = PLAN.map((l, i) => ({ t: `${i + 1}  ${l.t}`, x: 10, y: 60 + i * 104, px: 64 }));
+  const LIST_Y = phone ? 1.2 : 0.55;
+  const LIST_X = phone ? 0.75 : 1.2;
+  const LS = phone ? 0.0062 : 0.0104;
+  const LIST_STEP = phone ? 158 : 104;
+  const LIST_H = LIST_STEP * 5 + 140;
+  const listLines = PLAN.map((l, i) => ({ t: `${i + 1}  ${l.t}`, x: 10, y: 60 + i * LIST_STEP, px: 64 }));
   const listPts = textPoints(
     listLines,
     900,
-    660,
-    phone ? 0.0078 : 0.0104,
+    LIST_H,
+    LS,
     phone ? 3 : 2,
   ).sort(() => r() - 0.5);
   n = 0;
   for (const q of listPts) {
     if (n >= N) break;
-    put(2, n++, q[0] + (phone ? 0.2 : 0.6), q[1] + LIST_Y, -14, 0, phone ? 0.031 : 0.034);
+    put(2, n++, q[0] + LIST_X, q[1] + LIST_Y, -14, 0, phone ? 0.031 : 0.034);
   }
   for (; n < N; n++) hide(2, n, 0, 0, -20);
   // 3 and 4: six frames as characters, then as dots.
@@ -275,9 +277,11 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
       uFull: { value: new THREE.Color() },
       uBand: { value: 0 },
       uPick: { value: 0 },
+      uLow: { value: -0.58 },
+      uGap: { value: PLAN.map(() => new THREE.Vector4(9, 9, 0.01, 0.01)) },
     },
     vertexShader: `
-      attribute vec2 id; uniform sampler2D uTex; uniform float uT,uSide,uScale,uFade,uAspect,uMaxPx,uBand,uPick; uniform vec4 uClear;
+      attribute vec2 id; uniform vec4 uGap[6]; uniform float uLow; uniform sampler2D uTex; uniform float uT,uSide,uScale,uFade,uAspect,uMaxPx,uBand,uPick; uniform vec4 uClear;
       varying float vP; varying float vG; varying float vA; varying float vM;
       vec4 at(float k){ float i=id.x; vec2 c=vec2(mod(i,uSide)+.5, floor(i/uSide)+.5+k*uSide); return texture2D(uTex, c/vec2(uSide,uSide*${K}.)); }
       void main(){
@@ -293,8 +297,10 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
         vec2 n = gl_Position.xy/gl_Position.w; vec2 q=(n-uClear.xy)/max(uClear.zw,vec2(.001));
         float clear = uClear.z>0. ? smoothstep(.75,1.25,length(q)) : 1.;
         float fog = smoothstep(95.,20.,dist)*smoothstep(1.4,5.,dist);
-        vA = fog*clear*uFade*step(.012,s)*mix(1.,smoothstep(-.58,-.3,n.y),uBand);
+        vA = fog*clear*uFade*step(.012,s)*mix(1.,smoothstep(uLow,uLow+.28,n.y),uBand);
         gl_PointSize = min(uMaxPx, s*uScale/dist);
+        // No dots under a clip's words.
+        for(int g=0;g<6;g++){ vec2 o=abs(n-uGap[g].xy)-uGap[g].zw; vA*=step(0.,max(o.x,o.y)); }
         vA *= smoothstep(.6,2.2,gl_PointSize);
         gl_PointSize = max(gl_PointSize, 2.);
         vM = fract(id.y*91.7);
@@ -343,7 +349,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   const qm = new THREE.ShaderMaterial({
     transparent: true,
     side: THREE.DoubleSide,
-    uniforms: { uSheet: { value: sheet }, uMove: { value: 0 }, uShow: { value: 0 }, uPlay: { value: -1 }, uDot: { value: new THREE.Color() }, uBg: { value: new THREE.Color() }, uLight: { value: 0 }, uOut: { value: 0 }, uTurn: { value: phone ? 0.1 : 0.3 }, uFix: { value: 0 }, uFocus: { value: 0 }, uFrame: { value: new THREE.Color() }, uPack: { value: 0 }, uKeep: { value: 1 } },
+    uniforms: { uSheet: { value: sheet }, uMove: { value: 0 }, uShow: { value: 0 }, uPlay: { value: -1 }, uDot: { value: new THREE.Color() }, uBg: { value: new THREE.Color() }, uLight: { value: 0 }, uOut: { value: 0 }, uTurn: { value: 0.1 }, uFix: { value: 0 }, uFocus: { value: 0 }, uFrame: { value: new THREE.Color() }, uPack: { value: 0 }, uKeep: { value: 1 } },
     vertexShader: `
       attribute float cell; attribute vec3 a,b; attribute vec4 c; attribute vec2 how; uniform float uMove,uShow,uPlay,uTurn,uFix,uPack,uFocus,uKeep; varying vec2 vUv,vAll; varying float vCell; varying float vShow; varying float vX,vPick,vY,vG,vWrong,vOff,vSix;
       void main(){ vCell=cell; vOff=cell==${OFF}.?1.:0.; vSix=how.x>1.?1.:0.; float f=clamp((uMove-how.y)/.46,0.,1.); f=f*f*(3.-2.*f);
@@ -353,7 +359,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
         vAll=uv; vUv=vec2(.5+(uv.x-.5)*min(1.,size.x/size.y*.75),uv.y);
         l = vec3(l.x*cos(turn), l.y, -l.x*sin(turn));
         vec3 q = mix(a,b,f); q.y += sin(f*3.14159)*1.2; vX=b.x+(uv.x-.5)*size.x;
-        float up=vOff*f*(1.-uFix); q.y += .56*up; q.z += .7*vOff*max(up,uFocus)*(1.-g); q=mix(q,vec3(c.xy,.03),g); q.y += sin(g*3.14159)*.5; vShow = uShow; vPick = vSix*uKeep;
+        float up=vOff*f*(1.-uFix); q.y += .2*up; q.z += .7*vOff*max(up,uFocus)*(1.-g); q=mix(q,vec3(c.xy,.03),g); q.y += sin(g*3.14159)*.5; vShow = uShow; vPick = vSix*uKeep;
         vWrong=vOff*step(.985,f)*(1.-uFix);
         gl_Position=projectionMatrix*modelViewMatrix*vec4(q+l,1.); vY=gl_Position.y/gl_Position.w; }`,
     fragmentShader: `
@@ -371,11 +377,11 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
         vec3 col = mix(mix(uBg,mix(uDot,mix(q,uDot,.25),uLight),dot_),clean,step(.5,ready));
         // The quick cuts stay behind the six. While the check has stopped on one clip, all
         // the rest step back and it gets a line around it.
-        col = mix(col, uBg, (1.-vSix)*.5*(1.-vG)*step(0.,uPlay));
+        col = mix(col, uBg, (1.-vSix)*.5*(1.-vG)*step(0.,uPlay)*(1.-uLight));
         vec2 e=min(vAll,1.-vAll)*vec2(4.,3.); float w=fwidth(e.x)+fwidth(e.y);
         col = mix(mix(col,uBg,uFocus*.72*(1.-vOff)), uFrame, uFocus*vOff*(1.-smoothstep(.055,.055+w,min(e.x,e.y))));
         float a = (uPlay<0. ? step(h, vShow*1.02) : 1.);
-        float band = mix(smoothstep(${phone ? "-.56,-.4" : "-.66,-.5"},vY),1.,smoothstep(0.,.3,vG));
+        float band = mix(smoothstep(${phone ? "-.62,-.5" : "-.66,-.5"},vY),1.,smoothstep(0.,.3,vG));
         gl_FragColor=vec4(uPlay<0.?clean:col, a*(1.-uOut)*(uPlay<0.?1.:band)); if(gl_FragColor.a<.01)discard; }`,
   });
   const shots = new THREE.Mesh(ig, qm);
@@ -429,40 +435,31 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   cloud.renderOrder = 1;
   scene.add(cloud);
 
-  // The six shots of the plan, not filmed yet, so still dots. They stand at the edges,
-  // clear of the words, and go to their places when every line gets one.
-  const GH: Float[] = phone
-    ? [[0, -0.66, 0.78, 0.38, 0], [1, 0.74, 0.76, 0.32, 0], [29, -0.76, -0.42, 0.32, 0], [41, 0.62, -0.42, 0.42, 0]]
-    : [[0, -0.98, 0.3, 0.2, 0], [1, -0.62, 0.86, 0.12, 0], [4, 0.96, 0.62, 0.2, 0], [11, -0.98, -0.3, 0.2, 0], [29, 0.58, 0.88, 0.13, 0], [41, 0.8, -0.36, 0.16, 0]];
+  // The six shots of the plan, not filmed yet, so still dots: a small one beside each
+  // line, until every line gets its place.
+  const TH = phone ? 0.78 : 0.86; // how tall one is
   const gg = cg.clone() as THREE.InstancedBufferGeometry;
-  const gc = new Float32Array(GH.length * 2);
-  const ga = new Float32Array(GH.length * 3);
-  const placeGhosts = (asp: number) =>
-    GH.forEach(([shot, x, y, w], i) => {
-      const d = 4 / (2 * tan * asp * w);
-      ga.set([x * d * tan * asp, y * d * tan, (phone ? 10.5 * clamp(1 - (asp - 0.46) * 1.6, 0.5, 1) : -0.6) - d], i * 3);
-      gc.set([shot, 0], i * 2);
-    });
-  placeGhosts(canvas.clientWidth / Math.max(1, canvas.clientHeight));
+  const gc = new Float32Array(PLAN.length * 2);
+  PLAN.forEach((l, i) => gc.set([l.shot, i], i * 2));
   gg.setAttribute("cell", new THREE.InstancedBufferAttribute(gc, 2));
-  gg.setAttribute("a", new THREE.InstancedBufferAttribute(ga, 3));
-  gg.setAttribute("to", new THREE.InstancedBufferAttribute(new Float32Array(GH.flatMap(([shot]) => slotPos((PICKED as readonly number[]).indexOf(shot), phone))), 3));
-  gg.instanceCount = GH.length;
+  gg.setAttribute("a", new THREE.InstancedBufferAttribute(new Float32Array(PLAN.flatMap((_, i) => [LIST_X - 450 * LS + 10 * LS - (phone ? 0.34 : 0.62) - TH * 0.667, LIST_Y + (LIST_H / 2 - 60 - i * LIST_STEP) * LS, -14])), 3));
+  gg.setAttribute("to", new THREE.InstancedBufferAttribute(new Float32Array(PLAN.flatMap((_, i) => slotPos(i, phone))), 3));
+  gg.instanceCount = PLAN.length;
   const gm = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
     uniforms: { uSheet: { value: sheet }, uShow: { value: 0 }, uGo: { value: 0 }, uLight: qm.uniforms.uLight, uDot: { value: new THREE.Color() } },
     vertexShader: `
-      attribute vec2 cell; attribute vec3 a,to; uniform float uGo; varying vec2 vUv,vCell; varying float vDist,vY;
-      void main(){ vUv=uv; vCell=cell; vec4 mv=modelViewMatrix*vec4(mix(a,to,uGo)+position*vec3(4.,3.,1.),1.); vDist=-mv.z; gl_Position=projectionMatrix*mv; vY=gl_Position.y/gl_Position.w; }`,
+      attribute vec2 cell; attribute vec3 a,to; uniform float uGo; varying vec2 vUv,vCell;
+      void main(){ vUv=uv; vCell=cell; float g=clamp(uGo*1.4-cell.y*.08,0.,1.); g=g*g*(3.-2.*g); gl_Position=projectionMatrix*modelViewMatrix*vec4(mix(a,to,g)+position*mix(${(TH / 3).toFixed(4)},1.,g)*vec3(4.,3.,1.),1.); }`,
     fragmentShader: `
-      uniform sampler2D uSheet; uniform float uShow,uLight; uniform vec3 uDot; varying vec2 vUv,vCell; varying float vDist,vY;
+      uniform sampler2D uSheet; uniform float uShow,uLight; uniform vec3 uDot; varying vec2 vUv,vCell;
       void main(){
-        vec2 g=vec2(mod(vCell.x,8.),7.-floor(vCell.x/8.)); vec2 n=vec2(40.,30.); vec2 k=floor(vUv*n);
+        vec2 g=vec2(mod(vCell.x,8.),7.-floor(vCell.x/8.)); vec2 n=vec2(${phone ? "20.,15." : "28.,21."}); vec2 k=floor(vUv*n);
         vec3 q=texture2D(uSheet,(g+clamp((k+.5)/n,.004,.996))/8.).rgb; float l=dot(q,vec3(.3,.59,.11)); if(uLight>.5) l=pow(1.-l,1.6)*.7;
-        float R=sqrt(l)*.44; float d=1.-smoothstep(R-.1,R+.1,length(fract(vUv*n)-.5));
+        float R=sqrt(l)*.5; float d=1.-smoothstep(R-.12,R+.12,length(fract(vUv*n)-.5));
         float h=fract(sin(dot(k,vec2(12.9,78.2)))*4e4);
-        float a=d*step(h,uShow*1.02)*mix(.42,.34,uLight)*smoothstep(-.62,-.42,vY); if(a<.02)discard; gl_FragColor=vec4(uDot,a); }`,
+        float a=d*step(h,uShow*1.9-vCell.y*.15); if(a<.02)discard; gl_FragColor=vec4(uDot,a); }`,
   });
   const ghosts = new THREE.Mesh(gg, gm);
   ghosts.frustumCulled = false;
@@ -493,7 +490,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     return mesh;
   };
   const ideaWords = ideas.map((o) => words([o.line], 1400, 100, TS, o.at));
-  const listWords = words(listLines, 900, 660, phone ? 0.0078 : 0.0104, [phone ? 0.2 : 0.6, LIST_Y, -14]);
+  const listWords = words(listLines, 900, LIST_H, LS, [LIST_X, LIST_Y, -14]);
   // Under each clip, the line of the plan it answers.
   const CS = phone ? 0.0054 : 0.0046;
   const sans = getComputedStyle(canvas).fontFamily;
@@ -502,10 +499,10 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     return words([{ t: `${i + 1}  ${l.t}`, x: 0, y: 40, px: 64 }], 900, 80, CS, [x - SLOT_W / 2 + 450 * CS, y - SLOT_H / 2 - (phone ? 0.42 : 0.38), z], sans);
   });
   // And again on the timeline, so the order can be read off it.
-  const turned = phone ? 0.1 : 0.3;
+  const turned = 0.1;
   const rideWords = PLAN.map((l, i) => {
     const [x, k] = [-WIDE / 2 + 450 * 0.0044, 0.0044];
-    const m = words([{ t: `${i + 1}  ${l.t}`, x: 0, y: 40, px: 64 }], 900, 80, k, [TL_X + XS[l.shot] + x * Math.cos(turned), l.shot === OFF ? -1.66 : -1.54, -x * Math.sin(turned) + (l.shot === OFF ? 0.72 : 0.02)], sans);
+    const m = words([{ t: `${i + 1}  ${l.t}`, x: 0, y: 40, px: 64 }], 900, 80, k, [TL_X + XS[l.shot] + x * Math.cos(turned), l.shot === OFF ? -1.52 : -1.54, -x * Math.sin(turned) + (l.shot === OFF ? 0.72 : 0.02)], sans);
     m.rotation.y = turned;
     return m;
   });
@@ -614,13 +611,18 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   const poster = new THREE.TextureLoader().load(DAY.poster, () => (stale = true));
   const reelMat = new THREE.ShaderMaterial({
     transparent: true,
-    uniforms: { map: { value: poster as THREE.Texture }, uO: { value: 0 }, uR: { value: 0 }, uA: { value: 4 / 3 } },
+    depthTest: false,
+    uniforms: { map: { value: poster as THREE.Texture }, uSheet: { value: sheet }, uCell: { value: -1 }, uO: { value: 0 }, uR: { value: 0 }, uA: { value: 4 / 3 } },
     vertexShader: "varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
     fragmentShader: `
-      uniform sampler2D map; uniform float uO,uR,uA; varying vec2 vUv;
+      uniform sampler2D map,uSheet; uniform float uO,uR,uA,uCell; varying vec2 vUv;
       void main(){ vec2 u=vUv-.5; float rr=mix(.02,.5,uR); vec2 q=abs(u*vec2(uA,1.))-vec2(uA*.5,.5)+rr; float d=length(max(q,0.))-rr; float w=fwidth(d);
-        gl_FragColor=vec4(texture2D(map,u*vec2(uA/${(4 / 3).toFixed(4)},1.)+.5).rgb,uO*(1.-smoothstep(-w,w,d))); }`,
+        vec2 f=u*vec2(uA/${(4 / 3).toFixed(4)},1.)+.5; vec3 c=uCell<0. ? texture2D(map,f).rgb : texture2D(uSheet,(vec2(mod(uCell,8.),7.-floor(uCell/8.))+clamp(f,.004,.996))/8.).rgb;
+        gl_FragColor=vec4(c,uO*(1.-smoothstep(-w,w,d))); }`,
   });
+  let shown = -1; // the frame the video is really on
+  const onSeeked = () => (shown = video.currentTime);
+  video.addEventListener("seeked", onSeeked);
   const reel = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), reelMat);
   reel.renderOrder = 4;
   scene.add(reel);
@@ -644,18 +646,26 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
       [AT.slots, 0, 0, -0.5 + back * 0.55, 0, 0, -14],
       [0.3, SLOT_X, grid, 1.7 + back * 0.9, SLOT_X, grid, -14],
       [0.425, SLOT_X, grid, 1.1 + back * 0.9, SLOT_X, grid, -14],
-      [0.45, TL_X + (ph ? 2 : 6), 1, ph ? 24 : 13.2, TL_X + (ph ? 2 : 5.4), -0.5, 0],
-      [0.458, TL_X + (ph ? 2 : 6), 1, ph ? 24 : 13.2, TL_X + (ph ? 2 : 5.4), -0.5, 0],
+      [0.45, TL_X + (ph ? 2 : 6), 1, ph ? 24 : 20, TL_X + (ph ? 2 : 5.4), 0.2, 0],
+      [0.458, TL_X + (ph ? 2 : 6), 1, ph ? 24 : 20, TL_X + (ph ? 2 : 5.4), 0.2, 0],
       [AT.ride, ...ride(TL_X + headAt(0))],
       [AT.end, ...ride(TL_X + headAt(1))],
       [0.69, REEL[0], mid, ph ? 37 : 17, REEL[0], mid, 0],
       [1.0, REEL[0], mid, ph ? 37 : 17, REEL[0], mid, 0],
     ];
   };
-  // Just ahead of the playhead, looking back. Phones face the strip, one clip at a time.
-  const ride = (x: number) => (cam.aspect < 1 ? [x + 3.4, 1.5, 15, x - 1.7, -0.4, 0] : [x + 4.2, 0.9, 7.4 + clamp((880 - canvas.clientHeight) / 200, 0, 1), x - 2.1, -0.42, 0]);
+  // Square on to the strip, with the playhead under the middle of the picture above it.
+  const ride = (x: number) => {
+    const [w, h] = [canvas.clientWidth || 1440, canvas.clientHeight || 900];
+    const v = viewer(w, h);
+    const u = 2.475 / v.tall; // a clip on the strip is this tall
+    const far = (u * h) / (2 * tan);
+    const [cx, cy] = [x - (v.x - w / 2) * u, (v.strip - h / 2) * u];
+    return [cx + 1.2, cy + 1.1, far, cx, cy, 0];
+  };
   let keys = path();
   const look = new THREE.Vector3();
+  const v3 = new THREE.Vector3();
   const place = (p: number) => {
     if (p >= AT.ride && p <= AT.end) {
       const v = ride(TL_X + headAt(p));
@@ -695,13 +705,15 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     const floor = clamp(t - 4);
     pm.uniforms.uMix.value = t < 1 ? mix(0.1, 0.03, t) : t < 2 ? mix(0.03, 0, t - 1) : t < 5 ? clamp((t - 2) * 2.5) * 1.01 * (light ? 1 - floor : 1) : light ? 0 : (1 - clamp((t - 5) * 1.6)) * 1.01;
     pm.uniforms.uBand.value = ss(0.038, 0.056, p) ;
+    // Nothing under the words at the bottom: on the ride they start higher up.
+    pm.uniforms.uLow.value = p > 0.44 && p < 0.9 ? (canvas.clientWidth < 761 ? 436 : 384) / canvas.clientHeight - 1 : -0.58;
     pm.uniforms.uPick.value = ss(AT.pick, AT.pick + 0.012, p) * (1 - ss(0.178, 0.195, p));
     cloud.visible = p < 0.1;
     points.renderOrder = p < 0.16 ? 0 : 2; // no specks on the footage
     cm.uniforms.uShow.value = 1 - ss(0.052, 0.09, p);
-    gm.uniforms.uShow.value = ss(0.075, 0.1, p) * (1 - ss(0.294, 0.306, p));
+    gm.uniforms.uShow.value = ss(0.196, 0.218, p) * (1 - ss(0.294, 0.306, p));
     gm.uniforms.uGo.value = ss(0.256, 0.292, p);
-    ghosts.visible = p > 0.07 && p < 0.31;
+    ghosts.visible = p > 0.19 && p < 0.31;
     pm.uniforms.uInk.value = clamp(t * 1.6);
     place(p);
     const open = 1 - ss(0.044, 0.07, p);
@@ -724,11 +736,21 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
       m.material.opacity = under;
       m.material.color.copy(pm.uniforms.uFull.value);
     });
-    const riding = ss(0.468, 0.478, p) * (1 - ss(AT.end - 0.006, AT.end + 0.002, p));
+    // On a phone the plan above says it already.
+    const riding = (canvas.clientWidth < 761 ? 0 : 1) * ss(0.468, 0.478, p) * (1 - ss(AT.end - 0.006, AT.end + 0.002, p));
     rideWords.forEach((m, i) => {
       m.visible = riding > 0;
       const met = ss(XS[PICKED[i]] - 1.7, XS[PICKED[i]] - 0.7, headAt(p));
       m.material.opacity = riding * met * (PICKED[i] === OFF ? 1 : 1 - 0.72 * qm.uniforms.uFocus.value);
+      // The floor stays clear of it.
+      const g = pm.uniforms.uGap.value[i];
+      if (riding > 0) {
+        cam.updateMatrixWorld();
+        const at = v3.set(TL_X + XS[PICKED[i]], m.position.y, 0.1).project(cam);
+        const [px, py] = [2 / canvas.clientWidth, 2 / canvas.clientHeight];
+        const half = ((WIDE / 2) * canvas.clientHeight) / (2 * tan * cam.position.z);
+        g.set(at.x, at.y, (half + 16) * px, 34 * py);
+      } else g.set(9, 9, 0.01, 0.01);
       m.material.color.copy(pm.uniforms.uFull.value);
     });
     listWords.visible = list > 0;
@@ -759,27 +781,42 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     head.lookAt(cam.position.x, 0, cam.position.z);
     head.visible = p > 0.455 && p < AT.end + 0.01;
     headMat.opacity = ss(0.455, 0.47, p) * (1 - ss(AT.end - 0.01, AT.end + 0.008, p));
-    const zoom = ss(0.716, 0.742, p);
+    const zoom = ss(0.738, 0.762, p);
     if (zoom !== zoomed) fitApp(canvas.clientWidth, canvas.clientHeight, (zoomed = zoom));
     app.visible = p > 0.68 && p < 0.84;
     appMat.uniforms.uO.value = ss(0.684, 0.7, p) * (1 - ss(AT.grow + 0.006, AT.grow + 0.024, p));
     appMat.uniforms.uFill.value = p >= 0.71 ? 1 : 0;
     // The picture in the app's viewer grows into the reel, plays, then shrinks into this week's dot.
+    // Before that it stands over the timeline, on whatever is under the playhead, and
+    // settles into the app's viewer. It is placed on the screen, so the camera can move behind it.
     const g = ss(AT.grow, AT.reel, p);
-    reel.visible = p > AT.grow - 0.006;
+    const over = p < 0.7;
+    reel.visible = over ? p > 0.455 : p > AT.grow - 0.006;
     const s = ss(0.903, 0.953, p);
     const [wx, wy] = weekPos(REEL_WEEK, !!zb());
     const dot = DOT * 2;
-    const rw = mix(view.w, big.w, g);
-    const rh = mix(view.h, big.h, g);
-    reel.position.set(mix(mix(view.x, REEL[0], g), wx, s), mix(mix(view.y, big.y, g), wy, s), 0.05);
+    const mid = zb() ? 0.6 : 0.97;
+    const far = zb() ? 37 : 17;
+    const u = (2 * tan * far) / canvas.clientHeight;
+    const v = viewer(canvas.clientWidth, canvas.clientHeight);
+    const into = over ? ss(AT.end + 0.002, 0.69, p) : 1;
+    const vx = mix(REEL[0] + (v.x - canvas.clientWidth / 2) * u, view.x, into);
+    const vy = mix(mid - (v.y - canvas.clientHeight / 2) * u, view.y, into);
+    const rw = mix(mix(v.w * u, view.w, into), big.w, g);
+    const rh = mix(mix(v.h * u, view.h, into), big.h, g);
+    cam.updateMatrixWorld();
+    reel.position.set(mix(mix(vx, REEL[0], g), wx, s) - REEL[0], mix(mix(vy, big.y, g), wy, s) - mid, 0.05 - far).applyMatrix4(cam.matrixWorld);
+    reel.quaternion.copy(cam.quaternion);
     reel.scale.set(mix(rw, dot, s), mix(rh, dot, s), 1);
     reelMat.uniforms.uA.value = reel.scale.x / reel.scale.y;
     reelMat.uniforms.uR.value = ss(0.55, 1, s);
-    reelMat.uniforms.uO.value = ss(AT.grow - 0.006, AT.grow, p);
+    reelMat.uniforms.uO.value = over ? ss(0.456, 0.468, p) : ss(AT.grow - 0.006, AT.grow, p);
     if (reel.visible && video.readyState >= 2 && reelMat.uniforms.map.value !== vtex) {
       reelMat.uniforms.map.value = vtex;
     }
+    // Until the video has caught up with the playhead, the clip's still stands in.
+    const want = shotOf(p < AT.end ? timeAt(p) : 8.64);
+    reelMat.uniforms.uCell.value = over && (reelMat.uniforms.map.value !== vtex || shotOf(shown) !== want) ? want : -1;
     renderer.render(scene, cam);
   };
   const resize = () => {
@@ -794,8 +831,6 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     fitApp(w, h);
     zoomed = 0;
     placeCloud(cam.aspect);
-    placeGhosts(cam.aspect);
-    (gg.getAttribute("a") as THREE.InstancedBufferAttribute).needsUpdate = true;
     (cg.getAttribute("a") as THREE.InstancedBufferAttribute).needsUpdate = true;
     if (last >= 0) render(last);
   };
@@ -829,6 +864,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     info: () => ({ count: N, calls: renderer.info.render.calls }),
     dispose: () => {
       clearInterval(again);
+      video.removeEventListener("seeked", onSeeked);
       renderer.dispose();
       tex.dispose();
       geo.dispose();

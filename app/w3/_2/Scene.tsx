@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { DAY } from "@/content/w3";
 import { useIdle, useReducedMotion, useScrub, useTheme, useWebGL } from "../_shared/hooks";
 import type { Film, Theme } from "./film";
-import { AT, OFF, PLAN, passes } from "./plan";
+import { AT, OFF, PLAN, passes, timeAt } from "./plan";
 
 function tokens(): Theme {
   const cs = getComputedStyle(document.documentElement);
@@ -31,6 +31,7 @@ export function Scene({ title, cues, stages, still }: { title: ReactNode; cues: 
   const p = useRef(0);
   const [ready, setReady] = useState(false);
   const [state, setState] = useState<"playing" | "paused" | "ended">("paused");
+  const target = useRef(0);
   const held = useRef(false);
   const began = useRef(false);
   const idle = useIdle();
@@ -55,7 +56,11 @@ export function Scene({ title, cues, stages, still }: { title: ReactNode; cues: 
     }).catch(() => {});
     const size = () => film.current?.resize();
     window.addEventListener("resize", size);
-    const again = () => setTimeout(() => film.current?.render(p.current), 40);
+    const again = () => {
+      setTimeout(() => film.current?.render(p.current), 40);
+      // It may have moved on while this frame was being found.
+      if (v.paused && Math.abs(v.currentTime - target.current) > 0.05) v.currentTime = target.current;
+    };
     v.addEventListener("seeked", again);
     return () => {
       dead = true;
@@ -94,9 +99,10 @@ export function Scene({ title, cues, stages, still }: { title: ReactNode; cues: 
     if (root.current) root.current.dataset.beat = at >= AT.app && at < AT.reel ? "app" : at >= AT.fix && at < AT.go ? "fix" : "";
     const v = video.current;
     if (!v) return;
-    if (at > 0.45 && v.preload === "none") v.preload = "auto";
+    if (at > 0.38 && v.preload === "none") v.preload = "auto";
     const seek = (t: number) => {
-      if (v.readyState && Math.abs(v.currentTime - t) > 0.05) v.currentTime = t;
+      target.current = t;
+      if (v.readyState && !v.seeking && Math.abs(v.currentTime - t) > 0.05) v.currentTime = t;
     };
     const showing = at > AT.reel - 0.005 && at < AT.again;
     if (showing) {
@@ -104,13 +110,13 @@ export function Scene({ title, cues, stages, still }: { title: ReactNode; cues: 
       if (!began.current) {
         began.current = true;
         held.current = false;
-        v.currentTime = 0;
+        target.current = v.currentTime = 0;
       }
       if (v.paused && !v.ended && !held.current) v.play().catch(() => {});
     } else {
       began.current = false;
       if (!v.paused) v.pause();
-      seek(at >= AT.again ? FACE : IN_APP);
+      seek(at >= AT.again ? FACE : at < AT.end ? timeAt(at) : IN_APP);
     }
     if (showing && !raf.current) raf.current = requestAnimationFrame(tick.current);
   }, []);
