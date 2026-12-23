@@ -39,7 +39,7 @@ float tone(vec2 c, float s){
   float n = .25*(lum(c+vec2(d.x,0.))+lum(c-vec2(d.x,0.))+lum(c+vec2(0.,d.y))+lum(c-vec2(0.,d.y)));
   float v = smoothstep(.05, .82/gain, a + (a-n)*1.3);
   if(matte>.5 && light>.5){ // On a light page a dark room would be a wall of ink, so it steps back.
-    return mix(pow(1.-v, 1.6)*.5, pow(1.-smoothstep(.02,.62,a+(a-n)*1.5), 1.1), person(c));
+    return mix(pow(1.-v, 1.6)*.5, pow(1.-smoothstep(.02,.62,a+(a-n)*1.5), 1.1), smoothstep(.2, .45, person(c)));
   }
   return light>.5 ? pow(1.-v, 1.5) : pow(v, 1.5); // ink where the picture is dark on a light page, where it's bright on a dark one
 }
@@ -80,9 +80,12 @@ void main(){
   d = d<=0. ? 0. : d>=1. ? 1. : clamp(d+j, .001, .999);
   vec3 c = stage(d, px, -1.);
   if(matte>.5 && me>0. && d<1.){
-    float front = me*1.9 - (m.y+.5)/grid.y*.9;
-    float e = clamp(front + j*step(front,.999), 0., 1.);
-    if(e>d) c = mix(c, stage(e, px, clamp(me*1.9 - uv.y*.9, 0., 1.)), smoothstep(.35, .65, person(uv)));
+    // The person comes out from the top down. Their edge stays in dots.
+    float v = person(uv), deep = clamp((v-.5)*2., 0., 1.);
+    float front = (me*1.4 - uv.y)/.4;
+    float e = clamp(min(front, .56 + deep*.9), 0., 1.);
+    float m1 = clamp(min((me*1.4 - (m.y+.5)/grid.y)/.4 + j*2., .56 + deep*.9), 0., 1.);
+    if(m1>d) c = mix(c, stage(m1, px, e), smoothstep(.2, .45, v));
   }
   o = vec4(c,1.);
 }`;

@@ -81,6 +81,7 @@
 .n3-ask { padding: var(--sec) var(--edge) 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-items: center; }
 .n3-ask p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; margin-top: 26px; max-width: 38ch; }
 .n3-ask .n3-dev { outline: 1px solid var(--line); outline-offset: -1px; width: 100%; height: auto; border-radius: var(--radius-xl); }
+.n3 .vdl-qr-note { max-width: none; white-space: nowrap; font-size: 15px; margin: 0; }
 .n3 .n3-small { font-size: 15px; color: var(--text-muted); margin: 16px 0 0; }
 .n3-dev[data-dark] { background: var(--footage-bg); }
 

@@ -4,11 +4,15 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { useReducedMotion, useTheme, useWebGL } from "../_shared/hooks";
 import { Renderer } from "./renderer";
 
-// The first picture. It arrives as characters. Then the person comes clean along their
-// own outline, and the room stays characters until it's moved over, or scrolled. When
-// most of it is clean, the rest follows and the clip plays once more.
+// The first picture. It arrives as characters. Then the face comes clean, along the
+// person's own outline. The rest is the visitor's: moving over it or scrolling develops
+// it. When most of it is clean, the rest follows and the clip plays once more.
 /** His head in the clip, as shares of its width and height. */
 const FACE = { x: 0.42, y: 0.5, w: 0.24, h: 0.33 };
+
+/** How far down the person is clean before anyone touches the page: the face, not the arms. */
+const REST = 0.8;
+const REST_PHONE = 0.92; // cropped closer
 
 /** The picture is pinned while it develops, so it's seen whole and clean before the
  *  page moves on. The words beside it come in as children. */
@@ -31,12 +35,13 @@ export function Hero({ children }: { children?: ReactNode }) {
     if (!live || !cv || !v || !box) return;
     let r: Renderer;
     try {
-      r = new Renderer(cv, { gain: 1.7, focusY: 0.1, matte: true });
+      r = new Renderer(cv, { gain: 1.7, focusY: -0.9, matte: true });
     } catch {
       return;
     }
     r.resize();
     r.source(v);
+    const rest = window.innerWidth < 861 ? REST_PHONE : REST;
     let raf = 0;
     let dirty = true;
     let finishing = 0;
@@ -58,7 +63,7 @@ export function Hero({ children }: { children?: ReactNode }) {
       if (intro) {
         const k = Math.min(1, Math.max(0, (performance.now() - intro) / 1500));
         if (k > 0.1 && v.paused && !v.ended) v.play().catch(() => {});
-        r.me = k;
+        r.me = Math.max(r.me, k * rest);
         dirty = true;
         if (k >= 1) intro = 0;
       }
@@ -103,6 +108,7 @@ export function Hero({ children }: { children?: ReactNode }) {
       if (p <= 0) return;
       // From the face outwards.
       r.raisePic((x, y) => p * 2.9 - Math.hypot((x - FACE.x) / FACE.w, (y - FACE.y) / FACE.h) * (1.3 - p * 0.55));
+      r.me = Math.max(r.me, rest + Math.min(1, p * 1.6) * (1 - rest));
       if (p >= 1) finish();
       paint();
     };

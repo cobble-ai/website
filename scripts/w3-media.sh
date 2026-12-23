@@ -96,8 +96,8 @@ ffmpeg -nostdin -v error -y -ss 15.69 -i assets-in/instagram/DdDyyMxpeB0.mp4 -fr
 T=$(mktemp -d); mkdir "$T/in" "$T/out"
 clang -fobjc-arc -framework Foundation -framework Vision -framework CoreImage -framework CoreGraphics -framework ImageIO scripts/w3-matte.m -o "$T/matte"
 ffmpeg -nostdin -v error -y -ss 15.34 -t 1.5 -i assets-in/instagram/DdDyyMxpeB0.mp4 -an -vf "crop=1080:1200:0:140,scale=1000:1112" -r 30 "$T/in/%03d.png"
-"$T/matte" "$T/in" "$T/out"
-ffmpeg -nostdin -v error -y -framerate 30 -i "$T/in/%03d.png" -framerate 30 -i "$T/out/%03d.png" -filter_complex "[1]scale=500:556,format=gray,erosion,erosion,erosion,erosion,erosion,erosion,erosion,dilation,dilation,dilation,dilation,dilation,dilation,dilation,gblur=1.2,scale=1000:556,format=yuv420p[m];[0]format=yuv420p[p];[p][m]vstack" -c:v libx264 -pix_fmt yuv420p -preset slow -crf 23 -g 15 -movflags +faststart public/w3/dev/chair-cut.mp4
+"$T/matte" "$T/in" "$T/out"; mkdir "$T/clean"; node scripts/w3-matte-clean.mjs "$T/out" "$T/clean"
+ffmpeg -nostdin -v error -y -framerate 30 -i "$T/in/%03d.png" -framerate 30 -i "$T/clean/%03d.png" -filter_complex "[1]scale=1000:556,format=yuv420p[m];[0]format=yuv420p[p];[p][m]vstack" -c:v libx264 -pix_fmt yuv420p -preset slow -crf 22 -g 15 -movflags +faststart public/w3/dev/chair-cut.mp4
 node scripts/w3-strip.mjs "$T/in"
 
 # --- Real recordings for /w3/3: the phone, the Mac editor playing a cut, and the cut it exported.

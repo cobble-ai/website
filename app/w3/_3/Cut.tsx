@@ -7,7 +7,8 @@ import { Renderer } from "./renderer";
 
 const SRC = "/w3/dev/clips.webp"; // 8 across, 288 x 216 each
 const [TW, TH] = [288, 216];
-const LINES = ["Hook", "1", "2", "3", "4", "5", "End"];
+/** What he says in each line, in a word or three. */
+const LINES = ["I just dropped out", "worst decision", "23 users", "all in", "leaving school", "documenting", "day one"];
 const USED = new Set([...MAIN, ...OVER].map((c) => c[2]));
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
@@ -19,12 +20,12 @@ const out3 = (x: number) => 1 - (1 - clamp(x)) ** 3;
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /** Where each part of the section starts and ends, as shares of its scroll. */
-const AT = { dev: 0.3, left: [0.34, 0.4], fold: [0.4, 0.56], up: [0.55, 0.62], play: 0.62, grow: [0.68, 0.8] } as const;
+const AT = { dev: 0.3, fold: [0.36, 0.56], up: [0.5, 0.575], play: 0.575, grow: [0.68, 0.8] } as const;
 
 // The centerpiece. The clips of one real project develop on a wall. Cobble's cut
 // happens in front of you: each clip flies to the place it has in that cut (from the
-// project itself, see clips.ts), the one it left out stays behind as dots, and the reel
-// comes up, plays once and takes the screen.
+// project itself, see clips.ts), the one it left out never develops, and the reel comes
+// up, plays once and takes the screen.
 export function Cut() {
   const root = useRef<HTMLElement>(null);
   const wall = useRef<HTMLCanvasElement>(null);
@@ -49,7 +50,7 @@ export function Cut() {
     // On a phone the clip it left out sits higher up, clear of the timeline.
     let swap = OUT;
     const at = (i: number) => (i === OUT ? swap : i === swap ? OUT : i);
-    let dots: Float32Array | null = null; // the clip it left out, as tones
+    let left: HTMLCanvasElement | null = null; // the clip it left out, as it stands on the wall: still characters
     const im = new Image();
     im.src = SRC;
     const board = document.createElement("canvas");
@@ -80,14 +81,7 @@ export function Cut() {
         const y0 = Math.round(Math.floor(i / cols) * ch * s);
         from(g, at(i), x0, y0, Math.round(((i % cols) + 1) * cw * s) - x0, Math.round((Math.floor(i / cols) + 1) * ch * s) - y0);
       }
-      if (!dots) {
-        const t = document.createElement("canvas");
-        [t.width, t.height] = [40, 30];
-        const q = t.getContext("2d", { willReadFrequently: true })!;
-        from(q, OUT, 0, 0, 40, 30);
-        const d = q.getImageData(0, 0, 40, 30).data;
-        dots = Float32Array.from({ length: 1200 }, (_, i) => (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255);
-      }
+      left = null;
       if (!live) {
         [c.width, c.height] = [board.width, board.height];
         c.getContext("2d")!.drawImage(board, 0, 0);
@@ -110,7 +104,7 @@ export function Cut() {
       const [w, h] = [t.clientWidth, t.clientHeight];
       const phone = w < 800;
       const cs = getComputedStyle(el);
-      const on = now > AT.left[0];
+      const on = now > AT.fold[0];
       t.style.visibility = on ? "visible" : "hidden";
       const edge = parseFloat(getComputedStyle(el.querySelector(".n3-say")!).paddingLeft);
       const tw = w - edge * 2;
@@ -122,8 +116,8 @@ export function Cut() {
       const up = out3((now - AT.up[0]) / (AT.up[1] - AT.up[0]));
       const g2 = ss(AT.grow[0], AT.grow[1], now);
       const ph = ty - labels - (phone ? 16 : 24);
-      const top = phone ? 168 : 8;
-      const bh = Math.min(h - top - (phone ? 76 : 24), ((phone ? w - edge * 2 : w * 0.4) * 16) / 9);
+      const top = phone ? 150 : 8;
+      const bh = Math.min(h - top - (phone ? 80 : 24), ((phone ? w - edge * 2 : w * 0.4) * 16) / 9);
       const bw = (bh * 9) / 16;
       const sc = mix((ph / bh) * (0.9 + 0.1 * up), 1, g2);
       vid.style.width = `${bw}px`;
@@ -154,34 +148,24 @@ export function Cut() {
       const ch = parseFloat(c.style.height) / rows;
       const cell = (i: number) => [(at(i) % cols) * cw, Math.floor(at(i) / cols) * ch] as const;
       const q = (now - AT.fold[0]) / (AT.fold[1] - AT.fold[0]);
-      const leave = ss(AT.left[0], AT.left[1], now);
       const stay = 1 - (phone ? up : ss(AT.grow[0] - 0.02, AT.grow[0] + 0.03, now));
 
-      // What stays behind: doubles of a shot fade; the line that wasn't in the plan turns to dots.
+      // The reel's own place, empty until the cut is there.
+      const place = ss(0.05, 0.35, q) * (1 - ss(AT.grow[0], AT.grow[0] + 0.03, now));
+      if (place > 0) {
+        const pw = (ph * 9) / 16;
+        g.globalAlpha = place;
+        g.fillStyle = cs.getPropertyValue("--surface-1").trim();
+        g.beginPath();
+        g.roundRect((w - pw) / 2, 8, pw, ph, 16);
+        g.fill();
+      }
+      // What stays behind: doubles of a shot fade, and the line that wasn't in the plan.
       for (let i = 0; i < N; i++) {
         const [x, y] = cell(i);
         if (i === OUT) {
           g.globalAlpha = stay;
-          from(g, i, x, y, cw, ch);
-          g.fillStyle = bg;
-          g.fillRect(x, y, cw * leave, ch);
-          g.save();
-          g.beginPath();
-          g.rect(x, y, cw * leave, ch);
-          g.clip();
-          g.fillStyle = accent;
-          g.beginPath();
-          const d = cw / 40;
-          for (let k = 0; k < 1200; k++) {
-            const tone = theme === "light" ? (1 - dots![k]) ** 1.3 : dots![k] ** 1.2;
-            const rad = Math.sqrt(tone) * d * 0.52;
-            const [cx, cy] = [x + ((k % 40) + 0.5) * d, y + (Math.floor(k / 40) + 0.5) * d];
-            if (rad < 0.35 || cy > y + ch) continue;
-            g.moveTo(cx + rad, cy);
-            g.arc(cx, cy, rad, 0, 7);
-          }
-          g.fill();
-          g.restore();
+          if (left) g.drawImage(left, x, y, cw, ch);
           if (q > 0.5) {
             g.globalAlpha = stay * ss(0.5, 0.8, q);
             g.font = `500 ${phone ? 14 : 16}px ${cs.fontFamily}`;
@@ -195,7 +179,7 @@ export function Cut() {
       }
       g.globalAlpha = 1;
 
-      const gone = ss(AT.grow[0], AT.grow[0] + 0.06, now); // the timeline makes room for the reel
+      const gone = ss(AT.grow[0], AT.grow[0] + 0.03, now); // the timeline makes room for the reel
       if (q > 0 && gone < 1) {
         g.globalAlpha = 1 - gone;
         const fly = (items: typeof MAIN, y1: number, wait: number) =>
@@ -210,12 +194,21 @@ export function Cut() {
             const one = Math.max(bh2 * (4 / 3), Math.min(bw2, bh2 * 1.4));
             for (let a = 0; a < bw2 - 0.5; a += one) from(g, i, x + a, y, Math.min(one, bw2 - a), bh2);
           });
-        fly(OVER, ty, 0.15);
+        // Dozens of very short shots: show every few, wide enough to see.
+        const wide = ((phone ? 20 : 34) / tw) * SECONDS;
+        const over: [number, number, number][] = [];
+        for (const c of OVER) {
+          const last = over[over.length - 1];
+          const joined = last && c[0] - (last[0] + last[1]) < 0.05;
+          if (joined && last[1] < wide) last[1] = c[0] + c[1] - last[0];
+          else over.push([...c]);
+        }
+        fly(over, ty, 0.15);
         fly(MAIN, ty + th + 4, 0);
         g.font = `500 ${phone ? 13 : 15}px ${cs.fontFamily}`;
         g.fillStyle = muted;
         g.globalAlpha = (1 - gone) * ss(0.75, 1, q);
-        MAIN.forEach(([sec], n) => g.fillText(LINES[n], edge + (sec / SECONDS) * tw, ty - 9));
+        if (!phone) MAIN.forEach(([sec, len], n) => g.fillText(LINES[n], edge + (sec / SECONDS) * tw, ty - 9, (len / SECONDS) * tw - 6));
         g.globalAlpha = (1 - gone) * up;
         g.fillStyle = theme === "light" ? accent : cs.getPropertyValue("--accent").trim();
         g.fillRect(edge + clamp((vid.dataset.began ? vid.currentTime : 0) / SECONDS) * tw - 1, ty - 6, 2, th * 2 + 16);
@@ -230,11 +223,24 @@ export function Cut() {
     };
     const draw = () => {
       if (!raf) raf = requestAnimationFrame(tick);
-      if (!r || v.current > AT.left[0] + 0.02) return;
+      if (!r || v.current > AT.fold[0] + 0.01) return;
       const p = clamp(v.current / AT.dev);
       const spread = 6;
-      r.raise((x, y) => (p * (N + spread - cols) + cols + spread * 0.6 - (Math.floor(y * rows) * cols + Math.floor(x * cols))) / spread); // the first row is clean on arrival
+      const out = at(OUT);
+      r.raise((x, y) => {
+        const n = Math.floor(y * rows) * cols + Math.floor(x * cols);
+        const v = (p * (N + spread - cols) + cols + spread * 0.6 - n) / spread; // the first row is clean on arrival
+        return n === out ? Math.min(v, 0.24) : v;
+      });
       r.draw();
+      // Its characters are kept for later, while the picture is still in the buffer.
+      if (!left || v.current < AT.fold[0]) {
+        const k = c.width / c.clientWidth;
+        const [cw, ch] = [(c.clientWidth / cols) * k, (c.clientHeight / rows) * k];
+        left ??= document.createElement("canvas");
+        [left.width, left.height] = [Math.round(cw), Math.round(ch)];
+        left.getContext("2d")!.drawImage(c, (out % cols) * cw, Math.floor(out / cols) * ch, cw, ch, 0, 0, left.width, left.height);
+      }
     };
     paint.current = draw;
     const start = new IntersectionObserver(
@@ -260,7 +266,7 @@ export function Cut() {
 
   const onScrub = useCallback((at: number) => {
     v.current = at;
-    setBeat(at < AT.left[0] ? 0 : at < AT.grow[0] - 0.01 ? 1 : 2);
+    setBeat(at < AT.fold[0] ? 0 : at < AT.grow[0] - 0.01 ? 1 : at < (window.innerWidth < 861 ? AT.grow[1] - 0.02 : AT.grow[0] + 0.03) ? 3 : 2); // on a phone the words wait for the reel to pass
     paint.current();
   }, []);
   useScrub(root, onScrub);
@@ -281,11 +287,11 @@ export function Cut() {
         {live && <canvas ref={cut} className="n3-table" aria-hidden="true" />}
         <div className="n3-say" {...say(0)}>
           <h2>Thirteen clips go in.</h2>
-          <p>Eight of Peter talking, five of b-roll, no order. On day 1 of building Cobble, one 20 second reel took him three hours. “Almost none of that is filming,” he said.</p>
+          <p>Eight of Peter talking, five full of short b‑roll shots. He’d posted them before, so his captions are on them. Cutting a 20 second reel by hand took him three hours.</p>
         </div>
         <div className="n3-say" {...say(1)}>
           <h2>Twelve make the cut.</h2>
-          <p>Cobble puts his lines in the order of the plan, then finds shots to go over them. The one it left out wasn’t in the plan.</p>
+          <p>Cobble puts his lines in the order of the plan, then lays the b‑roll over them. The one it left out wasn’t in the plan.</p>
         </div>
         <div className="n3-final" {...say(2)}>
           <h2>
