@@ -3,23 +3,23 @@
 ## 1. In short
 
 - Three complete, different home pages are live on the branch preview at `/v/1`, `/v/2` and `/v/3`, with a side-by-side page at `/v`. Each one shows our real reel's plan becoming the cut.
-- All three pass the build, Lighthouse mobile (performance 98 / 100 / 99, accessibility 100 on all three) and both colour modes. None reaches the bar (Wow and Edge = 5): in the last round, fresh independent reviewers scored them 34, 34 and 31 out of 50 (review 6, on the final build), with Wow and Edge at 3 on V1 and V2 and 2 on V3. Reviewer scores move about ±3 between rounds.
+- All three pass the build, Lighthouse mobile (performance 100 / 100 / 99, accessibility 100 on all three) and both colour modes. None reaches the bar (Wow and Edge = 5): in the last round, fresh independent reviewers scored them 34, 34 and 31 out of 50 (review 6, on the final build), with Wow and Edge at 3 on V1 and V2 and 2 on V3. Reviewer scores move about ±3 between rounds.
 - The limit is the material, not the build. Adding the live site's real Cobble screen recordings lifted the scores, but reviewers then hit what is in those recordings: garbled transcript lines, the word "takes", old-brand teal. A fresh 20-second recording of the current app turning a plan into a cut is the one thing that would move Wow and Edge.
 
 ## 2. How to look
 
-- Preview (needs your Vercel login): https://website-4zv4190tn-cobble1.vercel.app/v, then `/v/1`, `/v/2`, `/v/3`.
+- Preview (needs your Vercel login): https://website-i8uobcf0a-cobble1.vercel.app/v, then `/v/1`, `/v/2`, `/v/3`.
 - Or locally: `git checkout t3/w2-variants`, `npm install`, `npm run dev`, open http://localhost:3000/v.
 - Static shots: `reference/w2-shots/final/grid-desktop.png` and `grid-phone.png` (first screens side by side), and `reference/w2-shots/final/<n>/` for every width, both modes, reduced motion and the moment contact sheets.
-- What to do on each: on `/v/1` press **Make the cut**. On `/v/2` scroll slowly through "Your plan, snapped to your clips." On `/v/3` let the reel play in "Its plan, and the parts it became."
+- What to do on each: on `/v/1` just watch the first screen. On `/v/2` scroll slowly through "Your plan, snapped to your clips." On `/v/3` let the reel play in "Its plan, and the parts it became."
 
 ## 3. Each variant
 
 ### 1 · Try it — "Write the plan. Cobble makes the cut."
-- **Idea:** the page is a demo you play. Press one button and the reel's six plan lines break into characters, fly into a timeline, the phone cuts to each line's clip, a playhead checks the cut ("Matches the plan: 6 of 6"), and the reel plays. Tap any line afterwards to jump to it.
-- **Wow set:** the press-to-cut centerpiece; a drop zone (drag any file over the page on desktop: a dither floor rises and the mascot looks up; nothing is read); the mascot's wow burst on any download press.
-- **Hero:** words left, the real app right: the live site's screen recording of Cobble matching each script line to its clips (labelled "Screen recording, another project"). Under it, "Now make a whole cut with our reel" scrolls to the centerpiece and presses it.
-- **Strongest:** clearest "what it does" (reviewers gave clarity 4–5). **Weakest:** the payoff is the same reel the hero already shows.
+- **Idea:** the hero is the demo. On the first screen, the reel's six plan lines break into characters and drop into a timeline. The phone cuts to each line's clip, a playhead checks the cut ("Matches the plan: 6 of 6"), and the reel plays. It runs once on load; "Make the cut" starts it sooner, and "Replay" runs it again. Tap any line afterwards to jump to it.
+- **Wow set:** the cut building itself in the hero; a drop zone (drag any file over the page on desktop: a dither floor rises and the mascot looks up; nothing is read); the mascot's wow burst on any download press.
+- **Changed in the last rounds:** the other project's screen recording is gone from V1. Our own plan → cut is now the whole first screen. On phones the plan and the phone sit side by side.
+- **Strongest:** clearest "what it does" (reviewers gave clarity 4). **Weakest:** the phone and footage are small next to the plan card, most of all on phones, where the timeline sits below the fold.
 
 ### 2 · The timeline — "Your plan in. · phone · Your reel out."
 - **Hero:** the phone forms from dots, then plays the real app (the headline's "Your plan in." is lit), then hard-cuts to our reel ("Your reel out." is lit).
@@ -96,6 +96,16 @@ Review 6 checked the review 5 fixes on the final build, per criterion:
 
 No reviewer found a hard-constraint break. All three said Wow and Edge need this reel's own plan turning into its own clips, recorded in the app. That recording doesn't exist yet (see 6).
 
+Reviews 7–9 were V1 only, after I rebuilt its hero round the centerpiece:
+
+| Round | Change | Score | Their top complaint |
+|---|---|---|---|
+| 7 | Centerpiece moved into the hero, press to start | 32 | Two orange buttons on one screen (a hard-rule break, fixed); characters crossed plan text (fixed). |
+| 8 | One orange fill; characters stay off text | 30 | Nothing happens until you press; footage tiny on phones; status sentences in mono (fixed); reduced motion didn't show the end state (fixed). |
+| 9 | The cut builds itself once on load | 31 | The timeline is below the fold on phones; the button shows for a second and goes; asked for it to be visitor-started again. |
+
+Reviewers 7 and 8 asked for the cut to run on load; reviewer 9 asked for it to wait for a press. The score stayed within 30–34 whatever the layout. I kept the load version, because it puts the plan → cut on the first screen without a click.
+
 Why none reaches 5 on Wow or Edge: the reviewers now score the footage itself. Our reel is phones lying on a wooden table, and the only app recordings have transcription errors, the word "takes" and the old brand colour. Code can frame that material better, but it can't change what is in it (see 6).
 
 ## 5. Decisions I made
@@ -130,7 +140,7 @@ Why none reaches 5 on Wow or Edge: the reviewers now score the footage itself. O
 
 | | Performance | Accessibility | LCP | TBT | CLS |
 |---|---|---|---|---|---|
-| /v/1 | 98 | 100 | 2.3 s | 0 ms | 0 |
+| /v/1 | 100 | 100 | 0.9 s | 0 ms | 0 |
 | /v/2 | 100 | 100 | 0.9 s | 40 ms | 0 |
 | /v/3 | 99 | 100 | 2.3 s | 0 ms | 0 |
 
@@ -139,7 +149,7 @@ Why none reaches 5 on Wow or Edge: the reviewers now score the footage itself. O
 ## 9. What you do now
 
 **Do now:**
-1. Open https://website-4zv4190tn-cobble1.vercel.app/v and pick one variant (or say which parts to combine).
+1. Open https://website-i8uobcf0a-cobble1.vercel.app/v and pick one variant (or say which parts to combine).
 2. If you can, send a 20-second screen recording of Cobble turning a plan into a cut.
 
 **Optional (merge plan):** once you pick, I port that variant to `/` on a new branch off `brand-v2`, swap in your recording, and push it for a preview. `/v` stays out of production (it is noindex and can be deleted at merge).

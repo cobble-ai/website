@@ -105,3 +105,6 @@ Not changed after: these come from the footage or from the core mechanic.
 Wow 3 · Edge 3 · Clarity 4 · Product 3 · Craft 3 · Brand 4 · Restraint 4 · Conversion 4 · Phone 3 · Light 3.
 Worst: garbled hero recording from another project; edge needs a click below the fold; empty dashed timeline before the press; on phones plan and cut never share a screen.
 No hard-constraint break found. Stopped here: six rounds stayed in 31–36, and every reviewer points at the footage.
+
+### Reviews 7–9 (V1 hero rebuilt round the centerpiece) — 32, 30, 31/50
+R7: two orange fills (fixed), characters over text (fixed). R8: idle until pressed, tiny phone footage, mono status (fixed), reduced motion start state (fixed). R9 (builds once on load): timeline below the fold on phones, button flashes then goes, asked for press-to-start again. Kept the load version.
