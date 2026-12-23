@@ -42,7 +42,7 @@ export default function V3Page() {
             <p className="n3-small">Cobble on iPhone, out now.</p>
           </div>
           <Develop src="/w3/dev/ask.mp4" poster="/w3/dev/ask.jpg" alt="Cobble on iPhone asks how much you want on camera and how much the picture should move. Two taps, then Make the cut" width={680} height={840} order="down" from={0.95} to={0.24} dark />
-          <Develop src="/w3/ui/first.webp" alt="The first cut open in Cobble on iPhone: Peter waves at the camera with the caption “Hey, I'm Peter,” over a timeline" width={940} height={1161} order="down" from={0.85} to={0.14} dark />
+          <Develop className="n3-phone" src="/w3/ui/editor.webp" alt="The first cut open in Cobble on iPhone: Peter waves at the camera with the caption “Hey, I'm Peter,” over a timeline" width={940} height={2036} order="down" from={0.85} to={0.2} dark />
         </section>
 
         <section className="n3-app" aria-labelledby="app-h">

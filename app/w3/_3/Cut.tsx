@@ -266,7 +266,8 @@ export function Cut() {
 
   const onScrub = useCallback((at: number) => {
     v.current = at;
-    setBeat(at < AT.fold[0] ? 0 : at < AT.grow[0] - 0.01 ? 1 : at < (window.innerWidth < 861 ? AT.grow[1] - 0.02 : AT.grow[0] + 0.03) ? 3 : 2); // on a phone the words wait for the reel to pass
+    const small = window.innerWidth < 861; // there the words wait for the reel to pass
+    setBeat(at < AT.fold[0] ? 0 : at < AT.grow[0] + (small ? 0.045 : -0.01) ? 1 : at < AT.grow[0] + (small ? 0.085 : 0.03) ? 3 : 2);
     paint.current();
   }, []);
   useScrub(root, onScrub);
@@ -287,18 +288,18 @@ export function Cut() {
         {live && <canvas ref={cut} className="n3-table" aria-hidden="true" />}
         <div className="n3-say" {...say(0)}>
           <h2>Thirteen clips go in.</h2>
-          <p>Eight of Peter talking, five full of short b‑roll shots. He’d posted them before, so his captions are on them. Cutting a 20 second reel by hand took him three hours.</p>
+          <p>Eight of Peter talking, and five long ones full of short b‑roll shots. Cutting a 20 second reel by hand took him three hours.</p>
         </div>
         <div className="n3-say" {...say(1)}>
           <h2>Twelve make the cut.</h2>
-          <p>Cobble puts his lines in the order of the plan, then lays the b‑roll over them. The one it left out wasn’t in the plan.</p>
+          <p>Cobble puts his lines in the order he planned, then lays the b‑roll over them. The one it left out wasn’t in the plan.</p>
         </div>
         <div className="n3-final" {...say(2)}>
           <h2>
             <span>Out comes</span> <span>a reel.</span>
           </h2>
           <div>
-            <p>Cobble cut this one on a Mac, from Peter’s clips. Post yours, then film the next one.</p>
+            <p>Cobble cut this one on a Mac, from Peter’s clips. The captions were on them already. Post yours, then film the next one.</p>
             <button type="button" className="n3-quiet" onClick={toggle}>
               {state === "playing" ? "Pause" : state === "ended" ? "Play it again" : "Play"}
             </button>

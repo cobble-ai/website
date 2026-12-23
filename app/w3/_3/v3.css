@@ -54,7 +54,7 @@
 .n3-final { position: absolute; inset: 68px 0 0; padding: 0 var(--edge); display: grid; grid-template-columns: minmax(0, 1fr) var(--reel, 30vw) minmax(0, 1fr); gap: 0 clamp(24px, 3vw, 48px); align-content: center; }
 .n3-final h2 { display: contents; }
 .n3-final h2 span { font-size: clamp(36px, 4.5vw, 84px); line-height: 0.95; white-space: nowrap; }
-.n3-final h2 span:first-child { grid-column: 1; text-align: right; }
+.n3-final h2 span:first-child { grid-column: 1; }
 .n3-final h2 span:last-child { grid-column: 3; }
 .n3-final > div { grid-column: 3; margin-top: 24px; }
 .n3-final p { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.45; max-width: 26ch; margin-bottom: 20px; }
@@ -75,12 +75,14 @@
 .n3-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px var(--gap); align-items: end; margin-bottom: clamp(32px, 4vw, 60px); }
 .n3-head p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; max-width: 44ch; }
 .n3-app .n3-dev { border-radius: var(--radius-l); outline: 1px solid var(--line); outline-offset: -1px; }
-.n3-mac { max-height: calc(100svh - 110px); margin: 0 auto; }
+@media (max-height: 879px) { .n3-mac { max-height: calc(100svh - 84px); margin: 0 auto; } }
 .n3 .n3-mac-s { display: none; }
 
-.n3-ask { padding: var(--sec) var(--edge) 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-items: center; }
+.n3-ask { padding: var(--sec) var(--edge) 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr) minmax(0, 0.95fr); gap: var(--gap); align-items: center; }
 .n3-ask p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; margin-top: 26px; max-width: 38ch; }
 .n3-ask .n3-dev { outline: 1px solid var(--line); outline-offset: -1px; width: 100%; height: auto; border-radius: var(--radius-xl); }
+/* The whole phone, in a plain outline. */
+.n3 .n3-ask .n3-phone { border-radius: 52px; outline: 9px solid var(--surface-2); outline-offset: 0; justify-self: end; margin: 9px; width: min(calc(100% - 18px), calc((100svh - 120px) * 0.4617)); }
 .n3 .vdl-qr-note { max-width: none; white-space: nowrap; font-size: 15px; margin: 0; }
 .n3 .n3-small { font-size: 15px; color: var(--text-muted); margin: 16px 0 0; }
 .n3-dev[data-dark] { background: var(--footage-bg); }

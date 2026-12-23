@@ -76,14 +76,6 @@ cut DdDyyMxpeB0 29.70 0.92 "crop=1080:850:0:530" 23 dev/glass 6
 cut De_zhchzRbR 5.1 23.5 "$LEFT" 27 left/on 15
 still De_zhchzRbR 6.0 "$LEFT" left/kept-face
 
-# --- /w3/3: the wall. 48 frames of the 9 Sep reel (its cream title cards left
-# out), 3:4 crops with the captions Peter put on them. 8 x 6 cells of 300x400.
-W=$(mktemp -d); n=0
-for t in 0.6 1.6 2.6 3.3 4.1 4.8 5.4 6.9 7.6 8.3 9.0 9.8 10.6 11.2 11.9 12.6 13.6 14.4 15.0 15.6 16.4 18.9 19.8 22.9 23.2 23.7 24.2 25.0 25.8 26.6 27.3 28.0 28.7 29.8 30.4 31.5 32.6 33.7 34.4 35.0 35.7 36.7 37.6 38.4 40.0 40.9 41.9 42.8; do
-  ffmpeg -v error -y -ss $t -i assets-in/instagram/DdDyyMxpeB0.mp4 -frames:v 1 -vf "crop=1080:1440:0:180,scale=300:400" "$W/$(printf %02d $n).png"; n=$((n+1))
-done
-ffmpeg -v error -y -i "$W/%02d.png" -vf "tile=8x6" -frames:v 1 assets-in/wall.png
-
 # The same sheet at full size, for /w3/2 on wide screens.
 ffmpeg -nostdin -v error -y -i public/w3/day/s/%02d.jpg -vf "scale=480:360,tile=8x8" -frames:v 1 -q:v 5 assets-in/sheet-l.jpg
 node -e 'require("sharp")("assets-in/sheet-l.jpg").webp({quality:78}).toFile("public/w3/day/sheet-l.webp")'
@@ -91,12 +83,10 @@ node -e 'require("sharp")("assets-in/sheet-l.jpg").webp({quality:78}).toFile("pu
 # /w3/3: the hero clip (reel DdDyyMxpeB0, no captions in the crop), and the Mac
 # editor without its chat column (whole, then viewer and timeline for phones).
 ffmpeg -nostdin -v error -y -ss 15.69 -i assets-in/instagram/DdDyyMxpeB0.mp4 -frames:v 1 -vf "crop=1080:1200:0:140,scale=1000:1112" -q:v 3 public/w3/dev/chair.jpg
-# The same clip with the person's outline stacked under it (found on this Mac, see w3-matte.m), and its strip of frames.
-T=$(mktemp -d); mkdir "$T/in" "$T/out"
-clang -fobjc-arc -framework Foundation -framework Vision -framework CoreImage -framework CoreGraphics -framework ImageIO scripts/w3-matte.m -o "$T/matte"
+# The same moment moving, and its strip of frames.
+T=$(mktemp -d); mkdir "$T/in"
 ffmpeg -nostdin -v error -y -ss 15.34 -t 1.5 -i assets-in/instagram/DdDyyMxpeB0.mp4 -an -vf "crop=1080:1200:0:140,scale=1000:1112" -r 30 "$T/in/%03d.png"
-"$T/matte" "$T/in" "$T/out"; mkdir "$T/clean"; node scripts/w3-matte-clean.mjs "$T/out" "$T/clean"
-ffmpeg -nostdin -v error -y -framerate 30 -i "$T/in/%03d.png" -framerate 30 -i "$T/clean/%03d.png" -filter_complex "[1]scale=1000:556,format=yuv420p[m];[0]format=yuv420p[p];[p][m]vstack" -c:v libx264 -pix_fmt yuv420p -preset slow -crf 22 -g 15 -movflags +faststart public/w3/dev/chair-cut.mp4
+ffmpeg -nostdin -v error -y -framerate 30 -i "$T/in/%03d.png" -c:v libx264 -pix_fmt yuv420p -preset slow -crf 22 -g 15 -movflags +faststart public/w3/dev/chair.mp4
 node scripts/w3-strip.mjs "$T/in"
 
 # --- Real recordings for /w3/3: the phone, the Mac editor playing a cut, and the cut it exported.

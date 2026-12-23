@@ -22,12 +22,10 @@ uniform float gain;
 uniform vec3 ink, bg;
 uniform float macro;
 uniform vec2 cells;    // a board of pictures: how many across and down (1, 1 = one picture)
-uniform float matte;    // 1 = the lower third of the video is the person's outline (white = person)
-uniform float me;       // how far the person has developed, top to bottom, on their own
+uniform float me;       // how far the picture has come down on its own: clean above, characters below
 uniform float faint;   // how strong the ink is before anything has developed
 vec2 cover(vec2 u){ return (u-.5)*fit + .5 + focus; }
-vec3 pic(vec2 u){ vec2 c = clamp(cover(u),0.001,.999); if(matte>.5) c.y = min(c.y*2./3., .6655); return texture(vid, c).rgb; }
-float person(vec2 u){ if(matte<.5) return 0.; vec2 c = clamp(cover(u),0.001,.999); return texture(vid, vec2(c.x, max(.668, 2./3.+c.y/3.))).r; }
+vec3 pic(vec2 u){ vec2 c = clamp(cover(u),0.001,.999); return texture(vid, c).rgb; }
 float lum(vec2 u){ return dot(pic(u), vec3(.3,.59,.11)); }
 float avg(vec2 c, float s){ // four taps across the cell
   vec2 d = s*.25/res; return .25*(lum(c+d)+lum(c-d)+lum(c+vec2(d.x,-d.y))+lum(c+vec2(-d.x,d.y)));
@@ -38,9 +36,6 @@ float tone(vec2 c, float s){
   vec2 d = s*2.2/res;
   float n = .25*(lum(c+vec2(d.x,0.))+lum(c-vec2(d.x,0.))+lum(c+vec2(0.,d.y))+lum(c-vec2(0.,d.y)));
   float v = smoothstep(.05, .82/gain, a + (a-n)*1.3);
-  if(matte>.5 && light>.5){ // On a light page a dark room would be a wall of ink, so it steps back.
-    return mix(pow(1.-v, 1.6)*.5, pow(1.-smoothstep(.02,.62,a+(a-n)*1.5), 1.1), smoothstep(.2, .45, person(c)));
-  }
   return light>.5 ? pow(1.-v, 1.5) : pow(v, 1.5); // ink where the picture is dark on a light page, where it's bright on a dark one
 }
 float hash(vec2 q){ return fract(sin(dot(q, vec2(41.3,289.1)))*43758.5453); }
@@ -79,19 +74,15 @@ void main(){
   float j = (hash(m)-.5)*.10;            // a ragged front, not a line
   d = d<=0. ? 0. : d>=1. ? 1. : clamp(d+j, .001, .999);
   vec3 c = stage(d, px, -1.);
-  if(matte>.5 && me>0. && d<1.){
-    // The person comes out from the top down. Their edge stays in dots.
-    float v = person(uv), deep = clamp((v-.5)*2., 0., 1.);
-    float front = (me*1.4 - uv.y)/.4;
-    float e = clamp(min(front, .56 + deep*.9), 0., 1.);
-    float m1 = clamp(min((me*1.4 - (m.y+.5)/grid.y)/.4 + j*2., .56 + deep*.9), 0., 1.);
-    if(m1>d) c = mix(c, stage(m1, px, e), smoothstep(.2, .45, v));
+  if(me>0. && d<1.){
+    float m1 = clamp((me*1.18 - (m.y+.5)/grid.y)/.18 + j*2., 0., 1.);
+    if(m1>d) c = stage(m1, px, clamp((me*1.18 - uv.y)/.18, 0., 1.));
   }
   o = vec4(c,1.);
 }`;
 
 export type Source = HTMLVideoElement | HTMLImageElement | HTMLCanvasElement;
-export type RendererOptions = { gain?: number; focusX?: number; focusY?: number; macro?: number; faint?: number; /** The video is a picture with the person's outline stacked under it (see w3-media.sh). */ matte?: boolean; cells?: [number, number]; /** Draw on black in both modes: for the app's own dark screens. */ dark?: boolean };
+export type RendererOptions = { gain?: number; focusX?: number; focusY?: number; macro?: number; faint?: number; cells?: [number, number]; /** Draw on black in both modes: for the app's own dark screens. */ dark?: boolean };
 
 export class Renderer {
   readonly gl: WebGL2RenderingContext;
@@ -109,7 +100,7 @@ export class Renderer {
   w = 1;
   h = 1;
   macro: number;
-  /** 0 to 1: the person alone, from the top down. */
+  /** 0 to 1: everything, from the top down. */
   me = 0;
   constructor(
     readonly canvas: HTMLCanvasElement,
@@ -137,7 +128,7 @@ export class Renderer {
     const loc = gl.getAttribLocation(this.prog, "p");
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    for (const n of ["vid", "atlas", "dev", "res", "fit", "focus", "grid", "light", "gain", "ink", "bg", "macro", "faint", "matte", "me", "cells"]) this.u[n] = gl.getUniformLocation(this.prog, n);
+    for (const n of ["vid", "atlas", "dev", "res", "fit", "focus", "grid", "light", "gain", "ink", "bg", "macro", "faint", "me", "cells"]) this.u[n] = gl.getUniformLocation(this.prog, n);
     const tex = (filter: number) => {
       const t = gl.createTexture()!;
       gl.bindTexture(gl.TEXTURE_2D, t);
@@ -235,7 +226,7 @@ export class Renderer {
   raisePic(f: (x: number, y: number) => number) {
     const src = this.src;
     if (!src) return;
-    const va = src instanceof HTMLVideoElement ? src.videoWidth / (src.videoHeight * (this.opt.matte ? 2 / 3 : 1)) : src.width / src.height;
+    const va = src instanceof HTMLVideoElement ? src.videoWidth / (src.videoHeight) : src.width / src.height;
     if (!va) return;
     const ca = this.w / this.h;
     const fx = ca > va ? 1 : ca / va;
@@ -243,6 +234,14 @@ export class Renderer {
     const ox = ((1 - fx) / 2) * (this.opt.focusX ?? 0);
     const oy = ((1 - fy) / 2) * (this.opt.focusY ?? 0);
     this.raise((u, v) => f((u - 0.5) * fx + 0.5 + ox, (v - 0.5) * fy + 0.5 + oy));
+  }
+
+  /** How far down the canvas (0 to 1) a height in the picture is. */
+  down(y: number) {
+    const src = this.src;
+    if (!(src instanceof HTMLVideoElement) || !src.videoWidth) return y;
+    const fy = Math.min(1, src.videoWidth / src.videoHeight / (this.w / this.h));
+    return (y - 0.5 - ((1 - fy) / 2) * (this.opt.focusY ?? 0)) / fy + 0.5;
   }
 
   average() {
@@ -255,7 +254,7 @@ export class Renderer {
     const { gl, u, src } = this;
     if (!src) return;
     const sw = src instanceof HTMLVideoElement ? src.videoWidth : src instanceof HTMLImageElement ? src.naturalWidth : src.width;
-    const sh = src instanceof HTMLVideoElement ? src.videoHeight * (this.opt.matte ? 2 / 3 : 1) : src instanceof HTMLImageElement ? src.naturalHeight : src.height;
+    const sh = src instanceof HTMLVideoElement ? src.videoHeight : src instanceof HTMLImageElement ? src.naturalHeight : src.height;
     if (!sw) return;
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     gl.activeTexture(gl.TEXTURE0);
@@ -284,7 +283,6 @@ export class Renderer {
     gl.uniform2f(u.grid, this.cols, this.rows);
     gl.uniform1f(u.macro, this.macro);
     gl.uniform1f(u.faint, this.opt.faint ?? 1);
-    gl.uniform1f(u.matte, this.opt.matte ? 1 : 0);
     gl.uniform1f(u.me, this.me);
     gl.uniform2f(u.cells, ...(this.opt.cells ?? [1, 1]));
     // The grid may not divide the picture exactly; sample it in cells, not in uv.
