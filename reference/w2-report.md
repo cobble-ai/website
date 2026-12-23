@@ -3,7 +3,7 @@
 ## 1. In short
 
 - Three complete, different home pages are live on the branch preview at `/v/1`, `/v/2` and `/v/3`, with a side-by-side page at `/v`. Each one shows our real reel's plan becoming the cut.
-- All three pass the build, Lighthouse mobile (performance 98 / 100 / 99, accessibility 100 on all three) and both colour modes. None reaches the bar (Wow and Edge = 5): in the last round, fresh independent reviewers scored them 33, 31 and 33 out of 50 (review 5), with Wow and Edge at 3 (V3's Edge at 2). Reviewer scores move about ±3 between rounds.
+- All three pass the build, Lighthouse mobile (performance 98 / 100 / 99, accessibility 100 on all three) and both colour modes. None reaches the bar (Wow and Edge = 5): in the last round, fresh independent reviewers scored them 34, 34 and 31 out of 50 (review 6, on the final build), with Wow and Edge at 3 on V1 and V2 and 2 on V3. Reviewer scores move about ±3 between rounds.
 - The limit is the material, not the build. Adding the live site's real Cobble screen recordings lifted the scores, but reviewers then hit what is in those recordings: garbled transcript lines, the word "takes", old-brand teal. A fresh 20-second recording of the current app turning a plan into a cut is the one thing that would move Wow and Edge.
 
 ## 2. How to look
@@ -46,11 +46,11 @@ The first try failed because all three heroes were "headline left, phone right".
 
 ### Rubric scores (independent reviewers, fresh each time)
 
-| | Review 1 | Review 2 | Review 3 | Review 4 (real app added) | Review 5 (final) |
-|---|---|---|---|---|---|
-| 1 · Try it | 33 | 32 | 33 | 33 | 33 |
-| 2 · The timeline | 33 | 34 | 33 | **36** | 31 |
-| 3 · Proof | 29 | 26 | 31 | **33** | 33 |
+| | Review 1 | Review 2 | Review 3 | Review 4 (real app added) | Review 5 | Review 6 (final build) |
+|---|---|---|---|---|---|---|
+| 1 · Try it | 33 | 32 | 33 | 33 | 33 | **34** |
+| 2 · The timeline | 33 | 34 | 33 | **36** | 31 | 34 |
+| 3 · Proof | 29 | 26 | 31 | **33** | 33 | 31 |
 
 Out of 50. Per-criterion scores, worst problems and what I fixed after each review are in `reference/w2/1-plan.md`, `2-plan.md`, `3-plan.md`. My own round scores ran about 7 points higher than the reviewers'; the table uses theirs.
 
@@ -86,6 +86,16 @@ Review 5, per criterion:
 
 After review 5 I fixed, without another review: V2's clips wait in their own lane until they snap, the playhead sits behind them, the hero recording is cropped above "Use best takes", and the CTA and QR clear the fold at 1440×900. While checking, I found that my crop change had made V2's hero recording invisible (it showed the reel under an "In:" label) and that the reel's wood showed around the crop; both are fixed. V3's sentences are now in Geist; only the goal number is mono.
 
+Review 6 checked the review 5 fixes on the final build, per criterion:
+
+| | Scores | Their top complaint |
+|---|---|---|
+| 1 | 3 · 3 · 4 · 3 · 3 · 4 · 4 · 4 · 3 · 3 | The hero recording is garbled and from another project; the plan → cut moment needs a click below the fold. |
+| 2 | 3 · 3 · 4 · 3 · 3 · 4 · 4 · 4 · 3 · 3 | The hero plays another project's plan, then an unrelated reel; black bands around the recording in the phone. |
+| 3 | 2 · 2 · 3 · 3 · 3 · 4 · 4 · 4 · 3 · 3 | Nothing moves from plan to clip ("karaoke"); the plan was written after the edit; a gap under the hero on phones. |
+
+No reviewer found a hard-constraint break. All three said Wow and Edge need this reel's own plan turning into its own clips, recorded in the app. That recording doesn't exist yet (see 6).
+
 Why none reaches 5 on Wow or Edge: the reviewers now score the footage itself. Our reel is phones lying on a wooden table, and the only app recordings have transcription errors, the word "takes" and the old brand colour. Code can frame that material better, but it can't change what is in it (see 6).
 
 ## 5. Decisions I made
@@ -115,7 +125,6 @@ Why none reaches 5 on Wow or Edge: the reviewers now score the footage itself. O
 - The Vercel preview itself in a browser (it needs your login; I confirmed the deployment succeeded and the pages built).
 - Screen readers beyond Lighthouse's checks.
 - Pages other than `/v` were not re-tested, but no file outside `app/v` changed against `brand-v2`.
-- The fixes made after review 5 were checked in my own screenshots, not by a fresh reviewer.
 
 ## 8. Lighthouse (mobile, production build, local)
 

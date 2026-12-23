@@ -67,3 +67,8 @@ Fixed after: recordings cropped from the top; filmstrip shows all six clips; rec
 Wow 3 · Edge 2 · Clarity 4 · Product 3 · Craft 3 · Brand 3 · Restraint 4 · Conversion 4 · Phone 3 · Light 4.
 Worst: the plan was written from the captions after the cut, so there is no real plan → cut moment; teal in the recordings; mono type used for whole sentences (T5).
 Fixed after: the hero's falling plan lines and the counter sentence use Geist; only the goal number stays mono. Not re-reviewed.
+
+### Review 6 (fresh reviewer, final build, after the review 5 fixes) — 31/50
+Wow 2 · Edge 2 · Clarity 3 · Product 3 · Craft 3 · Brand 4 · Restraint 4 · Conversion 4 · Phone 3 · Light 3.
+Worst: nothing moves from plan to clip; headline doesn't say what Cobble does; gap under the hero at 375; plan written after the edit; uneven app cards.
+No hard-constraint break found. Stopped here: six rounds stayed in 31–36, and every reviewer points at the footage.

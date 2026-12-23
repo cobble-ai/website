@@ -100,3 +100,8 @@ Fixed after: recording cropped above the button bar; line text stays while place
 Wow 3 · Edge 3 · Clarity 4 · Product 3 · Craft 3 · Brand 3 · Restraint 3 · Conversion 4 · Phone 3 · Light 4.
 Worst: flying characters cross plan text; the recording is cropped mid-row and its transcript is garbled; the reel is phones on a wooden table; too much orange at the end.
 Not changed after: these come from the footage or from the core mechanic.
+
+### Review 6 (fresh reviewer, final build, after the review 5 fixes) — 34/50
+Wow 3 · Edge 3 · Clarity 4 · Product 3 · Craft 3 · Brand 4 · Restraint 4 · Conversion 4 · Phone 3 · Light 3.
+Worst: garbled hero recording from another project; edge needs a click below the fold; empty dashed timeline before the press; on phones plan and cut never share a screen.
+No hard-constraint break found. Stopped here: six rounds stayed in 31–36, and every reviewer points at the footage.
