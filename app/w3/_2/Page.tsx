@@ -60,7 +60,7 @@ export default function V2Page() {
               <div data-main-cta="">
                 <Download id="hero-dl" />
               </div>
-              <p className="n2-scroll">On iPhone now: the cut and the captions. The planning runs on your computer, with your own Claude. Scroll to see it all.</p>
+              <p className="n2-scroll">On iPhone now: the cut and the captions. Coming next, on your computer: the planning, with your own Claude.</p>
               <div className="n2-still-hero" aria-hidden="true">
                 {STILL_HERO.map((i) => (
                   <img key={i} src={dayShot(i)} alt="" width={480} height={360} loading="lazy" />

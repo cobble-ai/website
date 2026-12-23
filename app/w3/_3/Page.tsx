@@ -20,7 +20,7 @@ export default function V3Page() {
             <div className="n3-band">
               <div>
                 <h1 id="h1">Your footage, developed.</h1>
-                <p>Cobble is a video editor. Give it your raw clips and it cuts them into a reel with you. On iPhone now. On a Mac, it works with your own Claude.</p>
+                <p>Cobble is a video editor. Give it your raw clips and it cuts them into a reel with you. On iPhone now. Coming next, on a Mac, with your own Claude.</p>
                 <div data-main-cta="" className="w3-cta">
                   <Download id="hero-dl" />
                 </div>

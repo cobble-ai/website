@@ -9,9 +9,6 @@ const SRC = "/w3/dev/clips.webp"; // 8 across, 288 x 216 each
 const [TW, TH] = [288, 216];
 /** What he says in each line, in a word or three. */
 const LINES = ["I just dropped out", "worst decision", "23 users", "all in", "leaving school", "documenting", "day one"];
-/** When the last clip that uses still i leaves the wall. */
-const lastUse = (i: number) => Math.max(...[...MAIN, ...OVER].filter((c) => c[2] === i).map((c) => LEAVE(lineOf(c[0]))));
-const USED = new Set([...MAIN, ...OVER].map((c) => c[2]));
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const ss = (a: number, b: number, v: number) => {
@@ -121,11 +118,13 @@ export function Cut() {
       const muted = cs.getPropertyValue("--text-muted").trim();
       const fly = (items: typeof MAIN, y1: number, wait: number, landed: boolean) =>
         items.forEach(([sec, len, i]) => {
+          g.globalAlpha = alpha;
           const k = ss(0, 1, (q - LEAVE(lineOf(sec)) - wait) / FLY);
           if (k <= 0 || k >= 1 !== landed) return; // still on the wall
           const [x0, y0] = cell(i % N);
           const x = mix(x0, edge + (sec / SECONDS) * tw, k);
           const y = mix(y0, y1, k);
+          g.globalAlpha = alpha * ss(0, 0.12, k);
           // It has its small size well before it lands, so it never covers its neighbours.
           const z = ss(0, 0.62, k);
           const bw2 = mix(cw, Math.max(2, (len / SECONDS) * tw - 1.5), z);
@@ -255,15 +254,11 @@ export function Cut() {
             g.textAlign = "left";
           }
         } else {
-          // The ones to come step back and wait their turn.
-          g.globalAlpha = (USED.has(i) ? (q < lastUse(i) ? 1 : 0) * mix(1, theme === "light" ? 0.2 : 0.26, ss(0, 0.1, q)) : 1 - clamp(q * 12));
+          // The wall clears first, so the cut has the screen to itself; each clip comes back when its line is up.
+          g.globalAlpha = 1 - ss(0, 0.1, q);
           if (g.globalAlpha > 0) from(g, i, x, y, cw, ch);
         }
       }
-      // The timeline's ground, so what waits behind it doesn't get in its way.
-      g.globalAlpha = 0.8 * ss(0, 0.1, q);
-      g.fillStyle = bg;
-      g.fillRect(0, ty - labels, w, h);
       // The reel's own place, clear of everything else.
       const place = ss(0, 0.1, q) * (1 - ss(AT.grow[0], AT.grow[0] + 0.03, now));
       if (place > 0) {

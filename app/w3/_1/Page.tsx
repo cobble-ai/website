@@ -63,10 +63,6 @@ export default function V1Page() {
           <p className="n1-note">The first two screens are redrawn from the app. The third is from another of Peter’s reels.</p>
         </section>
 
-        <section className="n1-sec" aria-labelledby="change-h">
-          <Ask />
-        </section>
-
         <section className="n1-sec" aria-labelledby="gone-h">
           <h2 id="gone-h" className="n1-h2">
             Four stumbles, gone.
@@ -77,6 +73,10 @@ export default function V1Page() {
             </p>
           </Seconds>
           <p className="n1-note">One mark is one second. The dots are what it cut, moved to the end. The numbers come from the app’s own “first cut” screen; yours will be different.</p>
+        </section>
+
+        <section className="n1-sec" aria-labelledby="change-h">
+          <Ask />
         </section>
 
         <section className="n1-sec n1-hand" aria-labelledby="hand-h">
@@ -190,7 +190,7 @@ export default function V1Page() {
             </div>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="n1-ready" src="/w3/ui/ready.webp" alt="Cobble on iPhone says: Your first cut is ready. 0:44 to 0:37. 4 stumbles cut, captions on." width={940} height={640} loading="lazy" decoding="async" />
+          <img className="n1-ready" src="/w3/left/end.jpg" alt="A moment from the finished reel: Peter looks out over the trees, with the caption everything, to see" width={1080} height={608} loading="lazy" decoding="async" />
         </section>
       </main>
 

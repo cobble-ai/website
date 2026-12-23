@@ -78,7 +78,7 @@ export default function V4Page() {
               <Download id="hero-dl" />
               <p>
                 <b>On iPhone today:</b> cutting and captions. <br />
-                <b>On your computer:</b> planning, with your Claude.
+                <b>Coming next, on your computer:</b> planning, with your Claude.
               </p>
             </div>
           </div>

@@ -74,8 +74,8 @@ export const WIDE: Layout = {
     // From here the board runs back to the left. The line turns first, so you see it coming,
     // and passes under everything: never through a word.
     { pts: [[2196, 3004], [962, 3004], [962, 2730]], a: 0.738, b: 0.7772 },
-    { pts: [[930, 3004], [-380, 3004], [-380, 2900]], a: 0.8225, b: 0.8588 },
-    { pts: [[-412, 3004], [-960, 3004], [-960, 2936]], a: 0.8967, b: 0.9295 },
+    { pts: [[986, 3004], [-380, 3004], [-380, 2900]], a: 0.8225, b: 0.8588 },
+    { pts: [[-356, 3004], [-960, 3004], [-960, 2936]], a: 0.8967, b: 0.9295 },
     // On the map one line runs through all seven, into the reel. Here a and b count along the last screen of scroll.
     { pts: [[730, -20], [880, -20]], a: 0, b: 0.08, map: true },
     { pts: [[1574, 90], [1574, 440]], a: 0.1, b: 0.17, map: true },

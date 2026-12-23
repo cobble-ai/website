@@ -399,7 +399,8 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
         // the rest step back and it gets a line around it.
         col = mix(col, uBg, (1.-vSix)*.2*(1.-vG)*step(0.,uPlay)*(1.-uLight));
         vec2 e=min(vAll,1.-vAll)*vec2(4.,3.); float w=fwidth(e.x)+fwidth(e.y);
-        col = mix(mix(col,uBg,uFocus*.72*(1.-vOff)), uFrame, uFocus*vOff*(1.-smoothstep(.055,.055+w,min(e.x,e.y))));
+        // Its neighbours go altogether, so nothing sticks out from behind the frame.
+        col = mix(mix(col,uBg,uFocus*(abs(vCell-${OFF}.)<4.5?1.:.72)*(1.-vOff)), uFrame, uFocus*vOff*(1.-smoothstep(.055,.055+w,min(e.x,e.y))));
         float a = (uPlay<0. ? step(h, vShow*1.02) : 1.)*step(h+.001, vF*1.02);
         float band = smoothstep(${phone ? "-.62,-.5" : "-.66,-.5"},vY);
         gl_FragColor=vec4(uPlay<0.?clean:col, a*(1.-uOut)*(uPlay<0.?1.:band)); if(gl_FragColor.a<.01)discard; }`,
@@ -526,7 +527,11 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   });
   // And again on the timeline, so the order can be read off it.
   const RK = 0.0044;
-  const rideWords = PLAN.map((l, i) => words([{ t: `${i + 1}  ${l.t}`, x: 0, y: 40, px: 64 }], 900, 80, RK, [0, 0, 0], SANS, 1));
+  const rideWords = PLAN.map((l, i) => {
+    const m = words([{ t: `${i + 1}  ${l.t}`, x: 0, y: 40, px: 64 }], 900, 80, RK, [0, 0, 0], SANS, 1);
+    m.material.depthTest = false; // the quick cuts beside it never cut into it
+    return m;
+  });
   // Put right, line 5 gets its tick there and then.
   const tick = words([], 80, 80, RK, [0, 0, 0], SANS, 1, (g) => {
     g.strokeStyle = "#fff";
@@ -588,14 +593,16 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   const appMat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: { map: { value: appTex }, uO: { value: 0 }, uFill: { value: 0 }, uView: { value: 0 }, uBox: { value: new THREE.Vector4() }, uCorner: { value: 30 } },
+    uniforms: { map: { value: appTex }, uO: { value: 0 }, uFill: { value: 0 }, uView: { value: 0 }, uBars: { value: 0 }, uBox: { value: new THREE.Vector4() }, uCorner: { value: 30 } },
     vertexShader: "varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
     fragmentShader: `
-      uniform sampler2D map; uniform float uO,uFill,uView; uniform vec4 uBox; uniform float uCorner; varying vec2 vUv;
+      uniform sampler2D map; uniform float uO,uFill,uView,uBars; uniform vec4 uBox; uniform float uCorner; varying vec2 vUv;
       void main(){ vec2 px=vec2(vUv.x,1.-vUv.y)*vec2(${APP.w}.,${APP.h}.); vec3 c=texture2D(map,vUv).rgb;
         // Its Main track is empty until the clips have landed in it.
         float lane=step(${APP.row[0] - 1}.,px.x)*step(px.x,2560.)*step(${APP.row[1] - 2}.,px.y)*step(px.y,${APP.row[1] + APP.row[2] + 3}.);
         c=mix(c,vec3(20.,18.,17.)/255.,lane*(1.-uFill));
+        // Its two top bars come in once there is room for them, not cut in half.
+        c=mix(c,vec3(15.,14.,13.)/255.,step(px.y,162.)*(1.-uBars));
         // Its viewer is empty until the picture has settled there.
         float seat=step(${(APP.view[0] - 1).toFixed(1)},px.x)*step(px.x,${(APP.view[0] + APP.view[2] + 1).toFixed(1)})*step(${(APP.view[1] - 1).toFixed(1)},px.y)*step(px.y,${(APP.view[1] + APP.view[3] + 1).toFixed(1)});
         c=mix(c,vec3(0.),seat*(1.-uView));
@@ -793,7 +800,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
       const small = PICKED[i] === OFF ? mix(0.66, 1, ss(BACK[0], BACK[1], p)) : 1;
       m.scale.setScalar(small);
       const [wx, wt] = [450 * RK * small - WIDE / 2, qm.uniforms.uTurn.value];
-      m.position.set(TL_X + XS[PICKED[i]] + wx * Math.cos(wt), PICKED[i] === OFF ? -1.46 : -1.54, -wx * Math.sin(wt) + (PICKED[i] === OFF ? 0.72 : 0.02));
+      m.position.set(TL_X + XS[PICKED[i]] + wx * Math.cos(wt), PICKED[i] === OFF ? -1.46 : -1.62, -wx * Math.sin(wt) + (PICKED[i] === OFF ? 0.72 : 0.02));
       m.rotation.y = wt;
       const met = ss(XS[PICKED[i]] - 1.7, XS[PICKED[i]] - 0.7, headAt(p));
       // On its way out to the left it holds on to the page's margin, then goes as a whole.
@@ -817,7 +824,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
         const [px, py] = [2 / canvas.clientWidth, 2 / canvas.clientHeight];
         if (there < 0.05) at.x = 9;
         const half = ((WIDE / 2) * canvas.clientHeight) / (2 * tan * cam.position.z);
-        g.set(at.x, at.y, (half + 20) * px, 46 * py);
+        g.set(at.x, at.y, (half * (canvas.clientWidth < 761 ? 1.35 : 1) + 20) * px, 46 * py);
       } else g.set(9, 9, 0.01, 0.01);
       m.material.color.copy(pm.uniforms.uFull.value);
     });
@@ -883,6 +890,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     const u = (2 * tan * far) / canvas.clientHeight;
     const v = viewer(canvas.clientWidth, canvas.clientHeight);
     const into = over ? ss(AT.end + 0.008, 0.694, p) : 1;
+    appMat.uniforms.uBars.value = ss(0.97, 1, into);
     const vx = mix(REEL[0] + (v.x - canvas.clientWidth / 2) * u, view.x, into);
     const vy = mix(mid - (v.y - canvas.clientHeight / 2) * u, view.y, into);
     const rw0 = mix(v.w * u, view.w, into);

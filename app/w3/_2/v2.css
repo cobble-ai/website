@@ -107,7 +107,7 @@
 .n2-faq details p { padding: 0 0 24px; color: var(--text-muted); }
 .n2-end { min-height: 60svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; text-align: center; padding: 96px var(--edge); }
 .n2-end h2 { font-size: clamp(64px, 10vw, 128px); line-height: 0.92; }
-.n2-end > p { font-size: 17px; color: var(--text-muted); }
+.n2-end > p { max-width: 640px; text-wrap: balance; font-size: 17px; color: var(--text-muted); }
 .n2-end .vdl { justify-content: center; }
 .n2-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 32px; padding: 18px var(--edge) 30px; border-top: 1px solid var(--line); }
 .n2-foot strong { font-family: var(--font-display); font-weight: 900; font-size: 26px; letter-spacing: -0.03em; }
