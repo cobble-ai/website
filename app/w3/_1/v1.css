@@ -65,6 +65,7 @@
 .n1-cell figcaption { position: absolute; top: 100%; left: 0; right: 0; padding-top: 10px; font-size: 15px; line-height: 1.35; color: var(--text-muted); transition: opacity var(--dur-base) var(--ease-snap), color var(--dur-base) var(--ease-snap); }
 .n1-cell[data-now] figcaption, .n1-kept figcaption { color: var(--text); }
 .n1-line { white-space: nowrap; font-weight: 600; }
+@media (max-width: 1100px) { .n1-line { white-space: normal; } }
 .n1-line svg { display: inline; color: var(--accent-text); vertical-align: -2px; margin-right: 6px; }
 .n1-cell[data-gone] figcaption, [data-open] figcaption .n1-line { opacity: 0; }
 .n1-kept figcaption b { position: absolute; left: 0; font-weight: 600; font-size: clamp(15px, 1.4vw, 21px); line-height: 1.2; color: var(--text); opacity: 0; white-space: nowrap; transition: opacity var(--dur-base) var(--ease-snap) 480ms; }

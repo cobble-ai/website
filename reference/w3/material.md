@@ -8,7 +8,7 @@ Logged out, one request per post, 5 to 7 s apart. `yt-dlp` 2026.11.23 read every
 
 | Post | Date | Length | Picture | Speech | What's in it | Used for |
 |---|---|---|---|---|---|---|
-| [De_zhchzRbR](https://www.instagram.com/p/De_zhchzRbR/) | 27 Oct | 28.98 s | 1080×1920, 16:9 band | yes | "I'm 16 and I just left school": chair on a path, close face, walking away, phone at night. 13 shots | V1 reel, V4 story |
+| [De_zhchzRbR](https://www.instagram.com/p/De_zhchzRbR/) | 27 Oct | 28.98 s | 1080×1920, 16:9 band | yes | "I'm 16 and I just left school": chair on a path, close face, walking away, phone at night. 13 shots | V1 reel, V3 and V4 story |
 | [Dg4pt1jvIbm](https://www.instagram.com/p/Dg4pt1jvIbm/) | 13 Dec | 20.6 s | 1080×1920, 4:3 band | no | "Pov: your app launches in 2 days": alarm, egg, keyboard, eye, sketchbook, lamp. 58 shots in 16 s. **The best-looking footage, with no text on the picture.** Its own end card says "Edited in Cobble" | V2, V3 |
 | [Dg8nYsoTnaA](https://www.instagram.com/p/Dg8nYsoTnaA/) | 14 Dec | 17.64 s | 1080×1920 | yes | "launches in 1 day": silhouette, blackboard "1000 users" | not used |
 | [**DgKvDvxsQDm**](https://www.instagram.com/p/DgKvDvxsQDm/) | 25 Nov | 114 s | 1080×1080 | yes | **Peter's own demo of the app.** The raw clips of the leaving-school reel (22 items), him fumbling one line five times, the app asking questions, the first cut playing (0:24.51), and two spoken changes with before and after | V1 (the whole story) |
@@ -19,7 +19,7 @@ Logged out, one request per post, 5 to 7 s apart. `yt-dlp` 2026.11.23 read every
 | DfwktnetwXO | 15 Nov | 24.2 s | 1080×1920 | yes | Day 2 | not used |
 | Dd1P-6fhpxo | 28 Sep | 44.4 s | 1440×2560 | yes | Sid talking | not used |
 | DdomvODTQ0L | 23 Sep | 30 s | 1080×1920 | yes | Timeline or no timeline | not used |
-| DdDyyMxpeB0 | 9 Sep | 43.3 s | 1080×1920 | yes | "Serial underachiever": globe, magnifying glass, mirror | not used |
+| DdDyyMxpeB0 | 9 Sep | 43.3 s | 1080×1920 | yes | "Serial underachiever": globe, magnifying glass, mirror | V3 first screen and end |
 
 Speech was transcribed on this Mac with a local Whisper model. Shot changes are ffmpeg scene detection at 0.12.
 
@@ -33,7 +33,7 @@ Speech was transcribed on this Mac with a local Whisper model. Shot changes are 
 
 ## Already in the repo
 
-- `public/hero/main.mp4` is the phones-on-a-table reel. The brief calls it "the leaving-school reel", but the leaving-school reel is De_zhchzRbR. Variant 3 ends on it, because it's the one reel the site already says was edited in Cobble.
+- `public/hero/main.mp4` is the phones-on-a-table reel. The brief calls it "the leaving-school reel", but the leaving-school reel is De_zhchzRbR. None of the four needed it in the end.
 - `assets-in/` had no files from Peter.
 
 ## Other footage seen and left alone

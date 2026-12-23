@@ -181,3 +181,29 @@ Worst first:
 ## Round 14
 
 Fixed: Clips in the air are small early and pass behind the ones that have landed; the waiting ones are fainter. The picture holds the last clean frame until the next clip is really there. The words wait for the reel. Two weak clips in the first picture are cropped to the face or swapped. The download button at the top comes in as soon as the big one is mostly gone.
+
+## Independent review 12 (24 Dec, 04:28, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 5 · Craft 4 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 41.
+
+Worst first:
+1. The iPhone app comes late.
+2. The cut scene is messy half way.
+3. A hard seam across the faded clips.
+
+## Round 15
+
+Fixed: the wall clears first, then each clip comes back when its line is up. No seam.
+
+## Independent review 13 (24 Dec, 04:42, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 5 · Craft 4 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 41.
+
+Worst first:
+1. The Mac section reads as if it's out.
+2. App screens made of characters can't be read.
+3. The reel in the cut is small.
+
+## Round 16
+
+Fixed: “Cobble on a Mac, coming next.” The app's screens come in clean; only footage is ever characters. The reel is larger, and the line it's on lights up, on phones too.

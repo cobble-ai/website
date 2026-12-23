@@ -60,7 +60,7 @@ export function Canvas({ children }: { children: ReactNode }) {
   const ink = useRef<{ theme: string; dot: string; text: string; face: string } | null>(null);
   const reduced = useReducedMotion();
   const theme = useTheme();
-  const st = useRef<{ p: number; /** The last screen of scroll, 0 to 1. */ tail: number; pan: Pt; tones: number[][]; /** Where each printed letter of each line stands. */ letters: [number, number, string][][]; /** The first screen: the told line, and the frame its letters fill. */ told: { at: [number, number, string][]; box: { x: number; y: number; w: number; h: number }; fs: number; /** The right edge and the bottom of the box it was typed in. */ edge: number; foot: number } | null; intro: number; toldTones: number[]; l: Layout; paths: Pt[][]; webs: { pts: Pt[]; word: string; side: number; el: HTMLElement }[]; stops: { el: HTMLElement; x: number }[] } | null>(null);
+  const st = useRef<{ p: number; /** The last screen of scroll, 0 to 1. */ tail: number; pan: Pt; tones: number[][]; /** Where each printed letter of each line stands. */ letters: [number, number, string][][]; /** The first screen: the told line, and the frame its letters fill. */ told: { at: [number, number, string][]; box: { x: number; y: number; w: number; h: number }; fs: number; /** The right edge and the bottom of the box it was typed in. */ edge: number; foot: number } | null; intro: number; toldTones: number[]; l: Layout; paths: Pt[][]; webs: { pts: Pt[]; word: string; side: number; el: HTMLElement }[]; stops: { el: HTMLElement; x: number; w: number }[] } | null>(null);
 
   const paint = useCallback(() => {
     const s = st.current;
@@ -105,8 +105,9 @@ export function Canvas({ children }: { children: ReactNode }) {
         v.play().catch(() => {});
       }
     }
-    // At a stop only that stop is on screen: whatever belongs to the next one waits.
-    s.stops.forEach(({ el, x }) => el.toggleAttribute("data-away", l === WIDE && !map && Math.abs(x - cam.x) > (el.classList.contains("n4-src") ? 1000 : 640 + (1 - cam.s) * 1500)));
+    // At a stop only that stop is on screen: whatever belongs to the next one waits at the
+    // edges of a 1440 screen. A piece stays whole for as long as any of it is inside.
+    s.stops.forEach(({ el, x, w: wd }) => el.toggleAttribute("data-away", l === WIDE && !map && Math.abs(x - cam.x) > (el.classList.contains("n4-src") ? 1000 : wd / 2 + 728 / cam.s)));
 
     // Pieces that wait for their moment.
     w.querySelectorAll<HTMLElement>("[data-at]").forEach((el) => {
@@ -349,7 +350,7 @@ export function Canvas({ children }: { children: ReactNode }) {
         const cy = y + h / 2;
         const wide = l === WIDE;
         const from: Pt = wide ? [cx > 0 ? x - 10 : x + w + 10, cy] : [cx, cy > 0 ? y - 8 : y + h + 8];
-        const to: Pt = wide ? [(cx > 0 ? 1 : -1) * ((hero?.querySelector<HTMLElement>(".n4-chat")?.offsetWidth ?? 750) / 2 + 10), clamp(cy * 0.16, -40, 50) + 60] : [cx * 0.5, cy > 0 ? half + 16 : -half - 16];
+        const to: Pt = wide ? [(cx > 0 ? 1 : -1) * ((hero?.querySelector<HTMLElement>(".n4-chat")?.offsetWidth ?? 750) / 2 + 10), Math.abs(cy) < 150 ? cy : cy < 0 ? -30 : 110] : [cx * 0.5, cy > 0 ? half + 16 : -half - 16];
         return { pts: dots([from, to], 10, !wide), word: el.dataset.src ?? "", side: (wide ? cx > 0 : cy > 0) ? 1 : -1, el };
       });
       const old = st.current;
@@ -367,7 +368,7 @@ export function Canvas({ children }: { children: ReactNode }) {
         const chat = hero!.querySelector<HTMLElement>(".n4-chat")!;
         told = { at, box, fs: parseFloat(getComputedStyle(say).fontSize), edge: chat.offsetWidth / 2 + 6, foot: chat.offsetTop + chat.offsetHeight - half + 10 };
       }
-      const stops = Array.from(world.current?.querySelectorAll<HTMLElement>(":scope > .n4-at") ?? []).map((el) => ({ el, x: el.offsetLeft + el.offsetWidth / 2 }));
+      const stops = Array.from(world.current?.querySelectorAll<HTMLElement>(":scope > .n4-at") ?? []).map((el) => ({ el, x: el.offsetLeft + el.offsetWidth / 2, w: el.offsetWidth }));
       // The printed letters, measured, in canvas pixels.
       const letters = LINES.map((_, i) => {
         const p = world.current!.querySelector<HTMLElement>(`[data-line="${i}"] p`)!;

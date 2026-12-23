@@ -73,7 +73,7 @@
 .n2-still-hero img { width: 100%; height: auto; border-radius: var(--radius-s); }
 .n2-film[data-still] { height: auto; }
 .n2-film[data-still] .n2-stage { position: relative; height: 88svh; }
-.n2-film[data-still] :is(canvas, .n2-cues, .n2-plan, .n2-rail, .n2-scroll), .n2-film[data-still] .n2-stage video { display: none; }
+.n2-film[data-still] :is(canvas, .n2-cues, .n2-plan, .n2-rail), .n2-film[data-still] .n2-stage video { display: none; }
 .n2-film[data-still] .n2-still { display: grid; gap: 72px; justify-items: center; padding: 0 var(--edge) 40px; text-align: center; }
 .n2-film[data-still] .n2-title { opacity: 1; visibility: visible; }
 .n2-film[data-still] .n2-title [data-main-cta] { display: block; }
@@ -94,7 +94,7 @@
 .n2-now p { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; margin-top: 20px; max-width: 40ch; }
 .n2-credits { padding: clamp(96px, 10vw, 128px) var(--edge) 0; text-align: center; }
 .n2-credits h2, .n2-faq h2 { font-size: clamp(34px, 4.6vw, 64px); line-height: 1; }
-.n2-credits p { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; max-width: 52ch; margin: 20px auto 0; text-wrap: balance; }
+.n2-credits p { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; max-width: min(52ch, 640px); margin: 20px auto 0; text-wrap: balance; }
 .n2-credits h2 + p { margin-top: 32px; }
 .n2-faq { padding: clamp(96px, 10vw, 128px) var(--edge) 0; text-align: center; }
 .n2-faq > div { max-width: 720px; margin: 40px auto 0; text-align: left; }

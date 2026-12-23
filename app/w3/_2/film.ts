@@ -351,7 +351,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     to.set([TL_X + XS[i], 0, 0], i * 3);
     // The later ones slide away to the right first, then the first row settles where it is.
     // The quick cuts come up in between once the six are down.
-    how.set([widthAt(i), s >= 0 ? (s < (phone ? 2 : 3) ? 0.3 : (5 - s) * 0.03) : 0.7 + (i / 57) * 0.12], i * 2);
+    how.set([widthAt(i), s >= 0 ? (s < (phone ? 2 : 3) ? 0.3 : (5 - s) * 0.03) : 0.52 + (i / 57) * 0.12], i * 2);
   }
   ig.setAttribute("cell", new THREE.InstancedBufferAttribute(cell, 1));
   ig.setAttribute("a", new THREE.InstancedBufferAttribute(from, 3));
@@ -593,19 +593,19 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   const appMat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: { map: { value: appTex }, uO: { value: 0 }, uFill: { value: 0 }, uView: { value: 0 }, uBars: { value: 0 }, uBox: { value: new THREE.Vector4() }, uCorner: { value: 30 } },
+    uniforms: { map: { value: appTex }, uO: { value: 0 }, uFill: { value: 0 }, uView: { value: 0 }, uSeat: { value: 0 }, uBox: { value: new THREE.Vector4() }, uCorner: { value: 30 } },
     vertexShader: "varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
     fragmentShader: `
-      uniform sampler2D map; uniform float uO,uFill,uView,uBars; uniform vec4 uBox; uniform float uCorner; varying vec2 vUv;
+      uniform sampler2D map; uniform float uO,uFill,uView,uSeat; uniform vec4 uBox; uniform float uCorner; varying vec2 vUv;
       void main(){ vec2 px=vec2(vUv.x,1.-vUv.y)*vec2(${APP.w}.,${APP.h}.); vec3 c=texture2D(map,vUv).rgb;
         // Its Main track is empty until the clips have landed in it.
         float lane=step(${APP.row[0] - 1}.,px.x)*step(px.x,2560.)*step(${APP.row[1] - 2}.,px.y)*step(px.y,${APP.row[1] + APP.row[2] + 3}.);
         c=mix(c,vec3(20.,18.,17.)/255.,lane*(1.-uFill));
-        // Its two top bars come in once there is room for them, not cut in half.
-        c=mix(c,vec3(15.,14.,13.)/255.,step(px.y,162.)*(1.-uBars));
         // Its viewer is empty until the picture has settled there.
         float seat=step(${(APP.view[0] - 1).toFixed(1)},px.x)*step(px.x,${(APP.view[0] + APP.view[2] + 1).toFixed(1)})*step(${(APP.view[1] - 1).toFixed(1)},px.y)*step(px.y,${(APP.view[1] + APP.view[3] + 1).toFixed(1)});
         c=mix(c,vec3(0.),seat*(1.-uView));
+        // Once the picture leaves to become the reel, its seat and the handles round it go.
+        vec2 sv=abs(px-vec2(${(APP.view[0] + APP.view[2] / 2).toFixed(1)},${(APP.view[1] + APP.view[3] / 2).toFixed(1)}))-vec2(${(APP.view[2] / 2 + 14).toFixed(1)},${(APP.view[3] / 2 + 14).toFixed(1)}); c=mix(c,vec3(27.,25.,23.)/255.,uSeat*step(max(sv.x,sv.y),0.));
         vec2 q=abs(px-uBox.xy)-uBox.zw+uCorner; float d=length(max(q,0.))-uCorner; float w=fwidth(d);
         c=mix(c,vec3(.22,.21,.2),smoothstep(-3.-w,-3.,d));
         gl_FragColor=vec4(c,uO*(1.-smoothstep(-w,w,d))); }`,
@@ -795,6 +795,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     // On a phone the plan above says it, once it's there.
     const riding = (canvas.clientWidth < 761 ? 1 - ss(BACK[0], BACK[1], p) : 1) * ss(0.468, 0.478, p) * (1 - ss(AT.end - 0.006, AT.end + 0.002, p));
     rideWords.forEach((m, i) => {
+      const l = PLAN[i];
       m.visible = riding > 0;
       // The one the camera stops at is nearer, so its words are set smaller.
       const small = PICKED[i] === OFF ? mix(0.66, 1, ss(BACK[0], BACK[1], p)) : 1;
@@ -820,11 +821,10 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
       const g = pm.uniforms.uGap.value[i];
       if (riding > 0) {
         cam.updateMatrixWorld();
-        const at = v3.set(TL_X + XS[PICKED[i]], m.position.y, 0.1).project(cam);
         const [px, py] = [2 / canvas.clientWidth, 2 / canvas.clientHeight];
-        if (there < 0.05) at.x = 9;
-        const half = ((WIDE / 2) * canvas.clientHeight) / (2 * tan * cam.position.z);
-        g.set(at.x, at.y, (half * (canvas.clientWidth < 761 ? 1.35 : 1) + 20) * px, 46 * py);
+        const end = (d: number) => v3.set(m.position.x + d * Math.cos(wt), m.position.y, m.position.z - d * Math.sin(wt)).project(cam).x;
+        const [x0, x1] = [end(-450 * RK * small), end((wide(`${i + 1}  ${l.t}`) * (64 / 72) - 450) * RK * small)];
+        g.set(there < 0.05 ? 9 : (x0 + x1) / 2, v3.y, (x1 - x0) / 2 + 24 * px, 46 * py);
       } else g.set(9, 9, 0.01, 0.01);
       m.material.color.copy(pm.uniforms.uFull.value);
     });
@@ -890,7 +890,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     const u = (2 * tan * far) / canvas.clientHeight;
     const v = viewer(canvas.clientWidth, canvas.clientHeight);
     const into = over ? ss(AT.end + 0.008, 0.694, p) : 1;
-    appMat.uniforms.uBars.value = ss(0.97, 1, into);
+    appMat.uniforms.uSeat.value = p > AT.grow ? 1 : 0;
     const vx = mix(REEL[0] + (v.x - canvas.clientWidth / 2) * u, view.x, into);
     const vy = mix(mid - (v.y - canvas.clientHeight / 2) * u, view.y, into);
     const rw0 = mix(v.w * u, view.w, into);
@@ -916,6 +916,8 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
       const safe = [(sx(side) - left) / px, (top - sy(zb() ? 168 : 76)) / px, (sx(W - side) - left) / px, (top - sy(H - (zb() ? 236 : 188))) / px];
       const seat = [APP.view[0], APP.view[1], APP.view[0] + APP.view[2], APP.view[1] + APP.view[3]];
       const b = frame.box.map((e, i) => mix(seat[i], i < 2 ? Math.max(e, safe[i] - 1) : Math.min(e, safe[i] + 1), o));
+      // Its two top bars come in as a whole at the end, never cut in half.
+      if (over && W >= 600) b[1] = Math.max(b[1], mix(168, frame.box[1], ss(0.86, 1, into)));
       appMat.uniforms.uBox.value.set((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2, (b[3] - b[1]) / 2);
       appMat.uniforms.uCorner.value = frame.corner / k;
       const nx = (x: number) => ((left + x * px) * k + (vx - view.x * k) - REEL[0]) / ((W * u) / 2);

@@ -5,7 +5,9 @@ import { useEffect, useRef, useState } from "react";
 import { useIdle, useReducedMotion, useTheme, useWebGL } from "../_shared/hooks";
 import { Renderer } from "./renderer";
 
-/** A picture or a clip that develops as it scrolls up the screen, then stays
+/** Cobble's own screens (`dark`) aren't footage and are full of words, so they come in
+ *  clean: nothing to read is ever made of characters.
+ *  A picture or a clip that develops as it scrolls up the screen, then stays
  *  clean. A clip is held on its first frame until it's clean, then plays once.
  *  `order` says which side comes out first. Nothing covers it afterwards. */
 export function Develop({
@@ -35,7 +37,7 @@ export function Develop({
   /** Where the top edge is (share of the screen height) when it starts and when it's done. */
   from?: number;
   to?: number;
-  /** The app's own screens are dark in both modes, so they develop on black. */
+  /** One of the app's own screens: dark in both modes, and clean from the start. */
   dark?: boolean;
   /** Develops over the scroll of the pinned block around it ([data-pin]) instead. */
   pin?: boolean;
@@ -59,6 +61,18 @@ export function Develop({
     const el = box.current;
     const c = cv.current;
     const m = media.current;
+    if (dark && !reduced && !clean && el && m) {
+      const io = new IntersectionObserver(
+        ([e]) => {
+          if (!e.isIntersecting) return;
+          setClean(true);
+          if (poster) m.play().catch(() => {});
+        },
+        { threshold: 0.45 },
+      );
+      io.observe(el);
+      return () => io.disconnect();
+    }
     if (!webgl || reduced || clean || !el || !c || !m) return;
     let r: Renderer | null = null;
     let raf = 0;
@@ -90,7 +104,7 @@ export function Develop({
       ([e]) => {
         if (!e.isIntersecting || r) return;
         try {
-          r = new Renderer(c, { macro: el.clientWidth < 600 ? 12 : 18, dark });
+          r = new Renderer(c, { macro: el.clientWidth < 600 ? 12 : 18 });
         } catch {
           setClean(true);
           return;
@@ -122,7 +136,7 @@ export function Develop({
   }, [webgl, reduced, clean, order, from, to, poster, theme, dark, pin]);
 
   return (
-    <div ref={box} className={`n3-dev${className ? ` ${className}` : ""}`} data-clean={clean || still || undefined} data-dark={dark || undefined} style={{ aspectRatio: `${width} / ${height}` }}>
+    <div ref={box} className={`n3-dev${className ? ` ${className}` : ""}`} data-clean={clean || still || dark || undefined} data-dark={dark || undefined} style={{ aspectRatio: `${width} / ${height}` }}>
       {poster && still ? (
         <img src={poster.replace(".jpg", "-end.jpg")} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
       ) : poster ? (
@@ -148,7 +162,7 @@ export function Develop({
           {replay}
         </button>
       ) : null}
-      {clean || still ? null : <canvas ref={cv} key={theme} aria-hidden="true" />}
+      {clean || still || dark ? null : <canvas ref={cv} key={theme} aria-hidden="true" />}
     </div>
   );
 }

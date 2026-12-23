@@ -26,9 +26,9 @@ function At({ d, m, at, className, children, ...rest }: { d: Box; m: Box; at?: n
 function Head({ h, p, mine }: { h: string; p: string; /** Not a step on the computer. */ mine?: boolean }) {
   return (
     <>
-      {!mine && <small>On your computer</small>}
       <h2>{h}</h2>
       <p>{p}</p>
+      {!mine && <small>Coming next, on your computer</small>}
     </>
   );
 }
@@ -54,11 +54,11 @@ const ANGLES = [
   { t: "23 users, then I shut it down", p: "Start with the last startup, then say why this one is different.", src: "/w3/canvas/l2.jpg" },
   { t: "Day one of going all in", p: "A diary, played straight, from the first day.", src: "/w3/canvas/l3.jpg" },
 ];
-/** Lines 3 to 5 as they stand in the recorded script. */
+/** The hook and lines 3 and 4 as they stand in the recorded script. */
 const SHOTS = [
+  ["Hook", 0, "Face on top, screen below", "my morning: clock, egg, toast"],
   ["3", 3, "Face, full frame", "walking away down the path"],
   ["4", 4, "B-roll", "hands typing on the keyboard"],
-  ["5", 5, "Face on top, screen below", "pencil in the notebook"],
 ] as const;
 const box = (b: { x: number; y: number; w: number }): Box => [b.x, b.y, b.w];
 
@@ -117,7 +117,7 @@ export default function V4Page() {
             <Film name="script" w={1036} h={1278} alt="Cobble writing the script: seven lines, each with a shot under it" />
           </At>
           {/* The same screen for phones, where the recording would be too small to read. */}
-          <At d={[0, 0, 0]} m={[-167, 1720, 334]} at={0.285} className="n4-piece n4-script-s">
+          <At d={[0, 0, 0]} m={[-167, 1738, 334]} at={0.285} className="n4-piece n4-script-s">
             <ul>
               {SHOTS.map(([n, i, frame, note]) => (
                 <li key={n}>

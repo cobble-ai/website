@@ -113,7 +113,7 @@ export function Cut() {
       draw();
     };
     /** The clips on their way to their places in the cut (q = 1: there), and what he says in each. */
-    const track = (g: CanvasRenderingContext2D, cs: CSSStyleDeclaration, q: number, alpha: number, edge: number, tw: number, th: number, ty: number, cell: (i: number) => readonly [number, number], [cw, ch]: [number, number]) => {
+    const track = (g: CanvasRenderingContext2D, cs: CSSStyleDeclaration, q: number, alpha: number, edge: number, tw: number, th: number, ty: number, cell: (i: number) => readonly [number, number], [cw, ch]: [number, number], at = -1) => {
       const phone = th < 50;
       const muted = cs.getPropertyValue("--text-muted").trim();
       const fly = (items: typeof MAIN, y1: number, wait: number, landed: boolean) =>
@@ -149,9 +149,18 @@ export function Cut() {
       }
       g.font = `500 ${phone ? 13 : 15}px ${cs.fontFamily}`;
       g.fillStyle = muted;
+      const says = lineOf(at);
+      const lit = cs.getPropertyValue("--text").trim();
+      // A phone has room for one: the line the reel is on.
+      if (phone && at >= 0) {
+        g.globalAlpha = alpha * ss(0.8, 1, (q - LEAVE(says)) / FLY);
+        g.fillStyle = lit;
+        g.fillText(LINES[says], edge, ty - 9);
+      }
       if (!phone)
         MAIN.forEach(([sec, len], n) => {
           g.globalAlpha = alpha * ss(0.7, 1, (q - LEAVE(n)) / FLY);
+          g.fillStyle = n === says ? lit : muted;
           g.fillText(LINES[n], edge + (sec / SECONDS) * tw, ty - 9, (len / SECONDS) * tw - 6);
         });
     };
@@ -183,8 +192,9 @@ export function Cut() {
       t.style.visibility = on ? "visible" : "hidden";
       const edge = parseFloat(getComputedStyle(el.querySelector(".n3-say")!).paddingLeft);
       const tw = w - edge * 2;
-      const th = phone ? 44 : 66;
-      const ty = parseFloat(c.style.height) - (phone ? 10 : 22) - th * 2 - 4;
+      const th = phone ? 44 : 72;
+      // Its words take one row, so the reel gets the rest.
+      const ty = (phone ? parseFloat(c.style.height) - 10 : h - 116) - th * 2 - 4;
       const labels = phone ? 20 : 26;
 
       // The reel: up out of the timeline, then as large as the screen allows.
@@ -274,7 +284,7 @@ export function Cut() {
       const gone = ss(AT.grow[0], AT.grow[0] + 0.03, now); // the timeline makes room for the reel
       if (q > 0 && gone < 1) {
         g.globalAlpha = 1 - gone;
-        track(g, cs, q, 1 - gone, edge, tw, th, ty, cell, [cw, ch]);
+        track(g, cs, q, 1 - gone, edge, tw, th, ty, cell, [cw, ch], vid.dataset.began || vid.dataset.line ? vid.currentTime : -1);
         g.globalAlpha = (1 - gone) * up;
         g.fillStyle = theme === "light" ? accent : cs.getPropertyValue("--accent").trim();
         g.fillRect(edge + clamp((vid.dataset.began || vid.dataset.line ? vid.currentTime : 0) / SECONDS) * tw - 1, ty - 6, 2, th * 2 + 16);
@@ -354,9 +364,9 @@ export function Cut() {
         {webgl !== null && <canvas ref={cut} key={`t${live}`} className="n3-table" aria-hidden="true" />}
         <div className="n3-say" {...say(0)}>
           <h2>The clips go in.</h2>
-          <p>Stills from thirteen clips: eight of Peter talking, five of b‑roll. Cutting a 20 second reel by hand took him three hours.</p>
+          <p>Stills from thirteen clips: eight of Peter talking, five of b‑roll. By hand, he says, a 20 second reel takes three hours.</p>
         </div>
-        <div className="n3-say" {...say(1)}>
+        <div className="n3-say n3-row" {...say(1)}>
           <h2>Cobble cuts them.</h2>
           <p>One line at a time, in the order he planned, with the b‑roll laid over it. One clip stays out: it wasn’t in the plan.</p>
         </div>

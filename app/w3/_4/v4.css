@@ -9,7 +9,7 @@
 .n4-at { position: absolute; left: var(--x); top: var(--y); width: var(--w); }
 .n4 .n4-at h2 { font-size: 58px; line-height: 1; }
 .n4-at h2 + p { font-size: 22px; line-height: 1.45; color: var(--text-muted); margin-top: 12px; max-width: 42ch; text-wrap: balance; }
-.n4-at > small { position: absolute; bottom: calc(100% + 10px); left: 2px; font-size: 18px; line-height: 1; color: var(--text-muted); }
+.n4-at > small { display: block; margin-top: 12px; font-size: 18px; line-height: 1; color: var(--text-muted); }
 
 .n4-bar { position: sticky; top: 0; height: 64px; margin-bottom: -64px; background: var(--bg); z-index: 20; display: flex; justify-content: space-between; align-items: start; }
 .n4-bar > a { font-family: var(--font-display); font-weight: 900; font-size: 26px; letter-spacing: -0.03em; text-decoration: none; padding: 12px var(--edge); }
@@ -181,7 +181,7 @@
   .n4-at { left: var(--mx); top: var(--my); width: var(--mw); }
   .n4 .n4-at h2 { font-size: 34px; }
   .n4-names { display: none; }
-  .n4-at > small { font-size: 15px; bottom: calc(100% + 6px); left: 0; }
+  .n4-at > small { font-size: 15px; margin-top: 7px; }
   .n4-cards { grid-template-columns: 1fr; gap: 10px; }
   .n4-cards article { display: grid; grid-template-columns: 124px 1fr; align-items: center; border-radius: var(--radius-l); padding: 12px; }
   .n4-cards img { border-radius: var(--radius-s); }
@@ -231,7 +231,7 @@
   .n4-line[data-line] { display: flex; }
   .n4-line span { display: none; }
   .n4-line[data-line] p { font-size: 18px; line-height: 1.3; }
-  .n4-src p { font-size: 15px; }
+  .n4-src p { font-size: 14px; letter-spacing: -0.01em; }
 }
 
 /* On a phone the top three hang half under the bar: no room for a name. */

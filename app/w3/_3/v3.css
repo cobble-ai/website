@@ -58,6 +58,10 @@
 .n3-say p { max-width: 54ch; }
 .n3-say, .n3-final { opacity: 0; visibility: hidden; transition: opacity 160ms var(--ease-snap), visibility 160ms; }
 :is(.n3-say, .n3-final)[data-on] { opacity: 1; visibility: visible; transition: opacity 240ms var(--ease-snap) 140ms, visibility 0ms 140ms; }
+@media (min-width: 861px) {
+  .n3-cut:not([data-still]) .n3-row { height: 116px; grid-template-columns: auto minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); }
+  .n3-cut:not([data-still]) .n3-row h2 { white-space: nowrap; font-size: clamp(36px, 4vw, 60px); }
+}
 /* The headline stands on both sides of the reel. */
 .n3-final { position: absolute; inset: 68px 0 0; padding: 0 var(--edge); display: grid; grid-template-columns: minmax(0, 1fr) var(--reel, 30vw) minmax(0, 1fr); gap: 0 clamp(24px, 3vw, 48px); align-content: center; }
 .n3-final h2 { display: contents; }
@@ -89,6 +93,7 @@
 
 .n3-app { padding: var(--sec) var(--edge) 0; }
 .n3-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px var(--gap); align-items: end; margin-bottom: clamp(32px, 4vw, 60px); }
+.n3-head .n3-small { margin-top: 12px; }
 .n3-head p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; max-width: 44ch; }
 .n3-app .n3-dev { border-radius: var(--radius-l); outline: 1px solid var(--line); outline-offset: -1px; }
 @media (max-height: 879px) { .n3-mac { max-height: calc(100svh - 84px); margin: 0 auto; } }

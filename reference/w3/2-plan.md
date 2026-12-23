@@ -198,3 +198,29 @@ Worst first:
 ## Round 14
 
 Fixed: One unbroken move. The same clips stay in the picture while they line up, turn to dots and get played. The app opens out from behind the picture, its viewer exactly under it, and the clips drop into its timeline and nowhere else. The close view of the app comes sooner and stays. The caption changes with the press. The ideas share one left edge, the plan's numbers have their own column. The end says the planning part isn't out yet.
+
+## Independent review 12 (24 Dec, 04:28, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 39.
+
+Worst first:
+1. It says too late that the planning isn't out.
+2. Clips cut into the labels.
+3. A half-hidden orange tab at the top of the app.
+
+## Round 15
+
+Fixed: the first screen says “Coming next, on your computer”. Labels always stand in front. Nothing sticks out behind the framed clip. The app's top bars come in whole.
+
+## Independent review 13 (24 Dec, 04:42, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 4 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 40.
+
+Worst first:
+1. Every step should say it's coming next, and the still page too.
+2. The app arrives with an empty bar on top.
+3. The app's handles poke out when the reel grows.
+
+## Round 16
+
+Fixed: every step says it. The window opens without the bars, then they come in. The handles go when the picture leaves. The quick shots come up sooner.

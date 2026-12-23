@@ -171,7 +171,7 @@ async function main() {
           await p.waitForTimeout(2500);
           await p.evaluate(() => window.scrollTo(0, 0));
           // The shot is taken in a window as tall as the page: keep what is sized by the window's height as it was.
-          await p.evaluate(() => document.querySelectorAll<HTMLElement>(".n1-strip").forEach((el) => el.style.setProperty("--h", `${el.clientHeight}px`)));
+          await p.evaluate(() => document.querySelectorAll<HTMLElement>(".n1-strip").forEach((el) => { el.style.setProperty("--h", `${el.clientHeight}px`); el.querySelectorAll<HTMLElement>(".n1-cell").forEach((c) => (c.style.transition = "none")); }));
           await p.waitForTimeout(500);
           await p.screenshot({ path: join(out, `full-${w}-${light ? "light" : "dark"}.png`), fullPage: true });
           await ctx.close();

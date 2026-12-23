@@ -43,17 +43,20 @@ export default function V3Page() {
             <p>How much of you? How much movement? Tap an answer, or let Cobble decide. Then say what to change, or change it by hand.</p>
             <p className="n3-small">Cobble on iPhone, out now.</p>
           </div>
-          <Develop src="/w3/dev/ask.mp4" poster="/w3/dev/ask.jpg" alt="Cobble on iPhone asks how much you want on camera and how much the picture should move. Two taps, then Make the cut" width={680} height={840} order="down" from={0.95} to={0.24} dark />
-          <Develop className="n3-phone" src="/w3/ui/editor.webp" alt="The first cut open in Cobble on iPhone: Peter waves at the camera with the caption “Hey, I'm Peter,” over a timeline" width={940} height={2036} order="down" from={0.85} to={0.2} dark />
+          <Develop src="/w3/dev/ask.mp4" poster="/w3/dev/ask.jpg" alt="Cobble on iPhone asks how much you want on camera and how much the picture should move. Two taps, then Make the cut" width={680} height={840} dark />
+          <Develop className="n3-phone" src="/w3/ui/editor.webp" alt="The first cut open in Cobble on iPhone: Peter waves at the camera with the caption “Hey, I'm Peter,” over a timeline" width={940} height={2036} dark />
         </section>
 
         <section className="n3-app" aria-labelledby="app-h">
           <div className="n3-head">
             <h2 id="app-h">Open it up. Move anything.</h2>
-            <p>On a Mac, your own Claude makes the cut, and every clip lands on a real timeline. Too long? Drag its edge, and the rest closes up.</p>
+            <div>
+              <p>On a Mac, your own Claude makes the cut, and every clip lands on a real timeline. Too long? Drag its edge, and the rest closes up.</p>
+              <p className="n3-small">Cobble on a Mac, coming next.</p>
+            </div>
           </div>
-          <Develop className="n3-mac" src="/w3/dev/mac.mp4" poster="/w3/dev/mac.jpg" alt="Cobble's editor on a Mac: the end of one clip is dragged in, the timeline closes up behind it, and the cut plays over the join" width={1500} height={1000} order="down" from={0.92} to={0.22} dark />
-          <Develop className="n3-mac-s" src="/w3/dev/mac-s.mp4" poster="/w3/dev/mac-s.jpg" alt="Cobble's editor on a Mac: the end of one clip is dragged in, the timeline closes up behind it, and the cut plays over the join" width={900} height={1386} order="down" from={0.92} to={0.32} dark />
+          <Develop className="n3-mac" src="/w3/dev/mac.mp4" poster="/w3/dev/mac.jpg" alt="Cobble's editor on a Mac: the end of one clip is dragged in, the timeline closes up behind it, and the cut plays over the join" width={1500} height={1000} dark />
+          <Develop className="n3-mac-s" src="/w3/dev/mac-s.mp4" poster="/w3/dev/mac-s.jpg" alt="Cobble's editor on a Mac: the end of one clip is dragged in, the timeline closes up behind it, and the cut plays over the join" width={900} height={1386} dark />
         </section>
 
         <section className="n3-faq" aria-labelledby="faq-h">

@@ -74,7 +74,7 @@ cut DdDyyMxpeB0 29.70 0.92 "crop=1080:850:0:530" 23 dev/glass 6
 
 # The same reel from the kept line on, for the hero of /w3/1.
 cut De_zhchzRbR 5.1 23.5 "$LEFT" 27 left/on 15
-still De_zhchzRbR 6.0 "$LEFT" left/kept-face
+still De_zhchzRbR 6.75 "crop=330:470:455:686" left/kept-face # beside the caption: this one stands in for a raw clip
 still De_zhchzRbR 25.7 "$LEFT" left/end
 
 # The same sheet at full size, for /w3/2 on wide screens.

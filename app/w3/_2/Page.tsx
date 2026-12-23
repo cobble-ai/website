@@ -12,7 +12,7 @@ import "./v2.css";
 const posted = POST_WEEKS.filter((w) => w[1] > 0).length;
 
 // There is always one on screen: each starts where the last one ends.
-const COMPUTER = "On your computer";
+const COMPUTER = "Coming next, on your computer";
 const CUES: Cue[] = [
   { id: "ideas", where: COMPUTER, from: 0.056, to: AT.pick, text: "Tell Cobble what happened this week. It finds the ideas worth posting." },
   { id: "pick", where: COMPUTER, from: AT.pick, to: 0.178, text: "You pick one." },

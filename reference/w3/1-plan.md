@@ -187,3 +187,29 @@ Worst first:
 ## Round 14
 
 Fixed: The five close up in one move, in their order, like the folds of a fan. The good one has a tick from the start. The dots are only drawn again when their size changes. Not fixed: the soft pair, there is no sharper recording (see the report).
+
+## Independent review 12 (24 Dec, 04:28, a new reviewer)
+
+Scores: Wow 4 · Look 3 · Clarity 5 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 5 · Phone 4 · Light 4 = 40.
+
+Worst first:
+1. The before and after was soft, and the red caption covered the face.
+2. At 768 wide the good clip's label ran off the edge.
+3. The seconds came too late in the story.
+
+## Round 15
+
+Fixed: the soft pair is gone: the sharp app screen, and two real requests beside it. The seconds follow the steps. The five strips step back once they're out. A real frame of the reel at the end. A larger wordmark.
+
+## Independent review 13 (24 Dec, 04:42, a new reviewer)
+
+Scores: Wow 4 · Look 3 · Clarity 5 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 39.
+
+Worst first:
+1. The good clip's label still cut off at 768.
+2. The change section shows no before and after (only a filmed one exists).
+3. One thumbnail in the “raw clips” had a caption on it.
+
+## Round 16
+
+Fixed: the label wraps. That thumbnail is a crop beside the caption.

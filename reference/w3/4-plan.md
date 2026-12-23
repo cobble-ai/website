@@ -176,3 +176,29 @@ Worst first:
 ## Round 14
 
 Fixed: One kind of line: straight, with round corners, under everything and never through a word. Between two stops the camera steps back, so both are in the picture. Every step on the computer says so, and the end says that part isn't out yet. Words on the lines never touch a photo. The reel has room under the bar, with the mascot on it.
+
+## Independent review 12 (24 Dec, 04:28, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 39.
+
+Worst first:
+1. It says too late that the planning isn't out.
+2. The line breaks between stops.
+3. Dotted edges show round finished clips.
+
+## Round 15
+
+Fixed: the first screen says “Coming next”. The line runs on without gaps. The dotted edge goes when the clip lands.
+
+## Independent review 13 (24 Dec, 04:42, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 39.
+
+Worst first:
+1. The editor vanished while its title was still there.
+2. “locked in” sat on another line.
+3. Small labels stood above the headings (T10).
+
+## Round 16
+
+Fixed: a piece stays for as long as any of it is in the picture, so you see the neighbours as you travel. The middle line is straight. The labels stand under the words. The phone's script starts on the hook.
