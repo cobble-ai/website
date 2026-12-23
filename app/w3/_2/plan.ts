@@ -74,6 +74,19 @@ export function passes(shot: number) {
   while (p < AT.end && headAt(p) < XS[shot] + 1.4) p += 0.001;
   return Number(p.toFixed(3));
 }
+/** The cut gets more scroll than the rest: SLOW more of the film, spent on p from ride to fix. */
+const SLOW = 0.1;
+const LONG = AT.fix - AT.ride + SLOW;
+export function toFilm(scroll: number) {
+  const u = scroll * (1 + SLOW);
+  return u < AT.ride ? u : u < AT.ride + LONG ? AT.ride + ((u - AT.ride) * (AT.fix - AT.ride)) / LONG : u - SLOW;
+}
+export function toScroll(p: number) {
+  const u = p < AT.ride ? p : p < AT.fix ? AT.ride + ((p - AT.ride) * LONG) / (AT.fix - AT.ride) : p + SLOW;
+  return u / (1 + SLOW);
+}
+/** It starts close, along the clips, then steps back to where the picture and the plan stand beside them. */
+export const BACK = [0.493, 0.51] as const;
 /** Which clip a moment of the reel belongs to. */
 export function shotOf(t: number) {
   let i = DAY_CUTS.length - 1;
@@ -93,8 +106,8 @@ export function timeAt(p: number) {
 export function viewer(w: number, h: number) {
   const phone = w < 761;
   const tall = phone ? Math.min(130, Math.max(88, 0.15 * h)) : 0.17 * h; // the strip
-  const ph = phone ? Math.min(h - 402 - tall, (w - 40) * 0.75) : Math.min(0.83 * h - 348, 0.42 * w);
-  const top = phone ? 160 : 88;
+  const ph = phone ? Math.min(h - 414 - tall, (w - 40) * 0.75) : Math.min(0.83 * h - 348, 0.42 * w);
+  const top = phone ? 172 : 88;
   const gap = phone ? 18 : 26;
   return { x: w / 2 + (phone ? 0 : 119), y: top + ph / 2, w: (ph * 4) / 3, h: ph, strip: top + ph + gap + tall / 2, tall };
 }

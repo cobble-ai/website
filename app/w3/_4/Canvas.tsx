@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import { useReducedMotion, useScrub, useTheme } from "../_shared/hooks";
-import { CUT_AT, FAR, LINES, PHONE, WIDE, camera, clamp, ease, slot, span, tile, turn, words, type Layout } from "./world";
+import { CUT_AT, FAR, LINES, PHONE, WIDE, camera, clamp, ease, mapAt, slot, span, tile, turn, words, type Layout } from "./world";
 
 const RAMP = " .:-=+*#%@";
 const MONO = '"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace';
@@ -57,8 +57,10 @@ export function Canvas({ children }: { children: ReactNode }) {
       window.dispatchEvent(new CustomEvent("n4-far", { detail: p > FAR }));
     }
     stage.toggleAttribute("data-out", p > 0.01);
-    const map = l === WIDE ? ease(span(p, 0.9628, 0.9836)) : 0;
+    const map = l === WIDE ? mapAt(p) : 0;
     w.style.setProperty("--map", String(map));
+    // The words beside the reel are gone before anything starts to move.
+    w.style.setProperty("--said", String(1 - span(p, 0.955, 0.9595)));
     // On the way back to the map every piece moves under its name, and grows.
     if (l === WIDE)
       w.querySelectorAll<HTMLElement>("[data-map]").forEach((el) => {
@@ -235,7 +237,7 @@ export function Canvas({ children }: { children: ReactNode }) {
       // On phones the sources stand clear of whatever height the first screen has.
       if (small)
         world.current?.querySelectorAll<HTMLElement>("[data-src]").forEach((el, i) => {
-          const top = i < 3 ? -half - (window.innerWidth < 500 ? 154 : 190) + [16, 0, 10][i] : half + [30, 44, 22][i - 3];
+          const top = i < 3 ? -half - (window.innerWidth < 500 ? 154 : 190)  : half + 34;
           // Moved with translate, so nothing counts as a layout shift.
           el.style.translate = `0px ${top - parseFloat(el.style.getPropertyValue("--my"))}px`;
         });
@@ -257,7 +259,7 @@ export function Canvas({ children }: { children: ReactNode }) {
         const cy = y + h / 2;
         const wide = l === WIDE;
         const from: Pt = wide ? [cx > 0 ? x - 10 : x + w + 10, cy] : [cx, cy > 0 ? y - 8 : y + h + 8];
-        const to: Pt = wide ? [(cx > 0 ? 1 : -1) * ((hero?.offsetWidth ?? 790) / 2 + 5), clamp(cy * 0.16, -40, 50) + 60] : [cx * 0.5, cy > 0 ? half + 16 : -half - 16];
+        const to: Pt = wide ? [(cx > 0 ? 1 : -1) * ((hero?.querySelector<HTMLElement>(".n4-chat")?.offsetWidth ?? 750) / 2 + 10), clamp(cy * 0.16, -40, 50) + 60] : [cx * 0.5, cy > 0 ? half + 16 : -half - 16];
         return { pts: dots([from, to], 10), word: el.dataset.src ?? "", side: (wide ? cx > 0 : cy > 0) ? 1 : -1, el };
       });
       const old = st.current;

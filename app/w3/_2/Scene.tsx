@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { DAY } from "@/content/w3";
 import { useIdle, useReducedMotion, useScrub, useTheme, useWebGL } from "../_shared/hooks";
 import type { Film, Theme } from "./film";
-import { AT, OFF, PLAN, passes, timeAt } from "./plan";
+import { AT, BACK, OFF, PLAN, passes, shotOf, timeAt, toFilm, toScroll } from "./plan";
 
 function tokens(): Theme {
   const cs = getComputedStyle(document.documentElement);
@@ -87,7 +87,8 @@ export function Scene({ title, cues, stages, still }: { title: ReactNode; cues: 
     };
     return () => cancelAnimationFrame(raf.current);
   }, []);
-  const onScrub = useCallback((at: number) => {
+  const onScrub = useCallback((scroll: number) => {
+    const at = toFilm(scroll);
     p.current = at;
     film.current?.render(at);
     root.current?.style.setProperty("--p", at.toFixed(4));
@@ -97,6 +98,12 @@ export function Scene({ title, cues, stages, still }: { title: ReactNode; cues: 
       else delete el.dataset.on;
     });
     if (root.current) root.current.dataset.beat = at >= AT.app && at < AT.reel ? "app" : at >= AT.fix && at < AT.go ? "fix" : "";
+    // The line whose clip is playing.
+    const now = at > AT.ride && at < AT.end ? (at > AT.fix - 0.012 && at < AT.go ? OFF : shotOf(timeAt(at))) : -1;
+    root.current?.querySelectorAll<HTMLElement>(".n2-plan li").forEach((el) => {
+      if (Number(el.dataset.shot) === now) el.dataset.now = "";
+      else delete el.dataset.now;
+    });
     const v = video.current;
     if (!v) return;
     if (at > 0.38 && v.preload === "none") v.preload = "auto";
@@ -130,7 +137,7 @@ export function Scene({ title, cues, stages, still }: { title: ReactNode; cues: 
   };
   const go = (at: number) => {
     const el = root.current;
-    if (el) window.scrollTo({ top: el.offsetTop + at * (el.offsetHeight - window.innerHeight), behavior: "smooth" });
+    if (el) window.scrollTo({ top: el.offsetTop + toScroll(at) * (el.offsetHeight - window.innerHeight), behavior: "smooth" });
   };
   useScrub(root, onScrub);
 
@@ -164,9 +171,9 @@ export function Scene({ title, cues, stages, still }: { title: ReactNode; cues: 
           ))}
         </ol>
         {/* The plan stays on screen while the cut is made and checked against it. */}
-        <ol className="n2-plan" data-from={AT.ride - 0.01} data-to={AT.grow} aria-label="The plan">
+        <ol className="n2-plan" data-from={BACK[0] + 0.008} data-to={AT.grow} aria-label="The plan">
           {PLAN.map((l) => (
-            <li key={l.shot} data-from={passes(l.shot)} data-to="2" data-off={l.shot === OFF || undefined}>
+            <li key={l.shot} data-shot={l.shot} data-from={passes(l.shot)} data-to="2" data-off={l.shot === OFF || undefined}>
               <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
                 <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
                 <path d="M4.8 8.3l2.2 2.2 4.2-4.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
