@@ -51,3 +51,7 @@ next-env.d.ts
 # TestFlight send log from scripts/send-testflight.ts. Contains email addresses.
 /scripts/testflight-send-log.json
 /scripts/testflight-send-log.json.tmp
+
+# W2 working screenshots (final shots are tracked)
+/reference/w2-shots/*/round-*/
+/reference/w2/sketches/shots/
