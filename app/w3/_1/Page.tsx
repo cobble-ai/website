@@ -77,15 +77,14 @@ export default function V1Page() {
         </section>
 
         <section className="n1-sec" aria-labelledby="gone-h">
-          <div className="n1-gone-head">
-            <h2 id="gone-h" className="n1-h2">
-              The dots are what’s gone.
-            </h2>
+          <h2 id="gone-h" className="n1-h2">
+            The dots are what’s gone.
+          </h2>
+          <Seconds>
             <p>
               {APP_FACTS.before} seconds went in, {APP_FACTS.after} came out. Cobble cut {APP_FACTS.stumbles} stumbles and put the captions on. Nobody dragged a thing.
             </p>
-          </div>
-          <Seconds />
+          </Seconds>
           <p className="n1-note">One mark is one second. The numbers are from the app’s own “Your first cut is ready” screen in our App Store pictures. Yours will be different.</p>
         </section>
 

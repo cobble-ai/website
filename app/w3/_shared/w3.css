@@ -5,3 +5,35 @@
 /* The QR code is a small note under the button (WEB7). */
 .w3-cta .vdl { flex-direction: column; align-items: flex-start; gap: 14px; }
 .w3-cta[data-mid] .vdl { align-items: center; }
+
+/* The iPhone app's own screens, rebuilt (PhoneScreen.tsx). Dark in both modes, like
+   the app. Its colours are read off our App Store pictures. --u is one point on a 393pt phone. */
+.ps { container-type: inline-size; aspect-ratio: 680 / 840; overflow: hidden; background: rgb(19 12 14); color: rgb(241 228 209); font-family: var(--font-body); }
+.ps-in { --u: calc(100cqw / 393); height: 100%; font-size: calc(17 * var(--u)); line-height: 1.3; font-weight: 500; }
+.ps :is(p, strong, b, small, i, em, span) { margin: 0; font-style: normal; max-width: none; }
+.v-root .ps p { font-size: 1em; line-height: 1.3; margin: 0; max-width: none; color: inherit; }
+.ps small { font-size: calc(13 * var(--u)); opacity: 0.65; font-weight: 400; }
+.ps-card { border: calc(1 * var(--u)) solid rgb(241 228 209 / 0.16); border-radius: calc(20 * var(--u)); background: rgb(36 29 31 / 0.6); }
+.ps-add { display: flex; flex-direction: column; align-items: center; padding-top: calc(30 * var(--u)); }
+.ps-add .ps-mascot { width: calc(86 * var(--u)); height: auto; aspect-ratio: auto; border-radius: 0; background: none; outline: 0; }
+.ps-add strong { font-family: var(--font-bricolage), var(--font-body); font-weight: 800; font-size: calc(30 * var(--u)); line-height: 1.12; letter-spacing: -0.02em; text-align: center; margin: calc(18 * var(--u)) 0 calc(20 * var(--u)); }
+.ps-add .ps-card { width: calc(353 * var(--u)); padding: calc(16 * var(--u)) 0 calc(40 * var(--u)) calc(16 * var(--u)); overflow: hidden; }
+.ps-row { display: flex; justify-content: space-between; padding-right: calc(16 * var(--u)); font-weight: 600; }
+.ps-row b { font-weight: 600; }
+.ps-row span { color: rgb(239 147 48); }
+.v-root .ps-add .ps-card > p { font-size: calc(13 * var(--u)); opacity: 0.65; margin-top: calc(2 * var(--u)); }
+.ps-thumbs { display: flex; gap: calc(7 * var(--u)); margin: calc(10 * var(--u)) 0 calc(18 * var(--u)); }
+.ps-thumbs span { flex: none; width: calc(56 * var(--u)); height: calc(80 * var(--u)); border-radius: calc(9 * var(--u)); overflow: hidden; }
+.ps-thumbs img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 0; outline: 0; }
+.ps-thumbs span { transition: opacity var(--dur-base) var(--ease-snap) calc(var(--i) * 110ms), scale var(--dur-base) var(--ease-snap) calc(var(--i) * 110ms); }
+.ps:not([data-on]) .ps-thumbs span { opacity: 0; scale: 0.86; }
+.ps-ask { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: calc(9 * var(--u)); padding: 0 calc(20 * var(--u)) calc(24 * var(--u)); }
+.ps-ask > * { flex: none; }
+.ps-ask > i { align-self: flex-end; padding: calc(9 * var(--u)) calc(16 * var(--u)); border-radius: calc(19 * var(--u)); background: rgb(50 43 45); }
+.ps-opt { display: flex; justify-content: space-between; align-items: center; min-height: calc(45 * var(--u)); padding: 0 calc(15 * var(--u)); border-radius: calc(14 * var(--u)); border: calc(1 * var(--u)) solid rgb(241 228 209 / 0.18); background: rgb(36 29 31); transition: background var(--dur-fast) var(--ease-snap), scale var(--dur-fast) var(--ease-snap); }
+.ps-opt small { color: rgb(239 147 48); opacity: 1; }
+.ps-opt[data-press] { background: rgb(241 228 209); color: rgb(19 12 14); scale: 0.98; }
+.ps-opt[data-press] small { opacity: 0; }
+.ps-sum { padding: calc(14 * var(--u)) calc(16 * var(--u)) calc(16 * var(--u)); display: grid; gap: calc(6 * var(--u)); }
+.v-root .ps-sum p { font-size: calc(15.5 * var(--u)); }
+.ps-sum em { margin-top: calc(8 * var(--u)); min-height: calc(50 * var(--u)); display: grid; place-items: center; border-radius: calc(25 * var(--u)); background: rgb(239 147 48); color: rgb(19 12 14); font-weight: 600; }

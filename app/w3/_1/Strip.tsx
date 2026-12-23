@@ -9,7 +9,7 @@ import { halftone } from "./halftone";
 // play in turn, each turns into dots and folds up; the good one opens out into
 // the reel it ended up in. Plays once. Before the script runs, and with
 // reduced motion, the picture already makes sense as a still.
-const MOVE = 900;
+const MOVE = 1000;
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 export function Strip() {
@@ -41,7 +41,7 @@ export function Strip() {
         if (!c) return;
         const im = new Image();
         im.src = f.poster;
-        im.decode().then(() => live && halftone(c, im, im.naturalWidth, im.naturalHeight, theme, c.clientWidth < 140 ? 4 : 6), () => {});
+        im.decode().then(() => live && halftone(c, im, im.naturalWidth, im.naturalHeight, theme, c.clientWidth < 140 ? 3.4 : 6), () => {});
       });
     draw();
     window.addEventListener("resize", draw);
@@ -85,7 +85,7 @@ export function Strip() {
     setOpen(true);
     if (r) {
       r.currentTime = 0;
-      await wait(MOVE * 0.45);
+      await wait(MOVE); // its captions only start once the frame has its shape
       if (mine()) r.play().catch(() => {});
     }
   }, []);
@@ -153,7 +153,7 @@ export function Strip() {
         </p>
       </div>
       <div className="n1-strip-foot">
-        <p>One line from Peter’s reel about leaving school. Five clips didn’t work. This is the reel the good one ended up in.</p>
+        <p>One line from Peter’s reel about leaving school. Here are six of his tries: five that didn’t work, and the good one, in the reel it ended up in.</p>
         <button type="button" className="n1-quiet" data-on={openNow || undefined} disabled={!openNow} onClick={toggle}>
           {playing ? "Pause" : ended ? "Watch it again" : "Play"}
         </button>

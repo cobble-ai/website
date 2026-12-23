@@ -35,19 +35,15 @@ for s in "19.32 1.14" "20.54 0.70" "21.30 0.56" "21.94 1.02" "23.03 0.47"; do
 done
 
 # --- The app in his hand, same demo. Close on the phone, above the demo's own captions.
-P="crop=680:840:200:0";
-cut DgKvDvxsQDm 27.60 1.62 "$P" 23 demo/add
-cut DgKvDvxsQDm 31.05 3.30 "$P" 23 demo/asks
-still DgKvDvxsQDm 28.6 "$P" demo/add
-still DgKvDvxsQDm 31.9 "$P" demo/asks
+
 # The real app screens, cropped to the part being talked about.
 for v in "1-first-cut tl 133 1656 940 772" "4-captions cap 133 710 940 860" "6-export out 133 1486 940 570" "2-best-takes first 133 950 940 1161"; do set -- $v
 node -e 'const [s,o,l,t,w,h]=process.argv.slice(1);require("sharp")(`assets-in/appstore/${s}.png`).extract({left:+l,top:+t,width:+w,height:+h}).webp({quality:90}).toFile(`public/w3/ui/${o}.webp`)' $1 $2 $3 $4 $5 $6; done
 # Before/after of one line in the app's preview (picture only).
-cut DgKvDvxsQDm 66.42 1.3 "crop=1060:596:10:246" 23 demo/line-before 15
+cut DgKvDvxsQDm 58.8 0.6 "crop=1050:590:4:256,scale=1060:596" 23 demo/line-before 15
 cut DgKvDvxsQDm 68.70 1.3 "crop=1060:596:10:220" 23 demo/line-pop 15
 cut DgKvDvxsQDm 87.40 1.3 "crop=1060:596:10:226" 23 demo/line-red 15
-still DgKvDvxsQDm 67.3 "crop=1060:596:10:246" demo/line-before
+still DgKvDvxsQDm 59.35 "crop=1050:590:4:256,scale=1060:596" demo/line-before
 still DgKvDvxsQDm 69.3 "crop=1060:596:10:220" demo/line-pop
 still DgKvDvxsQDm 88.32 "crop=1060:596:10:226" demo/line-red
 

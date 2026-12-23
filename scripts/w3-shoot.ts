@@ -28,8 +28,8 @@ const MOMENTS: Record<string, Moment[]> = {
   "1": [
     ...both({ name: "strip", every: 620, start: async () => {} }),
     { name: "strip-light", every: 620, light: true, start: async () => {} },
-    { name: "change", every: 350, start: center(".n1-change") },
-    { name: "seconds", start: center(".n1-gone") },
+    { name: "change", every: 600, start: center(".n1-ask") },
+    { name: "seconds", start: center(".n1-clock") },
   ],
   "2": [
     ...both({ name: "ideas-to-list", step: depth(0.06, 0.29), every: 60 }),

@@ -15,7 +15,7 @@
 .n1-hero { padding: clamp(12px, 2vw, 28px) var(--edge) 0; }
 .n1 h1 { font-size: clamp(42px, 5.9vw, 88px); line-height: 0.98; }
 .n1 h1 span { display: block; }
-.n1-hero-row { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; margin: clamp(18px, 1.8vw, 26px) 0 clamp(20px, 1.9vw, 28px); }
+.n1-hero-row { display: flex; align-items: start; justify-content: space-between; gap: 24px 48px; margin: clamp(18px, 1.8vw, 26px) 0 clamp(20px, 1.9vw, 28px); }
 .n1-hero-row > p { font-size: clamp(18px, 1.6vw, 23px); line-height: 1.4; max-width: 46ch; color: var(--text); font-weight: 500; text-wrap: balance; }
 .n1-hero-row > div { flex: none; }
 .n1-free { font-size: 15px; line-height: 1.4; color: var(--text-muted); margin-top: 12px !important; }
@@ -24,7 +24,7 @@
 /* The button, then the QR code as a small note under it, next to the two facts. */
 .n1-hero-cta { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; }
 .n1-hero-cta .vdl, .n1-hero-cta .vdl-qr { display: contents !important; }
-.n1-hero-cta .vdl-btn { grid-column: 1 / -1; justify-self: start; min-width: 304px; }
+.n1-hero-cta .vdl-btn { grid-column: 1 / -1; min-width: 304px; }
 .n1-hero-cta .n1-free { grid-column: 1 / -1; }
 .n1-hero-cta .vdl-qr-tile, .n1-hero-cta .vdl-qr-note { display: none; }
 @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
@@ -35,8 +35,10 @@
 
 /* Six clips side by side; then the five fold into a small block of dotted faces
    and the good one opens out into the rest of the row. */
-.n1-strip { --w: calc(100vw - 2 * var(--edge)); --h: calc(var(--w) / 2.62); --t: calc((var(--h) - 16px) / 3); position: relative; height: var(--h); }
-.n1-cell { position: absolute; top: 0; left: calc(var(--i) * (var(--w) + 8px) / 6); width: calc((var(--w) - 40px) / 6); height: var(--h); transition: left 900ms var(--ease-snap), top 900ms var(--ease-snap), width 900ms var(--ease-snap), height 900ms var(--ease-snap); }
+.n1-strip { --w: calc(100vw - 2 * var(--edge)); --h: clamp(var(--w) / 3.45, 100svh - 478px, var(--w) / 2.62); --t: calc((var(--h) - 16px) / 3); position: relative; height: var(--h); }
+.n1-cell { position: absolute; top: 0; left: calc(var(--i) * (var(--w) + 8px) / 6); width: calc((var(--w) - 40px) / 6); height: var(--h); }
+/* First each one shrinks into its row, then the rows close up to the left: nothing crosses. */
+.n1-strip[data-open] .n1-cell { transition: top 380ms var(--ease-snap), height 380ms var(--ease-snap), left 620ms var(--ease-snap) 340ms, width 620ms var(--ease-snap) 340ms; }
 .n1-kept { --i: 5; z-index: 1; }
 .n1-strip[data-open] .n1-cell { width: var(--t); height: var(--t); left: calc(var(--c) * (var(--t) + 8px)); top: calc(var(--r) * (var(--t) + 8px)); --c: 0; --r: 0; }
 .n1-strip[data-open] .n1-cell:nth-child(2) { --c: 1; }
@@ -76,10 +78,10 @@
 .n1-note { color: var(--text-muted); font-size: 14px; line-height: 1.5; max-width: 68ch; }
 
 .n1-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: clamp(32px, 4vw, 48px) !important; }
-.n1-steps video, .n1-steps img { width: 100%; height: auto; aspect-ratio: 680 / 840; object-fit: cover; border-radius: var(--radius-xl); background: var(--footage-bg); }
-.n1-steps img { outline: 1px solid var(--line); outline-offset: -1px; }
+.n1-steps li > :is(.ps, img) { width: 100%; height: auto; aspect-ratio: 680 / 840; object-fit: cover; border-radius: var(--radius-xl); }
+.n1-steps li > :is(.ps, img) { outline: 1px solid var(--line); outline-offset: -1px; }
 .n1-steps h3 { font-size: clamp(21px, 1.8vw, 26px); font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; margin: 20px 0 8px; }
-.n1-steps p { font-size: 17px; line-height: 1.5; max-width: 38ch; text-wrap: pretty; }
+.n1-steps li > p { font-size: 17px; line-height: 1.5; max-width: 38ch; text-wrap: pretty; }
 
 /* What Peter said, and what it did to the line. */
 .n1-ask { margin-top: clamp(32px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.62fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
@@ -91,10 +93,10 @@
 .n1-side video[data-on] { visibility: visible; }
 .n1-ask + .n1-note { margin-top: 24px; }
 
-.n1-gone-head { display: flex; justify-content: space-between; align-items: end; gap: 24px 64px; }
-.n1-gone-head p { font-size: clamp(17px, 1.35vw, 20px); color: var(--text-muted); max-width: 44ch; }
 .n1-clock { margin-top: 32px; }
-.n1-clock > span { display: block; font-family: var(--font-display); font-weight: 900; letter-spacing: -0.045em; font-size: clamp(120px, 21vw, 300px); line-height: 0.92; font-variant-numeric: tabular-nums; }
+.n1-clock-top { display: flex; align-items: end; justify-content: space-between; gap: 16px 48px; }
+.n1-clock-top p { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4; max-width: 26ch; padding-bottom: 1.6vw; font-weight: 500; text-wrap: pretty; }
+.n1-clock-top > span { display: block; font-family: var(--font-display); font-weight: 900; letter-spacing: -0.045em; font-size: clamp(120px, 21vw, 300px); line-height: 0.92; font-variant-numeric: tabular-nums; }
 .n1-secs { display: grid; grid-template-columns: repeat(44, 1fr); height: 108px; margin: 32px 0 24px; }
 .n1-secs i { justify-self: center; width: 9px; border-radius: 4px; background: var(--text); }
 .n1-secs i[data-cut] { border-radius: 0; background: radial-gradient(circle, var(--dither-dot) 3px, transparent 3.5px) 0 0 / 9px 9px; }
@@ -157,17 +159,21 @@
 }
 @media (max-width: 760px) {
   .n1-steps, .n1-ask, .n1-us, .n1-faq, .n1-plans { grid-template-columns: minmax(0, 1fr); }
-  .n1-gone-head { flex-direction: column; align-items: start; }
+  .n1-clock-top { flex-direction: column-reverse; align-items: start; }
+  .n1-clock-top p { max-width: 36ch; }
   .n1-strip .n1-saying { display: block; position: absolute; top: 100%; left: 0; padding-top: 10px; font-size: 15px; line-height: 1.35; }
   .n1-strip[data-open] .n1-saying { display: none; }
 
   /* Phone: 3 × 2 at first; then the five fold into a row of dots above the reel. */
   .n1-strip { margin-bottom: 44px; height: calc(var(--w) * 0.86); }
   .n1-five { display: none; }
-  .n1-cell { width: calc((var(--w) - 16px) / 3); height: calc(var(--w) * 0.43 - 4px); left: calc(var(--i) * (var(--w) + 8px) / 3); top: 0; transition: all 900ms var(--ease-snap); }
+  .n1-cell { width: calc((var(--w) - 16px) / 3); height: calc(var(--w) * 0.43 - 4px); left: calc(var(--i) * (var(--w) + 8px) / 3); top: 0; }
   .n1-cell:nth-child(n + 4) { left: calc((var(--i) - 3) * (var(--w) + 8px) / 3); top: calc(var(--w) * 0.43 + 4px); }
   .n1-strip:not([data-open]) .n1-kept video { object-position: 74% 50%; }
   .n1-strip[data-open] .n1-cell { width: calc((var(--w) - 32px) / 5); height: calc(var(--w) * 0.2975 - 8px); left: calc(var(--i) * (var(--w) + 8px) / 5); top: 0; }
+  .n1-strip[data-open] .n1-cell { transition: all 420ms var(--ease-snap); }
+  .n1-strip[data-open] .n1-cell:nth-child(n + 4):not(.n1-kept) { transition-delay: 240ms; }
+  .n1-strip[data-open] .n1-kept { transition: all 520ms var(--ease-snap) 480ms; }
   .n1-strip[data-open] .n1-kept { width: var(--w); height: calc(var(--w) * 0.5625); left: 0; top: calc(var(--w) * 0.2975); }
   .n1-cell figcaption { display: none; }
   .n1-strip-foot { margin-top: 12px; flex-direction: column; align-items: start; gap: 12px; }
@@ -186,7 +192,7 @@
   .n1-parts li:last-child .n1-part { aspect-ratio: auto; }
   [data-open] .n1-kept .n1-pic { border-width: 5px; border-radius: 28px; }
   .n1-plans article { padding: 24px; }
-  .n1-clock > span { font-size: 45vw; }
+  .n1-clock-top > span { font-size: 43vw; }
   .n1-secs { height: 72px; }
   .n1-secs i { width: 5px; border-radius: 3px; }
   .n1-secs i[data-cut] { width: 6px; background: radial-gradient(circle, var(--dither-dot) 2px, transparent 2.4px) 0 0 / 6px 6px; }
