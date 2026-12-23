@@ -10,7 +10,7 @@ import { Bar } from "./Bar";
 import { Chat } from "./Chat";
 import { Film } from "./Film";
 import { Mascot } from "../../v/_shared/Mascot";
-import { LINES, MAP, OUT, PHONE, REEL, SPOT, WIDE, slot, words } from "./world";
+import { CUT_AT, LINES, MAP, OUT, PHONE, REEL, SPOT, WIDE, slot, words } from "./world";
 import "./v4.css";
 
 type Box = [x: number, y: number, w: number];
@@ -151,14 +151,16 @@ export default function V4Page() {
             ))}
           </div>
 
-          <At d={[804, 2480, 330]} m={[-167, 4490, 334]} at={0.762} className="n4-piece">
+          <At d={[804, 2480, 330]} m={[-167, 4490, 334]} at={0.785} className="n4-piece">
             <Head h="Then it cuts" p="Best clips, pauses out, in the order you planned." />
           </At>
           <At d={[WIDE.app.x, WIDE.app.y, WIDE.app.w]} m={[PHONE.app.x, PHONE.app.y, PHONE.app.w]} at={0.7437} className="n4-piece n4-cut n4-lg" data-map={SPOT.cut.join()} data-video="" data-play="0.7883" data-until="0.8515">
             <Film name="cut" w={1440} h={1084} alt="Cobble's editor on a Mac, playing the cut: seven clips on the timeline, under the plan" />
+            <i className="n4-empty" data-at={String(CUT_AT[1])} aria-hidden="true" />
           </At>
           <At d={[WIDE.app.x, WIDE.app.y, WIDE.app.w]} m={[PHONE.app.x, PHONE.app.y, PHONE.app.w]} at={0.7437} className="n4-piece n4-cut n4-sm" data-video="" data-play="0.7883" data-until="0.8515">
             <Film name="cut-s" w={900} h={1276} alt="Cobble's editor on a Mac, playing the cut: seven clips on the timeline, under the plan" />
+            <i className="n4-empty" data-at={String(CUT_AT[1])} aria-hidden="true" />
           </At>
 
           <At d={[-596, 2306, 450]} m={[-167, 5220, 334]}>
@@ -178,11 +180,11 @@ export default function V4Page() {
           </At>
 
           <At d={[-2080, 2450, 420]} m={[-167, 5940, 334]}>
-            <Head h="You post it" p="Peter makes Cobble. These are his clips, cut by it. Now film the next one." />
+            <Head h="Your reel is ready" p="Peter makes Cobble. These are his clips, cut by it. Post it, then film the next one." />
           </At>
           <At d={[...REEL]} m={[-131, 6106, 262]} at={0.9049} className="n4-reel n4-piece" data-map={SPOT.reel.join()} data-video="" data-until="1.1">
             <Mascot mood="wow" size={84} className="n4-m" />
-            <Film name="reel" w={810} h={1440} alt="The finished reel Cobble cut from Peter's clips" />
+            <Film name="reel" still="reel-still" w={810} h={1440} alt="The finished reel Cobble cut from Peter's clips" />
           </At>
           {/* The plan again, each line lit while the reel says it. */}
           <At d={[-1108, 2256, 340]} m={[0, 0, 0]} at={0.9108} className="n4-piece n4-said">
@@ -201,10 +203,10 @@ export default function V4Page() {
                 {n}
               </b>
             ))}
-            <strong>One reel, start to post.</strong>
+            <strong>One reel, start to finish.</strong>
           </div>
           <div className="n4-map" aria-hidden="true">
-            <strong>One reel, start to post.</strong>
+            <strong>One reel, start to finish.</strong>
             {MAP.map(([n, src, x, y]) => (
               <figure key={n} style={{ left: x, top: y }}>
                 <b>{n}</b>

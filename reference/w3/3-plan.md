@@ -142,3 +142,16 @@ Worst first:
 ## Round 11
 
 Fixed: six clips develop one after the other in the first picture and fill a strip under it, on phones too. A designed still version. The ask screen always shows whole lines.
+
+## Independent review 9 (24 Dec, 03:25, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 39.
+
+Worst first:
+1. Dark clips came out as mush: you couldn’t read the picture in the characters.
+2. Too much empty space under the first screen.
+3. The left‑out clip hung off the page.
+
+## Round 12
+
+Fixed: every clip gets its own tone range and finer characters, so a face reads as a face. The gap is gone. The left‑out clip stays inside the margin and says why it’s out.

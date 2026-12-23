@@ -148,3 +148,16 @@ Worst first:
 ## Round 11
 
 Fixed: whole faces in the final tiles, labels that stay true all the way through, one rim on every app picture, three real requests under one picture, stronger dots in light mode.
+
+## Independent review 9 (24 Dec, 03:25, a new reviewer)
+
+Scores: Wow 4 · Look 3 · Clarity 5 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 4 · Phone 4 · Light 3 = 38.
+
+Worst first:
+1. The change from “make this line pop” had no before picture.
+2. The clock ran its numbers together.
+3. In light mode the clips that go stayed too strong.
+
+## Round 12
+
+Fixed: three rows show the line before, after the first request and after the second. The second phone went, so the one left is larger. The clock has room.

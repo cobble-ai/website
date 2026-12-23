@@ -137,3 +137,16 @@ Worst first:
 ## Round 11
 
 Fixed: on the first screen a told line flies out of its box and becomes the reel. The check has a before and an after. The dead second is skipped.
+
+## Independent review 9 (24 Dec, 03:25, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 39.
+
+Worst first:
+1. Clips landed on a timeline that already had them.
+2. Empty places on the board, with nothing to say a clip was coming.
+3. The still version for people who turn motion off was weak: tall, with the browser’s own player bar.
+
+## Round 12
+
+Fixed: the timeline is empty until the clips land. Dotted frames wait for each clip. The still version has before and after side by side, one Play button and a sharp picture of the reel. Tablets get the first screen’s flight too.

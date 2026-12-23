@@ -55,15 +55,17 @@
 .n4-out video { display: block; width: 100%; height: auto; border-radius: var(--radius-l); background: var(--footage-bg); opacity: 0; }
 .n4-out[data-on] video { opacity: 1; }
 .n4-out-m, .n4-out-d { display: none !important; }
-@media (prefers-reduced-motion: no-preference) and (min-width: 1240px), (prefers-reduced-motion: no-preference) and (max-width: 499px) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 1240px), (prefers-reduced-motion: no-preference) and (max-width: 499px), (prefers-reduced-motion: no-preference) and (max-width: 999px) and (min-height: 900px) {
   .n4-told { display: block; position: absolute; left: 25px; top: 23px; right: 60px; font-size: clamp(22px, 2.1vw, 30px); line-height: 1.3; pointer-events: none; }
   .n4-stage:not([data-told="done"]) textarea::placeholder { opacity: 0; }
   .n4-stage:is([data-told="fly"], [data-told="done"]) .n4-told, .n4-chat:has(textarea:focus) .n4-told, .n4-chat:has(textarea:not(:placeholder-shown)) .n4-told { visibility: hidden; }
 }
 @media (min-width: 1240px) { .n4-out-d { display: block !important; } }
-@media (max-width: 499px) {
+@media (max-width: 499px), (max-width: 999px) and (min-height: 900px) {
   .n4-out-m { display: block !important; aspect-ratio: 16 / 9; object-fit: cover; }
   .n4-told { left: 17px; top: 15px; right: 17px; font-size: 20px; }
+}
+@media (max-width: 499px) {
   .n4-chips button:nth-child(n + 2) { display: none; }
 }
 .n4-src img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-m); }
@@ -85,6 +87,11 @@
 .n4-cards:has([data-pick][data-on]) article:not([data-pick]) { opacity: calc(0.45 + var(--map, 0) * 0.55); }
 /* On the map the names take over from the headings. */
 .n4-world > .n4-at:has(> h2):not(.n4-piece:not([data-on])) { opacity: calc(1 - var(--map, 0) * 5); }
+/* The app's timeline before the clips land on it: its own empty rows. */
+.n4-empty { position: absolute; left: 16.25%; right: 19%; top: 81.1%; height: 11.8%; background: linear-gradient(#131210 37%, transparent 0 43%, #131210 0); }
+.n4-sm .n4-empty { left: 0.8%; right: 0.5%; top: 90%; height: 9.5%; background: linear-gradient(#131210 40%, transparent 0 43%, #131210 0); }
+.n4-empty[data-on] { opacity: 0; transition: opacity var(--dur-fast) var(--ease-snap); }
+.n4-press { display: block; min-height: 44px; margin: 12px; padding: 0 20px; border: 0; border-radius: var(--radius-l); background: var(--surface-2); color: var(--text); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
 .n4-sm, .n4-script-s { display: none; }
 .n4-piece.n4-reel { overflow: visible; outline: 0; background: none; }
 .n4-piece.n4-reel video { border-radius: var(--radius-xl); background: var(--footage-bg); }
@@ -144,6 +151,9 @@
   .n4-src { opacity: 0; transition: opacity var(--dur-slow) var(--ease-snap); }
   [data-out] .n4-src { opacity: 1; }
 }
+/* Where each clip will land, until it does. */
+.n4-slot::before { content: ""; position: absolute; inset: 0; border: 2px dotted var(--dither-dot); border-radius: var(--radius-m); }
+.n4-slot[data-on]::before { opacity: 0; }
 .n4-slot video { position: relative; opacity: 0; }
 .n4-slot[data-on] video { opacity: 1; }
 .n4-slot video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-m); }
@@ -210,8 +220,11 @@
 @media (prefers-reduced-motion: reduce) {
   .n4-film, .n4-stage { height: auto; }
   .n4-stage { position: static; overflow: clip; cursor: auto; }
-  .n4-stage > canvas, .n4-src, .n4-tile, .n4-out, .n4-names, .n4-map { display: none; }
-  .n4-world { position: static; width: auto; height: auto; transform: none !important; max-width: 1080px; margin: 0 auto; padding: 96px 20px 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .n4-stage > canvas, .n4-src, .n4-tile, .n4-out, .n4-names, .n4-map, .n4-empty, .n4-note { display: none; }
+  .n4-world { position: static; width: auto; height: auto; transform: none !important; max-width: 1080px; margin: 0 auto; padding: 96px 20px 0; display: grid; grid-template-columns: minmax(0, 1fr) 232px 232px; gap: 20px; align-items: end; }
+  .n4-world > * { grid-column: 1 / -1; }
+  .n4-world > .n4-crop { grid-column: 1; }
+  .n4-world > .n4-ba { grid-column: auto; width: auto; }
   .n4-hero { position: static; transform: none; margin: 0 auto 72px; width: min(790px, 100%); padding: 0; }
   .n4-at { position: static; width: 100%; }
   .n4-at:has(> h2) { margin-top: 88px; }
@@ -223,12 +236,17 @@
   .n4-line { grid-column: 1; height: auto; min-height: 80px; }
   .n4-slot { grid-column: 2; }
   .n4-slot video { opacity: 1; }
-  .n4-ba::before, .n4-ba span, .n4-said { display: none; }
-  .n4-ba { width: min(320px, 46%); }
+  .n4-ba::before, .n4-slot::before, .n4-ba span, .n4-said { display: none; }
   .n4-ba img { opacity: 1 !important; }
   .n4-reel { position: relative; left: 0; top: 0; margin-top: 60px; }
+  .n4-reel .n4-press { margin: 12px 0; }
   .n4-piece:is([data-video], [data-scrub]) { width: fit-content; max-width: 100%; }
+  .n4-piece:is([data-video], [data-scrub]):not(.n4-reel) { background: var(--surface-1); }
   .n4-hero-cta { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 999px) {
+  .n4-world { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .n4-world > .n4-crop { grid-column: 1 / -1; }
 }
 
 .n4 .n4-end .n4-small-print { font-size: 15px; color: var(--text-muted); max-width: 46ch; }

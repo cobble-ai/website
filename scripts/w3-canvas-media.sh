@@ -25,6 +25,7 @@ i=0; for t in "1.0 1.5" "6.1 1.6" "9.9 1.5" "12.3 1.6" "15.36 1.3" "24.86 1.0" "
   ffmpeg -nostdin -v error -y -sseof -0.12 -i $O/l$i.mp4 -frames:v 1 -q:v 4 $O/l${i}e.jpg; i=$((i+1)); done
 # The cut Cobble made and exported itself: the same file as on /w3/3.
 cp public/w3/dev/reel.mp4 $O/reel.mp4; cp public/w3/dev/reel.jpg $O/reel.jpg
+ffmpeg -nostdin -v error -y -ss 2.2 -i $O/reel.mp4 -frames:v 1 -q:v 3 $O/reel-still.jpg
 # The editor playing the cut. (/w3/3 shows a different recording: one edit by hand.)
 ffmpeg -nostdin -v error -y -ss 0.5 -i $R/v3/cut.raw.mp4 -vf "crop=2162:1628:706:160,scale=1440:-2,fps=30" -an -c:v libx264 -pix_fmt yuv420p -preset slow -movflags +faststart -crf 27 -g 60 public/w3/canvas/cut.mp4
 ffmpeg -nostdin -v error -y -ss 0.5 -i $R/v3/cut.raw.mp4 -filter_complex "[0:v]fps=30,split[a][b];[a]crop=938:1096:1352:160,scale=900:-2[v];[b]crop=1420:336:1048:1346,scale=900:-2,pad=900:ih+12:0:12:0x121110[t];[v][t]vstack" -an -c:v libx264 -pix_fmt yuv420p -preset slow -movflags +faststart -crf 27 -g 60 public/w3/canvas/cut-s.mp4

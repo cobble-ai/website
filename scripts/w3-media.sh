@@ -37,7 +37,7 @@ done
 # --- The app in his hand, same demo. Close on the phone, above the demo's own captions.
 
 # The real app screens, cropped to the part being talked about.
-for v in "1-first-cut first 133 500 940 1161" "3-ask-cobble said 133 860 940 1410" "2-best-takes ready 133 1206 940 640" "6-export export 133 470 940 2036"; do set -- $v
+for v in "1-first-cut first 133 500 940 1161" "3-ask-cobble said 133 860 940 1410" "2-best-takes ready 133 1206 940 640"; do set -- $v
 node -e 'const [s,o,l,t,w,h]=process.argv.slice(1);require("sharp")(`assets-in/appstore/${s}.png`).extract({left:+l,top:+t,width:+w,height:+h}).webp({quality:90}).toFile(`public/w3/ui/${o}.webp`)' $1 $2 $3 $4 $5 $6; done
 # Before/after of one line in the app's preview (picture only). All three stop on the same moment.
 cut DgKvDvxsQDm 58.8 0.6 "crop=784:588:138:257,scale=900:-2" 21 demo/line-before 15

@@ -49,7 +49,7 @@ export function Canvas({ children }: { children: ReactNode }) {
   const cv = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
   const theme = useTheme();
-  const st = useRef<{ p: number; pan: Pt; tones: number[][]; /** Where each printed letter of each line stands. */ letters: [number, number, string][][]; /** The first screen: the told line, and the frame its letters fill. */ told: { at: [number, number, string][]; box: { x: number; y: number; w: number; h: number }; fs: number } | null; intro: number; toldTones: number[]; l: Layout; paths: Pt[][]; webs: { pts: Pt[]; word: string; side: number; el: HTMLElement }[]; stops: { el: HTMLElement; x: number }[] } | null>(null);
+  const st = useRef<{ p: number; pan: Pt; tones: number[][]; /** Where each printed letter of each line stands. */ letters: [number, number, string][][]; /** The first screen: the told line, and the frame its letters fill. */ told: { at: [number, number, string][]; box: { x: number; y: number; w: number; h: number }; fs: number; /** The right edge of the box it was typed in. */ edge: number } | null; intro: number; toldTones: number[]; l: Layout; paths: Pt[][]; webs: { pts: Pt[]; word: string; side: number; el: HTMLElement }[]; stops: { el: HTMLElement; x: number }[] } | null>(null);
 
   const paint = useCallback(() => {
     const s = st.current;
@@ -163,7 +163,7 @@ export function Canvas({ children }: { children: ReactNode }) {
     // The web of sources: lines come in, then words travel along them to the chat.
     // They stand further out while the camera is back, so a word has room on its line.
     const go = span(p, 0.05, 0.15);
-    const out = ease(span(p, 0.03, 0.085)) * (1 - ease(span(p, 0.145, 0.175))) * (l === WIDE ? 250 : 60);
+    const out = ease(span(p, 0.03, 0.085)) * (1 - ease(span(p, 0.145, 0.175))) * (l === WIDE ? 150 : 40);
     g.textAlign = "center";
     g.textBaseline = "middle";
     g.font = `500 ${Math.max(13, 22 * k)}px ${MONO}`;
@@ -248,7 +248,7 @@ export function Canvas({ children }: { children: ReactNode }) {
         const y = s.told.box.y + s.told.box.h * 0.6;
         const x1 = s.told.box.x - 8;
         g.globalAlpha = 1 - map;
-        for (let x = x1; x > x1 - 34; x -= 10) {
+        for (let x = x1; x > s.told.edge; x -= 10) {
           g.beginPath();
           g.arc(X(x), Y(y), R, 0, 7);
           g.fill();
@@ -305,7 +305,7 @@ export function Canvas({ children }: { children: ReactNode }) {
       });
       const old = st.current;
       // The told line and its frame. In between phone and wide there's no room beside the box, so no flight.
-      const roomy = l === WIDE ? window.innerWidth >= 1240 : window.innerWidth < 500;
+      const roomy = l === WIDE ? window.innerWidth >= 1240 : window.innerWidth < 500 || window.innerHeight >= 900;
       const out = world.current?.querySelector<HTMLElement>(".n4-out");
       const say = world.current?.querySelector<HTMLElement>(".n4-told");
       let told: NonNullable<typeof st.current>["told"] = null;
@@ -315,7 +315,7 @@ export function Canvas({ children }: { children: ReactNode }) {
         const box = { x: bx, y: by, w: bw, h: l === WIDE ? (bw * 16) / 9 : (bw * 9) / 16 };
         out.style.translate = `${box.x - parseFloat(out.style.getPropertyValue(l === WIDE ? "--x" : "--mx"))}px ${box.y - parseFloat(out.style.getPropertyValue(l === WIDE ? "--y" : "--my"))}px`;
         const at = old?.told?.at.length && old.p > 0.02 ? old.told.at : measure(say, world.current!.getBoundingClientRect());
-        told = { at, box, fs: parseFloat(getComputedStyle(say).fontSize) };
+        told = { at, box, fs: parseFloat(getComputedStyle(say).fontSize), edge: (hero?.querySelector<HTMLElement>(".n4-chat")?.offsetWidth ?? 750) / 2 + 6 };
       }
       const stops = Array.from(world.current?.querySelectorAll<HTMLElement>(":scope > .n4-at") ?? []).map((el) => ({ el, x: el.offsetLeft + el.offsetWidth / 2 }));
       // The printed letters, measured, in canvas pixels.

@@ -159,3 +159,16 @@ Worst first:
 ## Round 11
 
 Fixed: the camera stays close until the wrong clip, stops square on to it, and it breaks into dots that come back as the right one. Then it steps back into the app. Four large clips behind the headline. Readable ideas. Weeks nine to a row, bigger.
+
+## Independent review 9 (24 Dec, 03:25, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 39.
+
+Worst first:
+1. The camera stepped back before the check was over.
+2. On a phone the first pictures were small.
+3. Labels cut off hard at the edge.
+
+## Round 12
+
+Fixed: the camera holds on the corrected clip until the tick stands beside line 5, then steps back. Four large clips on the first screen. Labels fade at the margin.
