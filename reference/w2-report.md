@@ -3,12 +3,12 @@
 ## 1. In short
 
 - Three complete, different home pages are live on the branch preview at `/v/1`, `/v/2` and `/v/3`, with a side-by-side page at `/v`. Each one shows our real reel's plan becoming the cut.
-- All three pass the build, Lighthouse mobile (performance 100 / 100 / 99, accessibility 100 on all three) and both colour modes. None reaches the bar (Wow and Edge = 5): in the last round, fresh independent reviewers scored them 34, 34 and 31 out of 50 (review 6, on the final build), with Wow and Edge at 3 on V1 and V2 and 2 on V3. Reviewer scores move about ±3 between rounds.
+- All three pass the build, Lighthouse mobile (performance 100 / 100 / 95, accessibility 100 on all three) and both colour modes. None reaches the bar (Wow and Edge = 5): in the last round, fresh independent reviewers scored them 32, 35 and 34 out of 50 (reviews 10–11, on the final build). Wow is 2–3 on all three; Edge visible is 3 on V1 and V2 and 2 on V3. Reviewer scores move about ±3 between rounds.
 - The limit is the material, not the build. Adding the live site's real Cobble screen recordings lifted the scores, but reviewers then hit what is in those recordings: garbled transcript lines, the word "takes", old-brand teal. A fresh 20-second recording of the current app turning a plan into a cut is the one thing that would move Wow and Edge.
 
 ## 2. How to look
 
-- Preview (needs your Vercel login): https://website-i8uobcf0a-cobble1.vercel.app/v, then `/v/1`, `/v/2`, `/v/3`.
+- Preview (needs your Vercel login): PREVIEW_URL/v, then `/v/1`, `/v/2`, `/v/3`.
 - Or locally: `git checkout t3/w2-variants`, `npm install`, `npm run dev`, open http://localhost:3000/v.
 - Static shots: `reference/w2-shots/final/grid-desktop.png` and `grid-phone.png` (first screens side by side), and `reference/w2-shots/final/<n>/` for every width, both modes, reduced motion and the moment contact sheets.
 - What to do on each: on `/v/1` just watch the first screen. On `/v/2` scroll slowly through "Your plan, snapped to your clips." On `/v/3` let the reel play in "Its plan, and the parts it became."
@@ -28,8 +28,8 @@
 - **Strongest:** the most "designed" first screen and the only variant where scroll itself is the mechanic. **Weakest:** the payoff is at the end of a long pinned scroll.
 
 ### 3 · Proof — "This reel was edited in Cobble."
-- **Idea:** show the receipts. A centred poster hero (three plan lines fall into a dither floor under the phone), then the reel playing next to its six plan lines; the current line lights up, a filmstrip under the reel fills clip by clip, and a record shows line, times, lines played and cuts so far (n of 22, measured with ffmpeg). Then "And the app it was made in.": the two real screen recordings, big, each with a one-line record. Then a dot-matrix counter: 160 first-time downloads ("Our goal: 1,000."), with source and date.
-- **Wow set:** the hero characters falling into the floor; the receipts; the counter counting up once.
+- **Idea:** show the receipts. A centred poster hero (on desktop, three plan lines fall into the empty phone screen and become its first frame, then it cuts to the reel), then the reel playing next to its six plan lines; the current line lights up, a filmstrip under the reel fills clip by clip, and a record shows line, times, lines played and cuts so far (n of 22, measured with ffmpeg). Then "And the app it was made in.": the two real screen recordings, big, each with a one-line record. Then a dot-matrix counter: 160 first-time downloads ("Our goal: 1,000."), with source and date.
+- **Wow set:** the hero's plan lines falling into the phone; the receipts; the counter counting up once.
 - **Strongest:** the most honest and factual page. **Weakest:** the lowest wow; reviewers called the centerpiece "subtitles next to a video".
 
 ## 4. Variance scores
@@ -106,6 +106,16 @@ Reviews 7–9 were V1 only, after I rebuilt its hero round the centerpiece:
 
 Reviewers 7 and 8 asked for the cut to run on load; reviewer 9 asked for it to wait for a press. The score stayed within 30–34 whatever the layout. I kept the load version, because it puts the plan → cut on the first screen without a click.
 
+Reviews 10–11, all on the final build:
+
+| | Review 10 | Review 11 | What I changed after |
+|---|---|---|---|
+| 1 | 31 (Edge 4) | 32 | Review 11 caught two rule breaks I had just added: on phones the timeline ran top to bottom (P6) and characters crossed placed clips (X4). I reverted it; the strip is horizontal again. |
+| 2 | 35 | — | Not changed. Their fixes (the snap in the hero, no screen recording) would make its hero the same as V1's. |
+| 3 | 31 | 34 | The hero's characters now land in the empty phone screen as its first frame, then it cuts to the reel (X7: ASCII must become something). On phones the lines are left out, which removes the gap under the hero. The wait before they fall is 0.9 s (was 1.6 s). |
+
+The most common ask in the late reviews is "put the plan → cut moment in every hero". V1 already does that. Doing it in V2 and V3 too would make the three heroes the same, which the prompt's variance gate forbids, so I didn't.
+
 Why none reaches 5 on Wow or Edge: the reviewers now score the footage itself. Our reel is phones lying on a wooden table, and the only app recordings have transcription errors, the word "takes" and the old brand colour. Code can frame that material better, but it can't change what is in it (see 6).
 
 ## 5. Decisions I made
@@ -140,16 +150,16 @@ Why none reaches 5 on Wow or Edge: the reviewers now score the footage itself. O
 
 | | Performance | Accessibility | LCP | TBT | CLS |
 |---|---|---|---|---|---|
-| /v/1 | 100 | 100 | 0.9 s | 0 ms | 0 |
+| /v/1 | 100 | 100 | 0.9 s | 10 ms | 0 |
 | /v/2 | 100 | 100 | 0.9 s | 40 ms | 0 |
-| /v/3 | 99 | 100 | 2.3 s | 0 ms | 0 |
+| /v/3 | 95 | 100 | 3.0 s | 0 ms | 0 |
 
 `npm run build` passes. `npm run lint` has 2 errors and 2 warnings, all in `app/api/waitlist/route.ts` and `components/IntroAnimation.tsx`, which this branch doesn't touch; `app/v` is clean.
 
 ## 9. What you do now
 
 **Do now:**
-1. Open https://website-i8uobcf0a-cobble1.vercel.app/v and pick one variant (or say which parts to combine).
+1. Open PREVIEW_URL/v and pick one variant (or say which parts to combine).
 2. If you can, send a 20-second screen recording of Cobble turning a plan into a cut.
 
 **Optional (merge plan):** once you pick, I port that variant to `/` on a new branch off `brand-v2`, swap in your recording, and push it for a preview. `/v` stays out of production (it is noindex and can be deleted at merge).

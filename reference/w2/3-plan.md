@@ -72,3 +72,6 @@ Fixed after: the hero's falling plan lines and the counter sentence use Geist; o
 Wow 2 · Edge 2 · Clarity 3 · Product 3 · Craft 3 · Brand 4 · Restraint 4 · Conversion 4 · Phone 3 · Light 3.
 Worst: nothing moves from plan to clip; headline doesn't say what Cobble does; gap under the hero at 375; plan written after the edit; uneven app cards.
 No hard-constraint break found. Stopped here: six rounds stayed in 31–36, and every reviewer points at the footage.
+
+### Reviews 10–11 — 31, then 34/50
+R10: hero plan dissolves into the floor (X7); nothing on phones. Fixed: characters land in the empty phone screen, then cut to the reel; lines left out on phones (no gap); hold 0.9 s. R11: empty phone for ~2 s, centerpiece still reads as captions beside a video, same reel twice.

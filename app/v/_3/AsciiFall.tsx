@@ -37,7 +37,7 @@ export function AsciiFall() {
         return;
       }
       await document.fonts?.ready;
-      await new Promise((r) => setTimeout(r, 1600));
+      await new Promise((r) => setTimeout(r, 900));
       const c = canvas.current, w = wrap.current, f = floor.current, l = lines.current;
       if (gone || !c || !w || !f || !l) return;
       const cr = c.getBoundingClientRect();

@@ -108,3 +108,6 @@ No hard-constraint break found. Stopped here: six rounds stayed in 31–36, and 
 
 ### Reviews 7–9 (V1 hero rebuilt round the centerpiece) — 32, 30, 31/50
 R7: two orange fills (fixed), characters over text (fixed). R8: idle until pressed, tiny phone footage, mono status (fixed), reduced motion start state (fixed). R9 (builds once on load): timeline below the fold on phones, button flashes then goes, asked for press-to-start again. Kept the load version.
+
+### Reviews 10–11 — 31 (Edge 4), then 32/50
+R10: characters too faint; floor edges square (moved under the phone). R11: the phone column timeline I added ran top to bottom (P6) and characters crossed placed clips (X4). Reverted to the horizontal strip.

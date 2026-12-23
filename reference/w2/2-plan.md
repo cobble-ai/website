@@ -85,3 +85,6 @@ Fixed after: unplaced clips wait in their own lane under the plan; the playhead 
 Wow 3 · Edge 3 · Clarity 4 · Product 3 · Craft 3 · Brand 4 · Restraint 4 · Conversion 4 · Phone 3 · Light 3.
 Worst: hero plays another project's plan, then an unrelated reel; black bands around the recording; dot cloud doesn't become the footage; clip thumbs tiny on phones; section bar reads as tabs.
 No hard-constraint break found. Stopped here: six rounds stayed in 31–36, and every reviewer points at the footage.
+
+### Review 10 — 35/50
+Wow 3 · Edge 3 · Clarity 4 · Product 3 · Craft 3 · Brand 4 · Restraint 4 · Conversion 4 · Phone 4 · Light 3. Not changed: the suggested fix (snap in the hero) would copy V1's hero.

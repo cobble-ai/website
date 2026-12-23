@@ -70,7 +70,7 @@
 /* Centerpiece */
 .t-stage {
   position: relative; display: grid; gap: 16px;
-  grid-template-columns: minmax(0, 1fr) 128px; grid-template-areas: "plan right" "plan track"; grid-template-rows: auto 1fr; column-gap: 10px; row-gap: 8px;
+  grid-template-columns: minmax(0, 1fr) 128px; grid-template-areas: "plan right" "track track"; column-gap: 10px;
 }
 @media (max-width: 899px) {
   .t-stage .t-plan { padding: 10px; }
@@ -162,14 +162,8 @@
   opacity: 0; will-change: transform;
 }
 .t-head[data-on="true"] { opacity: 1; }
-/* Phones: the timeline is a column under the phone, so each line's characters
-   travel right into its clip (P6) and the whole cut fits on the first screen. */
-@media (max-width: 899px) {
-  .t-track { padding-top: 0; container-type: normal; }
-  .t-slots { flex-direction: column; gap: 4px; }
-  .t-stage .t-slot { flex: none !important; height: 34px; width: 100%; }
-  .t-head { display: none; }
-}
+@media (max-width: 899px) { .t-slot { height: 52px; } }
+
 
 /* Facts */
 .v1-facts { display: grid; gap: 32px; }
