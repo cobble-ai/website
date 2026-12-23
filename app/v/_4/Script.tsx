@@ -12,8 +12,10 @@ import { useReducedMotion } from "../_shared/hooks";
 
 const RAMP = " .:-=+*#%@";
 // Cell heights in CSS px, coarse to fine. Each level sweeps left to right.
-const LEVELS = [26, 15, 9];
-const SWEEP = [460, 240, 220];
+// Line 1 gets the full build; later lines are quicker and skip the coarse
+// pass, so the sixth build doesn't repeat the first.
+const FULL = { cells: [26, 15, 9], sweep: [460, 240, 220] };
+const QUICK = { cells: [15, 9], sweep: [300, 220] };
 const HOLD = 220;
 const FADE = 160;
 
@@ -99,10 +101,11 @@ function Line({ line, onDone }: { line: PlanLine; onDone: (n: number) => void })
       const ctx = c.getContext("2d");
       if (!ctx) return toClip(true);
       const color = getComputedStyle(f).getPropertyValue("--dither-dot").trim() || "#F65A24";
-      const levels = LEVELS.map((cell) => drawLevel(img, w, h, cell, dpr, color));
+      const { cells, sweep } = line.n === 1 ? FULL : QUICK;
+      const levels = cells.map((cell) => drawLevel(img, w, h, cell, dpr, color));
       setPhase("build");
       const t0 = performance.now();
-      const ends = SWEEP.reduce<number[]>((a, d) => [...a, (a.at(-1) ?? 0) + d], []);
+      const ends = sweep.reduce<number[]>((a, d) => [...a, (a.at(-1) ?? 0) + d], []);
       const tick = (now: number) => {
         const t = now - t0;
         let li = ends.findIndex((e) => t < e);
@@ -111,7 +114,7 @@ function Line({ line, onDone }: { line: PlanLine; onDone: (n: number) => void })
         if (li > 0) ctx.drawImage(levels[li - 1], 0, 0);
         if (li < levels.length) {
           const from = li === 0 ? 0 : ends[li - 1];
-          const p = (t - from) / SWEEP[li];
+          const p = (t - from) / sweep[li];
           const e = 1 - Math.pow(1 - p, 3);
           const x = Math.round(c.width * e);
           if (li > 0) ctx.clearRect(0, 0, x, c.height);
@@ -127,7 +130,7 @@ function Line({ line, onDone }: { line: PlanLine; onDone: (n: number) => void })
       };
       requestAnimationFrame(tick);
     };
-  }, [line.poster, toClip]);
+  }, [line.n, line.poster, toClip]);
 
   useEffect(() => {
     const el = sec.current;
