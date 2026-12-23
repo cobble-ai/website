@@ -55,3 +55,10 @@ next-env.d.ts
 # W2 working screenshots (final shots are tracked)
 /reference/w2-shots/*/round-*/
 /reference/w2/sketches/shots/
+
+# W3: raw Instagram downloads and other source footage (web-ready cuts live in public/w3)
+/assets-in/
+
+# W3 working screenshots (final shots are tracked)
+/reference/w3-shots/*/round-*/
+/reference/w3/sketches/shots/
