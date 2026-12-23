@@ -26,7 +26,7 @@ export function Steps() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/w3/ui/first.webp" alt="A first cut open in Cobble on iPhone: Peter waves, the caption says Hey, I'm Peter, and the timeline is under it" width={940} height={1161} loading="lazy" decoding="async" />
         <h3>Open your first cut.</h3>
-        <p>Best clips kept, dead air gone, captions on. It opens in a real editor, so nothing is locked.</p>
+        <p>Best clips kept, dead air gone, captions on. It opens in a real editor, so nothing is locked. (This one is another reel of Peter’s.)</p>
       </li>
     </ol>
   );

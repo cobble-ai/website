@@ -46,7 +46,7 @@
 .n1-strip[data-open] .n1-cell:nth-child(4) { --c: 1; --r: 1; }
 .n1-strip[data-open] .n1-cell:nth-child(5) { --r: 2; }
 .n1-strip[data-open] .n1-kept { left: calc(2 * (var(--t) + 8px)); top: 0; width: calc(var(--w) - 2 * (var(--t) + 8px)); height: var(--h); }
-.n1-five { position: absolute; left: calc(var(--t) + 8px); top: calc(2 * (var(--t) + 8px)); width: var(--t); height: var(--t); padding: 0 6px; display: flex; align-items: end; font-size: 16px; line-height: 1.3; font-weight: 500; opacity: 0; transition: opacity var(--dur-base) var(--ease-snap) 800ms; }
+.n1-five { position: absolute; left: calc(var(--t) + 8px); top: calc(2 * (var(--t) + 8px)); width: var(--t); height: var(--t); padding: 0 0 4px 4px; display: flex; align-items: end; font-size: clamp(15px, 1.4vw, 21px); line-height: 1.2; font-weight: 600; opacity: 0; transition: opacity var(--dur-base) var(--ease-snap) 800ms; }
 [data-open] .n1-five { opacity: 1; }
 .n1-strip:not([data-open]) .n1-five { transition-delay: 0ms; }
 .n1-pic { position: relative; height: 100%; border-radius: var(--radius-m); overflow: hidden; background: var(--surface-1); }
@@ -80,37 +80,35 @@
 .n1-steps h3 { font-size: clamp(21px, 1.8vw, 26px); font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; margin: 20px 0 8px; }
 .n1-steps li > p { font-size: 17px; line-height: 1.5; max-width: 38ch; text-wrap: pretty; }
 
-/* What Peter said, and what it did to the line. */
-.n1-ask { margin-top: clamp(32px, 4vw, 48px) !important; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.n1-ask button { display: grid; justify-items: end; gap: 16px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.n1-ask span { display: flex; align-items: center; min-height: 52px; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
+/* The app's own answer, large and sharp. Beside it, what Peter said and what it did to one line. */
+.n1-change { margin-top: clamp(32px, 4vw, 56px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.n1-change > img { width: 100%; height: auto; border-radius: var(--radius-xl); outline: 1px solid var(--line); outline-offset: -1px; }
+.n1-change > div > p:first-child { font-size: clamp(18px, 1.6vw, 23px); line-height: 1.4; font-weight: 500; max-width: 34ch; text-wrap: pretty; }
+.n1-ask { margin: 28px 0 20px !important; }
+.n1-ask li { border-top: 1px solid var(--line); }
+.n1-ask button { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 16px 24px; align-items: center; width: 100%; padding: 12px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.n1-ask span { justify-self: start; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
 /* His words, in a chat bubble like the app's. */
-.n1-ask .n1-said { padding: 0 20px; border-radius: 26px 26px 8px 26px; background: var(--surface-2); transform-origin: 100% 100%; transition: opacity var(--dur-base) var(--ease-snap), transform var(--dur-base) var(--ease-snap); }
-.n1-ask .n1-was { justify-self: start; }
-.n1-ask video { display: block; width: 100%; height: auto; aspect-ratio: 900 / 676; object-fit: cover; border-radius: var(--radius-xl); background: var(--footage-bg); transition: opacity var(--dur-base) var(--ease-snap); }
+.n1-ask .n1-said { padding: 13px 20px; border-radius: 26px 26px 26px 8px; background: var(--surface-2); transform-origin: 0 100%; transition: opacity var(--dur-base) var(--ease-snap), transform var(--dur-base) var(--ease-snap); }
+.n1-ask video { display: block; width: 100%; height: auto; aspect-ratio: 900 / 676; object-fit: cover; border-radius: var(--radius-m); background: var(--footage-bg); transition: opacity var(--dur-base) var(--ease-snap); }
 .n1-ask li:not([data-on]) .n1-said { opacity: 0; transform: scale(0.92); }
 .n1-ask li:not([data-on]) video { opacity: 0.35; }
-.n1-ask + .n1-note { margin-top: 24px; }
 
 .n1-clock { margin-top: 32px; }
 .n1-clock-top { display: flex; align-items: end; justify-content: space-between; gap: 16px 48px; }
 .n1-clock-top p { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4; max-width: 26ch; padding-bottom: 1.6vw; font-weight: 500; text-wrap: pretty; }
 .n1-clock-top > span { display: block; font-family: var(--font-display); font-weight: 900; letter-spacing: -0.045em; font-size: clamp(120px, 21vw, 300px); line-height: 0.92; font-variant-numeric: tabular-nums; }
 .n1-secs { display: grid; grid-template-columns: repeat(44, 1fr); height: 108px; margin: 32px 0 24px; }
-.n1-secs i { justify-self: center; width: 9px; border-radius: 4px; background: var(--text); }
+.n1-secs i { justify-self: start; width: 9px; border-radius: 4px; background: var(--text); }
 .n1-secs i[data-cut] { border-radius: 0; background: radial-gradient(circle, var(--dither-dot) 3px, transparent 3.5px) 0 0 / 9px 9px; }
 
-/* Three real screens, each cropped to the part being talked about. */
-.n1-parts { margin-top: clamp(32px, 4vw, 56px) !important; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.n1-part { display: block; width: 100%; height: auto; aspect-ratio: 940 / 900; object-fit: cover; border-radius: var(--radius-xl); outline: 1px solid var(--line); outline-offset: -1px; }
-.n1-parts li:first-child .n1-part { aspect-ratio: auto; }
-.n1-parts h3 { font-size: 21px; font-weight: 600; margin: 20px 0 4px; }
-.n1-parts li p { max-width: 34ch; }
-@media (min-width: 761px) {
-  .n1-parts { grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); gap: 32px 24px; }
-  .n1-parts li:first-child { grid-row: span 2; }
-  .n1-parts li:not(:first-child) .n1-part { aspect-ratio: 940 / 560; }
-}
+/* Two whole phones, and what they are, in words. */
+.n1-tools { margin-top: clamp(32px, 4vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 24px clamp(20px, 2.4vw, 36px); align-items: center; }
+.n1-tools li { padding: 24px 0; border-top: 1px solid var(--line); }
+.n1-tools li:last-child { border-bottom: 1px solid var(--line); }
+.n1-tools h3 { font-size: clamp(21px, 1.8vw, 26px); font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 6px; }
+.n1-tools li p { font-size: 17px; line-height: 1.5; max-width: 34ch; }
+.n1-tools .n1-phone { width: clamp(200px, 23vw, 320px); }
 .n1-phone { width: min(100%, 320px); padding: 9px; border-radius: 46px; border: 1px solid var(--line); background: var(--surface-1); }
 .n1-phone img { width: 100%; height: auto; border-radius: 37px; }
 
@@ -146,7 +144,7 @@
 .n1-end p { font-size: clamp(19px, 1.75vw, 26px); font-weight: 500; margin: 24px 0 28px; }
 .n1-end p span { display: inline-block; }
 .n1-end .vdl-qr-note { font-size: inherit; font-weight: 400; margin: 0; }
-.n1-end .n1-phone { width: clamp(200px, 26svh, 300px); }
+.n1-ready { width: clamp(300px, 34vw, 460px); height: auto; border-radius: 40px; outline: 1px solid var(--line); outline-offset: -1px; }
 
 .n1-mark { padding: 0 var(--edge); }
 .n1-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px 32px; flex-wrap: wrap; padding: 20px var(--edge) 32px; border-top: 1px solid var(--line); }
@@ -157,7 +155,7 @@
   .n1-hero-row { flex-direction: column; align-items: start; }
 }
 @media (max-width: 760px) {
-  .n1-steps, .n1-ask, .n1-us, .n1-faq, .n1-plans { grid-template-columns: minmax(0, 1fr); }
+  .n1-steps, .n1-us, .n1-faq, .n1-plans { grid-template-columns: minmax(0, 1fr); }
   .n1-clock-top { flex-direction: column-reverse; align-items: start; }
   .n1-clock-top p { max-width: 36ch; }
   .n1-strip .n1-saying { display: block; position: absolute; top: 100%; left: 0; padding-top: 10px; font-size: 15px; line-height: 1.35; }
@@ -179,17 +177,18 @@
 .n1-strip-foot { margin-top: 12px; flex-direction: column; align-items: start; gap: 12px; }
 
   .n1-steps { gap: 40px; }
-  .n1-ask { gap: 32px; }
-  .n1-ask button { gap: 12px; }
-  .n1-ask span { font-size: 18px; }
+  .n1-change, .n1-tools { grid-template-columns: minmax(0, 1fr); }
+  .n1-ask button { grid-template-columns: minmax(0, 1fr) 150px; gap: 12px; }
+  .n1-ask span { font-size: 16px; }
+  .n1-ask .n1-said { padding: 11px 16px; }
+  .n1-tools .n1-phone { width: min(100%, 300px); justify-self: center; }
+  .n1-tools .n1-phone:last-child { display: none; }
   .n1-end { grid-template-columns: minmax(0, 1fr); }
-  .n1-end .n1-phone { width: 250px; justify-self: center; }
+  .n1-ready { width: 100%; }
   .n1-links { gap: 0 12px; }
   .n1-links a { font-size: 16px; }
   .n1-faces img { width: calc((100vw - 2 * var(--edge) - 12px) / 2); }
   .n1-faces { width: 100%; }
-  .n1-parts { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .n1-parts li:last-child .n1-part { aspect-ratio: auto; }
   [data-open] .n1-kept .n1-pic { border-width: 5px; border-radius: 28px; }
   .n1-plans article { padding: 24px; }
   .n1-clock-top > span { font-size: 43vw; }

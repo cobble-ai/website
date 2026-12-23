@@ -37,6 +37,11 @@ export function Ask() {
   }, [seen, reduced, at]);
 
   return (
+    <div className="n1-change">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/w3/ui/said.webp" alt="Cobble on iPhone. Someone asks: Make the opening punchier. Cobble answers: Cut the slow lead-in so it opens on your first line, and added a quick zoom on it." width={940} height={1410} loading="lazy" decoding="async" />
+      <div>
+        <p>Type it, or say it out loud. Here’s one line of Peter’s reel, and what two requests did to it.</p>
     <ol className="n1-ask" ref={root}>
       {ASKS.map((a, i) => (
         <li key={a.id} data-on={reduced || at >= i || undefined}>
@@ -47,5 +52,8 @@ export function Ask() {
         </li>
       ))}
     </ol>
+        <p className="n1-note">The same half second each time, filmed off his phone.</p>
+      </div>
+    </div>
   );
 }

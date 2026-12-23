@@ -30,7 +30,7 @@ export type Layout = {
 
 /** When each line turns into its shot: the first slowly, the middle five in a
  *  quick volley, the last one large. */
-const TURNS = [[0.442, 0.046], [0.532, 0.042], [0.549, 0.042], [0.566, 0.042], [0.583, 0.042], [0.6, 0.042], [0.68, 0.046]] as const;
+const TURNS = [[0.427, 0.046], [0.51, 0.042], [0.527, 0.042], [0.544, 0.042], [0.561, 0.042], [0.578, 0.042], [0.666, 0.046]] as const;
 export const turn = (p: number, i: number) => clamp((p - TURNS[i][0]) / TURNS[i][1]);
 
 export const WIDE: Layout = {

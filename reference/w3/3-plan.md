@@ -113,3 +113,11 @@ Worst first (from the review and my own look):
 3. In light mode the hero had a dark oval round the face.
 
 Fixed: New centerpiece from a real project: thirteen clips develop, twelve fly to the places they have in the real cut, one stays behind as dots, and the finished reel comes up and plays. In the hero Peter develops along his own outline (found on this Mac, frame by frame) while the room stays characters. A strip of frames with a playhead says “video editor”. The ask screen has its cut beside it. The editor is wider.
+
+## Independent review 6 (24 Dec, 02:12, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 4 · Phone 3 · Light 3 = 37.
+
+## Round 9
+
+Fixed: the visitor finishes the first picture by scrolling or pointing. The person's outline is clean. The clip that is left out never develops. The reel's empty place is there before the clips land. On phones the words wait until the reel has passed.

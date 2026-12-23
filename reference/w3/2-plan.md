@@ -121,3 +121,19 @@ Worst first (from the review and my own look):
 3. The weeks at the end didn't say when they were.
 
 Fixed: The six planned clips stand full width on the timeline and carry their line. The quick cuts between them are thin slivers. The wrong clip comes to the front, clean. The last grid has its first and last date.
+
+## Independent review 6 (24 Dec, 02:12, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 4 · Brand 3 · Conversion 4 · Phone 4 · Light 4 = 39.
+
+Worst first (from the review and my own look):
+1. Floor dots ran under the clips' words.
+2. Grey dotted tiles were parked at the edges of the ideas and the plan, tied to nothing.
+3. You never saw the reel while the playhead ran: only slices of it.
+4. The full app window went by too fast.
+5. Light mode washed out the quick cuts.
+6. On a phone the corrected clip had left by the time the words said it was in.
+
+## Round 9
+
+Fixed: a clean picture stands over the timeline and shows the clip under the playhead, from the real reel, with the plan beside it. That is how the real app is laid out, so it settles straight into it. The wrong clip stops it. Each line of the plan has its own small dotted picture, which flies to its place. No dots under any words. Quick cuts keep their colour in light mode. The app window holds for a beat. The iPhone picture is the editor, and the credits are two sentences.

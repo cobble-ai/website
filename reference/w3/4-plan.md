@@ -108,3 +108,11 @@ Worst first (from the review and my own look):
 3. Letters crossed words that people were reading.
 
 Fixed: The script, the cut and the check are recorded again, from one project. The check shows line 4 before and after, side by side. The last line's clip fills the screen. The reel stop lists the plan and lights each line as it's said. Letters lift off from the exact place they were printed, and a line only comes back once they're gone. The whole phone shows at the end.
+
+## Independent review 6 (24 Dec, 02:12, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 4 · Phone 3 · Light 4 = 38.
+
+## Round 9
+
+Fixed: the lines were the same trick seven times. Now one large clip, five in a quick run on one screen, and the last one fills the screen. One left margin. No empty boxes. Every line starts to turn as the camera arrives, so no screen waits empty.

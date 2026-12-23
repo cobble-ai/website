@@ -111,3 +111,19 @@ Worst first (from the review and my own look):
 3. The third step ended on an empty “ready” card, with no footage in it.
 
 Fixed: The headline counts what you see: six clips, one kept. The three versions of the line stand side by side and play left to right. The third step shows the real first cut, open in the editor. Stray caption letters and the drawn phone's side buttons are gone.
+
+## Independent review 6 (24 Dec, 02:12, a new reviewer)
+
+Scores: Wow 4 · Look 3 · Clarity 5 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 5 · Phone 4 · Light 4 = 40.
+
+Worst first (from the review and my own look):
+1. "Then just say what to change" was three big, soft pictures filmed off a phone.
+2. The editor section was a patchwork of sliced screens.
+3. Step 3 shows another video than step 1, without saying so.
+4. The last phone was small and repeated.
+5. "Five that didn't work." floated. The seconds started 9 px inside the margin.
+6. What it costs was far from the button.
+
+## Round 9
+
+Fixed: the app's own answer is large and sharp, and the three filmed clips are small beside it. The editor is two whole phones next to a short list. Step 3 says it is another reel. The page ends on the app's "Your first cut is ready". The seconds start on the margin. "Free: 3 AI videos a month" stands under the first button.

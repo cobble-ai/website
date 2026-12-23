@@ -1,7 +1,7 @@
 import { APP_FACTS } from "@/content/w3";
 import { Download } from "../../v/_shared/Download";
 import { ThemeToggle } from "../../v/_shared/ThemeToggle";
-import { FAQ, FOOTER_LINKS, FOUNDERS, PLANS, PRICING_SMALL, PRO_OFFER, REQUIRES } from "../_shared/facts";
+import { FAQ, FOOTER_LINKS, FOUNDERS, PLANS, PRICES, PRICING_SMALL, PRO_OFFER, REQUIRES } from "../_shared/facts";
 import { FooterMark } from "../_shared/FooterMark";
 import { Ask } from "./Ask";
 import { Seconds } from "./Seconds";
@@ -31,12 +31,6 @@ function Shot({ src, alt }: { src: string; alt: string }) {
   );
 }
 
-/** A real app screen, cropped to the part being talked about. */
-function Part({ src, alt, h }: { src: string; alt: string; h: number }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img className="n1-part" src={`/w3/ui/${src}.webp`} alt={alt} width={940} height={h} loading="lazy" decoding="async" />;
-}
-
 export default function V1Page() {
   return (
     <div className="v-root n1" id="top">
@@ -54,7 +48,7 @@ export default function V1Page() {
             <div className="n1-hero-cta" data-main-cta>
               <Download id="hero-dl" />
               <p className="n1-free">
-                Free to download. <span>{REQUIRES}.</span>
+                Free: {PRICES.freeAiVideos} AI videos a month. <span>{REQUIRES}.</span>
               </p>
             </div>
           </div>
@@ -73,7 +67,6 @@ export default function V1Page() {
             Then just say what to change.
           </h2>
           <Ask />
-          <p className="n1-note">The same half second of Peter’s reel, filmed off his phone. He asked out loud, and Cobble changed it.</p>
         </section>
 
         <section className="n1-sec" aria-labelledby="gone-h">
@@ -92,23 +85,24 @@ export default function V1Page() {
           <h2 id="hand-h" className="n1-h2">
             It’s your edit. Move anything.
           </h2>
-          <ul className="n1-parts">
-            <li>
-              <Part src="tl" h={772} alt="The timeline in Cobble on iPhone, with the clips, the playhead and the tools under it" />
-              <h3>A real timeline</h3>
-              <p>Trim, split and move clips by hand. No AI needed, no limit.</p>
-            </li>
-            <li>
-              <Part src="cap" h={860} alt="A clip in Cobble with the caption: We build this" />
-              <h3>Captions from what you said</h3>
-              <p>Cobble adds them. Change any of them by hand.</p>
-            </li>
-            <li>
-              <Part src="out" h={570} alt="Cobble's export screen: up to 4K, up to 60 frames a second" />
-              <h3>Out in up to 4K</h3>
-              <p>Straight to your camera roll, ready to post.</p>
-            </li>
-          </ul>
+          <div className="n1-tools">
+            <ul>
+              <li>
+                <h3>A real timeline</h3>
+                <p>Trim, split and move clips by hand. No AI needed, no limit.</p>
+              </li>
+              <li>
+                <h3>Captions from what you said</h3>
+                <p>Cobble adds them. Change any of them by hand.</p>
+              </li>
+              <li>
+                <h3>Out in up to 4K</h3>
+                <p>Straight to your camera roll, ready to post.</p>
+              </li>
+            </ul>
+            <Shot src="editor" alt="The editor in Cobble on iPhone: a clip with the caption Hey, I'm Peter, the timeline under it, and a box that says Ask Cobble to edit" />
+            <Shot src="export" alt="Cobble's export screen: up to 4K, up to 60 frames a second, saved to Photos" />
+          </div>
         </section>
 
         <section className="n1-sec n1-price" aria-labelledby="price-h">
@@ -196,7 +190,8 @@ export default function V1Page() {
               <Download id="end-dl" />
             </div>
           </div>
-          <Shot src="ask" alt="Cobble on iPhone. Someone asks: Make the opening punchier. Cobble answers: Cut the slow lead-in so it opens on your first line, and added a quick zoom on it." />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="n1-ready" src="/w3/ui/ready.webp" alt="Cobble on iPhone says: Your first cut is ready. 0:44 to 0:37. 4 stumbles cut, captions on. The button says Open it." width={940} height={1230} loading="lazy" decoding="async" />
         </section>
       </main>
 

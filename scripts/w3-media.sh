@@ -37,7 +37,7 @@ done
 # --- The app in his hand, same demo. Close on the phone, above the demo's own captions.
 
 # The real app screens, cropped to the part being talked about.
-for v in "1-first-cut tl 133 1656 940 772" "4-captions cap 133 710 940 860" "6-export out 133 1486 940 570" "1-first-cut first 133 616 940 1161"; do set -- $v
+for v in "1-first-cut first 133 616 940 1161" "3-ask-cobble said 133 860 940 1410" "2-best-takes ready 133 1210 940 1230" "6-export export 133 470 940 2036"; do set -- $v
 node -e 'const [s,o,l,t,w,h]=process.argv.slice(1);require("sharp")(`assets-in/appstore/${s}.png`).extract({left:+l,top:+t,width:+w,height:+h}).webp({quality:90}).toFile(`public/w3/ui/${o}.webp`)' $1 $2 $3 $4 $5 $6; done
 # Before/after of one line in the app's preview (picture only). All three stop on the same moment.
 cut DgKvDvxsQDm 58.8 0.6 "crop=784:588:138:257,scale=900:-2" 21 demo/line-before 15
@@ -83,7 +83,6 @@ for t in 0.6 1.6 2.6 3.3 4.1 4.8 5.4 6.9 7.6 8.3 9.0 9.8 10.6 11.2 11.9 12.6 13.
   ffmpeg -v error -y -ss $t -i assets-in/instagram/DdDyyMxpeB0.mp4 -frames:v 1 -vf "crop=1080:1440:0:180,scale=300:400" "$W/$(printf %02d $n).png"; n=$((n+1))
 done
 ffmpeg -v error -y -i "$W/%02d.png" -vf "tile=8x6" -frames:v 1 assets-in/wall.png
-node -e 'require("sharp")("assets-in/wall.png").webp({quality:72}).toFile("public/w3/dev/wall.webp")'
 
 # The same sheet at full size, for /w3/2 on wide screens.
 ffmpeg -nostdin -v error -y -i public/w3/day/s/%02d.jpg -vf "scale=480:360,tile=8x8" -frames:v 1 -q:v 5 assets-in/sheet-l.jpg
