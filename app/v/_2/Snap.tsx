@@ -11,16 +11,18 @@ import { PLAN, REEL } from "@/content/reel-plan";
 // follows the video. The snap plays once (M14) and stays.
 
 const total = REEL.duration;
-// Where each clip lies before the snap (px offsets from its slot, and its
-// order in the pile). Fixed numbers, so the server and browser agree.
-const SCATTER = [
-  { x: 210, y: 64 },
-  { x: -96, y: 120 },
-  { x: 140, y: 150 },
-  { x: -230, y: 70 },
-  { x: 40, y: 104 },
-  { x: -300, y: 140 },
-];
+// Before the snap the clips sit in a row in the order they were shot (not the
+// plan's order). At the snap each one slides under its plan line.
+const SHOT_ORDER = [3, 0, 5, 1, 4, 2];
+const BEFORE: number[] = (() => {
+  const left: number[] = [];
+  let x = 0;
+  for (const i of SHOT_ORDER) {
+    left[i] = (x / total) * 100;
+    x += PLAN[i].end - PLAN[i].start;
+  }
+  return left;
+})();
 const SNAP_AT = 0.42;
 
 export function Snap() {
@@ -32,9 +34,11 @@ export function Snap() {
   const [lit, setLit] = useState(0);
   const [checked, setChecked] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const [now, setNow] = useState(0);
 
   useEffect(() => {
     const r = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of browser-only state after mount
     setReduced(r);
     if (r) {
       setSnapped(true);
@@ -75,6 +79,7 @@ export function Snap() {
   // After the snap: the check, then the phone plays the cut and the playhead follows it.
   useEffect(() => {
     if (!snapped) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the snap lights every line at once
     setLit(PLAN.length);
     const t = window.setTimeout(() => setChecked(true), reduced ? 0 : 700);
     const v = video.current;
@@ -83,6 +88,8 @@ export function Snap() {
     let raf = 0;
     const follow = () => {
       if (head.current) head.current.style.transform = `translateX(${((v.currentTime / total) * b.clientWidth).toFixed(1)}px)`;
+      const idx = PLAN.findIndex((l) => v.currentTime >= l.start && v.currentTime < l.end);
+      if (idx >= 0) setNow(idx);
       if (!v.paused) raf = requestAnimationFrame(follow);
     };
     const onPlay = () => {
@@ -156,10 +163,9 @@ export function Snap() {
                   key={l.n}
                   className="sn-clip"
                   style={{
-                    left: `${(l.start / total) * 100}%`,
                     width: `${((l.end - l.start) / total) * 100}%`,
-                    ["--sx" as string]: `${SCATTER[i].x}px`,
-                    ["--sy" as string]: `${SCATTER[i].y}px`,
+                    ["--l0" as string]: `${BEFORE[i]}%`,
+                    ["--l1" as string]: `${(l.start / total) * 100}%`,
                   }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -185,9 +191,6 @@ export function Snap() {
                   aria-label="The cut: our reel, edited in Cobble"
                   disablePictureInPicture
                 />
-                <p className="sn-empty">
-                  <span>No cut yet</span>
-                </p>
               </div>
             </div>
             <p className="sn-status" aria-live="polite">
@@ -195,6 +198,12 @@ export function Snap() {
             </p>
           </div>
         </div>
+        <p className="sn-now" aria-hidden="true">
+          <span className="sn-now-at">{(snapped ? PLAN[now] : PLAN[Math.max(0, lit - 1)]).at}</span>
+          <span>
+            <b>{(snapped ? PLAN[now] : PLAN[Math.max(0, lit - 1)]).beat}.</b> {(snapped ? PLAN[now] : PLAN[Math.max(0, lit - 1)]).line}
+          </span>
+        </p>
         <p className="sn-label">Our real reel, edited in Cobble, split by its plan. The clips are its real parts.</p>
       </div>
     </section>

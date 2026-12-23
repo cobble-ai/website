@@ -28,6 +28,7 @@ export function HeroPhone() {
       }
     })();
     if (reduce || weak || !gl) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of browser-only state after mount
       setState("done");
       return;
     }

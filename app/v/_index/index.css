@@ -1,0 +1,11 @@
+.vi { width: 100%; max-width: 1400px; margin: 0 auto; padding: 48px 24px 80px; color: var(--text); }
+.vi-h1 { font-family: var(--font-display); font-weight: 900; font-size: clamp(32px, 4vw, 56px); line-height: 1; margin: 0; }
+.vi-lede { color: var(--text-muted); font-size: 17px; margin: 16px 0 40px; max-width: 60ch; }
+.vi-row { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.vi-card { display: grid; gap: 12px; justify-items: start; }
+.vi-name { font-family: var(--font-display); font-weight: 900; font-size: 28px; margin: 0; }
+.vi-angle { margin: 0; color: var(--text-muted); font-size: 16px; min-height: 3em; }
+.vi-frame { width: 100%; max-width: 390px; aspect-ratio: 390 / 844; border-radius: 32px; overflow: hidden; background: var(--surface-1); outline: 1px solid var(--surface-2); }
+.vi-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.vi-open { color: var(--text); font-weight: 500; font-size: 16px; text-underline-offset: 4px; }
+.vi-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }

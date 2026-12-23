@@ -8,7 +8,7 @@ import { CUTS, PLAN, REEL, secs } from "@/content/reel-plan";
 // muted, and a running record under the plan counts what is real and
 // measurable from the files: lines matched, the cut so far, cuts so far.
 // Tap a line to jump the reel to it.
-const fmt = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(2).padStart(5, "0")}`;
+const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 export function Receipts() {
   const video = useRef<HTMLVideoElement>(null);
@@ -104,13 +104,13 @@ export function Receipts() {
           <div>
             <dt>Now playing</dt>
             <dd>
-              Line {cur.n} of {PLAN.length}, {cur.beat.toLowerCase()}
+              <span className="rc-nw">Line {cur.n} of {PLAN.length}</span> <span className="rc-nw">· {cur.beat}</span>
             </dd>
           </div>
           <div>
             <dt>This line</dt>
             <dd>
-              {fmt(cur.start)}–{fmt(cur.end)} · {secs(cur.end - cur.start)}
+              <span className="rc-nw">{fmt(cur.start)}–{fmt(cur.end)}</span> <span className="rc-nw">· {secs(cur.end - cur.start)}</span>
             </dd>
           </div>
           <div>

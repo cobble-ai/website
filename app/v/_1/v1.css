@@ -95,16 +95,17 @@
   .t-plan-head { padding: 0 2px 8px; }
   .t-line { grid-template-columns: 34px minmax(0, 1fr) 16px; gap: 8px; padding: 0 10px; font-size: 14px; min-height: 44px; }
   .t-line .t-at { font-size: 11px; }
-  .t-line .t-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .t-line .t-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.3; }
+  .t-line { padding-block: 6px; }
   .t-line .t-text .t-long { display: none; }
   .t-lines { gap: 6px; }
   .t-action { padding-top: 12px; min-height: 60px; }
   .t-status { font-size: 13px; }
   .t-right { padding-top: 44px; }
-  .t-phone { width: 150px; }
+  .t-phone { width: 190px; }
 }
 @media (min-width: 900px) {
-  .t-stage { grid-template-columns: minmax(0, 1fr) 320px; grid-template-areas: "plan right" "track track"; column-gap: 64px; row-gap: 20px; align-items: start; }
+  .t-stage { grid-template-columns: minmax(0, 1fr) 356px; grid-template-areas: "plan right" "track right"; column-gap: 56px; row-gap: 20px; align-items: start; }
 }
 .t-plan { grid-area: plan; background: var(--surface-1); border-radius: var(--radius-xl); padding: 20px; }
 .t-plan-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px 12px; }
@@ -124,7 +125,7 @@
 .t-line[data-state="placing"] { box-shadow: inset 0 0 0 2px var(--accent); }
 .t-line[data-state="placing"] .t-text { color: transparent; transition: color 120ms linear 80ms; }
 .t-line[data-state="placed"] .t-text { color: var(--text-muted); }
-.t-line[data-playing="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+.t-line[data-playing="true"] { box-shadow: inset 0 0 0 2px var(--text); }
 .t-line[data-playing="true"] .t-text { color: var(--text); }
 .t-check { color: transparent; display: grid; place-items: center; }
 .t-line[data-checked="true"] .t-check { color: var(--accent-text); animation: t-check-settle 900ms var(--ease-snap) forwards; }
@@ -152,7 +153,7 @@
 .t-stage[data-phase="done"] .t-floor { clip-path: inset(0 0 0 0); }
 .t-phone { padding: 6px; border-radius: 26px; }
 .t-phone .t-screen { border-radius: 20px; }
-@media (min-width: 900px) { .t-phone { width: 264px; padding: 8px; border-radius: 38px; } .t-phone .t-screen { border-radius: 30px; } }
+@media (min-width: 900px) { .t-phone { width: 336px; padding: 8px; border-radius: 38px; } .t-phone .t-screen { border-radius: 30px; } }
 .t-screen video { opacity: 0; }
 .t-screen video[data-on="true"] { opacity: 1; }
 .t-screen-line { position: absolute !important; inset: 0; pointer-events: none; }

@@ -316,7 +316,7 @@ export function TryIt({ cta }: { cta: ReactNode }) {
                   key={l.n}
                   className="t-screen-line"
                   src={l.poster}
-                  go={screenLine === i}
+                  go={screenLine >= i}
                   instant={instant}
                   cols={24}
                   rows={43}
@@ -345,7 +345,7 @@ export function TryIt({ cta }: { cta: ReactNode }) {
               ref={(el) => { slots.current[i] = el; }}
               data-filled={i < placed}
             >
-              <Resolve src={l.thumb} go={i < placed} instant={instant} cols={10} rows={6} color="var(--accent-text)" className="t-slot-img" />
+              <Resolve src={l.thumb} go={i < placed} instant cols={10} rows={6} color="var(--accent-text)" className="t-slot-img" />
               <span className="t-slot-at">{l.at}</span>
             </span>
           ))}

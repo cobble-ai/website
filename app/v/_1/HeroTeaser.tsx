@@ -21,6 +21,7 @@ export function HeroTeaser() {
 
   useEffect(() => {
     if (reduced) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of browser-only state after mount
       setStage("clip");
       return;
     }
@@ -82,7 +83,7 @@ export function HeroTeaser() {
             aria-label={`The clip for plan line ${LINE.n}: ${LINE.line}`}
             disablePictureInPicture
           />
-          <Resolve className="ht-resolve" src={LINE.poster} go={stage === "resolving"} cols={24} rows={43} color="var(--accent-text)" step={130} />
+          <Resolve className="ht-resolve" src={LINE.poster} go={stage === "resolving"} cols={24} rows={43} color="var(--accent-text)" step={90} />
         </div>
       </div>
       <a

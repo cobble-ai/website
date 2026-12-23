@@ -24,7 +24,7 @@ body:has(.v-root) { background: var(--bg); color: var(--text); }
 }
 .v-root *, .v-root *::before, .v-root *::after { box-sizing: border-box; }
 .v-root :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-.v-root a { color: inherit; }
+.v-root a:not(.vdl-btn) { color: inherit; }
 .v-root img, .v-root video { display: block; max-width: 100%; }
 .v-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 

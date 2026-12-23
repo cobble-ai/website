@@ -33,7 +33,7 @@ export function Counter() {
       c.width = cell * (digits * 6 - 1);
       c.height = cell * 7;
       const g = c.getContext("2d")!;
-      const col = getComputedStyle(document.documentElement).getPropertyValue("--dither-dot").trim();
+      const col = getComputedStyle(document.documentElement).getPropertyValue("--text").trim();
       const off = getComputedStyle(document.documentElement).getPropertyValue("--surface-2").trim();
       g.clearRect(0, 0, c.width, c.height);
       const s = String(n).padStart(digits, " ");
