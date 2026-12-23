@@ -23,12 +23,13 @@ function rng(seed: number) {
 }
 
 const PICKED = PLAN.map((l) => l.shot);
-const SLOT_X = 30;
 const SLOT_W = 4;
 const SLOT_H = 3;
-const slotPos = (i: number, phone: boolean) =>
-  phone ? ([SLOT_X + (i % 2) * 4.3 - 2.15, 5.1 - Math.floor(i / 2) * 3.85, -14] as const) : ([SLOT_X + (i % 3) * 4.7 - 4.7, 1.75 - Math.floor(i / 3) * 3.95, -14] as const);
 const TL_X = 46; // the timeline starts here
+// The six frames stand right over the start of the timeline, so the clips only have to slide into it.
+const slotX = (phone: boolean) => TL_X + (phone ? 1.7 : 4.2);
+const slotPos = (i: number, phone: boolean) =>
+  phone ? ([slotX(phone) + (i % 2) * 4.3 - 2.15, 5.1 - Math.floor(i / 2) * 3.85, 0] as const) : ([slotX(phone) + (i % 3) * 4.7 - 4.7, 1.75 - Math.floor(i / 3) * 3.95, 0] as const);
 const TL_END = TL_X + XS[N_SHOTS - 1];
 // The finished reel stands at the end of the timeline, on the same floor.
 const REEL = [TL_END + 24, 1.6, 0] as const;
@@ -47,10 +48,10 @@ const POSTED = POST_WEEKS.flatMap(([, n], w) => (n > 0 ? [w] : []));
 // [shot, x, y (both -1 to 1 on the screen), width as a share of the screen, how clean]
 type Float = [number, number, number, number, number];
 const CLOUD_WIDE: Float[] = [
-  [0, 0.83, 0.44, 0.3, 1], [16, -0.8, -0.44, 0.31, 1], [5, -0.88, 0.45, 0.25, 1], [12, 0.88, -0.42, 0.26, 1],
+  [0, 0.83, 0.44, 0.3, 0.52], [16, -0.8, -0.44, 0.31, 1], [5, -0.88, 0.45, 0.25, 1], [12, 0.88, -0.42, 0.26, 1],
 ];
 const CLOUD_PHONE: Float[] = [
-  [16, -0.46, 0.63, 0.432, 1], [0, 0.46, 0.63, 0.432, 1], [1, -0.46, -0.73, 0.432, 1], [5, 0.46, -0.73, 0.432, 1],
+  [16, -0.46, 0.63, 0.432, 1], [0, 0.46, 0.63, 0.432, 0.5], [1, -0.46, -0.73, 0.432, 1], [5, 0.46, -0.73, 0.432, 1],
 ];
 
 
@@ -195,8 +196,8 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
       put(3, i, q[0], q[1], q[2], Math.max(1, q[3]), sz);
       put(4, i, q[0], q[1], q[2] + 0.02, 0, sz * (theme.light ? 0.7 : 0.9) * Math.sqrt(q[4]));
     } else {
-      hide(3, i, SLOT_X, 0, -20);
-      hide(4, i, SLOT_X, 0, -20);
+      hide(3, i, slotX(phone), 0, -6);
+      hide(4, i, slotX(phone), 0, -6);
     }
   }
   // 5: a dither floor under the timeline and the reel, one dot to a cell.
@@ -342,11 +343,12 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   for (let i = 0; i < N_SHOTS; i++) {
     cell[i] = i;
     const s = (PICKED as readonly number[]).indexOf(i);
-    const a = s >= 0 ? slotPos(s, phone) : ([TL_X + XS[i] + (r() - 0.5) * 6, (r() > 0.5 ? 1 : -1) * (9 + r() * 8), -6 - r() * 24] as const);
+    const a = s >= 0 ? slotPos(s, phone) : ([TL_X + XS[i], 0, 0] as const);
     from.set(a, i * 3);
     to.set([TL_X + XS[i], 0, 0], i * 3);
-    // The six go first, one after the other; the quick cuts drop in between them.
-    how.set([widthAt(i), s >= 0 ? s * 0.05 : 0.42 + (i / 57) * 0.12], i * 2);
+    // The later ones slide away to the right first, then the first row settles where it is.
+    // The quick cuts come up in between once the six are down.
+    how.set([widthAt(i), s >= 0 ? (s < (phone ? 2 : 3) ? 0.3 : (5 - s) * 0.03) : 0.7 + (i / 57) * 0.12], i * 2);
   }
   ig.setAttribute("cell", new THREE.InstancedBufferAttribute(cell, 1));
   ig.setAttribute("a", new THREE.InstancedBufferAttribute(from, 3));
@@ -359,19 +361,20 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     side: THREE.DoubleSide,
     uniforms: { uSheet: { value: sheet }, uPicks: { value: picks }, uSharp: { value: 0 }, uMove: { value: 0 }, uShow: { value: 0 }, uPlay: { value: -1 }, uDot: { value: new THREE.Color() }, uBg: { value: new THREE.Color() }, uLight: { value: 0 }, uOut: { value: 0 }, uTurn: { value: 0.3 }, uFix: { value: 0 }, uFocus: { value: 0 }, uFrame: { value: new THREE.Color() }, uPack: { value: 0 }, uKeep: { value: 1 } },
     vertexShader: `
-      attribute float cell; attribute vec3 a,b; attribute vec4 c; attribute vec2 how; uniform float uMove,uShow,uPlay,uTurn,uFix,uPack,uFocus,uKeep; varying vec2 vUv,vAll; varying float vCell; varying float vShow; varying float vX,vPick,vY,vG,vWrong,vOff,vSix;
+      attribute float cell; attribute vec3 a,b; attribute vec4 c; attribute vec2 how; uniform float uMove,uShow,uPlay,uTurn,uFix,uPack,uFocus,uKeep; varying vec2 vUv,vAll; varying float vCell; varying float vShow; varying float vX,vPick,vY,vG,vWrong,vOff,vSix,vF;
       void main(){ vCell=cell; vOff=cell==${OFF}.?1.:0.; vSix=how.x>1.?1.:0.; float f=clamp((uMove-how.y)/.46,0.,1.); f=f*f*(3.-2.*f);
+        vF=vSix>.5?1.:clamp((uMove-how.y)/.18,0.,1.);
         float g=clamp((uPack-(1.-cell/57.)*.45)/.55,0.,1.); g=1.-pow(1.-g,3.); vG=g;
         float turn = f*uTurn*(1.-g); vec2 size=mix(vec2(mix(vSix>.5?4.:how.x,how.x,f),mix(3.,2.475,f)),c.zw,g); vec3 l=vec3(position.xy*size,0.);
         // Narrower than 4:3 shows the middle of the picture, not a squeezed one.
         vAll=uv; vUv=vec2(.5+(uv.x-.5)*min(1.,size.x/size.y*.75),uv.y);
         l = vec3(l.x*cos(turn), l.y, -l.x*sin(turn));
-        vec3 q = mix(a,b,f); q.y += sin(f*3.14159)*1.2; vX=b.x+(uv.x-.5)*size.x;
+        vec3 q = mix(a,b,f); q.y = mix(a.y,b.y,how.y>.2?f:smoothstep(.72,1.,f)); vX=b.x+(uv.x-.5)*size.x;
         float up=vOff*f*(1.-smoothstep(.5,1.,uFix)); q.y += .2*up; q.z += .7*vOff*max(up,uFocus)*(1.-g); q=mix(q,vec3(c.xy,.03),g); q.y += sin(g*3.14159)*.5; vShow = uShow; vPick = vSix*uKeep;
         vWrong=vOff*step(.985,f)*step(uFix,.5);
         gl_Position=projectionMatrix*modelViewMatrix*vec4(q+l,1.); vY=gl_Position.y/gl_Position.w; }`,
     fragmentShader: `
-      uniform sampler2D uSheet,uPicks; uniform float uSharp; uniform float uPlay,uLight,uOut; uniform vec3 uDot,uBg,uFrame; uniform float uFocus,uFix; varying vec2 vUv,vAll; varying float vCell,vShow,vX,vPick,vY,vG,vWrong,vOff,vSix;
+      uniform sampler2D uSheet,uPicks; uniform float uSharp; uniform float uPlay,uLight,uOut; uniform vec3 uDot,uBg,uFrame; uniform float uFocus,uFix; varying vec2 vUv,vAll; varying float vCell,vShow,vX,vPick,vY,vG,vWrong,vOff,vSix,vF;
       vec3 pic(vec2 u){ float id=vWrong>.5?${WRONG}.:vCell;
         if(uSharp>.5 && vSix>.5){ float k=vWrong>.5?6.:${PICKED.map((s, i) => `id==${s}.?${i}.:`).join("")}0.; return texture2D(uPicks,(vec2(mod(k,4.),1.-floor(k/4.))+clamp(u,.002,.998))/vec2(4.,2.)).rgb; }
         vec2 g=vec2(mod(id,8.),7.-floor(id/8.)); return texture2D(uSheet,(g+clamp(u,.004,.996))/8.).rgb; }
@@ -392,7 +395,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
         col = mix(col, uBg, (1.-vSix)*.2*(1.-vG)*step(0.,uPlay)*(1.-uLight));
         vec2 e=min(vAll,1.-vAll)*vec2(4.,3.); float w=fwidth(e.x)+fwidth(e.y);
         col = mix(mix(col,uBg,uFocus*.72*(1.-vOff)), uFrame, uFocus*vOff*(1.-smoothstep(.055,.055+w,min(e.x,e.y))));
-        float a = (uPlay<0. ? step(h, vShow*1.02) : 1.);
+        float a = (uPlay<0. ? step(h, vShow*1.02) : 1.)*step(h+.001, vF*1.02);
         float band = mix(smoothstep(${phone ? "-.62,-.5" : "-.66,-.5"},vY),1.,smoothstep(0.,.3,vG));
         gl_FragColor=vec4(uPlay<0.?clean:col, a*(1.-uOut)*(uPlay<0.?1.:band)); if(gl_FragColor.a<.01)discard; }`,
   });
@@ -428,20 +431,22 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   const cm = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: { uSheet: { value: sheet }, uShow: { value: 1 }, uBand: pm.uniforms.uBand, uBg: qm.uniforms.uBg, uDot: { value: new THREE.Color() } },
+    uniforms: { uSheet: { value: sheet }, uShow: { value: 1 }, uBand: pm.uniforms.uBand, uBg: qm.uniforms.uBg, uLight: qm.uniforms.uLight, uLine: qm.uniforms.uDot, uDot: { value: new THREE.Color() } },
     vertexShader: `
       attribute vec2 cell; attribute vec3 a; varying vec2 vUv,vCell; varying float vDist,vY;
       void main(){ vUv=uv; vCell=cell; vec4 mv=modelViewMatrix*vec4(a+position*vec3(4.,3.,1.),1.); vDist=-mv.z; gl_Position=projectionMatrix*mv; vY=gl_Position.y/gl_Position.w; }`,
     fragmentShader: `
-      uniform sampler2D uSheet; uniform float uShow,uBand; uniform vec3 uBg,uDot; varying vec2 vUv,vCell; varying float vDist,vY;
+      uniform sampler2D uSheet; uniform float uShow,uBand,uLight; uniform vec3 uBg,uDot,uLine; varying vec2 vUv,vCell; varying float vDist,vY;
       void main(){
         vec2 g=vec2(mod(vCell.x,8.),7.-floor(vCell.x/8.)); vec3 c=texture2D(uSheet,(g+clamp(vUv,.004,.996))/8.).rgb;
         vec2 n=vec2(28.,21.); vec2 k=floor(vUv*n); float h=fract(sin(dot(k,vec2(12.9,78.2)))*4e4);
-        float on=step(h,min(vCell.y,uShow*1.02));
+        // One of them is half way: dots on the right of the playhead, the picture on the left.
+        float on=step(h,uShow*1.02)*(vCell.y>1.?1.:step(vUv.x+(h-.5)*.09,vCell.y)); float line=vCell.y>1.?0.:1.-smoothstep(.004,.006,abs(vUv.x-vCell.y));
         float d=1.-smoothstep(.2,.28,length(fract(vUv*n)-.5));
         float near=smoothstep(1.2,3.4,vDist);
-        vec3 col=mix(uBg,mix(uDot,c,on),mix(.8,1.,smoothstep(74.,10.,vDist)));
-        float a=(on>.5?1.:d*step(h,uShow*1.02))*near*mix(1.,smoothstep(-.6,-.38,vY),uBand); if(a<.02)discard; gl_FragColor=vec4(col,a); }`,
+        vec3 col=mix(uBg,mix(mix(uDot,c,on),uLine,line),mix(.8,1.,smoothstep(74.,10.,vDist)));
+        float R=vCell.y>1.?1.:0.; if(R<.5&&on<.5){ float l=dot(texture2D(uSheet,(g+(k+.5)/n)/8.).rgb,vec3(.3,.59,.11)); if(uLight>.5) l=pow(1.-l,1.3)*.7; float q=sqrt(l)*.5; d=1.-smoothstep(q-.1,q+.1,length(fract(vUv*n)-.5)); col=mix(uLine,uBg,0.); }
+        float a=max(line*uShow,(on>.5?1.:d*step(h,uShow*1.02)))*near*mix(1.,smoothstep(-.6,-.38,vY),uBand); if(a<.02)discard; gl_FragColor=vec4(col,a); }`,
   });
   const cloud = new THREE.Mesh(cg, cm);
   cloud.frustumCulled = false;
@@ -578,14 +583,17 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   const appMat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: { map: { value: appTex }, uO: { value: 0 }, uFill: { value: 0 }, uBox: { value: new THREE.Vector4() }, uCorner: { value: 30 } },
+    uniforms: { map: { value: appTex }, uO: { value: 0 }, uFill: { value: 0 }, uView: { value: 0 }, uBox: { value: new THREE.Vector4() }, uCorner: { value: 30 } },
     vertexShader: "varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
     fragmentShader: `
-      uniform sampler2D map; uniform float uO,uFill; uniform vec4 uBox; uniform float uCorner; varying vec2 vUv;
+      uniform sampler2D map; uniform float uO,uFill,uView; uniform vec4 uBox; uniform float uCorner; varying vec2 vUv;
       void main(){ vec2 px=vec2(vUv.x,1.-vUv.y)*vec2(${APP.w}.,${APP.h}.); vec3 c=texture2D(map,vUv).rgb;
         // Its Main track is empty until the clips have landed in it.
         float lane=step(${APP.row[0] - 1}.,px.x)*step(px.x,2560.)*step(${APP.row[1] - 2}.,px.y)*step(px.y,${APP.row[1] + APP.row[2] + 3}.);
         c=mix(c,vec3(20.,18.,17.)/255.,lane*(1.-uFill));
+        // Its viewer is empty until the picture has settled there.
+        float seat=step(${(APP.view[0] - 1).toFixed(1)},px.x)*step(px.x,${(APP.view[0] + APP.view[2] + 1).toFixed(1)})*step(${(APP.view[1] - 1).toFixed(1)},px.y)*step(px.y,${(APP.view[1] + APP.view[3] + 1).toFixed(1)});
+        c=mix(c,vec3(0.),seat*(1.-uView));
         vec2 q=abs(px-uBox.xy)-uBox.zw+uCorner; float d=length(max(q,0.))-uCorner; float w=fwidth(d);
         c=mix(c,vec3(.22,.21,.2),smoothstep(-3.-w,-3.,d));
         gl_FragColor=vec4(c,uO*(1.-smoothstep(-w,w,d))); }`,
@@ -666,8 +674,8 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
       [0.165, 0, 0.1, -0.8 + back * 0.85, 0, 0.1, -14],
       [0.2, 0, 0, back * 0.55, 0, 0, -14],
       [AT.slots, 0, 0, -0.5 + back * 0.55, 0, 0, -14],
-      [0.3, SLOT_X, grid, 1.7 + back * 0.9, SLOT_X, grid, -14],
-      [0.425, SLOT_X, grid, 1.1 + back * 0.9, SLOT_X, grid, -14],
+      [0.3, slotX(!!ph), grid, 15.7 + back * 0.9, slotX(!!ph), grid, 0],
+      [0.422, slotX(!!ph), grid, 15.1 + back * 0.9, slotX(!!ph), grid, 0],
       [0.45, TL_X + (ph ? 2 : 6), 1, ph ? 24 : 14, TL_X + (ph ? 2 : 5.4), -0.3, 0],
       [0.458, TL_X + (ph ? 2 : 6), 1, ph ? 24 : 14, TL_X + (ph ? 2 : 5.4), -0.3, 0],
       [AT.ride, ...ride(TL_X + headAt(0), 0)],
@@ -739,7 +747,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     points.renderOrder = p < 0.16 ? 0 : 2; // no specks on the footage
     cm.uniforms.uShow.value = 1 - ss(0.052, 0.09, p);
     gm.uniforms.uShow.value = ss(0.196, 0.218, p) * (1 - ss(0.294, 0.306, p));
-    gm.uniforms.uGo.value = ss(0.256, 0.292, p);
+    gm.uniforms.uGo.value = ss(0.264, 0.294, p);
     ghosts.visible = p > 0.19 && p < 0.31;
     pm.uniforms.uInk.value = clamp(t * 1.6);
     place(p);
@@ -831,11 +839,11 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     if (flying && p < AT.ride) qm.uniforms.uShow.value = 1;
     qm.uniforms.uFix.value = clamp((p - AT.press - 0.004) / 0.028);
     qm.uniforms.uFocus.value = ss(AT.fix - 0.006, AT.fix + 0.008, p) * (1 - ss(AT.go - 0.004, AT.go + 0.006, p));
-    const pack = clamp((p - AT.end) / 0.05);
+    const pack = clamp((p - AT.end) / 0.038);
     qm.uniforms.uPack.value = pack;
     // The six land as pictures, then wait as dots for the playhead.
     qm.uniforms.uKeep.value = 1 - ss(0.456, 0.47, p);
-    qm.uniforms.uOut.value = ss(0.712, 0.722, p);
+    qm.uniforms.uOut.value = ss(0.7, 0.71, p);
     shots.visible = p > 0.33 && p < 0.725;
     head.position.set(px, 0.13, -0.1); // down to the clips' lower edge, clear of their words
     head.lookAt(cam.position.x, 0.13, cam.position.z);
@@ -843,9 +851,10 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     headMat.opacity = (1 - qm.uniforms.uFocus.value) * ss(0.455, 0.47, p) * (1 - ss(AT.end - 0.01, AT.end + 0.008, p));
     const zoom = ss(0.742, 0.753, p);
     if (zoom !== zoomed) fitApp(canvas.clientWidth, canvas.clientHeight, (zoomed = zoom));
-    app.visible = p > 0.68 && p < 0.84;
-    appMat.uniforms.uO.value = ss(0.684, 0.7, p) * (1 - ss(AT.grow + 0.006, AT.grow + 0.024, p));
-    appMat.uniforms.uFill.value = p >= 0.71 ? 1 : 0;
+    app.visible = p > AT.end + 0.002 && p < 0.84;
+    appMat.uniforms.uO.value = ss(AT.end + 0.002, AT.end + 0.006, p) * (1 - ss(AT.grow + 0.006, AT.grow + 0.024, p));
+    appMat.uniforms.uFill.value = p >= 0.699 ? 1 : 0;
+    appMat.uniforms.uView.value = p >= 0.69 ? 1 : 0;
     // The picture in the app's viewer grows into the reel, plays, then shrinks into this week's dot.
     // Before that it stands over the timeline, on whatever is under the playhead, and
     // settles into the app's viewer. It is placed on the screen, so the camera can move behind it.
