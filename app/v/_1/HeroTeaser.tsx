@@ -75,7 +75,6 @@ export function HeroTeaser() {
             poster={LINE.poster}
             muted
             playsInline
-            loop
             preload="auto"
             aria-label={`The clip for plan line ${LINE.n}: ${LINE.line}`}
             disablePictureInPicture

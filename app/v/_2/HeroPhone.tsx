@@ -108,7 +108,6 @@ export function HeroPhone() {
             poster={REEL.poster}
             muted
             playsInline
-            loop
             preload="metadata"
             aria-label="Our reel, edited in Cobble"
             disablePictureInPicture

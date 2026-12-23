@@ -53,3 +53,20 @@ Worst 3:
 1. The snap moment still has no held beat.
 2. The hero 3D dots finish fast; after that the hero is a static phone.
 3. The section tab bar under the nav is dense on phones.
+
+## Independent reviews (fresh subagents, Phase 3)
+
+### Review 1 (round 10 shots) — 33/50
+Wow 3 · Edge 3 · Clarity 4 · Product 3 · Craft 3 · Brand 3 · Restraint 3 · Conversion 4 · Phone 3 · Light 4.
+Worst: button text 3:1 in dark mode (all variants); plan text about 11 px; permanent orange dot ring; orange dot prices; centerpiece empty while clips pile up.
+Fixed (round 11): button colour (shared bug: `.v-root a` overrode it); plan text 14 px plus a "now" line at 20 px under the board; the ring fades to a plain frame once the phone has formed; prices in `text`; clips start in shot order and snap to plan order.
+
+### Review 2 (round 11 shots) — 34/50
+Wow 3 · Edge 3 · Clarity 3 · Product 2 · Craft 3 · Brand 3 · Restraint 4 · Conversion 2 · Phone 3 · Light 4.
+Worst: preview footage dimmed; the snap reads as a reshuffle; no download control through the pinned section; invented section timecodes; footage too small.
+Fixed (rounds 12–13): clips start as a pile below the plan and each snaps under its line as the playhead reaches it, then the cut plays; the screen stays black until then (no dimming); section timecodes removed; the nav "Get the app" turns primary whenever no other download button is on screen; desktop phone up to 300 px; head and sub side by side so it fits 1280×800.
+
+### Final review (production build) — 33/50
+Wow 3 · Edge 3 · Clarity 4 · Product 3 · Craft 3 · Brand 4 · Restraint 4 · Conversion 4 · Phone 2 · Light 3.
+Worst: phone black for most of #plan; plan reduced to one-word labels on phones; runway too long; videos loop (M8); no orange download during #plan.
+Fixed after: the phone shows each placed line's frame (no black at any point); runway 300vh → 220vh, snap at 60%; no loops; the nav promotion CSS that I had left out. Not re-reviewed.

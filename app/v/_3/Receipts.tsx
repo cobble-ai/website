@@ -74,7 +74,6 @@ export function Receipts() {
               poster={REEL.poster}
               muted
               playsInline
-              loop
               preload="none"
               aria-label="Our reel, edited in Cobble"
               disablePictureInPicture

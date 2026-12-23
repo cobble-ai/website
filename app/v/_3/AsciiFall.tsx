@@ -127,7 +127,7 @@ export function AsciiFall() {
       </div>
       <div className="af-phone">
         <div className="af-screen">
-          <video ref={video} src={REEL.src} poster={REEL.poster} muted playsInline loop preload="metadata" aria-label="Our reel, edited in Cobble" disablePictureInPicture />
+          <video ref={video} src={REEL.src} poster={REEL.poster} muted playsInline preload="metadata" aria-label="Our reel, edited in Cobble" disablePictureInPicture />
         </div>
       </div>
       <PlayButton video={video} className="af-play" />

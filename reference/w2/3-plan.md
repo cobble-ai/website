@@ -39,3 +39,21 @@ Worst 3:
 1. Wow is 4: the receipts centerpiece is honest but calm; the moment the lit line changes is the only event.
 2. The counter scrolls under the sticky nav on phones in the middle of its count.
 3. Timecodes next to the plan are too faint to read as proof.
+
+## Independent reviews (fresh subagents, Phase 3)
+
+### Review 1 (round 5 shots) — 29/50
+Wow 3 · Edge 2 · Clarity 4 · Product 2 · Craft 3 · Brand 4 · Restraint 3 · Conversion 4 · Phone 3 · Light 4.
+Worst: the plan doesn't visibly drive the cut; footage smaller than the words; hero ASCII unreadable; record card wraps at 375; counter too orange.
+Fixed (round 6): plan type 22–38 px (was 26–52), reel column up to 420 px and fits one screen; active line gets an orange bar; hero lines 16 px in `text`, held 1.6 s before they fall; record values don't wrap; counter dots in `text`.
+
+### Review 2 (round 6 shots) — 26/50
+Wow 2 · Edge 2 · Clarity 4 · Product 2 · Craft 3 · Brand 3 · Restraint 4 · Conversion 4 · Phone 2 · Light 3.
+Worst: the headline claimed "cut from its plan" but the plan was rebuilt from captions; plan line said "16 in New Zealand" while the founders text says 15; sync invisible on phones; nothing turns into anything; lit line shifts sideways.
+Fixed (round 12): the "16" was my transcription error — the reel says "I'm 15, from New Zealand" (checked frame by frame); fixed in `content/reel-plan.ts`. Headline now "This reel was edited in Cobble." (a fact in `content/landing.ts`), and the section says the plan was written from the reel's own captions. A filmstrip under the reel: each line's clip lands as a tile when its line starts. On phones the current line shows right under the reel. Lit line no longer moves.
+Not changed: "of 1,000" stays (it is in Peter's brief: "160 downloads toward 1,000").
+
+### Final review (production build) — 31/50
+Wow 3 · Edge 3 · Clarity 3 · Product 3 · Craft 3 · Brand 3 · Restraint 4 · Conversion 4 · Phone 2 · Light 3.
+Worst: on phones plan and reel never share a screen; the hero doesn't show the edge; text outweighs footage in #receipts; "of 1,000" reads like a stat; light mode can't show the playing line.
+Fixed after: "Our goal: 1,000."; no loops. Not re-reviewed.

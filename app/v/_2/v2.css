@@ -99,7 +99,7 @@
 }
 
 /* Centerpiece */
-.v2-snap { height: 300vh; position: relative; }
+.v2-snap { height: 220vh; position: relative; }
 .sn-sticky {
   position: sticky; top: var(--top); height: calc(100vh - var(--top)); display: grid; grid-template-rows: auto 1fr auto;
   gap: 24px; padding: 24px 0 24px;
@@ -240,3 +240,7 @@ a:hover > .v2-crack, summary:hover > .v2-crack { transform: translateX(2px); }
 :root[data-theme="dark"] .v2-mark-word { color: var(--bone); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .v2-mark-word { color: var(--bone); } }
 @media (max-width: 899px) and (max-height: 720px) { .sn-now { display: none; } .sn-phone { width: 104px; } }
+
+/* While no other download button is on screen, the nav button is the one orange thing. */
+[data-v2-promote] .v2-navdl .vdl-btn[data-kind="secondary"] { background: var(--accent); color: var(--on-accent); }
+.sn-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }

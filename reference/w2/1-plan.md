@@ -72,3 +72,21 @@ Worst 3 (open):
 1. Wow needs a stronger end beat. The reel playing is the payoff, but the moment it starts could land harder.
 2. Between lines the phone screen goes black for about 150 ms.
 3. On phones the phone is below the timeline, half off screen at the end.
+
+## Independent reviews (fresh subagents, Phase 3)
+
+### Review 1 (round 10 shots) — 33/50
+Wow 3 · Edge 3 · Clarity 5 · Product 2 · Craft 3 · Brand 4 · Restraint 3 · Conversion 4 · Phone 2 · Light 4.
+Worst: footage loses to the plan card; hero phone black while dots drift over it; black flash between lines; too many loud things in #try; plan lines cut off at 375 and native controls on footage in reduced motion.
+Fixed (round 11): phone 264 → 336 px and spans the full stage height on desktop; reel re-encoded with a keyframe at each plan line (the black flash was a slow seek); earlier frames stay under the next one; slot dither dropped (thumbnails land instantly); playing row ring in `text`, not orange; plan lines wrap to two rows on phones; dither floor narrowed; shared button colour bug fixed (dark-mode button text was light on orange, 3:1).
+
+### Review 2 (round 11 shots) — 32/50
+Wow 3 · Edge 3 · Clarity 4 · Product 3 · Craft 3 · Brand 3 · Restraint 4 · Conversion 4 · Phone 3 · Light 3.
+Worst: #try is an empty phone before the press; at 375 the cut builds below the fold; dots over the hero phone (X4); native controls in reduced motion; floor beside the phone, not under it.
+Fixed (round 12): the phone shows the reel's first frame before the press; on phones the phone sits above the track and plan, so the build happens in view; the hero no longer resolves dots over the screen (the line's characters fly into the phone's bottom edge, then the clip plays); the phone hard-cuts between frames like an edit; a "Play the reel" button outside the frame replaces native controls; QR tile white in light mode.
+Not taken: auto-playing the build on scroll (it would erase V1's one idea, the press, and make it play like V3).
+
+### Final review (production build) — 33/50
+Wow 3 · Edge 3 · Clarity 4 · Product 3 · Craft 3 · Brand 3 · Restraint 3 · Conversion 4 · Phone 3 · Light 4.
+Worst: characters fly over other rows (X2); too much orange in the end state; the edge needs a scroll and a press; on phones lines 5–6 are placed off screen; line text vanishes while it is placed.
+Fixed after: flight spread 160 → 60 px and lift 40 → 16 px; hero clip plays once, no loop. Not re-reviewed.

@@ -106,8 +106,8 @@ export function TryIt({ cta }: { cta: ReactNode }) {
           color,
           font: '500 15px "Geist Mono", ui-monospace, monospace',
           duration: 460,
-          spread: 160,
-          lift: 40,
+          spread: 60,
+          lift: 16,
           aborted: () => !alive(),
         });
       }

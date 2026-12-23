@@ -25,7 +25,7 @@ const BEFORE: number[] = (() => {
   }
   return left;
 })();
-const SNAP_AT = 0.42;
+const SNAP_AT = 0.6;
 
 export function Snap() {
   const section = useRef<HTMLElement>(null);
@@ -182,13 +182,16 @@ export function Snap() {
           <div className="sn-right">
             <div className="sn-phone">
               <div className="sn-screen">
+                {lit > 0 ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img className="sn-shot" src={PLAN[lit - 1].poster} alt="" />
+                ) : null}
                 <video
                   ref={video}
                   src={REEL.src}
                   poster={REEL.poster}
                   muted
                   playsInline
-                  loop
                   preload="none"
                   aria-label="The cut: our reel, edited in Cobble"
                   disablePictureInPicture
