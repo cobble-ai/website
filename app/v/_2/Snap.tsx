@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { PLAN, REEL } from "@/content/reel-plan";
+import { PlayButton } from "../_shared/PlayButton";
 
 // V2 centerpiece. A tall section with a sticky stage (native scroll, nothing
 // hijacked). The plan sits on a time ruler; the six real clips lie scattered
@@ -11,8 +12,9 @@ import { PLAN, REEL } from "@/content/reel-plan";
 // follows the video. The snap plays once (M14) and stays.
 
 const total = REEL.duration;
-// Before the snap the clips sit in a row in the order they were shot (not the
-// plan's order). At the snap each one slides under its plan line.
+// Before the playhead reaches them, the clips sit in a pile below the plan, in
+// the order they were shot (not the plan's order). As the playhead enters each
+// line, that line's clip snaps up under it; at the end the cut plays.
 const SHOT_ORDER = [3, 0, 5, 1, 4, 2];
 const BEFORE: number[] = (() => {
   const left: number[] = [];
@@ -162,6 +164,7 @@ export function Snap() {
                 <span
                   key={l.n}
                   className="sn-clip"
+                  data-in={snapped || i < lit}
                   style={{
                     width: `${((l.end - l.start) / total) * 100}%`,
                     ["--l0" as string]: `${BEFORE[i]}%`,
@@ -187,12 +190,12 @@ export function Snap() {
                   playsInline
                   loop
                   preload="none"
-                  controls={reduced}
                   aria-label="The cut: our reel, edited in Cobble"
                   disablePictureInPicture
                 />
               </div>
             </div>
+            <PlayButton video={video} />
             <p className="sn-status" aria-live="polite">
               {checked ? "Matches the plan: 6 of 6" : snapped ? "Snapping clips to the plan" : `Playhead on line ${Math.max(1, lit)} of 6`}
             </p>

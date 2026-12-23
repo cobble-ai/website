@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { PLAN, REEL } from "@/content/reel-plan";
+import { PlayButton } from "../_shared/PlayButton";
 
 // V3 hero product, with the WEB6 ASCII moment: three readable plan lines sit
 // beside the phone; once, on load, their letters break into characters and
@@ -109,10 +110,7 @@ export function AsciiFall() {
   useEffect(() => {
     const v = video.current;
     if (!v) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      v.controls = true;
-      return;
-    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.25 });
     io.observe(v);
     return () => io.disconnect();
@@ -132,6 +130,7 @@ export function AsciiFall() {
           <video ref={video} src={REEL.src} poster={REEL.poster} muted playsInline loop preload="metadata" aria-label="Our reel, edited in Cobble" disablePictureInPicture />
         </div>
       </div>
+      <PlayButton video={video} className="af-play" />
       <div className="af-floor dither" ref={floor} aria-hidden="true" />
       <canvas ref={canvas} className="af-canvas" aria-hidden="true" />
     </div>

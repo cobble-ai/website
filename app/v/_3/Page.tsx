@@ -1,4 +1,3 @@
-import { REEL, secs } from "@/content/reel-plan";
 import { DOWNLOADS, EDITED_IN_COBBLE, FAQ, FOOTER_LINKS, FOUNDERS, PLANS, PRICING_SMALL, PRO_OFFER, PROOF_LINE, REQUIRES } from "../_shared/facts";
 import { Download } from "../_shared/Download";
 import { Mascot } from "../_shared/Mascot";
@@ -24,19 +23,19 @@ export default function V3Page() {
       <main>
         <section className="v3-hero" id="top" aria-labelledby="h1">
           <h1 id="h1" className="v3-h1">
-            This reel was cut from its plan, in Cobble.
+            This reel was edited in Cobble.
           </h1>
-          <p className="v3-lede">Cobble is an iPhone video editor that builds the cut from your plan. Here is ours, with the receipts.</p>
+          <p className="v3-lede">Cobble is an iPhone video editor that builds the cut from your plan. Here is this reel, line by line, with the receipts.</p>
           <Download id="hero-dl" className="v3-hero-dl" />
           <AsciiFall />
         </section>
 
         <section className="v3-receipts" id="receipts" aria-labelledby="rc-h">
           <h2 id="rc-h" className="v3-h2">
-            The plan, and the reel made from it.
+            Its plan, and the parts it became.
           </h2>
           <p className="v3-sub">
-            Six lines, {secs(REEL.duration)}. As the reel plays, its line lights up. Every number here is measured from the video file.
+            Six lines, written from the reel’s own captions. As the reel plays, its line lights up. Times and cut counts are measured from the video file.
           </p>
           <Receipts />
         </section>

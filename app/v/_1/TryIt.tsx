@@ -6,6 +6,7 @@ import { Mascot } from "../_shared/Mascot";
 import { useReducedMotion } from "../_shared/hooks";
 import { charBoxes, fly } from "./fly";
 import { Resolve } from "./Resolve";
+import { PlayButton } from "../_shared/PlayButton";
 
 // V1 centerpiece: the visitor presses "Make the cut". Each plan line breaks
 // into characters that travel onto its slot in the timeline and settle into
@@ -18,7 +19,7 @@ const N = PLAN.length;
 const PER_LINE = 560;
 const CHECK_MS = 1300;
 
-// "Who we are: 16 in New Zealand, 14 in India" → ["Who we are", ": 16 in …"].
+// "Who we are: 15 in New Zealand, 14 in India" → ["Who we are", ": 15 in …"].
 // Phones show only the first part, so six lines fit beside the phone.
 function splitLine(line: string): [string, string] {
   const m = line.match(/^(.*?)([:.].*)$/);
@@ -36,7 +37,6 @@ export function TryIt({ cta }: { cta: ReactNode }) {
   const [current, setCurrent] = useState(-1); // line being placed
   const [checked, setChecked] = useState(0);
   const [playing, setPlaying] = useState(-1); // line the phone is showing after done
-  const [instant, setInstant] = useState(false);
   const run = useRef(0);
   const canvas = useRef<HTMLCanvasElement>(null);
   const lineText = useRef<(HTMLSpanElement | null)[]>([]);
@@ -57,7 +57,6 @@ export function TryIt({ cta }: { cta: ReactNode }) {
   const finish = useCallback(
     (jumpTo = 0) => {
       run.current++;
-      setInstant(true);
       setPlaced(N);
       setChecked(N);
       setCurrent(-1);
@@ -138,10 +137,6 @@ export function TryIt({ cta }: { cta: ReactNode }) {
     setChecked(N);
     setPhase("done");
     setPlaying(0);
-    // Phones: the phone is below the timeline; bring it into view for the payoff.
-    if (window.matchMedia("(max-width: 899px)").matches) {
-      v?.closest(".t-right")?.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
     if (v) {
       v.currentTime = 0;
       setHead(0);
@@ -214,7 +209,6 @@ export function TryIt({ cta }: { cta: ReactNode }) {
     setChecked(0);
     setCurrent(-1);
     setPlaying(-1);
-    setInstant(false);
     setHead(0);
     video.current?.pause();
     requestAnimationFrame(() => firstLine.current?.focus());
@@ -300,24 +294,18 @@ export function TryIt({ cta }: { cta: ReactNode }) {
                 muted
                 playsInline
                 preload="none"
-                controls={reduced && phase === "done"}
                 aria-label="Our reel, edited in Cobble"
                 data-on={phase === "done" || phase === "checking"}
                 disablePictureInPicture
               />
-              {phase === "idle" ? (
-                <p className="t-empty">
-                  <span>Your cut</span>
-                  <span className="t-mono">0 of 6 placed</span>
-                </p>
-              ) : null}
               {PLAN.map((l, i) => (
                 <Resolve
                   key={l.n}
                   className="t-screen-line"
                   src={l.poster}
                   go={screenLine >= i}
-                  instant={instant}
+                  // A hard cut between frames, like an edit: no dots over footage (X4).
+                  instant
                   cols={24}
                   rows={43}
                   color="var(--accent-text)"
@@ -328,6 +316,7 @@ export function TryIt({ cta }: { cta: ReactNode }) {
           </div>
           {phase !== "idle" ? <Mascot key={mood} mood={mood} size={64} className="t-mascot" /> : null}
         </div>
+        <PlayButton video={video} />
         <p className="t-label">
           {phase === "done"
             ? "Replay with our real reel, edited in Cobble. Tap a plan line to jump to its part."

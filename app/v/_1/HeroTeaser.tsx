@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { PLAN } from "@/content/reel-plan";
 import { useReducedMotion } from "../_shared/hooks";
 import { charBoxes, fly } from "./fly";
-import { Resolve } from "./Resolve";
+import { PlayButton } from "../_shared/PlayButton";
 
 // V1 hero: a one-line teaser of the centerpiece. One plan line breaks into
 // characters that fall into the phone; the screen resolves characters → dots →
@@ -13,7 +13,7 @@ const LINE = PLAN[1];
 
 export function HeroTeaser() {
   const reduced = useReducedMotion();
-  const [stage, setStage] = useState<"line" | "resolving" | "clip">("line");
+  const [stage, setStage] = useState<"line" | "clip">("line");
   const canvas = useRef<HTMLCanvasElement>(null);
   const text = useRef<HTMLSpanElement>(null);
   const screen = useRef<HTMLDivElement>(null);
@@ -35,7 +35,8 @@ export function HeroTeaser() {
       await fly({
         canvas: canvas.current,
         from: charBoxes(text.current),
-        to: { x: r.left + r.width * 0.08, y: r.top + r.height * 0.2, w: r.width * 0.84, h: r.height * 0.6 },
+        // Into the phone's bottom edge, never over the footage (X4).
+        to: { x: r.left + r.width * 0.1, y: r.bottom - 4, w: r.width * 0.8, h: 8 },
         color,
         font: '600 17px "Geist Mono", ui-monospace, monospace',
         duration: 620,
@@ -43,9 +44,6 @@ export function HeroTeaser() {
         lift: 30,
         aborted: () => gone,
       });
-      if (gone) return;
-      setStage("resolving");
-      await new Promise((r) => setTimeout(r, 300));
       if (gone) return;
       setStage("clip");
     })();
@@ -79,13 +77,12 @@ export function HeroTeaser() {
             playsInline
             loop
             preload="auto"
-            controls={reduced}
             aria-label={`The clip for plan line ${LINE.n}: ${LINE.line}`}
             disablePictureInPicture
           />
-          <Resolve className="ht-resolve" src={LINE.poster} go={stage === "resolving"} cols={24} rows={43} color="var(--accent-text)" step={90} />
         </div>
       </div>
+      <PlayButton video={video} />
       <a
         className="ht-more"
         href="#try"

@@ -4,16 +4,14 @@ import { useEffect, useRef, useState } from "react";
 
 // The page as one edit. A track of clip blocks, one per section, each as wide
 // as its share of the page. A 2px playhead moves with the scroll position at
-// constant speed (ease-linear: it is scroll, nothing eased). Timecodes map the
-// page onto the length of the reel. Tap a block to jump to its section.
-// Desktop: a strip under the nav. Phones: a slim bar across the top.
+// constant speed (ease-linear: it is scroll, nothing eased). Tap a block to
+// jump to its section. Desktop and tablet only; phones get the plain nav.
+// It also promotes the nav's "Get the app" to the primary button while no
+// other download button is on screen (one orange thing per screen).
 export type TrackSection = { id: string; label: string };
 
-const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-
-export function Track({ sections, length }: { sections: TrackSection[]; length: number }) {
+export function Track({ sections }: { sections: TrackSection[] }) {
   const [widths, setWidths] = useState<number[]>(() => sections.map(() => 1));
-  const [starts, setStarts] = useState<number[]>(() => sections.map(() => 0));
   const [active, setActive] = useState(0);
   const head = useRef<HTMLSpanElement>(null);
   const bar = useRef<HTMLDivElement>(null);
@@ -29,7 +27,6 @@ export function Track({ sections, length }: { sections: TrackSection[]; length: 
       });
       const w = tops.map((t, i) => (i < tops.length - 1 ? tops[i + 1] : total) - t);
       setWidths(w.map((x) => Math.max(1, x)));
-      setStarts(tops.map((t) => (t / total) * length));
     };
     const update = () => {
       raf = 0;
@@ -61,14 +58,30 @@ export function Track({ sections, length }: { sections: TrackSection[]; length: 
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
     };
-  }, [sections, length]);
+  }, [sections]);
+
+  useEffect(() => {
+    const ctas = Array.from(document.querySelectorAll("#hero-dl, #end-dl"));
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) seen.add(e.target);
+        else seen.delete(e.target);
+      }
+      document.documentElement.toggleAttribute("data-v2-promote", seen.size === 0);
+    });
+    ctas.forEach((c) => io.observe(c));
+    return () => {
+      io.disconnect();
+      document.documentElement.removeAttribute("data-v2-promote");
+    };
+  }, []);
 
   return (
     <nav className="v2t" aria-label="Sections">
       <div className="v2t-bar" ref={bar}>
         {sections.map((s, i) => (
           <a key={s.id} href={`#${s.id}`} className="v2t-clip" style={{ flexGrow: widths[i] }} data-active={i === active} aria-current={i === active ? "true" : undefined}>
-            <span className="v2t-tc">{fmt(starts[i])}</span>
             <span className="v2t-label">{s.label}</span>
           </a>
         ))}

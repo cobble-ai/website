@@ -68,9 +68,6 @@
   position: relative; aspect-ratio: 9 / 16; border-radius: 32px; overflow: hidden; background: var(--footage-bg);
 }
 .ht-screen video, .t-screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.ht-teaser:not([data-stage="clip"]) video { opacity: 0; }
-.ht-resolve { position: absolute !important; inset: 0; }
-.ht-teaser[data-stage="clip"] .ht-resolve { display: none !important; }
 @media (max-width: 899px) { .ht-phone { width: min(220px, 60vw); } .ht-chip { font-size: 14px; padding: 10px 12px; } }
 @media (min-width: 900px) { .ht-phone { width: 340px; } }
 
@@ -88,7 +85,7 @@
 .v1-try-head .v1-sub { max-width: 80ch; margin-top: 12px; }
 .t-stage {
   position: relative; display: grid; gap: 16px;
-  grid-template-columns: minmax(0, 1fr); grid-template-areas: "plan" "track" "right";
+  grid-template-columns: minmax(0, 1fr); grid-template-areas: "right" "track" "plan";
 }
 @media (max-width: 899px) {
   .t-plan { padding: 12px; }
@@ -102,7 +99,7 @@
   .t-action { padding-top: 12px; min-height: 60px; }
   .t-status { font-size: 13px; }
   .t-right { padding-top: 44px; }
-  .t-phone { width: 190px; }
+  .t-phone { width: 160px; }
 }
 @media (min-width: 900px) {
   .t-stage { grid-template-columns: minmax(0, 1fr) 356px; grid-template-areas: "plan right" "track right"; column-gap: 56px; row-gap: 20px; align-items: start; }
@@ -149,19 +146,14 @@
 .t-phone-wrap { position: relative; }
 .t-phone { position: relative; z-index: 1; }
 /* Cut ready: a dither floor rises under the phone (05-texture: "Done / cut ready"). */
-.t-floor { position: absolute; left: -36%; right: -36%; bottom: 0; height: 60%; clip-path: inset(100% 0 0 0); transition: clip-path 700ms var(--ease-snap); }
+.t-floor { position: absolute; left: -14%; right: -14%; bottom: 0; height: 60%; clip-path: inset(100% 0 0 0); transition: clip-path 700ms var(--ease-snap); }
 .t-stage[data-phase="done"] .t-floor { clip-path: inset(0 0 0 0); }
 .t-phone { padding: 6px; border-radius: 26px; }
 .t-phone .t-screen { border-radius: 20px; }
 @media (min-width: 900px) { .t-phone { width: 336px; padding: 8px; border-radius: 38px; } .t-phone .t-screen { border-radius: 30px; } }
 .t-screen video { opacity: 0; }
-.t-screen video[data-on="true"] { opacity: 1; }
+.t-screen video[data-on="true"], .t-stage[data-phase="idle"] .t-screen video { opacity: 1; }
 .t-screen-line { position: absolute !important; inset: 0; pointer-events: none; }
-.t-empty {
-  position: absolute; inset: 0; margin: 0; display: grid; place-content: center; gap: 8px; text-align: center;
-  color: var(--text-muted); font-size: 15px; background: var(--surface-1);
-}
-.t-empty .t-mono { font-size: 12px; }
 .t-mascot { position: absolute; z-index: 2; right: -10px; top: -52px; animation: t-land var(--dur-slow) var(--ease-snap) both; }
 .t-stage[data-phase="done"] .t-mascot { animation: t-hop 420ms var(--ease-snap) both; }
 @keyframes t-land { from { transform: translateY(-14px); opacity: 0; } to { transform: none; opacity: 1; } }

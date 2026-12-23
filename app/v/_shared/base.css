@@ -63,3 +63,10 @@ body:has(.v-root) { background: var(--bg); color: var(--text); }
 @media (prefers-reduced-motion: reduce) {
   .v-root *, .v-root *::before, .v-root *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
 }
+
+/* Reduced-motion play button (outside the footage). Variants may restyle. */
+.v-play { min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-l); background: var(--surface-2); color: var(--text); font: inherit; font-weight: 500; cursor: pointer; justify-self: center; }
+
+/* Light mode: the QR sits on white with a hairline, not on bone (bone reads beige on the light page). */
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .vdl-qr-tile { background: var(--surface-1); outline: 1px solid var(--line); outline-offset: -1px; } }
+:root[data-theme="light"] .vdl-qr-tile { background: var(--surface-1); outline: 1px solid var(--line); outline-offset: -1px; }

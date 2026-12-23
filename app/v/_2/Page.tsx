@@ -1,4 +1,4 @@
-import { PLAN, REEL, secs } from "@/content/reel-plan";
+import { PLAN, secs } from "@/content/reel-plan";
 import { FAQ, FOOTER_LINKS, FOUNDERS, PLANS, PRICING_SMALL, PRO_OFFER, REQUIRES } from "../_shared/facts";
 import { Download } from "../_shared/Download";
 import { ThemeToggle } from "../_shared/ThemeToggle";
@@ -42,7 +42,7 @@ export default function V2Page() {
           </a>
           <Download kind="secondary" label="Get the app" showQr={false} className="v2-navdl" />
         </div>
-        <Track sections={SECTIONS} length={REEL.duration} />
+        <Track sections={SECTIONS} />
       </header>
 
       <main>

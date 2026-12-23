@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CUTS, PLAN, REEL, secs } from "@/content/reel-plan";
+import { PlayButton } from "../_shared/PlayButton";
 
 // V3 centerpiece. The reel plays big beside its plan, set in display type.
 // The video drives the page: the plan line it is on is lit, the others are
@@ -75,18 +76,24 @@ export function Receipts() {
               playsInline
               loop
               preload="none"
-              controls={reduced}
               aria-label="Our reel, edited in Cobble"
               disablePictureInPicture
             />
           </div>
         </div>
+        <PlayButton video={video} />
         <div className="rc-bar" aria-hidden="true">
           {PLAN.map((l) => (
-            <span key={l.n} style={{ flexGrow: l.end - l.start }} data-on={l.n === cur.n} data-past={l.end <= t} />
+            <span key={l.n} style={{ flexGrow: l.end - l.start }} data-on={l.n === cur.n} data-past={l.end <= t} data-in={l.start <= t + 0.05}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={l.thumb} alt="" loading="lazy" decoding="async" />
+            </span>
           ))}
           <i style={{ transform: `translateX(${(t / REEL.duration) * 100}cqw)` }} />
         </div>
+        <p className="rc-now" aria-hidden="true">
+          <span className="rc-at">{cur.at}</span> {cur.line}
+        </p>
       </div>
 
       <div className="rc-plan">
