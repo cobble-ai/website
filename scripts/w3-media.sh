@@ -102,9 +102,9 @@ ffmpeg -nostdin -v error -y -ss 0.35 -i public/w3/dev/chair.mp4 -frames:v 1 -q:v
 
 # --- Real recordings for /w3/3: the phone, the Mac editor playing a cut, and the cut it exported.
 R=assets-in/w3-app; O=public/w3/dev; V="-an -c:v libx264 -pix_fmt yuv420p -preset slow -movflags +faststart"
-ffmpeg -nostdin -v error -y -ss 0.45 -i $R/play-dark.raw.mp4 -vf "crop=2162:1628:706:160,scale=1440:-2,fps=30" $V -crf 27 -g 60 $O/mac.mp4
-ffmpeg -nostdin -v error -y -ss 0.45 -i $R/play-dark.raw.mp4 -filter_complex "[0:v]fps=30,split[a][b];[a]crop=938:1096:1352:160,scale=900:-2[v];[b]crop=1420:336:1048:1346,scale=900:-2,pad=900:ih+12:0:12:0x121110[t];[v][t]vstack" $V -crf 27 -g 60 $O/mac-s.mp4
-ffmpeg -nostdin -v error -y -ss 0.42 -i $R/export-dark.mp4 -vf "scale=810:-2,fps=30" $V -crf 27 -g 60 $O/reel.mp4
+ffmpeg -nostdin -v error -y -ss 0.45 -i $R/v2/play.raw.mp4 -vf "crop=2162:1628:706:160,scale=1440:-2,fps=30" $V -crf 27 -g 60 $O/mac.mp4
+ffmpeg -nostdin -v error -y -ss 0.45 -i $R/v2/play.raw.mp4 -filter_complex "[0:v]fps=30,split[a][b];[a]crop=938:1096:1352:160,scale=900:-2[v];[b]crop=1420:336:1048:1346,scale=900:-2,pad=900:ih+12:0:12:0x121110[t];[v][t]vstack" $V -crf 27 -g 60 $O/mac-s.mp4
+ffmpeg -nostdin -v error -y -ss 0.3 -i $R/v2/export.mp4 -vf "scale=810:-2,fps=30" $V -crf 28 -g 60 $O/reel.mp4
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i /tmp/w3-ask.txt $V -crf 21 -g 30 $O/ask.mp4
 for f in mac mac-s reel ask; do ffmpeg -nostdin -v error -y -i $O/$f.mp4 -frames:v 1 -q:v 4 $O/$f.jpg; done
 

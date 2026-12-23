@@ -55,11 +55,11 @@ const ANGLES = [
   { t: "23 users, then I shut it down", p: "Start with the last startup, then say why this one is different.", src: "/w3/canvas/l2.jpg" },
   { t: "Day one of going all in", p: "A diary, played straight, from the first day.", src: "/w3/canvas/l3.jpg" },
 ];
-/** Lines 2 to 4 as they stand in the recorded script. */
+/** Lines 3 to 5 as they stand in the recorded script. */
 const SHOTS = [
-  ["2", 2, "Face, full frame", "on the grass"],
   ["3", 3, "Face, full frame", "walking away down the path"],
   ["4", 4, "B-roll", "hands typing on the keyboard"],
+  ["5", 5, "Face on top, screen below", "pencil in the notebook"],
 ] as const;
 const [B, M] = [WIDE.board, PHONE.board];
 
@@ -156,11 +156,11 @@ export default function V4Page() {
             <Film name="cut-s" w={900} h={1276} alt="Cobble's editor on a Mac, playing the cut: seven clips on the timeline, under the plan" />
           </At>
 
-          <At d={[-470, 2440, 500]} m={[-167, 5130, 334]}>
+          <At d={[-560, 2440, 480]} m={[-167, 5150, 334]}>
             <Head h="It checks its own work" p="Line 4 was meant to be b‑roll. Cobble noticed. One press, and all seven match." />
           </At>
-          <At d={[104, 2226, 520]} m={[-167, 5312, 334]} at={0.775} className="n4-piece n4-crop" data-scrub="0.8,0.848,1.6,4.4">
-            <Film name="check" ready w={780} h={1154} alt="Cobble's check: six of seven lines match. Line 4 is fixed, and all seven match." />
+          <At d={[-8, 2370, 690]} m={[-167, 5344, 334]} at={0.775} className="n4-piece n4-crop" data-scrub="0.805,0.845,1.4,2.8">
+            <Film name="check" ready w={880} h={640} alt="Cobble's check: six of seven lines match. Line 4 is fixed, and all seven match." />
           </At>
 
           <At d={[-1800, 2470, 460]} m={[-167, 5866, 334]}>

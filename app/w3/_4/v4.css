@@ -130,7 +130,6 @@
   .n4-map b { display: block; font-size: 17px; line-height: 26px; font-weight: 600; }
   .n4-m { right: 16px; width: 64px; }
   .n4-hero-cta > p { text-align: center; }
-  .n4-crop video { height: 420px; object-fit: cover; object-position: 0 0; }
   .n4-hero-cta { flex-direction: column; }
   .n4-film { height: 1100vh; }
   .n4 h1 { font-size: 36px; }

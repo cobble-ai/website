@@ -11,7 +11,7 @@ m=dark
   ffmpeg -nostdin -v error -y -i $R/start-$m.raw.mp4 -t 5.4 -i $R/angles-$m.raw.mp4 -filter_complex \
     "[0]trim=start=1.2,setpts=PTS-STARTPTS,crop=1400:892:740:520,scale=1200:764,setsar=1,fps=30[a];[1]crop=1584:1009:0:330,scale=1200:764,setsar=1,fps=30[b];[a][b]concat=n=2:v=1" $X -crf 24 $O/flow.mp4
   ffmpeg -nostdin -v error -y -ss 4.2 -i $R/script-$m.raw.mp4 -vf "crop=1296:1500:1584:200,scale=1036:-2,fps=30" $X -crf 24 $O/script.mp4
-  ffmpeg -nostdin -v error -y -ss 0.9 -i $R/check-$m.raw.mp4 -vf "crop=878:1300:2002:80,scale=780:-2,fps=20" ${X/-g 30/-g 4} -crf 23 $O/check.mp4
+  ffmpeg -nostdin -v error -y -ss 0.9 -i $R/v2/check.raw.mp4 -vf "crop=880:640:2000:88,fps=20" ${X/-g 30/-g 4} -crf 21 $O/check.mp4
   for v in script check; do ffmpeg -nostdin -v error -y -sseof -0.2 -i $O/$v.mp4 -frames:v 1 -q:v 3 $O/$v.jpg; done
   ffmpeg -nostdin -v error -y -ss 1.0 -i $O/flow.mp4 -frames:v 1 -q:v 3 $O/flow.jpg
 # One still and one short silent clip for each of the seven lines.
