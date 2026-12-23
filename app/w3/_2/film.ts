@@ -820,7 +820,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     reel.scale.set(mix(rw, dot, s), mix(rh, dot, s), 1);
     reelMat.uniforms.uA.value = reel.scale.x / reel.scale.y;
     reelMat.uniforms.uR.value = ss(0.55, 1, s);
-    reelMat.uniforms.uO.value = over ? ss(BACK[0] + 0.006, BACK[1], p) : ss(AT.grow - 0.006, AT.grow, p);
+    reelMat.uniforms.uO.value = over ? ss(BACK[1] - 0.008, BACK[1], p) : ss(AT.grow - 0.006, AT.grow, p);
     if (reel.visible && video.readyState >= 2 && reelMat.uniforms.map.value !== vtex) {
       reelMat.uniforms.map.value = vtex;
     }

@@ -1,8 +1,9 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
+/* eslint-disable @next/next/no-img-element */
 
 import { useEffect, useState } from "react";
 import { dayShot } from "@/content/w3";
+import { Later } from "./Later";
 
 // Two screens of the iPhone app, rebuilt in HTML from Peter's filmed demo
 // (25 Nov, instagram.com/p/DgKvDvxsQDm at 0:28 and 0:31): the words, the order
@@ -44,7 +45,7 @@ function Row({ h, note, p, src, at }: { h: string; note?: string; p?: string; sr
       <div className="ps-thumbs">
         {src.map((s, i) => (
           <span key={s} style={{ "--i": i + at } as React.CSSProperties}>
-            <img src={s} alt="" loading="lazy" />
+            <Later src={s} />
           </span>
         ))}
       </div>

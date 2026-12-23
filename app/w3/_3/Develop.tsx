@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion, useTheme, useWebGL } from "../_shared/hooks";
+import { useIdle, useReducedMotion, useTheme, useWebGL } from "../_shared/hooks";
 import { Renderer } from "./renderer";
 
 /** A picture or a clip that develops as it scrolls up the screen, then stays
@@ -48,6 +48,7 @@ export function Develop({
   const media = useRef<HTMLVideoElement & HTMLImageElement>(null);
   const [clean, setClean] = useState(false);
   const [ended, setEnded] = useState(false);
+  const open = useIdle(); // the first screen comes first
   const webgl = useWebGL();
   const reduced = useReducedMotion();
   const theme = useTheme();
@@ -125,7 +126,7 @@ export function Develop({
       {poster && still ? (
         <img src={poster.replace(".jpg", "-end.jpg")} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
       ) : poster ? (
-        <video ref={media} src={src} poster={poster} width={width} height={height} muted playsInline preload="none" aria-label={alt} onEnded={() => setEnded(true)} />
+        <video ref={media} src={src} poster={open ? poster : undefined} width={width} height={height} muted playsInline preload="none" aria-label={alt} onEnded={() => setEnded(true)} />
       ) : (
         <img ref={media} src={file} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
       )}

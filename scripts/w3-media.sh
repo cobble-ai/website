@@ -97,7 +97,7 @@ ffmpeg -nostdin -v error -y -ss 0.3 -i $R/edit/trim-hand.raw.mp4 -vf "crop=2162:
 ffmpeg -nostdin -v error -y -ss 0.3 -i $R/edit/trim-hand.raw.mp4 -filter_complex "[0:v]fps=30,split[a][b];[a]crop=938:1096:1352:160,scale=900:-2[v];[b]crop=938:336:1690:1346,scale=900:-2,pad=900:ih+12:0:12:0x121110[t];[v][t]vstack" $V -crf 27 -g 60 $O/mac-s.mp4
 ffmpeg -nostdin -v error -y -ss 0.3 -i $R/v2/export.mp4 -vf "scale=810:-2,fps=30" $V -crf 28 -g 60 $O/reel.mp4
 # The last frame of each, for people who asked for less motion.
-for f in mac mac-s ask; do ffmpeg -nostdin -v error -y -sseof -0.15 -i $O/$f.mp4 -update 1 -q:v 4 $O/$f-end.jpg; done
+for f in mac mac-s ask glass; do ffmpeg -nostdin -v error -y -sseof -0.15 -i $O/$f.mp4 -update 1 -q:v 4 $O/$f-end.jpg; done
 for f in mac mac-s reel ask; do ffmpeg -nostdin -v error -y -i $O/$f.mp4 -frames:v 1 -q:v 4 $O/$f.jpg; done
 
 # /w3/2: the real Mac app with the "2 days" reel and its six lines in it.

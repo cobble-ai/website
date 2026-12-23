@@ -5,6 +5,7 @@ import { Canvas } from "./Canvas";
 import { ThemeToggle } from "../../v/_shared/ThemeToggle";
 import { FOOTER_LINKS } from "../_shared/facts";
 import { FooterMark } from "../_shared/FooterMark";
+import { Later } from "../_shared/Later";
 import { Bar } from "./Bar";
 import { Chat } from "./Chat";
 import { Film } from "./Film";
@@ -145,7 +146,7 @@ export default function V4Page() {
             ))}
             {LINES.map((l, i) => (
               <div key={l.n} className="n4-tile" data-tile={i} aria-hidden="true">
-                <img src={`/w3/canvas/l${i}e.jpg`} alt="" width={720} height={406} loading="lazy" />
+                <Later src={`/w3/canvas/l${i}e.jpg`} width={720} height={406} />
               </div>
             ))}
           </div>
@@ -167,13 +168,13 @@ export default function V4Page() {
             <Film name="check" ready w={880} h={520} alt="Cobble's check: line 4 shows his face where the plan says b-roll. One press on Use the plan, and all seven lines match." />
           </At>
           <At d={[-94, 2262, 392]} m={[-167, 5602, 160]} at={0.8328} className="n4-piece n4-ba" data-map={SPOT.check.join()}>
-            <p>Before: line 4 got his face</p>
-            <img src="/w3/canvas/check-a.jpg" alt="Line 4 before: Peter's face" width={438} height={730} loading="lazy" />
+            <p>Before: his face</p>
+            <Later src="/w3/canvas/check-a.jpg" alt="Line 4 before: Peter's face" width={438} height={730} />
           </At>
           <At d={[324, 2262, 392]} m={[7, 5602, 160]} at={0.8328} className="n4-piece n4-ba" data-map={SPOT.fixed.join()}>
-            <p>After: the shot he planned</p>
+            <p>After: as planned</p>
             <span>B‑roll: hands typing on the keyboard</span>
-            <img data-at="0.8721" src="/w3/canvas/check-b.jpg" alt="Line 4 after: a hand typing on a keyboard" width={396} height={660} loading="lazy" />
+            <Later data-at="0.8721" src="/w3/canvas/check-b.jpg" alt="Line 4 after: a hand typing on a keyboard" width={396} height={660} />
           </At>
 
           <At d={[-2080, 2450, 420]} m={[-167, 5940, 334]}>
@@ -207,7 +208,7 @@ export default function V4Page() {
             {MAP.map(([n, src, x, y]) => (
               <figure key={n} style={{ left: x, top: y }}>
                 <b>{n}</b>
-                <img src={src} alt="" loading="lazy" />
+                <Later src={src} />
               </figure>
             ))}
           </div>

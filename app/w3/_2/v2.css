@@ -28,9 +28,9 @@
 .n2-title .n2-scroll { font-size: 15px; color: var(--text-muted); max-width: 46ch; }
 
 /* Subtitles: one at a time. The scene fades out behind them. */
-.n2-cues li { position: absolute; left: 0; right: 0; bottom: 92px; padding: 0 var(--edge); text-align: center; opacity: 0; visibility: hidden; transition: opacity 120ms var(--ease-snap), visibility 120ms; }
+.n2-cues li { position: absolute; left: 0; right: 0; bottom: 92px; padding: 0 var(--edge); text-align: center; opacity: 0; visibility: hidden; transition: opacity 80ms var(--ease-snap), visibility 80ms; }
 /* The old line is gone before the new one comes. */
-.n2-cues li[data-on] { opacity: 1; visibility: visible; transition: opacity 200ms var(--ease-snap) 140ms, visibility 0ms 140ms; }
+.n2-cues li[data-on] { opacity: 1; visibility: visible; transition: opacity 160ms var(--ease-snap) 80ms, visibility 0ms 80ms; }
 .n2-cues small { display: block; font-size: 15px; line-height: 1.4; color: var(--text-muted); margin-top: 2px; }
 .n2-cues li:has(small) { bottom: 74px; }
 .n2-cues em { display: block; font-style: normal; font-size: 15px; line-height: 1.4; color: var(--text-muted); }

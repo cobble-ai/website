@@ -39,7 +39,7 @@ export const AT = {
   fix: 0.54,
   press: 0.572,
   fixed: 0.6,
-  go: 0.622,
+  go: 0.614,
   end: 0.66,
   app: 0.665,
   grow: 0.785,
@@ -51,7 +51,7 @@ export const AT = {
 const HEAD: [number, number][] = [
   [AT.ride, -2.2],
   [AT.fix, XS[OFF] + 1.67],
-  [AT.go, XS[OFF] + 1.67],
+  [0.629, XS[OFF] + 1.67], // it moves on once the camera has stepped back
   [AT.end, XS[SHOTS - 1] + 1.2],
 ];
 /** Where the playhead is, measured from the first clip. It stops for the clip that is off. */
@@ -85,7 +85,7 @@ export function toScroll(p: number) {
   return u / (1 + SLOW);
 }
 /** It stays close, along the clips, until the wrong one is put right. Then it steps back to where the picture and the plan stand beside them. */
-export const BACK = [AT.go - 0.002, 0.642] as const;
+export const BACK = [AT.go - 0.002, 0.632] as const;
 /** Which clip a moment of the reel belongs to. */
 export function shotOf(t: number) {
   let i = DAY_CUTS.length - 1;

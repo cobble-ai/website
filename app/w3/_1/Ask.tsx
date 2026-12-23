@@ -1,6 +1,7 @@
 "use client";
 
 import { useReducedMotion, useSeenOnce } from "../_shared/hooks";
+import { Later } from "../_shared/Later";
 
 // The app's own answer to one request, large. Beside it, three things people
 // have asked it: the one on the screen, and two from Peter's demo of 25 Nov.
@@ -14,8 +15,7 @@ export function Ask() {
       <h2 id="change-h" className="n1-h2">
         Then just say what to change.
       </h2>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/w3/ui/said.webp" alt="Cobble on iPhone. Someone asks: Make the opening punchier. Cobble answers: Cut the slow lead-in so it opens on your first line, and added a quick zoom on it." width={940} height={1410} loading="lazy" decoding="async" />
+      <Later src="/w3/ui/said.webp" alt="Cobble on iPhone. Someone asks: Make the opening punchier. Cobble answers: Cut the slow lead-in so it opens on your first line, and added a quick zoom on it." width={940} height={1410} />
       <div>
         <p>Type it, or say it out loud. Cobble makes the change and tells you what it did.</p>
         <ul className="n1-ask" ref={root} data-on={seen || reduced || undefined} aria-label="Things people have asked Cobble">

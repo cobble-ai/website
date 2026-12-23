@@ -3,6 +3,7 @@ import { Download } from "../../v/_shared/Download";
 import { ThemeToggle } from "../../v/_shared/ThemeToggle";
 import { FAQ, FOOTER_LINKS, FOUNDERS, PLANS, PRICES, PRICING_SMALL, PRO_OFFER, REQUIRES } from "../_shared/facts";
 import { FooterMark } from "../_shared/FooterMark";
+import { Later } from "../_shared/Later";
 import { Ask } from "./Ask";
 import { Seconds } from "./Seconds";
 import { Steps } from "./Steps";
@@ -25,8 +26,7 @@ function Crack() {
 function Shot({ src, alt }: { src: string; alt: string }) {
   return (
     <div className="n1-phone">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/w3/ui/${src}.webp`} alt={alt} width={940} height={2036} loading="lazy" decoding="async" />
+      <Later src={`/w3/ui/${src}.webp`} alt={alt} width={940} height={2036} />
     </div>
   );
 }

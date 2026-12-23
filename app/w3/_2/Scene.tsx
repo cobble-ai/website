@@ -171,7 +171,7 @@ export function Scene({ title, cues, stages, still }: { title: ReactNode; cues: 
           ))}
         </ol>
         {/* The plan stays on screen while the cut is made and checked against it. */}
-        <ol className="n2-plan" data-from={BACK[0] + 0.008} data-to={AT.grow} aria-label="The plan">
+        <ol className="n2-plan" data-from={BACK[1] - 0.008} data-to={AT.grow} aria-label="The plan">
           {PLAN.map((l) => (
             <li key={l.shot} data-shot={l.shot} data-from={passes(l.shot)} data-to="2" data-off={l.shot === OFF || undefined}>
               <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">

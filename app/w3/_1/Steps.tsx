@@ -2,6 +2,7 @@
 
 import { APP_FACTS } from "@/content/w3";
 import { useReducedMotion, useSeenOnce } from "../_shared/hooks";
+import { Later } from "../_shared/Later";
 import { AddScreen, AskScreen } from "../_shared/PhoneScreen";
 
 // The app, three screens: your clips go in, it asks, the cut is ready. They play
@@ -23,8 +24,7 @@ export function Steps() {
         <p>Cobble listens to what you said and looks at your shots. When something could go two ways, you get a quick question.</p>
       </li>
       <li>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/w3/ui/first.webp" alt="A first cut open in Cobble on iPhone: Peter waves, the caption says Hey, I'm Peter, and the timeline is under it" width={940} height={1161} loading="lazy" decoding="async" />
+        <Later src="/w3/ui/first.webp" alt="A first cut open in Cobble on iPhone: Peter waves, the caption says Hey, I'm Peter, and the timeline is under it" width={940} height={1161} />
         <h3>Open your first cut.</h3>
         <p>Best clips kept, dead air gone, captions on. It opens in a real editor, so nothing is locked. (This one is another reel of Peter’s.)</p>
       </li>
