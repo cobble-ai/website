@@ -70,3 +70,8 @@ Fixed (rounds 12–13): clips start as a pile below the plan and each snaps unde
 Wow 3 · Edge 3 · Clarity 4 · Product 3 · Craft 3 · Brand 4 · Restraint 4 · Conversion 4 · Phone 2 · Light 3.
 Worst: phone black for most of #plan; plan reduced to one-word labels on phones; runway too long; videos loop (M8); no orange download during #plan.
 Fixed after: the phone shows each placed line's frame (no black at any point); runway 300vh → 220vh, snap at 60%; no loops; the nav promotion CSS that I had left out. Not re-reviewed.
+
+### Review 4 (round 16, hero plays the real app then the reel) — 36/50
+Wow 3 · Edge 3 · Clarity 4 · Product 3 · Craft 3 · Brand 4 · Restraint 4 · Conversion 4 · Phone 4 · Light 4.
+Worst: hero recording small and letterboxed (~9 px UI text); clips overlap before the snap; reel preview mostly wood; CTA on the fold at 1440×900; section bar uses internal names.
+Fixed after: shorter caption; section names "Cobble" and "Get it". Not re-reviewed.

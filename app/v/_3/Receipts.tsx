@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CUTS, PLAN, REEL, secs } from "@/content/reel-plan";
+import { CUTS, PLAN, REEL } from "@/content/reel-plan";
 import { PlayButton } from "../_shared/PlayButton";
 
 // V3 centerpiece. The reel plays big beside its plan, set in display type.
@@ -9,7 +9,6 @@ import { PlayButton } from "../_shared/PlayButton";
 // muted, and a running record under the plan counts what is real and
 // measurable from the files: lines matched, the cut so far, cuts so far.
 // Tap a line to jump the reel to it.
-const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 export function Receipts() {
   const video = useRef<HTMLVideoElement>(null);
@@ -111,18 +110,6 @@ export function Receipts() {
             <dt>Now playing</dt>
             <dd>
               <span className="rc-nw">Line {cur.n} of {PLAN.length}</span> <span className="rc-nw">· {cur.beat}</span>
-            </dd>
-          </div>
-          <div>
-            <dt>This line</dt>
-            <dd>
-              <span className="rc-nw">{fmt(cur.start)}–{fmt(cur.end)}</span> <span className="rc-nw">· {secs(cur.end - cur.start)}</span>
-            </dd>
-          </div>
-          <div>
-            <dt>Plan lines played</dt>
-            <dd>
-              {PLAN.filter((l) => l.end <= t + 0.05).length} of {PLAN.length}
             </dd>
           </div>
           <div>

@@ -57,3 +57,8 @@ Not changed: "of 1,000" stays (it is in Peter's brief: "160 downloads toward 1,0
 Wow 3 · Edge 3 · Clarity 3 · Product 3 · Craft 3 · Brand 3 · Restraint 4 · Conversion 4 · Phone 2 · Light 3.
 Worst: on phones plan and reel never share a screen; the hero doesn't show the edge; text outweighs footage in #receipts; "of 1,000" reads like a stat; light mode can't show the playing line.
 Fixed after: "Our goal: 1,000."; no loops. Not re-reviewed.
+
+### Review 4 (round 16, "And the app it was made in." added) — 33/50
+Wow 3 · Edge 3 · Clarity 4 · Product 3 · Craft 3 · Brand 3 · Restraint 4 · Conversion 4 · Phone 2 · Light 4.
+Worst: at 375 reel and lit line never share a screen; no moment where a line becomes a clip; recordings show "takes", old teal and a cut-off panel; half-empty filmstrip; four small stats.
+Fixed after: recordings cropped from the top; filmstrip shows all six clips; record cut to two stats; reel smaller on phones. Not re-reviewed.

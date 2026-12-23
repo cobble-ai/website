@@ -10,7 +10,7 @@ const SHOTS = [
   {
     src: "/demos/best-takes.mp4",
     poster: "/home/best-takes.jpg",
-    ratio: "720 / 866",
+    ratio: "720 / 740",
     what: "The plan, in Cobble",
     said: "Each line of the script, with every clip shot for it. Cobble picks the best one.",
     aria: "Screen recording of Cobble: lines of a script, each with the clips shot for it, and the best clip picked",
@@ -18,7 +18,7 @@ const SHOTS = [
   {
     src: "/demos/dead-air.mp4",
     poster: "/home/dead-air.jpg",
-    ratio: "840 / 668",
+    ratio: "840 / 560",
     what: "A fix, in words",
     said: "“Cut dead air.” Five silences cut, 4.64 s shorter.",
     aria: "Screen recording of Cobble: typing Cut dead air in the chat, and the silences being cut",

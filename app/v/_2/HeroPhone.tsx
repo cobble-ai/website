@@ -149,7 +149,7 @@ export function HeroPhone() {
       </div>
       <canvas ref={canvas} className="v2p-canvas" aria-hidden="true" />
       <p className="v2p-label" aria-live="off">
-        {part === "in" ? "In: Cobble on iPhone, matching a script to its clips. Screen recording, another project." : "Out: our reel, edited in Cobble."}
+        {part === "in" ? "In: Cobble on iPhone, a screen recording from another project." : "Out: our reel, edited in Cobble."}
       </p>
     </div>
   );

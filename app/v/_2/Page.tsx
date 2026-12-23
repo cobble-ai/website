@@ -14,13 +14,13 @@ import "./v2.css";
 // crosses the plan and every clip snaps under its line.
 
 const SECTIONS = [
-  { id: "cut-0", label: "Hero" },
+  { id: "cut-0", label: "Cobble" },
   { id: "plan", label: "Plan → cut" },
   { id: "check", label: "Check" },
   { id: "price", label: "Price" },
   { id: "us", label: "Founders" },
   { id: "faq", label: "FAQ" },
-  { id: "end", label: "End" },
+  { id: "end", label: "Get it" },
 ];
 
 // The mascot's crack, alone, as a small brand glyph on links (R18).

@@ -111,7 +111,7 @@
 .t-at { font-size: 13px; color: var(--text-muted); }
 .t-beat { font-weight: 600; }
 .t-line[data-state="placing"] { box-shadow: inset 0 0 0 2px var(--accent); }
-.t-line[data-state="placing"] .t-text { color: transparent; transition: color 120ms linear 80ms; }
+.t-line[data-state="placing"] .t-text { color: var(--text); }
 .t-line[data-state="placed"] .t-text { color: var(--text-muted); }
 .t-line[data-playing="true"] { box-shadow: inset 0 0 0 2px var(--text); }
 .t-line[data-playing="true"] .t-text { color: var(--text); }
@@ -155,7 +155,8 @@
 
 .t-track { grid-area: track; position: relative; container-type: inline-size; padding-top: 8px; }
 .t-slots { display: flex; gap: 4px; }
-.t-slot { position: relative; height: 88px; border-radius: var(--radius-s); background: var(--surface-1); overflow: hidden; min-width: 0; flex-basis: 0; }
+.t-slot { position: relative; height: 88px; border-radius: var(--radius-s); background: transparent; outline: 1px dashed var(--line); outline-offset: -1px; overflow: hidden; min-width: 0; flex-basis: 0; }
+.t-slot[data-filled="true"] { outline: 0; }
 .t-slot-img { position: absolute !important; inset: 0; }
 .t-slot-at { position: absolute; left: 6px; bottom: 4px; font-size: 11px; color: var(--text-muted); }
 .t-slot[data-filled="true"] .t-slot-at { color: var(--text); text-shadow: none; background: var(--bg); padding: 0 4px; border-radius: 4px; }
@@ -236,8 +237,8 @@
 
 /* Hero: the real app recording (720×866), in a plain frame. Nothing on the footage. */
 .ht-app { margin: 0; display: grid; gap: 12px; justify-items: center; width: 100%; }
-.ht-app-screen { width: min(100%, 440px); aspect-ratio: 720 / 866; border-radius: 28px; overflow: hidden; background: var(--footage-bg); border: 8px solid var(--surface-2); box-sizing: border-box; }
-.ht-app-screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ht-app-screen { width: min(100%, 440px); aspect-ratio: 720 / 740; border-radius: 28px; overflow: hidden; background: var(--footage-bg); border: 8px solid var(--surface-2); box-sizing: border-box; }
+.ht-app-screen video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
 .ht-app-label { font-size: 13px; color: var(--text-muted); text-align: center; max-width: 46ch; margin: 0; }
-@media (min-width: 900px) { .ht-app-screen { width: min(100%, calc((100vh - 260px) * 0.83), 460px); } }
+@media (min-width: 900px) { .ht-app-screen { width: min(100%, calc((100vh - 260px) * 0.97), 460px); } }
 @media (max-width: 899px) { .ht-app-screen { width: min(100%, 340px); } }
