@@ -1,5 +1,6 @@
 import { DOWNLOADS, EDITED_IN_COBBLE, FAQ, FOOTER_LINKS, FOUNDERS, PLANS, PRICING_SMALL, PRO_OFFER, PROOF_LINE, REQUIRES } from "../_shared/facts";
 import { Download } from "../_shared/Download";
+import { InTheApp } from "./InTheApp";
 import { Mascot } from "../_shared/Mascot";
 import { ThemeToggle } from "../_shared/ThemeToggle";
 import { AsciiFall } from "./AsciiFall";
@@ -38,6 +39,14 @@ export default function V3Page() {
             Six lines, written from the reel’s own captions. As the reel plays, its line lights up. Times and cut counts are measured from the video file.
           </p>
           <Receipts />
+        </section>
+
+        <section className="v3-app" id="app" aria-labelledby="ia-h">
+          <h2 id="ia-h" className="v3-h2">
+            And the app it was made in.
+          </h2>
+          <p className="v3-sub">Screen recordings of Cobble on iPhone, from another project.</p>
+          <InTheApp />
         </section>
 
         <section className="v3-count" id="count" aria-labelledby="ct-h">

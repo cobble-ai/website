@@ -244,3 +244,14 @@ a:hover > .v2-crack, summary:hover > .v2-crack { transform: translateX(2px); }
 /* While no other download button is on screen, the nav button is the one orange thing. */
 [data-v2-promote] .v2-navdl .vdl-btn[data-kind="secondary"] { background: var(--accent); color: var(--on-accent); }
 .sn-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+
+/* Hero: the app ("in"), then the reel ("out"), in the same screen. */
+.v2p-screen { position: relative; }
+.v2p-screen video { position: absolute; inset: 0; }
+.v2p-app { opacity: 0; background: var(--footage-bg); }
+.v2p-app[data-on="true"] { opacity: 1; z-index: 1; }
+.v2-hero .v2-h1-in, .v2-hero .v2-h1-out { transition: color var(--dur-base) var(--ease-snap); }
+.v2-hero[data-part="in"] .v2-h1-out, .v2-hero[data-part="out"] .v2-h1-in { color: var(--text-muted); }
+.v2p-label { position: absolute; left: 50%; top: calc(100% + 4px); transform: translateX(-50%); width: max-content; max-width: min(90vw, 520px); margin: 0; text-align: center; font-size: 13px; color: var(--text-muted); }
+.v2p { margin-bottom: 34px; }
+@media (max-width: 899px) { .v2p { margin-bottom: 52px; } }

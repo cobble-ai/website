@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { REEL } from "@/content/reel-plan";
 
+const APP = { src: "/demos/best-takes.mp4", poster: "/home/best-takes.jpg" };
+
 // V2 hero product: the phone outline made of dots, with the real reel inside.
 // First paint: just the words (the stage is empty and reserved, no shift).
 // Then three.js loads (import(), so it never blocks the first screen) and a
@@ -15,6 +17,8 @@ export function HeroPhone() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const screen = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
+  const app = useRef<HTMLVideoElement>(null);
+  const [part, setPart] = useState<"in" | "out">("out");
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -66,11 +70,28 @@ export function HeroPhone() {
     };
   }, []);
 
+  // "Your plan in.": the real app matching a script to its clips. Then a hard
+  // cut to "Your reel out.": our reel. Each plays once; the headline half that
+  // matches the screen is lit. Reduced motion: the reel, both halves lit.
   useEffect(() => {
     if (state !== "done") return;
+    const a = app.current;
     const v = video.current;
-    if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    v.play().catch(() => {});
+    const host = stage.current?.closest("section");
+    if (!a || !v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setPart("in");
+    host?.setAttribute("data-part", "in");
+    const toReel = () => {
+      setPart("out");
+      host?.setAttribute("data-part", "out");
+      v.play().catch(() => {});
+    };
+    a.addEventListener("ended", toReel);
+    a.play().catch(toReel);
+    return () => {
+      a.removeEventListener("ended", toReel);
+      host?.removeAttribute("data-part");
+    };
   }, [state]);
 
   // Desktop: the settled phone tilts a little toward the cursor, only while it moves.
@@ -103,6 +124,18 @@ export function HeroPhone() {
         <div className="v2p-outline" aria-hidden="true" />
         <div className="v2p-screen" ref={screen}>
           <video
+            ref={app}
+            className="v2p-app"
+            src={APP.src}
+            poster={APP.poster}
+            muted
+            playsInline
+            preload="auto"
+            data-on={part === "in"}
+            aria-label="Screen recording of Cobble: lines of a script, each with the clips shot for it, and the best clip picked"
+            disablePictureInPicture
+          />
+          <video
             ref={video}
             src={REEL.src}
             poster={REEL.poster}
@@ -115,6 +148,9 @@ export function HeroPhone() {
         </div>
       </div>
       <canvas ref={canvas} className="v2p-canvas" aria-hidden="true" />
+      <p className="v2p-label" aria-live="off">
+        {part === "in" ? "In: Cobble on iPhone, matching a script to its clips. Screen recording, another project." : "Out: our reel, edited in Cobble."}
+      </p>
     </div>
   );
 }
