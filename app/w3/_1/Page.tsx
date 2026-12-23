@@ -23,14 +23,6 @@ function Crack() {
   );
 }
 
-function Shot({ src, alt }: { src: string; alt: string }) {
-  return (
-    <div className="n1-phone">
-      <Later src={`/w3/ui/${src}.webp`} alt={alt} width={940} height={2036} />
-    </div>
-  );
-}
-
 export default function V1Page() {
   return (
     <div className="v-root n1" id="top">
@@ -100,7 +92,7 @@ export default function V1Page() {
               </li>
             </ul>
             </div>
-            <Shot src="captions" alt="The editor in Cobble on iPhone: Peter talking, the caption We build this, the timeline under it, and buttons for auto captions and the transcript" />
+            <Later className="n1-timeline" src="/w3/ui/timeline.webp" alt="The timeline in Cobble on iPhone, close up: clips with a cut between them, captions on their own track, and buttons for text, auto captions and the transcript" width={934} height={892} />
           </div>
         </section>
 

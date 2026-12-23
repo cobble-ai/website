@@ -60,8 +60,9 @@ export const WIDE: Layout = {
     { p: 0.672, x: 1460, y: 3046, s: 1 },
     { p: 0.735, x: 1460, y: 3046, s: 1 },
     // Half way, back far enough to see all seven clips go across into the app: it is one board.
-    { p: 0.7575, x: 2010, y: 2420, s: 0.42 },
-    { p: 0.7772, x: 2886, y: 2710, s: 1 },
+    { p: 0.753, x: 2280, y: 2450, s: 0.42 },
+    { p: 0.7715, x: 2280, y: 2450, s: 0.42 },
+    { p: 0.7825, x: 2886, y: 2710, s: 1 },
     { p: 0.8255, x: 2886, y: 2710, s: 1 },
     { p: 0.8588, x: 4260, y: 2710, s: 1 },
     { p: 0.8997, x: 4260, y: 2710, s: 1 },
@@ -132,8 +133,11 @@ export const PHONE: Layout = {
     { p: 0.435, x: 0, y: 2556, s: 1 },
     ...TURNS.map(([a, len], i) => ({ p: a + len * 0.7, x: 0, y: i ? 2664 + Math.min(i, 5.3) * 276 : 2566, s: 1 })),
     { p: 0.735, x: 0, y: 2664 + 5.3 * 276, s: 1 },
-    { p: 0.7525, x: 0, y: 4440, s: 0.6 },
-    { p: 0.7697, x: 0, y: 4765, s: 1 },
+    { p: 0.75, x: 0, y: 3560, s: 0.6 },
+    // Then down beside them, into the app.
+    { p: 0.764, x: 0, y: 4640, s: 0.6 },
+    { p: 0.7735, x: 0, y: 4640, s: 0.6 },
+    { p: 0.7835, x: 0, y: 4765, s: 1 },
     { p: 0.818, x: 0, y: 4765, s: 1 },
     { p: 0.8477, x: 0, y: 5510, s: 1 },
     { p: 0.89, x: 0, y: 5510, s: 1 },
@@ -168,8 +172,8 @@ export const TAIL = 0.06;
  *  where it starts, where it ends and what it gets on top. All of it together is the height of
  *  .n4-film, less one screen. */
 const PACE = {
-  wide: { all: 14.45, slow: [[9.98, 10.66, 0.6], [13.03, 13.4, 0.8]] },
-  phone: { all: 13.7, slow: [[9.46, 9.92, 0.4], [12.21, 12.69, 0.6]] },
+  wide: { all: 14.45, slow: [[9.98, 10.66, 0.9], [13.03, 13.4, 0.8]] },
+  phone: { all: 13.7, slow: [[9.46, 10.11, 0.7], [12.21, 12.69, 0.6]] },
 } as const;
 export function unroll(l: Layout, raw: number) {
   const { all, slow } = l === WIDE ? PACE.wide : PACE.phone;
@@ -184,7 +188,7 @@ export const mapAt = (p: number) => ease(span(p, PULL[0], 0.971));
 /** Pulling back, the camera holds on to the reel: it only shrinks and slides to its
  *  place, and the rest of the board opens up around it. */
 function pull(p: number): Cam {
-  const t = ease(span(p, ...PULL));
+  const t = 1 - Math.pow(1 - span(p, ...PULL), 2); // quick out of the empty part, slow into the board
   const m = mapAt(p);
   const end = WIDE.cams[WIDE.cams.length - 1];
   const mix = (a: number, b: number, u: number) => a + (b - a) * u;
@@ -226,14 +230,65 @@ export function words(l: Layout, i: number) {
   return { x: s.x, y: s.y + s.h + 14, w: s.w, fs: 24 };
 }
 
-/** Clip i on the board (q = 0) and on the app's own timeline (q = 1). */
-export function tile(l: Layout, i: number, q: number) {
-  const b = slot(l, i);
+type Pt = [number, number];
+/** The way from the board into the app: each clip leaves its place small, takes the gap under its
+ *  row, and they all go down one lane, under the app, and up into the timeline. One behind the
+ *  other, so no clip ever covers another. `gate` is where the lane starts. */
+const LANE = {
+  wide: { w: 214, h: 120, apart: 330, x: 2262, gate: 2560, under: 3140, bend: 70 },
+  phone: { w: 108, h: 61, apart: 142, x: 238, gate: 4288, under: 5142, bend: 34 },
+} as const;
+const mid = (b: { x: number; y: number; w: number; h: number }): Pt => [b.x + b.w / 2, b.y + b.h / 2];
+function trip(l: Layout, i: number) {
+  const L = l === WIDE ? LANE.wide : LANE.phone;
+  const [cx, cy] = mid(slot(l, i));
   const a = l.app;
   const [c0, c1] = a.clips[i];
-  const t = ease(q);
-  const mix = (u: number, v: number) => u + (v - u) * t;
-  return { x: mix(b.x, a.x + c0 * a.w), y: mix(b.y, a.y + a.top * a.h), w: mix(b.w, (c1 - c0) * a.w), h: mix(b.h, (a.bottom - a.top) * a.h) };
+  const land = { x: a.x + c0 * a.w, y: a.y + a.top * a.h, w: (c1 - c0) * a.w, h: (a.bottom - a.top) * a.h };
+  const [ex, ey] = mid(land);
+  // On wide screens the first rows go through the gap below them; the last clip is on the lane's own height.
+  const gap = l !== WIDE ? cy : i === 0 ? 1601 : i < 4 ? 2070 : i < 6 ? 2560 : L.under;
+  const pts: Pt[] = [[cx, cy], [cx, gap], [L.x, gap], [L.x, L.under], [ex, L.under], [ex, ey]];
+  const len = pts.slice(1).map((p, n) => Math.abs(p[0] - pts[n][0]) + Math.abs(p[1] - pts[n][1]));
+  const all = len.reduce((x, y) => x + y, 0);
+  // Where it is on the shared lane when it sets off, and when it's home.
+  const start = gap - L.gate - len[0] - len[1];
+  return { L, land, pts, len, start, end: start + all, rise: len[4] };
+}
+/** How long the whole train is, in canvas pixels, from the first clip setting off to the last one landing. */
+const trains = new Map<string, { t: ReturnType<typeof trip>[]; from: number; to: number }>();
+function train(l: Layout) {
+  const key = l === WIDE ? "wide" : "phone";
+  if (!trains.has(key)) {
+    const t = LINES.map((_, i) => trip(l, i));
+    trains.set(key, { t, from: Math.min(...t.map((x, i) => x.start + i * x.L.apart)), to: Math.max(...t.map((x, i) => x.end + i * x.L.apart + x.L.bend)) });
+  }
+  return trains.get(key)!;
+}
+/** Each clip gets this much of the trip to shrink before it sets off. */
+const SHRINK = 0.09;
+/** Clip i on its way, q being the whole move, 0 to 1. `off`: it has left its place. */
+export function tile(l: Layout, i: number, q: number) {
+  const { t, from, to } = train(l);
+  const { L, land, pts, len, start, end, rise } = t[i];
+  const b = slot(l, i);
+  const at = from + ((q - SHRINK) / (1 - SHRINK)) * (to - from) - i * L.apart; // its place on the lane
+  const small = ease(clamp((at - start) / (((to - from) * SHRINK) / (1 - SHRINK)) + 1));
+  const home = ease(clamp((at - (end - rise)) / (rise + L.bend)));
+  const point = (s: number): Pt => {
+    let d = clamp(s - start, 0, end - start);
+    let n = 0;
+    while (n < len.length - 1 && d > len[n]) d -= len[n++];
+    const u = len[n] ? d / len[n] : 0;
+    return [pts[n][0] + (pts[n + 1][0] - pts[n][0]) * u, pts[n][1] + (pts[n + 1][1] - pts[n][1]) * u];
+  };
+  // The middle of a short stretch of the way, not one point on it: that rounds the corners.
+  const near = [-1, -0.5, 0, 0.5, 1].map((n) => point(at + n * L.bend));
+  const [cx, cy] = [0, 1].map((n) => near.reduce((sum, p) => sum + p[n], 0) / near.length);
+  const mix = (u: number, v: number, x: number) => u + (v - u) * x;
+  const w = mix(mix(b.w, L.w, small), land.w, home);
+  const h = mix(mix(b.h, L.h, small), land.h, home);
+  return { x: cx - w / 2, y: cy - h / 2, w, h, off: small > 0 };
 }
 /** The clips leave the board for the reel. */
 export const CUT_AT = [0.74, 0.7845] as const;

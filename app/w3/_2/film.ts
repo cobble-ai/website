@@ -118,7 +118,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
 
   // 0: the field. Sparse and soft; the clips do the talking.
   for (let i = 0; i < N; i++) {
-    if (i % (phone ? 7 : 9)) {
+    if (i % (phone ? 11 : 16)) {
       hide(0, i, 0, 0, -20);
       continue;
     }
@@ -759,7 +759,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     pm.uniforms.uT.value = t;
     // Grey in the open field, ink for words, orange for pictures and (in the dark) the floor.
     const floor = clamp(t - 4);
-    pm.uniforms.uMix.value = t < 1 ? mix(0.1, 0.03, t) : t < 2 ? mix(0.03, 0, t - 1) : t < 5 ? clamp((t - 2) * 2.5) * 1.01 * (light ? 1 - floor : 1) : light ? 0 : (1 - clamp((t - 5) * 1.6)) * 1.01;
+    pm.uniforms.uMix.value = t < 1 ? mix(0.1, 0.03, t) : t < 2 ? mix(0.03, 0, t - 1) : t < 5 ? clamp((t - 2) * 6) * 1.01 * (light ? 1 - floor : 1) : light ? 0 : (1 - clamp((t - 5) * 1.6)) * 1.01;
     pm.uniforms.uBand.value = ss(0.038, 0.056, p) ;
     // Nothing under the words at the bottom: on the ride they start higher up.
     pm.uniforms.uLow.value = p > 0.44 && p < 0.9 ? (canvas.clientWidth < 761 ? 436 : 384) / canvas.clientHeight - 1 : -0.58;
@@ -854,7 +854,8 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     qm.uniforms.uMove.value = clamp((p - 0.422) / 0.036);
     const flying = p > 0.42;
     const px = TL_X + headAt(p);
-    qm.uniforms.uPlay.value = flying ? px : -1;
+    // It stops on the last clip's edge, and that one still turns all the way.
+    qm.uniforms.uPlay.value = flying ? px + 0.6 * ss(AT.end - 0.008, AT.end, p) : -1;
     const turn = mix(phone ? 0.16 : 0.3, 0.1, ss(AT.fix - 0.02, AT.fix, p));
     qm.uniforms.uTurn.value = turn;
     if (flying && p < AT.ride) qm.uniforms.uShow.value = 1;

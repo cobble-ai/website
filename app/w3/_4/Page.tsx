@@ -77,8 +77,11 @@ export default function V4Page() {
             <div className="n4-hero-cta w3-cta" data-main-cta="">
               <Download id="hero-dl" />
               <p>
-                <b>On iPhone today:</b> cutting and captions. <br />
-                <b>Coming next, on your computer:</b> planning, with your Claude.
+                <span>
+                  <b>On iPhone today:</b> cutting and captions.
+                </span>{" "}
+                <br />
+                Coming next: planning, on your computer, with your Claude.
               </p>
             </div>
           </div>
@@ -111,7 +114,7 @@ export default function V4Page() {
           </At>
 
           <At d={[-656, 950, 480]} m={[-167, 1570, 334]}>
-            <Head h="It writes it in your words" p="A hook, five lines and an end. Every one gets a shot." />
+            <Head h="It writes it in your words" p="Seven lines, from the hook to the end. Every one gets a shot." />
           </At>
           <At d={[-98, 818, 660]} m={[-167, 1706, 334]} at={0.285} className="n4-piece n4-script" data-step="3" data-map={SPOT.script.join()} data-video="" data-until="0.43">
             <Film name="script" w={1036} h={1278} alt="Cobble writing the script: seven lines, each with a shot under it" />
@@ -131,7 +134,7 @@ export default function V4Page() {
           </At>
 
           <At d={[804, 960, 410]} m={[-167, 2290, 334]}>
-            <Head h="Every line gets its clip" p="A line from the script, and the moment Peter says it." />
+            <Head h="Every line gets its clip" p="A line from the script, and the moment Peter says it. He makes Cobble, and these are his clips." />
           </At>
           <At d={[1696, 2158, 420]} m={[0, 0, 0]} className="n4-lg n4-note">
             <p>Seven lines, each with its clip. Next, Cobble cuts them, and checks them against the plan.</p>
@@ -167,13 +170,13 @@ export default function V4Page() {
             <i className="n4-empty" data-at={String(CUT_AT[1])} aria-hidden="true" />
           </At>
 
-          <At d={[3604, 2416, 450]} m={[-167, 5220, 334]}>
+          <At d={[3604, 2416, 450]} m={[-167, 5220, 334]} at={0.8262} className="n4-piece">
             <Head h="It checks its own work" p="Line 4 was meant to be b‑roll, and it got his face. One press, and all seven match." />
           </At>
           <At d={[3604, 2758, 450]} m={[-167, 5384, 334]} at={0.8328} className="n4-piece n4-crop" data-scrub="0.8552,0.8848,1.2,3.2,1.9,2.65">
             <Film name="check" ready w={880} h={520} alt="Cobble's check: line 4 shows his face where the plan says b-roll. One press on Use the plan, and all seven lines match." />
           </At>
-          <At d={[3604, 2886, 450]} m={[-167, 5516, 334]} at={0.8848} className="n4-piece n4-seven">
+          <At d={[3604, 2886, 450]} m={[-167, 5516, 334]} at={0.877} className="n4-piece n4-seven">
             <p>7 of 7 match.</p>
           </At>
           <At d={[4106, 2372, 392]} m={[-167, 5602, 160]} at={0.8328} className="n4-piece n4-ba" data-step="6" data-map={SPOT.check.join()}>
@@ -187,7 +190,7 @@ export default function V4Page() {
           </At>
 
           <At d={[5088, 2590, 420]} m={[-167, 5940, 334]} className="n4-last">
-            <Head mine h="Your reel is ready" p="Peter makes Cobble. These are his clips, cut by it. Post it, then film the next one." />
+            <Head mine h="Your reel is ready" p="Cut from Peter’s own clips. Post it, then film the next one." />
           </At>
           <At d={[...REEL]} m={[-131, 6106, 262]} at={0.9049} className="n4-reel n4-piece" data-map={SPOT.reel.join()} data-video="" data-until="1.1">
             <Mascot mood="wow" size={84} className="n4-m" />

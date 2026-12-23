@@ -52,7 +52,7 @@ const HEAD: [number, number][] = [
   [AT.ride, -2.2],
   [AT.fix - 0.006, XS[OFF] + 1.67],
   [0.629, XS[OFF] + 1.67], // it moves on once the camera has stepped back
-  [AT.end, XS[SHOTS - 1] + 1.2],
+  [AT.end, XS[SHOTS - 1] + 0.27],
 ];
 /** Where the playhead is, measured from the first clip. It stops for the clip that is off. */
 export function headAt(p: number) {

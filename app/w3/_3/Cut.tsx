@@ -121,8 +121,8 @@ export function Cut() {
           g.globalAlpha = alpha;
           const k = ss(0, 1, (q - LEAVE(lineOf(sec)) - wait) / FLY);
           if (k <= 0 || k >= 1 !== landed) return; // still on the wall
-          // On a wide screen they all come in from the right, where the timeline is still empty: never behind the reel, never over a line that's done.
-          const [x0, y0] = phone || !lane ? cell(i % N) : [lane[0] + ((i * 5) % 4) * (lane[1] / 4), lane[2] + ((i * 3) % 3) * 34];
+          // They all come in from the right, where the timeline is still empty: never behind the reel, never over a line that's done.
+          const [x0, y0] = !lane ? cell(i % N) : phone ? [edge + tw * 0.72 + ((i * 5) % 4) * 16, ty + 2 + ((i * 3) % 3) * 9] : [lane[0] + ((i * 5) % 4) * (lane[1] / 4), lane[2] + ((i * 3) % 3) * 34];
           const x = mix(x0, edge + (sec / SECONDS) * tw, k);
           const y = mix(y0, y1, k);
           g.globalAlpha = alpha * ss(0, 0.12, k);
@@ -365,7 +365,7 @@ export function Cut() {
         {webgl !== null && <canvas ref={cut} key={`t${live}`} className="n3-table" aria-hidden="true" />}
         <div className="n3-say" {...say(0)}>
           <h2>The clips go in.</h2>
-          <p>Thirteen clips Peter filmed: eight of him talking, five of b‑roll. He makes Cobble. By hand, he says, a 20 second reel takes three hours.</p>
+          <p>Thirteen clips Peter filmed, shot by shot: eight of him talking, five of b‑roll. He makes Cobble. By hand, he says, a 20 second reel takes three hours.</p>
         </div>
         <div className="n3-say n3-row" {...say(1)}>
           <h2>Cobble cuts them.</h2>

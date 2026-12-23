@@ -128,7 +128,7 @@ export function Canvas({ children }: { children: ReactNode }) {
     w.querySelectorAll<HTMLElement>("[data-scrub]").forEach((el) => {
       const v = el.querySelector("video");
       const [a, b, t0, t1, cutA, cutB] = el.dataset.scrub!.split(",").map(Number);
-      el.toggleAttribute("data-done", p >= b);
+      el.toggleAttribute("data-done", p >= a + (b - a) * 0.72); // the panel closes up once there's nothing left in it
       if (!v || p < a - 0.12 || p > b + 0.12) return;
       if (v.preload !== "auto") v.preload = "auto";
       // The app's own second of thinking is skipped.
@@ -136,7 +136,7 @@ export function Canvas({ children }: { children: ReactNode }) {
       const t = u > cutA ? u + cutB - cutA : u;
       if (v.readyState && !v.seeking && Math.abs(v.currentTime - t) > 0.04) v.currentTime = t;
     });
-    // Clips: each plays in its slot on the board, then a copy flies to the reel.
+    // Clips: each plays in its slot on the board, then goes to the app's timeline.
     const q = span(p, CUT_AT[0], CUT_AT[1]);
     w.querySelectorAll<HTMLElement>("[data-slot]").forEach((el) => {
       const i = Number(el.dataset.slot);
@@ -153,11 +153,13 @@ export function Canvas({ children }: { children: ReactNode }) {
     });
     w.querySelectorAll<HTMLElement>("[data-tile]").forEach((el) => {
       const i = Number(el.dataset.tile);
-      const t = tile(l, i, clamp(q * 1.6 - i * 0.1));
+      const t = tile(l, i, q);
+      // The clip itself goes: its place on the board is empty until the map puts it back.
+      w.querySelector(`[data-slot="${i}"]`)!.toggleAttribute("data-gone", t.off && !map);
       el.style.transform = `translate(${t.x}px,${t.y}px)`;
       el.style.width = `${t.w}px`;
       el.style.height = `${t.h}px`;
-      el.style.visibility = q > 0 && p < CUT_AT[1] + 0.02 ? "visible" : "hidden";
+      el.style.visibility = t.off && p < CUT_AT[1] + 0.02 ? "visible" : "hidden";
       el.style.opacity = String(1 - span(p, CUT_AT[1] + 0.004, CUT_AT[1] + 0.018));
     });
 

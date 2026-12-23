@@ -1,7 +1,7 @@
 .n4 { --edge: 20px; }
 .n4 h1, .n4 h2 { font-family: var(--font-display); font-weight: 900; letter-spacing: var(--display-tracking); margin: 0; text-wrap: balance; }
 .n4 p { margin: 0; }
-.n4-film { height: 1685vh; }
+.n4-film { height: 1715vh; }
 .n4-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; cursor: grab; }
 .n4-film[data-drag] .n4-stage { cursor: grabbing; }
 .n4-stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -33,6 +33,7 @@
 .n4-hero-cta { display: flex; flex-direction: column; align-items: center; gap: 12px; transition: opacity var(--dur-base) var(--ease-snap); }
 .n4-hero-cta > p { text-wrap: balance; font-size: 15px; line-height: 1.45; color: var(--text-muted); }
 .n4-hero-cta b { font-weight: 600; color: var(--text); }
+.n4-hero-cta p > span { font-size: 17px; color: var(--text); }
 .n4-hero-cta .vdl { justify-content: center; }
 .n4 .vdl-qr-note { max-width: none; white-space: nowrap; font-size: 15px; }
 @media (min-width: 1000px) { .n4-hero-cta br { display: none; } .n4-hero-cta .vdl { flex-wrap: nowrap; flex: none; } }
@@ -91,8 +92,9 @@
 .n4-cards h3 { margin: 0; font-size: 27px; line-height: 1.15; letter-spacing: -0.015em; font-weight: 600; text-wrap: balance; }
 .n4-cards article p { font-size: 19px; line-height: 1.4; color: var(--text-muted); margin-top: 10px; }
 .n4-cards [data-pick][data-on] { outline: 3px solid var(--accent); outline-offset: -3px; }
-.n4-cards:has([data-pick][data-on]) article:not([data-pick]) :is(img, h3) { opacity: calc(0.45 + var(--map, 0) * 0.55); }
-.n4-cards h3, .n4-cards img { transition: opacity var(--dur-slow) var(--ease-snap); }
+.n4-cards:has([data-pick][data-on]) article:not([data-pick]) img { opacity: calc(0.45 + var(--map, 0) * 0.55); }
+.n4-cards:has([data-pick][data-on]) article:not([data-pick]) h3 { color: var(--text-muted); }
+.n4-cards h3, .n4-cards img { transition: opacity var(--dur-slow) var(--ease-snap), color var(--dur-slow) var(--ease-snap); }
 /* On the map the names take over from the headings. */
 .n4-world > .n4-at:has(> h2):not(.n4-piece:not([data-on])) { opacity: calc(1 - var(--map, 0) * 5); }
 /* The app's timeline before the clips land on it: its own empty rows. */
@@ -105,10 +107,8 @@
 .n4-piece.n4-reel video { border-radius: var(--radius-xl); background: var(--footage-bg); }
 .n4-note { font-size: 24px; line-height: 1.35; font-weight: 500; letter-spacing: -0.015em; color: var(--text-muted); opacity: calc((1 - var(--map, 0) * 5) * var(--lines, 1)); }
 [data-step] { transition: opacity var(--dur-base) var(--ease-snap); }
-[data-step][data-dim] { opacity: 0.4 !important; }
-/* The names stay readable: grey until the line gets there. */
-:is(.n4-names b, .n4-map li)[data-step][data-dim] { opacity: 1 !important; color: var(--text-muted); }
-.n4-map li[data-dim] img { opacity: 0.4; }
+/* The whole board is there from the start; a name lights up when the line gets to it. */
+:is(.n4-names b, .n4-map li)[data-step][data-dim] { color: var(--text-muted); }
 .n4-m { position: absolute; right: 34px; bottom: calc(100% - 7px); opacity: calc(1 - var(--map, 0) * 4); }
 .n4-map { display: none; }
 /* The check: line 4 as it was cut and as it was planned, side by side. */
@@ -175,9 +175,9 @@
 }
 /* Where each clip will land, until it does. */
 .n4-slot::before { content: ""; position: absolute; inset: 0; border: 2px dotted var(--dither-dot); border-radius: var(--radius-m); }
-.n4-slot[data-on]::before { opacity: 0; }
+.n4-slot[data-on]:not([data-gone])::before { opacity: 0; }
 .n4-slot video { position: relative; opacity: 0; }
-.n4-slot[data-on] video { opacity: 1; }
+.n4-slot[data-on]:not([data-gone]) video { opacity: 1; }
 .n4-slot video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-m); }
 .n4-tile { position: absolute; left: 0; top: 0; visibility: hidden; z-index: 2; }
 .n4-tile img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-s); max-width: none; }
@@ -219,7 +219,7 @@
   .n4-map strong { left: -48px; top: 6770px; width: 215px; font-family: var(--font-display); font-weight: 900; font-size: 44px; line-height: 1; letter-spacing: var(--display-tracking); }
   .n4-map b { display: block; font-size: 15px; line-height: 22px; font-weight: 600; white-space: nowrap; }
   .n4-m { right: 16px; width: 64px; }
-  .n4-film { height: 1570vh; }
+  .n4-film { height: 1600vh; }
   .n4 h1 { font-size: 36px; }
   .n4-hero { gap: 16px; }
   .n4-lede { font-size: 16px; line-height: 1.35; }

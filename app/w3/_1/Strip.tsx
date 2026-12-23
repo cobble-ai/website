@@ -48,9 +48,9 @@ export function Strip() {
           halftone(c, im, im.naturalWidth, im.naturalHeight, theme, c.clientWidth < 140 ? 3.4 : 4.6);
           const s = faces.current[i];
           if (s) {
-            // On a phone it is tiny: come in closer on the face.
+            // It is small: come in closer on the face.
             const tiny = s.clientWidth < 100;
-            halftone(s, im, im.naturalWidth, im.naturalHeight, theme, tiny ? 2.2 : 3.4, 0.5, tiny ? 1.6 : 1, tiny ? 0.72 : 0.5);
+            halftone(s, im, im.naturalWidth, im.naturalHeight, theme, tiny ? 2.2 : 2.9, 0.5, tiny ? 1.6 : 1.7, tiny ? 0.72 : 0.78);
           }
         }, () => {});
       });
@@ -174,7 +174,7 @@ export function Strip() {
         </p>
       </div>
       <div className="n1-strip-foot">
-        <p>Six of Peter’s tries at one line, from his reel about leaving school. Picking the good one is the job Cobble does for you.</p>
+        <p>Six of Peter’s tries at one line: “Most of my friends think this is the worst decision I’ve ever made.” Picking the good one is the job Cobble does for you.</p>
         <button type="button" className="n1-quiet" data-on={openNow || undefined} disabled={!openNow} onClick={toggle}>
           {playing ? "Pause" : ended ? "Watch it again" : "Play"}
         </button>

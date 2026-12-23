@@ -37,10 +37,14 @@
    order, and the good one opens out into the rest of the row. One move, nothing crosses. */
 .n1-strip { --w: calc(100vw - 2 * var(--edge)); --h: clamp(var(--w) / 3.45, 100svh - 478px, var(--w) / 2.62); position: relative; height: var(--h); }
 .n1-cell { position: absolute; top: 0; left: calc(var(--i) * (var(--w) + 8px) / 6); width: calc((var(--w) - 40px) / 6); height: var(--h); }
-.n1-strip { --s: clamp(40px, 4.4vw, 64px); }
-.n1-strip[data-open] .n1-cell { transition: left 560ms var(--ease-snap), width 560ms var(--ease-snap); width: var(--s); left: calc(var(--i) * (var(--s) + 8px)); }
+/* Open: the five are a small sheet of faces, two across, and the good one takes the rest. The
+   sixth place in the sheet stays empty: that one got out. */
+.n1-strip { --s: calc((var(--h) - 16px) / 3); }
+.n1-strip[data-open] .n1-cell { width: var(--s); height: var(--s); left: calc(var(--col) * (var(--s) + 8px)); top: calc(var(--row) * (var(--s) + 8px)); animation: n1-row 620ms var(--ease-snap) both; }
+.n1-cell { --col: 0; --row: var(--i); }
+.n1-cell:nth-child(n + 4) { --col: 1; --row: calc(var(--i) - 3); }
 .n1-kept { --i: 5; z-index: 1; }
-.n1-strip[data-open] .n1-kept { left: calc(5 * (var(--s) + 8px)); width: calc(var(--w) - 5 * (var(--s) + 8px)); }
+.n1-strip[data-open] .n1-kept { left: calc(2 * (var(--s) + 8px) + 8px); top: 0; width: calc(var(--w) - 2 * (var(--s) + 8px) - 8px); height: var(--h); animation: none; transition: left 560ms var(--ease-snap), width 560ms var(--ease-snap); }
 .n1-five { position: absolute; left: 0; top: 100%; padding-top: 10px; font-size: clamp(15px, 1.4vw, 21px); line-height: 1.2; font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity var(--dur-base) var(--ease-snap) 480ms; }
 [data-open] .n1-five { opacity: 1; }
 .n1-strip:not([data-open]) .n1-five { transition-delay: 0ms; }
@@ -51,11 +55,14 @@
 .n1-cell[data-gone] canvas { opacity: 1; }
 .n1-cell[data-gone] .n1-pic { background: none; }
 /* Once a clip is out it steps back: the good one is the loudest thing there. */
-.n1-strip[data-open] .n1-cell[data-gone] .n1-pic { opacity: 0.6; transition: opacity 700ms var(--ease-snap) 500ms; }
+.n1-strip[data-open] .n1-cell[data-gone] .n1-pic { opacity: 0.85; transition: opacity 700ms var(--ease-snap) 500ms; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .n1-cell[data-gone] .n1-pic { opacity: 0.82; transition: opacity 700ms var(--ease-snap) 500ms; } }
 :root[data-theme="light"] .n1-cell[data-gone] .n1-pic { opacity: 0.82; transition: opacity 700ms var(--ease-snap) 500ms; }
 .n1-pic canvas { background: var(--surface-1); }
-.n1-pic .n1-face { display: none; }
+.n1-pic .n1-face { inset: 0 auto auto 0; border-radius: var(--radius-m); width: var(--s); height: var(--s); }
+.n1-cell[data-gone] .n1-face { opacity: 0; }
+[data-open] .n1-cell[data-gone] .n1-face { opacity: 1; }
+[data-open] .n1-cell[data-gone] canvas:not(.n1-face) { opacity: 0; }
 .n1-saying { display: none; }
 .n1-kept video { object-position: 57% 50%; }
 .n1-kept[data-raw] video { object-position: 12% 50%; }
@@ -86,7 +93,7 @@
 .n1-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: clamp(32px, 4vw, 48px) !important; }
 .n1-steps li > :is(.ps, img) { width: 100%; height: auto; aspect-ratio: 680 / 840; object-fit: cover; border-radius: 40px; }
 /* Every app screen stands in the same plain rim, so black screens don't sink into the page or sit on it as slabs. */
-.n1-steps li > :is(.ps, img), .n1-change > img, .n1-ready { outline: 1px solid var(--line); border: 9px solid var(--surface-1); }
+.n1-steps li > :is(.ps, img), .n1-change > img, .n1-timeline, .n1-ready { outline: 1px solid var(--line); border: 9px solid var(--surface-1); }
 .n1-steps h3 { font-size: clamp(21px, 1.8vw, 26px); font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; margin: 20px 0 8px; }
 .n1-steps li > p { font-size: 17px; line-height: 1.5; max-width: 38ch; text-wrap: pretty; }
 
@@ -109,18 +116,14 @@
 .n1-secs i { justify-self: start; width: 9px; border-radius: 4px; background: var(--text); }
 .n1-secs i[data-cut] { border-radius: 0; background: radial-gradient(circle, var(--dither-dot) 3px, transparent 3.5px) 0 0 / 9px 9px; }
 
-/* One whole phone, large, and what is on it, in words. */
-.n1-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px clamp(32px, 8vw, 120px); align-items: center; }
+/* The app's timeline, close up and large: the thing this section is about. */
+.n1-tools { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 24px clamp(32px, 6vw, 96px); align-items: center; }
 .n1-tools ul { margin-top: clamp(28px, 3vw, 44px); }
 .n1-tools li { padding: 20px 0; border-top: 1px solid var(--line); }
 .n1-tools li:last-child { border-bottom: 1px solid var(--line); }
 .n1-tools h3 { font-size: clamp(21px, 1.8vw, 26px); font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 6px; }
 .n1-tools li p { font-size: 17px; line-height: 1.5; max-width: 34ch; }
-/* Closer in, from the picture down to the buttons: the part this section is about, large enough to read. */
-.n1-tools .n1-phone { width: min(470px, 36vw, calc((100svh - 120px) * 0.56)); }
-.n1-tools .n1-phone img { aspect-ratio: 940 / 1610; object-fit: cover; object-position: 50% 100%; }
-.n1-phone { width: min(100%, 400px); padding: 9px; border-radius: 46px; border: 1px solid var(--line); background: var(--surface-1); }
-.n1-phone img { width: 100%; height: auto; border-radius: 37px; }
+.n1-timeline { width: 100%; height: auto; border-radius: 46px; }
 
 .n1-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 32px 0; }
 .n1-plans article { padding: 32px; border-radius: var(--radius-xl); background: var(--surface-1); }
@@ -180,13 +183,9 @@
   .n1-strip .n1-kept[data-raw] video { object-position: 50% 82%; }
   .n1-strip[data-open] .n1-cell { width: calc((var(--w) - 32px) / 5); height: calc(var(--w) * 0.22 - 8px); left: calc(var(--i) * (var(--w) + 8px) / 5); top: 0; }
   /* The five go out together and come back as one row; then the good one opens. Nothing crosses. */
-  .n1-strip[data-open] .n1-cell { transition: none; animation: n1-row 520ms var(--ease-snap) both; }
   .n1-strip[data-open] .n1-kept { transition: all 480ms var(--ease-snap) 200ms; animation: none; }
-  .n1-pic .n1-face { display: block; inset: 0 auto auto 0; border-radius: var(--radius-m); width: calc((var(--w) - 32px) / 5); height: calc(var(--w) * 0.22 - 8px); }
+  .n1-pic .n1-face { width: calc((var(--w) - 32px) / 5); height: calc(var(--w) * 0.22 - 8px); }
   .n1-strip[data-open] .n1-kept { width: var(--w); height: calc(var(--w) * 0.5625); left: 0; top: calc(var(--w) * 0.22); }
-  .n1-cell[data-gone] .n1-face { opacity: 0; transition: opacity 300ms var(--ease-snap); }
-  [data-open] .n1-cell[data-gone] .n1-face { opacity: 1; }
-  [data-open] .n1-cell[data-gone] canvas:not(.n1-face) { opacity: 0; transition: opacity 300ms var(--ease-snap); }
   .n1-cell figcaption { display: none; }
   .n1-strip-foot p { max-width: 640px; text-wrap: pretty; }
 .n1-strip-foot { margin-top: 12px; flex-direction: column; align-items: start; gap: 12px; }
@@ -197,7 +196,7 @@
   .n1-change > :is(h2, img, div) { grid-column: 1; grid-row: auto; }
   .n1-change > div > p:first-child { margin-top: 0; }
   .n1-ask li { padding: 12px 18px; border-radius: 24px 24px 24px 8px; }
-  .n1-tools .n1-phone { width: 100%; max-width: 400px; justify-self: center; }
+  .n1-timeline { border-radius: 32px; }
   .n1-end { grid-template-columns: minmax(0, 1fr); }
   .n1-ready { width: 100%; margin-bottom: 2px; }
   .n1-links { gap: 0 12px; }
