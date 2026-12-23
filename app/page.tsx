@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { landing } from "@/content/landing";
-import V2Page from "./v/_2/Page";
+import BoardPage from "./_board/Page";
 import { THEME_SCRIPT } from "./v/_shared/ThemeToggle";
 import "./v/_shared/base.css";
 
@@ -44,8 +44,8 @@ export const viewport: Viewport = {
 // Rendered per request: the download button depends on the visitor's device.
 export const dynamic = "force-dynamic";
 
-// The home page is W2 variant 2, "The timeline" (picked by Peter, 23 Dec 2026).
-// The old home page is still in app/_home/ and is no longer used here.
+// The home page is the board (picked by Peter, 24 Dec 2026). The one before it, "The timeline",
+// is still in app/v/_2/, and the first one in app/_home/. Neither is used here.
 const FIRST_SCREEN_FONTS = ["/fonts/nunito-latin-900-normal.woff2", "/fonts/geist-sans-latin-400-normal.woff2"];
 
 export default function Home() {
@@ -55,7 +55,7 @@ export default function Home() {
       {FIRST_SCREEN_FONTS.map((href) => (
         <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
       ))}
-      <V2Page />
+      <BoardPage />
     </>
   );
 }
