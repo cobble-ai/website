@@ -1,6 +1,6 @@
 # W3 report: four home pages
 
-Run: 23 Dec 22:15 to 24 Dec @@END@@ (NZ time). Branch `t3/w3-variants`. Nothing went to `main`. The live home page wasn't touched.
+Run: 23 Dec 22:15 to 24 Dec 06:01 (NZ time). Branch `t3/w3-variants`. Nothing went to `main`. The live home page wasn't touched.
 
 ## 1. In short
 
@@ -12,7 +12,7 @@ Run: 23 Dec 22:15 to 24 Dec @@END@@ (NZ time). Branch `t3/w3-variants`. Nothing 
 
 ## 2. How to look
 
-- **Preview:** @@URL@@/w3
+- **Preview:** https://website-d1o14jjlh-cobble1.vercel.app/w3 (it asks you to log in to Vercel first)
 - Or on your Mac: `git checkout t3/w3-variants && npm install && npm run dev`, then http://localhost:3000/w3
 
 | Page | Start with | Do this |
@@ -182,7 +182,7 @@ The current site still renders the same: 7 pages, 2 widths, 2 modes, 28 of 28 pi
 ## 11. What you do now
 
 **Do now**
-1. Open @@URL@@/w3 (V1 on your phone, the rest on a computer).
+1. Open https://website-d1o14jjlh-cobble1.vercel.app/w3 and log in to Vercel (V1 on your phone, the rest on a computer).
 2. Look at V1 first, next to the current home. Then variant 4, to the very end.
 3. Reply with which one ships and which launch concept to keep.
 
