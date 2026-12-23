@@ -63,6 +63,12 @@ export function AsciiFall() {
           });
         }
       }
+      if (!ps.length) {
+        // Phones hide the lines: go straight to the floor.
+        f.style.setProperty("--fill", "1");
+        setState("floor");
+        return;
+      }
       const color = getComputedStyle(document.documentElement).getPropertyValue("--accent-text").trim();
       const font = getComputedStyle(l).font;
       setState("falling");
