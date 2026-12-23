@@ -37,7 +37,7 @@ export function AsciiFall() {
         return;
       }
       await document.fonts?.ready;
-      await new Promise((r) => setTimeout(r, 900));
+      await new Promise((r) => setTimeout(r, 500));
       const c = canvas.current, w = wrap.current, f = floor.current, l = lines.current;
       if (gone || !c || !w || !f || !l) return;
       const cr = c.getBoundingClientRect();
@@ -67,7 +67,7 @@ export function AsciiFall() {
             ch: t[i], x, y,
             tx: sr.left - cr.left + sr.width * (0.14 + 0.72 * Math.random()),
             ty: sr.top - cr.top + sr.height * (0.12 + 0.76 * Math.random()),
-            d: Math.random() * 380 + (x / cr.width) * 200,
+            d: Math.random() * 220 + (x / cr.width) * 120,
           });
         }
       }
@@ -80,9 +80,9 @@ export function AsciiFall() {
       const color = getComputedStyle(document.documentElement).getPropertyValue("--accent-text").trim();
       const font = getComputedStyle(l).font;
       setState("falling");
-      const dur = 900;
+      const dur = 700;
       const t0 = performance.now();
-      const total = 600 + dur + 250;
+      const total = 340 + dur + 200;
       const frame = (now: number) => {
         if (gone) return;
         const t = now - t0;
@@ -148,7 +148,7 @@ export function AsciiFall() {
       </div>
       <div className="af-phone">
         <div className="af-screen" ref={screen}>
-          <video ref={video} src={REEL.src} poster={REEL.poster} muted playsInline preload="metadata" aria-label="Our reel, edited in Cobble" disablePictureInPicture />
+          <video ref={video} src={REEL.src} poster={REEL.poster} muted playsInline preload="auto" aria-label="Our reel, edited in Cobble" disablePictureInPicture />
         </div>
       </div>
       <PlayButton video={video} className="af-play" />
