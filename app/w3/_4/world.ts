@@ -62,15 +62,16 @@ export const WIDE: Layout = {
   app: { x: 1196, y: 2242, w: 960, h: 723, top: 0.8635, bottom: 0.928, clips: [[233, 430], [432, 572], [575, 726], [729, 825], [828, 935], [938, 1073], [1076, 1161]].map(([a, b]) => [a / 1440, b / 1440] as const) },
 };
 
-/** The map at the end, on phones: name, picture, left, top. */
+/** The map at the end, on phones: name, picture, left, top. Two columns, with the
+ *  dotted line running down between them. */
 export const MAP = [
-  ["You", "/w3/canvas/p-day1.jpg", -167, 7126],
-  ["Story", "/w3/canvas/ui-angle1.webp", 17, 7200],
-  ["Script", "/w3/canvas/script.jpg", -167, 7274],
-  ["Clips", "/w3/canvas/l1.jpg", 17, 7348],
-  ["Cut", "/w3/canvas/cut.jpg", -167, 7422],
-  ["Check", "/w3/canvas/check.jpg", 17, 7496],
-  ["Reel", "/w3/canvas/reel.jpg", -167, 7570],
+  ["You", "/w3/canvas/p-day1.jpg", -167, 7046],
+  ["Story", "/w3/canvas/l1.jpg", 14, 7046],
+  ["Script", "/w3/canvas/script.jpg", -167, 7194],
+  ["Clips", "/w3/canvas/l3.jpg", 14, 7194],
+  ["Cut", "/w3/canvas/cut.jpg", -167, 7342],
+  ["Check", "/w3/canvas/check.jpg", 14, 7342],
+  ["Reel", "/w3/canvas/reel.jpg", -167, 7490],
 ] as const;
 
 export const PHONE: Layout = {
@@ -79,8 +80,8 @@ export const PHONE: Layout = {
   cams: [
     { p: 0, x: 0, y: -30, s: 1 },
     { p: 0.03, x: 0, y: -30, s: 1 },
-    { p: 0.085, x: 0, y: 40, s: 0.6 },
-    { p: 0.13, x: 0, y: 40, s: 0.6 },
+    { p: 0.085, x: 0, y: -20, s: 0.6 },
+    { p: 0.13, x: 0, y: -20, s: 0.6 },
     { p: 0.185, x: 0, y: 1000, s: 1 },
     { p: 0.265, x: 0, y: 1000, s: 1 },
     { p: 0.31, x: 0, y: 1840, s: 1 },
@@ -103,9 +104,9 @@ export const PHONE: Layout = {
     { pts: [[0, 4210], [0, 4410]], a: 0.65, b: 0.685 },
     { pts: [[0, 5040], [0, 5110]], a: 0.755, b: 0.785 },
     { pts: [[0, 5748], [0, 5846]], a: 0.852, b: 0.88 },
-    { pts: [[0, 6530], [0, 6990]], a: 0.935, b: 0.968 },
-    // The way back past every stop, on a map that fits a phone.
-    { pts: MAP.map(([, , x, y]) => [x < 0 ? -20 : 20, y + 42] as [number, number]), a: 0.95, b: 0.995 },
+    { pts: [[0, 6530], [0, 6980]], a: 0.935, b: 0.968 },
+    // Down the middle of the map.
+    { pts: [[0, 6990], [0, 7300], [0, 7616]], a: 0.955, b: 0.995 },
   ],
   board: { x: -167, y: 2444, w: 334, h: 188, step: 262, tx: -167, tw: 334, ty: -32, fs: 18 },
   app: { x: -167, y: 4552, w: 334, h: 474, top: 0.9436, bottom: 0.9937, clips: [[6, 213], [216, 364], [367, 527], [531, 631], [634, 748], [751, 894], [897, 987]].map(([a, b]) => [a / 1000, b / 1000] as const) },

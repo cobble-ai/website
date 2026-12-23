@@ -136,7 +136,7 @@ export function Canvas({ children }: { children: ReactNode }) {
     g.textAlign = "center";
     g.textBaseline = "middle";
     g.font = `500 ${Math.max(13, 22 * k)}px ${MONO}`;
-    const shows = l === WIDE || vw < 500 ? 1 : span(p, 0.01, 0.03); // no pictures beside the box yet, no lines
+    const shows = (l === WIDE ? vw >= 1240 : vw < 500 || vh > 899) ? 1 : span(p, 0.01, 0.03); // no pictures beside the box yet, no lines
     g.globalAlpha = shows;
     s.webs.forEach(({ pts: base, word, side, el }, i) => {
       el.style.marginLeft = l === WIDE ? `${side * out}px` : "";
@@ -173,7 +173,7 @@ export function Canvas({ children }: { children: ReactNode }) {
       const isLight = theme === "light";
       // A dark clip would be a solid block of ink on the light page: hold the average down.
       const mean = isLight ? tones.reduce((a, v) => a + Math.pow(1 - v, 1.2), 0) / tones.length : 0;
-      const hold = mean > 0.34 ? 0.34 / mean : 1;
+      const hold = mean > 0.5 ? 0.5 / mean : 1;
       const adv = b.fs * 0.51;
       const per = Math.floor(b.tw / adv);
       const rows = Math.ceil(ln.t.length / per);
@@ -203,7 +203,7 @@ export function Canvas({ children }: { children: ReactNode }) {
             g.arc(px, py, Math.sqrt(clamp(v)) * cw * 0.5 * k, 0, 7);
             g.fill();
           } else {
-            g.font = `500 ${Math.max(6, ch * 1.15 * k)}px ${MONO}`;
+            g.font = `${isLight ? 700 : 500} ${Math.max(6, ch * (isLight ? 1.3 : 1.15) * k)}px ${MONO}`;
             g.fillText(glyph, px, py);
           }
         }
@@ -214,13 +214,16 @@ export function Canvas({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (reduced) return;
     const setup = () => {
-      const l = window.innerWidth < 1000 ? PHONE : WIDE;
       const hero = world.current?.querySelector<HTMLElement>(".n4-hero");
       const half = (hero?.offsetHeight ?? 560) / 2;
+      const small = window.innerWidth < 1000;
+      // Phones start with the words just under the bar, and a row of pictures below them.
+      const y = window.innerHeight / 2 - half - 80;
+      const l = small ? { ...PHONE, cams: PHONE.cams.map((c) => (c.p <= 0.03 && window.innerWidth < 500 ? { ...c, y } : c)) } : WIDE;
       // On phones the sources stand clear of whatever height the first screen has.
-      if (l === PHONE)
+      if (small)
         world.current?.querySelectorAll<HTMLElement>("[data-src]").forEach((el, i) => {
-          const top = i < 3 ? -half - 178 + [16, 0, 10][i] : half + [76, 110, 60][i - 3];
+          const top = i < 3 ? -half - 178 + [16, 0, 10][i] : half + [40, 62, 30][i - 3];
           // Moved with translate, so nothing counts as a layout shift.
           el.style.translate = `0px ${top - parseFloat(el.style.getPropertyValue("--my"))}px`;
         });

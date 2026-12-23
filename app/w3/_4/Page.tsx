@@ -4,6 +4,7 @@ import { Download } from "../../v/_shared/Download";
 import { Canvas } from "./Canvas";
 import { ThemeToggle } from "../../v/_shared/ThemeToggle";
 import { FOOTER_LINKS } from "../_shared/facts";
+import { FooterMark } from "../_shared/FooterMark";
 import { Bar } from "./Bar";
 import { Chat } from "./Chat";
 import { Film } from "./Film";
@@ -20,10 +21,6 @@ function At({ d, m, at, className, children, ...rest }: { d: Box; m: Box; at?: n
       {children}
     </div>
   );
-}
-/** A real piece of Cobble on a Mac (dark in both modes: the app has no light mode yet). */
-function Piece({ name, alt, w, h }: { name: string; alt: string; w: number; h: number }) {
-  return <img src={`/w3/canvas/ui-${name}.webp`} alt={alt} width={w} height={h} decoding="async" />;
 }
 function Head({ h, p }: { h: string; p: string }) {
   return (
@@ -46,11 +43,17 @@ const SOURCES = [
 const NAMES: [string, number, number][] = [
   ["You", -700, -690],
   ["Story", 860, -560],
-  ["Script", 2200, -560],
+  ["Script", 2130, -560],
   ["Clips", 2320, 540],
   ["Cut", 820, 1980],
   ["Check", -490, 1980],
   ["Reel", -1740, 1980],
+];
+/** The three angles from the recording, word for word, set larger than the app has them. */
+const ANGLES = [
+  { t: "Everyone thinks I’m wrong. Let’s find out.", p: "The bet is the story, so people come back to see who’s right.", src: "/w3/canvas/l1.jpg" },
+  { t: "23 users, then I shut it down", p: "Start with the last startup, then say why this one is different.", src: "/w3/canvas/l2.jpg" },
+  { t: "Day one of going all in", p: "A diary, played straight, from the first day.", src: "/w3/canvas/l3.jpg" },
 ];
 /** Lines 2 to 4 as they stand in the recorded script. */
 const SHOTS = [
@@ -64,7 +67,7 @@ export default function V4Page() {
   return (
     <div className="v-root n4" id="top">
       <Bar>
-        <Download label="Get Cobble" showQr={false} />
+        <Download label="Get the iPhone app" showQr={false} />
       </Bar>
       <main>
         <Canvas>
@@ -72,7 +75,7 @@ export default function V4Page() {
             <h1>What happened this week? Make it a reel.</h1>
             <p className="n4-lede">Cobble is the video editor that plans it with you, then cuts your own clips to the plan.</p>
             <Chat />
-            <div className="n4-hero-cta" data-main-cta="">
+            <div className="n4-hero-cta w3-cta" data-main-cta="">
               <Download id="hero-dl" />
               <p>
                 The editor is on iPhone now. <span>The planning runs on your computer, with your own Claude.</span>
@@ -86,17 +89,23 @@ export default function V4Page() {
             </At>
           ))}
 
-          <At d={[872, -330, 900]} m={[-167, 712, 334]} at={0.162} className="n4-piece">
+          <At d={[872, -346, 900]} m={[-167, 712, 334]} at={0.162} className="n4-piece">
             <Head h="It finds the story" p="Three ways into what you told it. Pick one, mix two, or say no." />
           </At>
-          <At d={[870, -140, 1180]} m={[-150, 838, 300]} at={0.16} className="n4-piece n4-cards">
-            <Piece name="angle1" alt="Angle 1: Everyone thinks I'm wrong. Let's find out." w={472} h={262} />
-            <Piece name="angle2" alt="Angle 2: 23 users, then I shut it down" w={472} h={262} />
-            <Piece name="angle3" alt="Angle 3: Day one of going all in" w={472} h={262} />
+          <At d={[870, -164, 1180]} m={[-167, 846, 334]} at={0.16} className="n4-piece n4-cards">
+            {ANGLES.map((a, i) => (
+              <article key={a.t} data-pick={i === 0 || undefined} data-at={i === 0 ? 0.228 : undefined}>
+                <img src={a.src} alt="" width={720} height={406} />
+                <div>
+                  <h3>{a.t}</h3>
+                  <p>{a.p}</p>
+                </div>
+              </article>
+            ))}
           </At>
 
           <At d={[2210, -250, 480]} m={[-167, 1570, 334]}>
-            <Head h="It writes it in your words" p="Seven lines, and a shot for every line." />
+            <Head h="It writes it in your words" p="A hook, five lines and an end. Every one gets a shot." />
           </At>
           <At d={[2762, -372, 700]} m={[-167, 1706, 334]} at={0.285} className="n4-piece n4-script" data-video="" data-until="0.43">
             <Film name="script" w={1036} h={1200} alt="Cobble writing the script: seven lines, each with a shot under it" />
@@ -115,8 +124,8 @@ export default function V4Page() {
             </ul>
           </At>
 
-          <At d={[2270, 762, 640]} m={[-167, 2270, 334]}>
-            <h2>Every line gets its clip</h2>
+          <At d={[2270, 706, 640]} m={[-167, 2240, 334]}>
+            <Head h="Every line gets its clip" p="These come from a reel Peter already posted, so his captions are on them." />
           </At>
           <div className="n4-board">
             {LINES.map((l, i) => (
@@ -148,7 +157,7 @@ export default function V4Page() {
           </At>
 
           <At d={[-470, 2440, 500]} m={[-167, 5130, 334]}>
-            <Head h="It checks its own work" p="Line 4 was meant to be b‑roll. Cobble noticed. One press, and all seven lines match." />
+            <Head h="It checks its own work" p="Line 4 was meant to be b‑roll. Cobble noticed. One press, and all seven match." />
           </At>
           <At d={[104, 2226, 520]} m={[-167, 5312, 334]} at={0.775} className="n4-piece n4-crop" data-scrub="0.8,0.848,1.6,4.4">
             <Film name="check" ready w={780} h={1154} alt="Cobble's check: six of seven lines match. Line 4 is fixed, and all seven match." />
@@ -173,9 +182,9 @@ export default function V4Page() {
           <div className="n4-map" aria-hidden="true">
             <strong>One reel, start to post.</strong>
             {MAP.map(([n, src, x, y]) => (
-              <figure key={n} style={{ left: x, top: y }} data-side={x < 0 ? "l" : "r"}>
-                <img src={src} alt="" loading="lazy" />
+              <figure key={n} style={{ left: x, top: y }}>
                 <b>{n}</b>
+                <img src={src} alt="" loading="lazy" />
               </figure>
             ))}
           </div>
@@ -184,11 +193,12 @@ export default function V4Page() {
           <h2 id="end-h">So, what happened this week?</h2>
           <p>The editor is on iPhone now. The planning runs on your computer, with your own Claude.</p>
           <p className="n4-small-print">Everything here is the real app and Peter’s real footage. Claude’s lines were written for the recording.</p>
-          <div data-main-cta="">
+          <div className="w3-cta" data-mid="" data-main-cta="">
             <Download id="end-dl" />
           </div>
         </section>
       </main>
+      <FooterMark />
       <footer className="n4-foot">
         <nav aria-label="Footer">
           {FOOTER_LINKS.map((l) => (

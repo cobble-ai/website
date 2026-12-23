@@ -7,7 +7,15 @@ export function Bar({ children }: { children: ReactNode }) {
   // On the canvas the big button shrinks away long before it leaves the screen.
   const [far, setFar] = useState(false);
   const away = useCtaAway();
-  const on = away || far;
+  const [end, setEnd] = useState(false);
+  const on = away || (far && !end);
+  useEffect(() => {
+    const el = document.getElementById("end-dl");
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setEnd(e.isIntersecting), { rootMargin: "-68px 0px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   useEffect(() => {
     const f = (e: Event) => setFar((e as CustomEvent<boolean>).detail);
     window.addEventListener("n4-far", f);

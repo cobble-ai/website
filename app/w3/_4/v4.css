@@ -25,7 +25,7 @@
 }
 .n4-board { display: contents; }
 .n4-hero-cta { display: flex; align-items: center; gap: 10px 22px; transition: opacity var(--dur-base) var(--ease-snap); }
-.n4-hero-cta > p { font-size: 15px; line-height: 1.45; color: var(--text-muted); text-align: left; max-width: 30ch; }
+.n4-hero-cta > p { text-wrap: balance; font-size: 15px; line-height: 1.45; color: var(--text-muted); text-align: left; max-width: 30ch; }
 .n4-hero-cta .vdl { justify-content: center; }
 @media (min-width: 1000px) { .n4-hero-cta .vdl { flex-wrap: nowrap; flex: none; } }
 [data-far] .n4-hero-cta { opacity: 0; }
@@ -57,8 +57,17 @@
 /* The Mac app is dark in both modes: each piece is cut out along its own edge. */
 .n4-piece[data-video], .n4-piece[data-scrub] { border-radius: var(--radius-l); overflow: hidden; outline: 1px solid var(--line); background: var(--footage-bg); }
 .n4-piece[data-video] video, .n4-piece[data-scrub] video { display: block; border-radius: 0; }
+/* The three angles, one of them picked. */
 .n4-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.n4-cards img { border-radius: 8.6% / 15.5%; }
+.n4-cards article { background: var(--surface-1); border-radius: var(--radius-xl); overflow: hidden; outline: 1px solid var(--line); outline-offset: -1px; transition: opacity var(--dur-slow) var(--ease-snap); }
+.n4-cards img { display: block; border-radius: 0; aspect-ratio: 720 / 406; object-fit: cover; }
+.n4-cards article > div { padding: 22px 24px 28px; }
+.n4-cards h3 { margin: 0; font-size: 27px; line-height: 1.15; letter-spacing: -0.015em; font-weight: 600; text-wrap: balance; }
+.n4-cards article p { font-size: 19px; line-height: 1.4; color: var(--text-muted); margin-top: 10px; }
+.n4-cards [data-pick][data-on] { outline: 3px solid var(--accent); outline-offset: -3px; }
+.n4-cards:has([data-pick][data-on]) article:not([data-pick]) { opacity: 0.45; }
+/* On the map the names take over from the headings. */
+.n4-world > .n4-at:has(> h2):not(.n4-piece:not([data-on])) { opacity: calc(1 - var(--map, 0)); }
 .n4-sm, .n4-script-s { display: none; }
 .n4-piece.n4-reel { overflow: visible; outline: 0; background: none; }
 .n4-piece.n4-reel video { border-radius: var(--radius-xl); background: var(--footage-bg); }
@@ -70,7 +79,7 @@
 .n4-names b { font-size: 190px; }
 .n4-names strong { left: -760px; top: 1170px; font-size: 262px; font-weight: 900; }
 
-.n4-end { min-height: 74svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; padding: 96px var(--edge); }
+.n4-end { min-height: calc(100svh - 64px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; padding: 96px var(--edge); }
 .n4 .n4-end h2 { font-size: clamp(42px, 6.4vw, 100px); line-height: 0.98; max-width: 13ch; }
 .n4-end > p { font-size: 18px; color: var(--text-muted); max-width: 44ch; }
 .n4-end .vdl { justify-content: center; }
@@ -85,7 +94,7 @@
 .n4-line[data-flying] { opacity: 0; }
 @media (min-width: 1000px) { .n4-src-l p { text-align: right; } }
 /* Too narrow for the clips to stand beside the box: they come in as it zooms out. */
-@media (min-width: 500px) and (max-width: 1239px) {
+@media (min-width: 1000px) and (max-width: 1239px), (min-width: 500px) and (max-width: 999px) and (max-height: 899px) {
   .n4-src { opacity: 0; transition: opacity var(--dur-slow) var(--ease-snap); }
   [data-out] .n4-src { opacity: 1; }
 }
@@ -99,6 +108,11 @@
   .n4 .n4-at h2 { font-size: 34px; }
   .n4-names { display: none; }
   .n4-cards { grid-template-columns: 1fr; gap: 10px; }
+  .n4-cards article { display: grid; grid-template-columns: 112px 1fr; align-items: center; border-radius: var(--radius-l); }
+  .n4-cards img { height: 100%; aspect-ratio: auto; min-height: 116px; }
+  .n4-cards article > div { padding: 12px 14px; }
+  .n4-cards h3 { font-size: 18px; }
+  .n4-cards article p { font-size: 15px; margin-top: 4px; line-height: 1.35; }
   .n4-lg, .n4-script { display: none; }
   .n4-sm, .n4-script-s { display: block; }
   .n4-script-s { background: var(--footage-bg); color: var(--bone); border-radius: var(--radius-l); padding: 4px 16px; outline: 1px solid var(--line); }
@@ -110,12 +124,10 @@
   .n4-script-s span { font-size: 14px; line-height: 1; padding: 11px 14px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--bone) 22%, transparent); }
   .n4-map { display: block; }
   .n4-map > * { position: absolute; }
-  .n4-map strong { left: -167px; top: 7020px; width: 334px; font-family: var(--font-display); font-weight: 900; font-size: 40px; line-height: 1; letter-spacing: var(--display-tracking); }
-  .n4-map figure { margin: 0; width: 150px; height: 84px; }
-  .n4-map img { width: 150px; height: 84px; object-fit: cover; object-position: 50% 20%; border-radius: var(--radius-m); display: block; }
-  .n4-map b { position: absolute; top: 50%; translate: 0 -50%; font-family: var(--font-display); font-weight: 900; font-size: 22px; letter-spacing: var(--display-tracking); }
-  .n4-map [data-side="l"] b { left: calc(100% + 34px); }
-  .n4-map [data-side="r"] b { right: calc(100% + 34px); }
+  .n4-map strong { left: 14px; top: 7516px; width: 153px; font-family: var(--font-display); font-weight: 900; font-size: 27px; line-height: 1.04; letter-spacing: var(--display-tracking); }
+  .n4-map figure { margin: 0; width: 153px; }
+  .n4-map img { width: 153px; height: 100px; object-fit: cover; object-position: 50% 20%; border-radius: var(--radius-m); display: block; }
+  .n4-map b { display: block; font-size: 17px; line-height: 26px; font-weight: 600; }
   .n4-m { right: 16px; width: 64px; }
   .n4-hero-cta > p { text-align: center; }
   .n4-crop video { height: 420px; object-fit: cover; object-position: 0 0; }
@@ -123,8 +135,10 @@
   .n4-film { height: 1100vh; }
   .n4 h1 { font-size: 36px; }
   .n4-hero { gap: 16px; }
-  .n4-lede { font-size: 16px; }
-  .n4-chat form { padding: 16px; }
+  .n4-lede { font-size: 16px; line-height: 1.35; }
+  .n4-chat form { padding: 14px 16px; }
+  .n4-chips { gap: 6px; }
+  .n4-chips button { min-height: 44px; }
   .n4-chat textarea { font-size: 20px; }
   .n4-chips { margin-top: 10px; }
   .n4-play { padding: 12px; }
