@@ -1,0 +1,15 @@
+@import url("../../../public/../docs/design/tokens/tokens.css");
+@font-face{font-family:Nunito;font-weight:900;src:url(../../../public/fonts/nunito-latin-900-normal.woff2)}
+@font-face{font-family:Geist;font-weight:400;src:url(../../../public/fonts/geist-sans-latin-400-normal.woff2)}
+@font-face{font-family:Geist;font-weight:600;src:url(../../../public/fonts/geist-sans-latin-600-normal.woff2)}
+@font-face{font-family:"Geist Mono";font-weight:400;src:url(../../../public/fonts/geist-mono-latin-400-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font-family:Geist;min-height:100vh;overflow-x:hidden}
+.d{font-family:Nunito;font-weight:900;letter-spacing:-.03em;line-height:.95}
+.m{font-family:"Geist Mono";font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:14px;background:var(--accent);color:var(--on-accent);font-weight:600}
+.mut{color:var(--text-muted)}
+.phone{border-radius:44px;background:var(--surface-2);padding:10px;width:280px}
+.phone>img{border-radius:34px;width:100%;display:block;background:#000}
+.dither{position:absolute;inset:auto 0 0 0;height:240px}
+.tag{font:12px "Geist Mono";color:var(--text-muted)}

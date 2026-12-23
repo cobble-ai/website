@@ -1,0 +1,13 @@
+<link rel=stylesheet href=s.css><style>
+.track{position:fixed;top:0;left:0;right:0;height:56px;background:var(--surface-1);display:flex;align-items:end;padding:0 24px 8px;gap:0}
+.track i{flex:1;height:22px;border-radius:6px;background:var(--surface-2);margin-right:4px;font:11px "Geist Mono";color:var(--text-muted);padding:4px 6px;font-style:normal}
+.ph{position:absolute;top:6px;bottom:4px;left:18%;width:2px;background:var(--accent)}
+main{display:grid;grid-template-columns:1.1fr 1fr;padding:120px 96px 0;min-height:100vh;align-items:center;position:relative}
+h1{font-size:112px}.cloud{position:relative;width:420px;height:620px;margin:auto;font:13px "Geist Mono";color:var(--dither-dot);white-space:pre;line-height:1.15;opacity:.9}
+@media(max-width:600px){main{grid-template-columns:1fr;padding:84px 20px}h1{font-size:52px}.cloud{width:300px;height:420px;font-size:10px}.track i:nth-child(n+5){display:none}}
+</style><div class=track><i>0:00 hero</i><i>0:04 plan</i><i>0:09 clips</i><i>0:14 cut</i><i>0:20 check</i><i>0:26 price</i><i>0:31 us</i><span class=ph></span></div>
+<main><div><p class=tag>0:00</p><h1 class=d>Your plan, cut into a reel.</h1><p class=mut style="margin:20px 0 28px;font-size:18px">Cobble is an iPhone editor that builds the cut from what you planned.</p><span class=btn>Download on the App Store</span></div>
+<div class=cloud id=c></div></main><div class="dither" style="background-image:radial-gradient(circle,var(--dither-dot) 1.6px,transparent 2px);background-size:9px 9px;-webkit-mask-image:radial-gradient(ellipse 50% 100% at 70% 110%,#000 30%,transparent 72%)"></div>
+<script>
+const c=document.getElementById('c'),W=40,H=60,r=' .:-=+*#';let s='';for(let y=0;y<H;y++){for(let x=0;x<W;x++){const edge=(x<2||x>W-3||y<2||y>H-3);const near=Math.random()<.04;s+=edge?r[3+((x+y)%4)]:near?r[1+Math.floor(Math.random()*3)]:' '}s+='\n'}c.textContent=s;
+</script>
