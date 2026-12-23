@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { DAY } from "@/content/w3";
 import { useIdle, useReducedMotion, useScrub, useTheme, useWebGL } from "../_shared/hooks";
 import type { Film, Theme } from "./film";
-import { OFF, PLAN, passes } from "./plan";
+import { AT, OFF, PLAN, passes } from "./plan";
 
 function tokens(): Theme {
   const cs = getComputedStyle(document.documentElement);
@@ -14,11 +14,11 @@ function tokens(): Theme {
   return { bg, text: v("--text"), muted: light ? v("--text") : v("--text-muted"), accent: light ? v("--dither-dot") : v("--accent"), light };
 }
 
-/** The reel opens on Peter at the desk (its sixth shot). */
-const REEL_FROM = 1.86;
+/** The frame in the real app's viewer, and Peter's face for the last dot. */
+const IN_APP = 8.64;
 const FACE = 5.45;
 
-export type Cue = { id: string; from: number; to: number; text: ReactNode };
+export type Cue = { id: string; from: number; to: number; text: ReactNode; plays?: boolean };
 
 /** at: where its button goes. from: when it lights up. */
 export type Stage = { label: string; at: number; from: number };
@@ -30,6 +30,9 @@ export function Scene({ title, cues, stages, still }: { title: ReactNode; cues: 
   const film = useRef<Film | null>(null);
   const p = useRef(0);
   const [ready, setReady] = useState(false);
+  const [state, setState] = useState<"playing" | "paused" | "ended">("paused");
+  const held = useRef(false);
+  const began = useRef(false);
   const idle = useIdle();
   const webgl = useWebGL();
   const reduced = useReducedMotion();
@@ -68,6 +71,17 @@ export function Scene({ title, cues, stages, still }: { title: ReactNode; cues: 
 
   // The reel plays, clean, only while it fills the screen.
   const raf = useRef(0);
+  // While the reel plays, the scene is drawn on every frame.
+  const tick = useRef(() => {});
+  useEffect(() => {
+    tick.current = () => {
+      raf.current = 0;
+      if (!began.current) return;
+      film.current?.render(p.current);
+      if (!video.current?.paused) raf.current = requestAnimationFrame(tick.current);
+    };
+    return () => cancelAnimationFrame(raf.current);
+  }, []);
   const onScrub = useCallback((at: number) => {
     p.current = at;
     film.current?.render(at);
@@ -77,32 +91,45 @@ export function Scene({ title, cues, stages, still }: { title: ReactNode; cues: 
       if (on) el.dataset.on = "";
       else delete el.dataset.on;
     });
+    if (root.current) root.current.dataset.beat = at >= AT.app && at < AT.reel ? "app" : at >= AT.fix && at < AT.fixed + 0.02 ? "fix" : "";
     const v = video.current;
     if (!v) return;
-    const playing = at > 0.735 && at < 0.9;
-    if (at > 0.5 && v.preload === "none") v.preload = "auto";
-    if (playing && v.paused && !v.ended) v.play().catch(() => {});
-    if (!playing && !v.paused) v.pause();
-    if (at < 0.7 && v.readyState && Math.abs(v.currentTime - REEL_FROM) > 0.05) v.currentTime = REEL_FROM;
-    // In the dot, the reel rests on Peter's face.
-    if (at >= 0.9 && v.readyState && v.currentTime !== FACE) v.currentTime = FACE;
-    const tick = () => {
-      raf.current = 0;
-      if (!v.paused) {
-        film.current?.render(p.current);
-        raf.current = requestAnimationFrame(tick);
-      }
+    if (at > 0.45 && v.preload === "none") v.preload = "auto";
+    const seek = (t: number) => {
+      if (v.readyState && Math.abs(v.currentTime - t) > 0.05) v.currentTime = t;
     };
-    if (playing && !raf.current) raf.current = requestAnimationFrame(tick);
+    const showing = at > AT.reel - 0.005 && at < AT.again;
+    if (showing) {
+      // From the top, every time it is reached.
+      if (!began.current) {
+        began.current = true;
+        held.current = false;
+        v.currentTime = 0;
+      }
+      if (v.paused && !v.ended && !held.current) v.play().catch(() => {});
+    } else {
+      began.current = false;
+      if (!v.paused) v.pause();
+      seek(at >= AT.again ? FACE : IN_APP);
+    }
+    if (showing && !raf.current) raf.current = requestAnimationFrame(tick.current);
   }, []);
+  const toggle = () => {
+    const v = video.current;
+    if (!v) return;
+    if (v.ended) v.currentTime = 0;
+    held.current = !v.paused;
+    if (v.paused) v.play().then(() => (raf.current ||= requestAnimationFrame(tick.current))).catch(() => {});
+    else v.pause();
+  };
   useScrub(root, onScrub);
 
   return (
     <div className="n2-film" ref={root} data-ready={ready || undefined} data-still={webgl === false || reduced || undefined}>
       <div className="n2-stage">
         <canvas ref={canvas} aria-hidden="true" />
-        <video ref={video} src={DAY.src} muted playsInline preload="none" width={960} height={720} aria-hidden="true" tabIndex={-1} />
-        <div className="n2-title" data-from="-1" data-to="0.06" data-on="">
+        <video ref={video} src={DAY.src} onPlay={() => setState("playing")} onPause={(e) => setState(e.currentTarget.ended ? "ended" : "paused")} onEnded={() => setState("ended")} muted playsInline preload="none" width={960} height={720} aria-hidden="true" tabIndex={-1} />
+        <div className="n2-title" data-from="-1" data-to="0.05" data-on="">
           {title}
         </div>
         <ol className="n2-cues">
@@ -111,11 +138,16 @@ export function Scene({ title, cues, stages, still }: { title: ReactNode; cues: 
               <p>
                 <span>{c.text}</span>
               </p>
+              {c.plays && (
+                <button type="button" onClick={toggle}>
+                  {state === "playing" ? "Pause" : state === "ended" ? "Play it again" : "Play"}
+                </button>
+              )}
             </li>
           ))}
         </ol>
         {/* The plan stays on screen while the cut is made and checked against it. */}
-        <ol className="n2-plan" data-from="0.545" data-to="0.752" aria-label="The plan">
+        <ol className="n2-plan" data-from={AT.ride - 0.01} data-to={AT.grow} aria-label="The plan">
           {PLAN.map((l) => (
             <li key={l.shot} data-from={passes(l.shot)} data-to="2" data-off={l.shot === OFF || undefined}>
               <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">

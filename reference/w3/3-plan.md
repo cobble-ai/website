@@ -67,3 +67,16 @@ Worst first (from the review and my own look):
 3. "Say it. It's edited." showed soft footage of a phone, not the app.
 
 Fixed: a new, darker hero clip, drawn the right way round in both modes. The hero is pinned until it's clean. The real iPhone and Mac screens develop instead, and the Mac picture no longer shows the chat column. The mascot stands on the footer's line.
+
+## Independent review 2 (24 Dec, 00:00, a new reviewer)
+Scores: Wow 4, Great to look at 3, Clarity 4, Product as hero 3, Texture 3, Craft 3, On brand 4, Conversion 4, Phone 4, Light 3. Total 35.
+
+## Round 5 (24 Dec, 00:25)
+Scores (mine): Wow 5, Great to look at 4, Clarity 4, Product as hero 5, Texture 5, Craft 4, On brand 4, Conversion 4, Phone 4, Light 4. Total 43.
+
+Worst first (from the review and my own look):
+1. The page showed the computer app but the button gets you the iPhone app.
+2. The editor was a still picture, and pale while it developed in light mode.
+3. The ending repeated the first screen.
+
+Fixed: the hero says what is on iPhone and what is on a Mac. A real phone recording comes first, then the real Mac editor playing, then the reel Cobble really exported. Screens develop on black in both modes.

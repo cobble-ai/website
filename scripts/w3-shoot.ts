@@ -32,9 +32,9 @@ const MOMENTS: Record<string, Moment[]> = {
     { name: "seconds", start: center(".n1-gone") },
   ],
   "2": [
-    ...both({ name: "ideas-to-list", step: depth(0.06, 0.3), every: 60 }),
-    ...both({ name: "list-to-clips", step: depth(0.31, 0.49), every: 60 }),
-    ...both({ name: "timeline", step: depth(0.5, 0.78), every: 60 }),
+    ...both({ name: "ideas-to-list", step: depth(0.06, 0.29), every: 60 }),
+    ...both({ name: "list-to-clips", step: depth(0.29, 0.47), every: 60 }),
+    ...both({ name: "timeline", step: depth(0.47, 0.83), every: 60 }),
     { name: "weeks", step: depth(0.86, 1), every: 60 },
   ],
   "3": [

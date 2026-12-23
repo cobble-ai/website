@@ -62,3 +62,16 @@ Worst first (from the review and my own look):
 3. The end showed the app's "done" screen with a keyboard, not the reel.
 
 Fixed: the stations now make one loop, closer together and about 1.7 times bigger. Each line of the script becomes a clip that really plays. Lines keep clear of the button. The real finished cut plays at the end, then the camera pulls back to show the whole route with a name on every stop.
+
+## Independent review 2 (24 Dec, 00:00, a new reviewer)
+Scores: Wow 4, Great to look at 3, Clarity 4, Product as hero 4, Texture 4, Craft 3, On brand 4, Conversion 4, Phone 3, Light 3. Total 36.
+
+## Round 5 (24 Dec, 00:25)
+Scores (mine): Wow 5, Great to look at 4, Clarity 4, Product as hero 5, Texture 5, Craft 4, On brand 4, Conversion 4, Phone 4, Light 4. Total 43.
+
+Worst first (from the review and my own look):
+1. The six pictures sat too close to the box once the camera moved.
+2. Real screens were cropped mid-word.
+3. The end map could not be read on a phone.
+
+Fixed: the pictures move apart as the camera leaves. Every screen is cut along its own edge. The seven clips land on the real app’s own timeline, which then plays. The map got names, bigger pictures and its own phone version.

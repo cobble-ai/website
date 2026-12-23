@@ -5,37 +5,39 @@ import { ThemeToggle } from "../../v/_shared/ThemeToggle";
 import { FAQ, FOOTER_LINKS } from "../_shared/facts";
 import { Bar } from "./Bar";
 import { Scene, type Cue, type Stage } from "./Scene";
+import { AT } from "./plan";
 import "./v2.css";
 
 const posted = POST_WEEKS.filter((w) => w[1] > 0).length;
 
+// There is always one on screen: each starts where the last one ends.
 const CUES: Cue[] = [
-  { id: "field", from: 0.065, to: 0.11, text: "It starts with your week. All of it." },
-  { id: "ideas", from: 0.135, to: 0.215, text: "Tell Cobble what happened. It finds the ones worth posting." },
-  { id: "list", from: 0.255, to: 0.33, text: "One of them becomes a plan, shot by shot." },
-  { id: "slots", from: 0.375, to: 0.43, text: "Every line gets a place to land." },
-  { id: "clips", from: 0.44, to: 0.5, text: "You film it. Your clips fill the gaps." },
-  { id: "tl", from: 0.54, to: 0.615, text: "Cobble lays them down in order. All 58." },
-  { id: "check", from: 0.625, to: 0.735, text: "Then it checks the cut against the plan, and fixes what’s off." },
-  { id: "post", from: 0.79, to: 0.87, text: "That’s your reel. Post it." },
-  { id: "weeks", from: 0.93, to: 1.1, text: `Then do it again. Peter’s last 26 weeks: a reel went up in ${posted}.` },
+  { id: "ideas", from: 0.056, to: AT.pick, text: "Tell Cobble what happened this week. It finds the ideas worth posting." },
+  { id: "pick", from: AT.pick, to: 0.178, text: "You pick one." },
+  { id: "list", from: 0.178, to: AT.slots, text: "It becomes a plan, shot by shot." },
+  { id: "slots", from: AT.slots, to: AT.clips, text: "Every line gets a place to land." },
+  { id: "clips", from: AT.clips, to: AT.cut, text: "You film it. Your clips fill the gaps." },
+  { id: "tl", from: AT.cut, to: AT.fix - 0.01, text: "Cobble lays them down in order." },
+  { id: "check", from: AT.fix - 0.01, to: AT.end, text: "It checks the cut against the plan, and puts back what’s off." },
+  { id: "app", from: AT.end, to: AT.reel - 0.012, text: "Here it is in the real app. Six lines planned, six lines ticked." },
+  { id: "post", from: AT.reel - 0.012, to: AT.again, text: "That’s your reel. Post it.", plays: true },
+  { id: "weeks", from: AT.again, to: 1.1, text: `Then do it again. Peter’s last 26 weeks: a reel went up in ${posted}.` },
 ];
 const STAGES: Stage[] = [
-  { label: "Idea", at: 0, from: -1 },
-  { label: "Plan", at: 0.29, from: 0.215 },
-  { label: "Film", at: 0.475, from: 0.435 },
-  { label: "Cut", at: 0.58, from: 0.53 },
-  { label: "Check", at: 0.665, from: 0.625 },
-  { label: "Reel", at: 0.83, from: 0.755 },
-  { label: "Again", at: 1, from: 0.9 },
+  { label: "Idea", at: 0.115, from: -1 },
+  { label: "Plan", at: 0.235, from: 0.178 },
+  { label: "Film", at: 0.39, from: AT.clips },
+  { label: "Cut", at: 0.52, from: AT.cut },
+  { label: "Check", at: 0.745, from: AT.fix - 0.01 },
+  { label: "Reel", at: 0.85, from: AT.grow + 0.01 },
+  { label: "Again", at: 1, from: AT.again },
 ];
 // The still version, for reduced motion and for browsers with no WebGL.
 const BOARD = [
-  { s: [0], t: "Tell Cobble what happened. It finds the ones worth posting." },
-  { s: [29], t: "One of them becomes a plan, shot by shot." },
-  { s: [1, 4, 11], t: "You film it. Every clip goes under its line." },
-  { s: [16, 18, 20, 33, 40, 41], t: "Cobble cuts all 58 in order, then checks the cut against the plan." },
+  { s: [29], t: "“Pov: your app launches in 2 days.” You pick an idea, and it becomes a plan, shot by shot." },
+  { s: [0, 1, 4, 11, 29, 41], t: "You film it. Every clip goes under its line." },
 ];
+const STILL_HERO = [5, 0, 1, 16, 4, 41];
 
 export default function V2Page() {
   return (
@@ -50,11 +52,16 @@ export default function V2Page() {
           title={
             <>
               <h1>Watch an idea become a reel.</h1>
-              <p>Cobble is the video editor that starts before you film: the idea, the plan, the cut, the post.</p>
+              <p>Cobble is the video editor that starts before you film. It finds the idea, plans the shots and cuts your clips.</p>
               <div data-main-cta="">
                 <Download id="hero-dl" />
               </div>
-              <p className="n2-scroll">Scroll to play it. The iPhone editor is out today.</p>
+              <p className="n2-scroll">On iPhone now: the cut and the captions. The planning runs on your computer, with your own Claude. Scroll to see it all.</p>
+              <div className="n2-still-hero" aria-hidden="true">
+                {STILL_HERO.map((i) => (
+                  <img key={i} src={dayShot(i)} alt="" width={480} height={360} loading="lazy" />
+                ))}
+              </div>
             </>
           }
           still={
@@ -70,6 +77,10 @@ export default function V2Page() {
                     <p>{b.t}</p>
                   </li>
                 ))}
+                <li>
+                  <img src="/w3/day/app.webp" alt="Cobble on a computer: six planned lines, each ticked, beside the reel and its timeline" width={2400} height={1500} loading="lazy" />
+                  <p>Cobble lays them down in order, then checks the cut against the plan.</p>
+                </li>
               </ol>
               <video src="/w3/day/reel.mp4" poster="/w3/day/reel.jpg" width={960} height={720} controls muted playsInline preload="none" aria-label="The finished reel: Pov, your app launches in 2 days" />
               <div className="n2-still-weeks" role="img" aria-label={`A reel went up in ${posted} of Peter's last 26 weeks`}>
@@ -90,8 +101,8 @@ export default function V2Page() {
               <dd>Peter’s, all of it. No stock, nothing generated. “Pov: your app launches in 2 days”, 13 December.</dd>
             </div>
             <div>
-              <dt>Shot list</dt>
-              <dd>Written back from the finished reel for this page.</dd>
+              <dt>Shot list and timeline</dt>
+              <dd>Worked back from the finished reel for this page: 58 clips and six lines, laid out in the real app.</dd>
             </div>
             <div>
               <dt>The brains</dt>
@@ -124,6 +135,7 @@ export default function V2Page() {
         </section>
       </main>
       <footer className="n2-foot">
+        <strong>cobble</strong>
         <nav aria-label="Footer">
           {FOOTER_LINKS.map((l) => (
             <a key={l.label} href={l.href}>

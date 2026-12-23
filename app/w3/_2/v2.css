@@ -25,17 +25,25 @@
 .n2-title:not([data-on]) [data-main-cta] { display: none; }
 .n2-title h1 { font-size: clamp(46px, 6.6vw, 108px); line-height: 0.98; max-width: 11ch; }
 .n2-title > p { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.45; max-width: 40ch; text-wrap: balance; }
-.n2-title .vdl { justify-content: center; }
-.n2-title .n2-scroll { font-size: 15px; color: var(--text-muted); }
+.n2-title .vdl { flex-direction: column; justify-content: center; }
+.n2-title .n2-scroll { font-size: 15px; color: var(--text-muted); max-width: 46ch; }
 
 /* Subtitles: one at a time. The scene fades out behind them. */
 .n2-cues li { position: absolute; left: 0; right: 0; bottom: 92px; padding: 0 var(--edge); text-align: center; opacity: 0; visibility: hidden; transition: opacity 200ms var(--ease-snap), visibility 200ms; }
 .n2-cues li[data-on] { opacity: 1; visibility: visible; }
-.n2-cues p { font-size: clamp(21px, 2.1vw, 32px); font-weight: 500; line-height: 1.5; text-wrap: balance; max-width: 38ch; margin: 0 auto; }
+.n2-cues button { min-height: 44px; margin-top: 8px; padding: 0 18px; border: 0; border-radius: var(--radius-l); background: var(--surface-2); color: var(--text); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
+.n2-cues li:has(button) { bottom: 66px; }
+.n2-cues p { font-size: clamp(21px, 2.1vw, 32px); font-weight: 500; line-height: 1.5; text-wrap: balance; max-width: 56ch; margin: 0 auto; }
 .n2 .n2-plan { position: absolute; left: 0; right: 0; top: 96px; padding: 0 var(--edge); display: flex; justify-content: center; gap: 8px 30px; flex-wrap: wrap; opacity: 0; visibility: hidden; transition: opacity 300ms var(--ease-snap), visibility 300ms; }
 .n2-plan[data-on] { opacity: 1; visibility: visible; }
 .n2-plan li { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 500; color: var(--text-muted); transition: color var(--dur-base) var(--ease-snap); }
 .n2-plan li[data-on] { color: var(--text); }
+.n2-plan li { transition: color var(--dur-base) var(--ease-snap), opacity var(--dur-base) var(--ease-snap); }
+/* While the check has stopped on one line, the others step back. */
+.n2-film[data-beat="fix"] .n2-plan li:not([data-off]) { opacity: 0.35; }
+.n2-film[data-beat="fix"] .n2-plan li[data-off] { color: var(--text); font-weight: 700; }
+/* The real app shows its own plan, so ours goes. */
+@media (min-width: 600px) { .n2-film[data-beat="app"] .n2-plan { opacity: 0; visibility: hidden; } }
 .n2-plan path { opacity: 0; }
 .n2-plan li[data-on] path { opacity: 1; }
 .n2-plan li[data-on] circle { opacity: 0; }
@@ -47,11 +55,15 @@
 .n2-rail button { min-height: 44px; min-width: 44px; padding: 0 14px; border: 0; background: none; font: inherit; font-size: 15px; color: var(--text-muted); cursor: pointer; }
 .n2-rail button[data-on] { color: var(--text); font-weight: 600; }
 
-.n2-still { display: none; }
+.n2-still, .n2-still-hero { display: none; }
+.n2-film[data-still] .n2-still-hero { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; width: min(1080px, 100%); margin-top: 24px; }
+.n2-still-hero img { width: 100%; height: auto; border-radius: var(--radius-s); }
 .n2-film[data-still] { height: auto; }
 .n2-film[data-still] .n2-stage { position: relative; height: 88svh; }
 .n2-film[data-still] :is(canvas, .n2-cues, .n2-plan, .n2-rail, .n2-scroll), .n2-film[data-still] .n2-stage video { display: none; }
 .n2-film[data-still] .n2-still { display: grid; gap: 72px; justify-items: center; padding: 0 var(--edge) 40px; text-align: center; }
+.n2-film[data-still] .n2-title { opacity: 1; visibility: visible; }
+.n2-film[data-still] .n2-title [data-main-cta] { display: block; }
 .n2-still ol { display: grid; gap: 72px; width: 100%; max-width: 1080px; }
 .n2-still li > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .n2-still li > div[data-n="1"] { grid-template-columns: minmax(0, 480px); justify-content: center; }
@@ -60,17 +72,17 @@
 .n2-still > video { width: min(960px, 100%); height: auto; border-radius: var(--radius-m); }
 .n2-still-weeks { display: grid; grid-template-columns: repeat(13, 1fr); gap: 10px; width: min(620px, 100%); }
 .n2-still-weeks i { aspect-ratio: 1; border-radius: 50%; border: 2px dotted var(--text-muted); }
-.n2-still-weeks i[data-on] { border: 0; background: var(--dither-dot); }
+.n2-still-weeks i[data-on] { border: 0; background: var(--text); }
 @media (prefers-reduced-motion: reduce) { .n2-film { height: auto; } }
 
-.n2-credits { padding: clamp(110px, 14vw, 200px) var(--edge) 0; text-align: center; }
-.n2-credits h2, .n2-faq h2 { font-size: clamp(34px, 4.6vw, 68px); line-height: 1; }
+.n2-credits { padding: clamp(96px, 10vw, 128px) var(--edge) 0; text-align: center; }
+.n2-credits h2, .n2-faq h2 { font-size: clamp(34px, 4.6vw, 64px); line-height: 1; }
 .n2-credits dl { display: grid; gap: 26px; margin: 48px auto 0; max-width: 880px; }
 .n2-credits dl > div { display: grid; grid-template-columns: 1fr 1.6fr; gap: 28px; text-align: left; }
 .n2-credits dt { text-align: right; color: var(--text-muted); }
 .n2-credits dt, .n2-credits dd { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; text-wrap: pretty; }
 .n2-credits dd { font-weight: 500; }
-.n2-faq { padding: clamp(110px, 13vw, 180px) var(--edge) 0; text-align: center; }
+.n2-faq { padding: clamp(96px, 10vw, 128px) var(--edge) 0; text-align: center; }
 .n2-faq > div { max-width: 720px; margin: 40px auto 0; text-align: left; }
 .n2-faq details { border-top: 1px solid var(--line); }
 .n2-faq details:last-child { border-bottom: 1px solid var(--line); }
@@ -79,16 +91,19 @@
 .n2-faq summary::after { content: "+"; font-family: var(--font-mono); font-size: 22px; color: var(--accent-text); }
 .n2-faq details[open] summary::after { content: "-"; }
 .n2-faq details p { padding: 0 0 24px; color: var(--text-muted); }
-.n2-end { min-height: 80svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; text-align: center; padding: 96px var(--edge); }
-.n2-end h2 { font-size: clamp(64px, 12vw, 200px); line-height: 0.92; }
+.n2-end { min-height: 60svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; text-align: center; padding: 96px var(--edge); }
+.n2-end h2 { font-size: clamp(64px, 10vw, 128px); line-height: 0.92; }
 .n2-end .vdl { justify-content: center; }
 .n2-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 32px; padding: 18px var(--edge) 30px; border-top: 1px solid var(--line); }
+.n2-foot strong { font-family: var(--font-display); font-weight: 900; font-size: 26px; letter-spacing: -0.03em; }
 .n2-foot nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .n2-foot a { min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; text-decoration: none; color: var(--text-muted) !important; }
 .n2-theme { min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-l); background: var(--surface-2); color: var(--text); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
 
+@media (max-height: 780px) { .n2-title { gap: 14px; } .n2-title h1 { font-size: clamp(46px, 5.6vw, 84px); } }
 @media (max-width: 760px) {
-  .n2-film { height: 900vh; }
+  .n2-film { height: 1000vh; }
+  .n2-film[data-still] .n2-still-hero { grid-template-columns: repeat(3, 1fr); }
   .n2-rail button { padding: 0 8px; font-size: 14px; }
   .n2-cues li { bottom: 80px; }
   .n2 .n2-plan { display: grid; grid-template-columns: auto auto; gap: 6px 14px; justify-content: space-between; top: 80px; }

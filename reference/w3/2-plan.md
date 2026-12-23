@@ -75,3 +75,16 @@ Worst first (from the review and my own look):
 3. The end was a jump: the reel left, then 26 orange circles.
 
 Fixed: real stills from the reel float around the title. The six lines of the plan stay on screen and tick off as the playhead passes them; the clip that's out of place is one of them. The reel stands at the end of its own timeline, then shrinks into this week's dot. Subtitles have no plates; the scene fades behind them. Phones get their own camera: the clips stand up like cards.
+
+## Independent review 2 (24 Dec, 00:00, a new reviewer)
+Scores: Wow 4, Great to look at 3, Clarity 4, Product as hero 3, Texture 4, Craft 3, On brand 3, Conversion 4, Phone 3, Light 3. Total 34.
+
+## Round 5 (24 Dec, 00:25)
+Scores (mine): Wow 5, Great to look at 4, Clarity 4, Product as hero 4, Texture 5, Craft 4, On brand 4, Conversion 4, Phone 4, Light 4. Total 42.
+
+Worst first (from the review and my own look):
+1. A film about an editor that never showed the editor.
+2. About a third of it had no caption, and some stops were shapeless specks.
+3. On phones the timeline was a pile of overlapping cards.
+
+Fixed: the clips now fly off the 3D timeline into the real app (a real screen, with this reel and these six lines in it), the reel grows out of its viewer, plays from the top, then becomes this week’s dot. There is always one caption. The idea that gets picked is the title of the reel at the end. The camera stops while the check puts a clip back. Phones face the timeline straight on. In light mode the dots take the clip’s own colours.

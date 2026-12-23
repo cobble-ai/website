@@ -63,3 +63,18 @@ Worst first (from the review and my own look):
 3. The mascot sat on a headline. The big reel started downloading at once, which slowed the page.
 
 Fixed: two big asks with a smaller clip. Quotes have their own space on phones. Smaller step titles, shorter gaps, no dimming; with reduced motion each step has its own picture. The page ends on the app's own "Your first cut is ready" screen. The reel loads only once the first clips have played.
+
+## Independent review 2 (24 Dec, 00:00, a new reviewer)
+Scores: Wow 4, Great to look at 3, Clarity 4, Product as hero 4, Texture 3, Craft 3, On brand 3, Conversion 4, Phone 4, Light 4. Total 36.
+
+Blind head-to-head, same night: a third reviewer, who was not told which was which, picked this page over the current home on all seven questions, 88% sure.
+
+## Round 5 (24 Dec, 00:25)
+Scores (mine): Wow 4, Great to look at 4, Clarity 5, Product as hero 5, Texture 4, Craft 4, On brand 4, Conversion 5, Phone 4, Light 4. Total 43.
+
+Worst first (from the review and my own look):
+1. The finished clip never got its moment.
+2. The dots meant two things.
+3. The dotted faces fell apart on phones and in light mode.
+
+Fixed: the good clip opens into an iPhone. Dots now only mean "not in the reel", and "The dots are what’s gone" counts 0:44 down to 0:37 with them. Bigger dots. The two weakest sections went; three close-ups of the real editor came in.
