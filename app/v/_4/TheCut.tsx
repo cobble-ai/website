@@ -47,8 +47,8 @@ export function TheCut() {
 
   // Reduced motion: the end state, every line matched.
   const at = reduced && !playing && t < 0 ? REEL.duration : t;
-  // A line counts once its clip is on screen.
-  const matched = PLAN.filter((l) => at >= l.start && at > 0).length;
+  const done = PLAN.filter((l) => at >= l.end - 0.05).length;
+  const now = PLAN.find((l) => at >= l.start && at < l.end - 0.05);
 
   return (
     <div ref={ref} className="v4-cut">
@@ -82,7 +82,13 @@ export function TheCut() {
           })}
         </ol>
         <p className="v4-check-sum" data-on={at > 0}>
-          Matches the plan: <span className="v4-num">{matched} of 6</span>
+          {done === 6 ? (
+            <>All six lines are in the cut.</>
+          ) : (
+            <>
+              Playing line <span className="v4-num">{now ? now.n : done + 1} of 6</span>
+            </>
+          )}
         </p>
         <button
           type="button"

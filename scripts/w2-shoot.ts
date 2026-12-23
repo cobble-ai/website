@@ -54,7 +54,7 @@ const MOMENTS: Record<string, Moment[]> = {
       name: "line-build-phone",
       width: 375,
       height: 812,
-      trigger: [{ kind: "scrollTo", selector: ".v4-line", block: "center" }],
+      trigger: [{ kind: "scrollTo", selector: ".v4-line:nth-of-type(2)", block: "center" }],
       frames: 12,
       interval: 150,
     },

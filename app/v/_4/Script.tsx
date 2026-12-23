@@ -16,6 +16,7 @@ const RAMP = " .:-=+*#%@";
 // pass, so the sixth build doesn't repeat the first.
 const FULL = { cells: [26, 15, 9], sweep: [460, 240, 220] };
 const QUICK = { cells: [15, 9], sweep: [300, 220] };
+const PHONE = "(max-width: 600px)";
 const HOLD = 220;
 const FADE = 160;
 
@@ -100,8 +101,9 @@ function Line({ line, onDone }: { line: PlanLine; onDone: (n: number) => void })
       c.height = Math.round(h * dpr);
       const ctx = c.getContext("2d");
       if (!ctx) return toClip(true);
-      const color = getComputedStyle(f).getPropertyValue("--dither-dot").trim() || "#F65A24";
-      const { cells, sweep } = line.n === 1 ? FULL : QUICK;
+      const color = getComputedStyle(f).getPropertyValue("--dither-dot").trim();
+      // The first build on the page gets the full three passes.
+      const { cells, sweep } = line.n === 1 || window.matchMedia(PHONE).matches ? FULL : QUICK;
       const levels = cells.map((cell) => drawLevel(img, w, h, cell, dpr, color));
       setPhase("build");
       const t0 = performance.now();
@@ -140,7 +142,13 @@ function Line({ line, onDone }: { line: PlanLine; onDone: (n: number) => void })
         if (!e.isIntersecting || started.current) return;
         started.current = true;
         io.disconnect();
+        // Only lines 1 and 2 build from characters (one texture moment each);
+        // later lines just cut in, so the build stays special.
         if (reduced) toClip(false);
+        else if (line.n > 2) toClip(true);
+        // Phones: line 1's clip is on the first screen from the start (it is the
+        // page's largest paint), so line 2 is the first build there.
+        else if (line.n === 1 && window.matchMedia(PHONE).matches) toClip(true);
         else build();
       },
       // Line 1 starts in the first screen, so it builds on load.

@@ -4,7 +4,7 @@
 
 - Three complete, different home pages are live on the branch preview at `/v/1`, `/v/2` and `/v/3`, with a side-by-side page at `/v`. Each one shows our real reel's plan becoming the cut.
 - All three pass the build, Lighthouse mobile (performance 100 / 100 / 94, accessibility 100 on all three) and both colour modes. None reaches the bar (Wow and Edge = 5): in the last round, fresh independent reviewers scored them 32, 35 and 32 out of 50 (reviews 10–12, on the final build; every fix has now had a fresh review). Wow is 2–3 on all three; Edge visible is 3 on V1 and V2 and 2 on V3. Reviewer scores move about ±3 between rounds.
-- **Wildcard `/v/4`, "The script"** (Phase 5) is done too. The page is the reel's plan in giant type, one line per screen. As each line scrolls in, its clip builds up beside it out of orange characters taken from that clip's own frame, coarse to fine and left to right. Then the real clip plays, and a cut strip at the bottom fills. One fresh review scored it 33 out of 50 (Wow 3, Edge 3). Lighthouse is 100/100.
+- **Wildcard `/v/4`, "The script"** (Phase 5) is done too. The page is the reel's plan in giant type, one line per screen. As each line scrolls in, its clip builds up beside it out of orange characters taken from that clip's own frame, coarse to fine and left to right. Then the real clip plays, and a cut strip at the bottom fills. Two fresh reviews scored it 33 and 32 out of 50 (Wow 3, Edge 3 both times). Lighthouse is 91/100.
 - The limit is the material, not the build. Adding the live site's real Cobble screen recordings lifted the scores, but reviewers then hit what is in those recordings: garbled transcript lines, the word "takes", old-brand teal. A fresh 20-second recording of the current app turning a plan into a cut is the one thing that would move Wow and Edge.
 
 ## 2. How to look
@@ -33,7 +33,7 @@
 - **Wow set:** the hero's plan lines falling into the phone; the receipts; the counter counting up once.
 - **Strongest:** the most honest and factual page. **Weakest:** the lowest wow; reviewers called the centerpiece "subtitles next to a video".
 
-### 4 · Wildcard: The script — "Cobble cuts your clips to the plan you wrote."
+### 4 · Wildcard: The script — "Cobble cuts your clips to the plan you write."
 - **Idea:** the whole page is the plan. Each of the six lines takes a screen, in type as big as the headline: beat, line, timecode and what is said.
   - When a line scrolls in, the frame beside it fills with orange characters. They are sampled from that line's real clip, in three passes from coarse to fine, each sweeping left to right (P6).
   - Then the characters go and the real clip plays once. Nothing is ever drawn over footage (X4).
@@ -56,6 +56,17 @@
     - The reviewer wanted the line's own letters to travel into the frame. That is V1's mechanic, so it would break the variance gate.
     - On phones the first clip is below the first screen.
     - Six builds in a row stop feeling special after the second.
+- **Then I fixed two of those:** on phones and tablets the words and the clip now sit side by side, so line 1's clip is on the first screen. The later builds were made quicker.
+- **Review 14** (fresh, on that build): **32/50**.
+  - Scores: Wow 3, Edge 3, Clarity 4, Product 2, Craft 3, Brand 3, Restraint 3, Conversion 4, Phone 4, Light 3.
+  - Fixed after the review:
+    - The count said "Matches the plan: 1 of 6" before anything was ticked. It now says "Playing line n of 6", and "All six lines are in the cut" at the end. Nothing claims a check that doesn't happen.
+    - The lede now says up front that the plan was "written from its own captions". The headline says "the plan you write".
+    - Only lines 1 and 2 build from characters; lines 3–6 just cut in. That's one texture moment per line section, and the build stays special.
+    - A "Skip to the finished cut" link sits in the hero.
+    - The raw hex fallback is gone.
+    - On phones, line 1's clip shows at once and line 2 is the first build. Before this, the clip appearing late made it the page's largest paint (5 s), and Lighthouse performance fell to 81.
+  - Not fixed: "the product never appears". No Cobble screen is shown, only the finished reel. This is the same material limit as on 1–3.
 
 ## 4. Variance scores
 
@@ -180,7 +191,7 @@ Why none reaches 5 on Wow or Edge: the reviewers now score the footage itself. O
 | /v/1 | 100 | 100 | 0.9 s | 10 ms | 0 |
 | /v/2 | 100 | 100 | 0.9 s | 40 ms | 0 |
 | /v/3 | 94 | 100 | 3.0 s | 0 ms | 0 |
-| /v/4 (wildcard) | 100 | 100 | 0.9 s | 10 ms | 0 |
+| /v/4 (wildcard) | 91 | 100 | 3.5 s | 10 ms | 0 |
 
 `npm run build` passes. `npm run lint` has 2 errors and 2 warnings, all in `app/api/waitlist/route.ts` and `components/IntroAnimation.tsx`, which this branch doesn't touch; `app/v` is clean.
 

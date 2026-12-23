@@ -3,12 +3,13 @@ import { Download } from "../_shared/Download";
 import { ThemeToggle } from "../_shared/ThemeToggle";
 import { Script } from "./Script";
 import { TheCut } from "./TheCut";
+import { PLAN } from "@/content/reel-plan";
 import "./v4.css";
 
 // Variant 4 · the wildcard · "The script". The whole page is the plan of our
 // reel, one line per screen in giant type. Each line becomes its real clip
 // beside it as you scroll; the cut strip fills; then the joined cut plays and
-// is checked against the plan.
+// is ticked off line by line.
 export default function V4Page() {
   return (
     <div className="v-root v4">
@@ -19,16 +20,21 @@ export default function V4Page() {
         <Download kind="secondary" label="Get the app" showQr={false} className="v4-navdl" />
       </header>
 
+      {/* Line 1 builds from this frame on the first screen. */}
+      <link rel="preload" as="image" href={PLAN[0].poster} />
       <main>
         <section className="v4-hero" id="top" aria-labelledby="h1">
           <h1 id="h1" className="v4-h1">
-            Cobble cuts your clips to the plan you wrote.
+            Cobble cuts your clips to the plan you write.
           </h1>
           <div className="v4-hero-side">
             <p className="v4-lede">
-              An iPhone video editor. Here is one of our reels as a plan, line by line. Scroll, and each line becomes its clip.
+              An iPhone video editor. Here is one of our reels as a plan, written from its own captions. Scroll, and each line becomes its clip.
             </p>
             <Download id="hero-dl" />
+            <a className="v4-skip" href="#cut">
+              Skip to the finished cut
+            </a>
           </div>
         </section>
 
@@ -44,7 +50,7 @@ export default function V4Page() {
             Six lines in. One cut out.
           </h2>
           <p className="v4-sub">
-            The six clips, joined: the real reel, checked against its plan as it plays. {EDITED_IN_COBBLE}
+            The six clips, joined: the real reel. Each line is ticked as the reel reaches it. {EDITED_IN_COBBLE}
           </p>
           <TheCut />
           <p className="v4-note">The plan was written down afterwards, from the reel’s own captions.</p>
