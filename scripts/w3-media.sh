@@ -46,7 +46,7 @@ cut DgKvDvxsQDm 87.46 0.36 "crop=784:588:148:228,scale=900:-2" 21 demo/line-red 
 for v in before pop red; do ffmpeg -v error -y -sseof -0.05 -i $OUT/demo/line-$v.mp4 -frames:v 1 -q:v 3 $OUT/demo/line-$v.jpg; done
 
 # --- Screens of the app that is in the App Store today (inside of the drawn phone only).
-for n in 3-ask-cobble:ask; do
+for n in 3-ask-cobble:ask 1-first-cut:editor; do
   node -e 'require("sharp")(process.argv[1]).extract({left:133,top:470,width:940,height:2036}).webp({quality:86}).toFile(process.argv[2])' "assets-in/appstore/${n%%:*}.png" "$OUT/ui/${n##*:}.webp"
 done
 

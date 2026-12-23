@@ -102,3 +102,14 @@ Worst first (from the review and my own look):
 3. The columns didn't line up from section to section.
 
 Fixed: The ask screen is a clean copy of the real one. The picture now grows out of the dots smoothly. One column line for the whole page. The Mac section shows one edit made by hand.
+
+## Independent review 5 (24 Dec, 01:40, a new reviewer)
+Scores: Wow 4, Great to look at 4, Clarity 4, Product as hero 3, Texture 4, Craft 4, On brand 4, Conversion 4, Phone 4, Light 4. Total 39.
+
+## Round 8 (24 Dec, 02:10)
+Worst first (from the review and my own look):
+1. The product showed late, and small.
+2. The big wall was pretty but didn't explain anything.
+3. In light mode the hero had a dark oval round the face.
+
+Fixed: New centerpiece from a real project: thirteen clips develop, twelve fly to the places they have in the real cut, one stays behind as dots, and the finished reel comes up and plays. In the hero Peter develops along his own outline (found on this Mac, frame by frame) while the room stays characters. A strip of frames with a playhead says “video editor”. The ask screen has its cut beside it. The editor is wider.

@@ -110,3 +110,14 @@ Worst first (from the review and my own look):
 3. It wasn't clear what happens on the computer and what happens on the phone.
 
 Fixed: The wrong clip gets a frame while the rest dim, and the app's own button "Use the plan" swaps it. Plan lines sit under the clips. Each caption says where it happens. The app shows sooner and larger.
+
+## Independent review 5 (24 Dec, 01:40, a new reviewer)
+Scores: Wow 4, Great to look at 4, Clarity 4, Product as hero 4, Texture 4, Craft 3, On brand 4, Conversion 4, Phone 4, Light 4. Total 39.
+
+## Round 8 (24 Dec, 02:10)
+Worst first (from the review and my own look):
+1. The planned clips got lost in the timeline between 52 quick cuts.
+2. The wrong clip was still hard to spot, and sat behind its neighbours.
+3. The weeks at the end didn't say when they were.
+
+Fixed: The six planned clips stand full width on the timeline and carry their line. The quick cuts between them are thin slivers. The wrong clip comes to the front, clean. The last grid has its first and last date.

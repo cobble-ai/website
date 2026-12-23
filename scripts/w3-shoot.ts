@@ -38,6 +38,7 @@ const MOMENTS: Record<string, Moment[]> = {
     { name: "weeks", step: depth(0.86, 1), every: 60 },
   ],
   "3": [
+    { name: "arrive", every: 200, start: async () => {} },
     {
       name: "develop",
       every: 90,
@@ -47,13 +48,13 @@ const MOMENTS: Record<string, Moment[]> = {
       },
     },
     { name: "develop-phone", w: 375, h: 812, every: 90, start: async (p) => p.waitForTimeout(1500), step: async (p, i) => p.evaluate((y) => window.scrollTo(0, y), i * 34) },
-    { name: "sheet", every: 90, step: async (p, i) => p.evaluate((f) => { const el = document.querySelector<HTMLElement>(".n3-sheet"); if (el) window.scrollTo(0, el.offsetTop + f * (el.offsetHeight - innerHeight)); }, i / 11) },
+...both({ name: "cut", every: 250, step: async (p, i) => p.evaluate((f) => { const el = document.querySelector<HTMLElement>(".n3-cut"); if (el) window.scrollTo(0, el.offsetTop + f * (el.offsetHeight - innerHeight)); }, i / 11) }),
   ],
   "4": [
     ...both({ name: "web", step: depth(0.02, 0.2), every: 60 }),
-    ...both({ name: "lines", step: depth(0.44, 0.62), every: 60 }),
-    ...both({ name: "cut-and-check", step: depth(0.6, 0.86), every: 60 }),
-    { name: "loop", step: depth(0.88, 1), every: 60 },
+    ...both({ name: "lines", step: depth(0.42, 0.69), every: 60 }),
+    ...both({ name: "cut-and-check", step: depth(0.69, 0.88), every: 60 }),
+    { name: "loop", step: depth(0.92, 1), every: 60 },
   ],
 };
 const SCREENS = [[375, 812], [768, 1024], [1280, 800], [1440, 900]] as const;

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import { useReducedMotion, useScrub, useTheme } from "../_shared/hooks";
-import { CUT_AT, FAR, LINES, LINE_LEN, PHONE, WIDE, camera, clamp, ease, lineAt, span, tile, type Layout } from "./world";
+import { CUT_AT, FAR, LINES, PHONE, WIDE, camera, clamp, ease, slot, span, tile, turn, type Layout } from "./world";
 
 const RAMP = " .:-=+*#%@";
 const MONO = '"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace';
@@ -34,7 +34,7 @@ export function Canvas({ children }: { children: ReactNode }) {
   const cv = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
   const theme = useTheme();
-  const st = useRef<{ p: number; pan: Pt; tones: number[][]; l: Layout; paths: Pt[][]; webs: { pts: Pt[]; word: string; side: number; el: HTMLElement }[]; stops: { el: HTMLElement; x: number }[] } | null>(null);
+  const st = useRef<{ p: number; pan: Pt; tones: number[][]; /** Where each printed letter of each line stands. */ letters: [number, number, string][][]; l: Layout; paths: Pt[][]; webs: { pts: Pt[]; word: string; side: number; el: HTMLElement }[]; stops: { el: HTMLElement; x: number }[] } | null>(null);
 
   const paint = useCallback(() => {
     const s = st.current;
@@ -57,7 +57,7 @@ export function Canvas({ children }: { children: ReactNode }) {
       window.dispatchEvent(new CustomEvent("n4-far", { detail: p > FAR }));
     }
     stage.toggleAttribute("data-out", p > 0.01);
-    const map = l === WIDE ? ease(span(p, 0.95, 0.978)) : 0;
+    const map = l === WIDE ? ease(span(p, 0.9557, 0.9805)) : 0;
     w.style.setProperty("--map", String(map));
     // On the way back to the map every piece moves under its name, and grows.
     if (l === WIDE)
@@ -93,7 +93,7 @@ export function Canvas({ children }: { children: ReactNode }) {
     const q = span(p, CUT_AT[0], CUT_AT[1]);
     w.querySelectorAll<HTMLElement>("[data-slot]").forEach((el) => {
       const i = Number(el.dataset.slot);
-      const on = p > lineAt(i) + LINE_LEN * 0.94;
+      const on = turn(p, i) > 0.94;
       if (on === el.hasAttribute("data-on")) return;
       el.toggleAttribute("data-on", on);
       const v = el.querySelector("video");
@@ -148,11 +148,11 @@ export function Canvas({ children }: { children: ReactNode }) {
     g.textAlign = "center";
     g.textBaseline = "middle";
     g.font = `500 ${Math.max(13, 22 * k)}px ${MONO}`;
-    const shows = (l === WIDE ? vw >= 1400 : vw < 500 || vh > 899) ? 1 : span(p, 0.01, 0.03); // no pictures beside the box yet, no lines
+    const shows = (l === WIDE ? vw >= 1240 : vw < 500 || vh > 899) ? 1 : span(p, 0.01, 0.03); // no pictures beside the box yet, no lines
     g.globalAlpha = shows;
     s.webs.forEach(({ pts: base, word, side, el }, i) => {
       // On a phone the pictures above the box are under the bar until it zooms out: so are their lines.
-      g.globalAlpha = shows * (l !== WIDE && side < 0 ? span(p, 0.03, 0.06) : 1);
+      g.globalAlpha = shows * (vw < 500 && side < 0 ? span(p, 0.03, 0.06) : 1);
       el.style.marginLeft = l === WIDE ? `${side * out}px` : "";
       el.style.marginTop = l === WIDE ? "" : `${side * out}px`;
       const n = base.length - 1;
@@ -174,26 +174,23 @@ export function Canvas({ children }: { children: ReactNode }) {
     // A line becomes a shot: its letters break up, fly across and fill the frame.
     const b = l.board;
     LINES.forEach((ln, i) => {
-      const t = span(p, lineAt(i), lineAt(i) + LINE_LEN);
+      const t = turn(p, i);
       const el = w.querySelector<HTMLElement>(`[data-line="${i}"]`);
       if (el) {
         el.toggleAttribute("data-spent", t > 0.12);
-        el.toggleAttribute("data-flying", t > 0 && t < 0.62);
+        el.toggleAttribute("data-flying", t > 0 && t < 0.8);
       }
       if (t <= 0 || t >= 0.94) return; // the clip itself takes over at 0.94
       const tones = s.tones[i];
       if (!tones) return;
-      const [cw, ch] = [b.w / COLS, b.h / ROWS];
+      const at = s.letters[i];
+      if (!at?.length) return;
+      const box = slot(l, i);
+      const [cw, ch] = [box.w / COLS, box.h / ROWS];
       const isLight = theme === "light";
       // A dark clip would be a solid block of ink on the light page: hold the average down.
       const mean = isLight ? tones.reduce((a, v) => a + Math.pow(1 - v, 1.2), 0) / tones.length : 0;
       const hold = mean > 0.5 ? 0.5 / mean : 1;
-      const adv = b.fs * 0.51;
-      const per = Math.floor(b.tw / adv);
-      const rows = Math.ceil(ln.t.length / per);
-      const y0 = b.y + i * b.step;
-      // The set line leaves before its letters show, so the two never sit on top of each other.
-      g.globalAlpha = span(t, 0.03, 0.07);
       for (let y = 0; y < ROWS; y++)
         for (let x = 0; x < COLS; x++) {
           const n = y * COLS + x;
@@ -201,27 +198,26 @@ export function Canvas({ children }: { children: ReactNode }) {
           v = isLight ? Math.pow(1 - v, 1.2) * hold : Math.pow(v, 0.8) * 1.2;
           const rnd = ((n * 7919) % 101) / 101;
           const f = ease(clamp((t - 0.09 - rnd * 0.28) / 0.45));
-          const chars = ln.t.length;
-          const src = n % chars;
-          const sx = b.tx + (src % per) * adv;
-          const sy = y0 + b.ty + (Math.floor(src / per) - (rows - 1) / 2) * b.fs * 1.3;
-          const dx = b.x + (x + 0.5) * cw;
-          const dy = y0 + (y + 0.5) * ch;
+          // Every letter starts exactly on the printed one, in its own type.
+          const src = n % at.length;
+          const [sx, sy, letter] = at[src];
+          const dx = box.x + (x + 0.5) * cw;
+          const dy = box.y + (y + 0.5) * ch;
           const px = X(sx + (dx - sx) * f);
           const py = Y(sy + (dy - sy) * f - Math.sin(f * 3.14) * (l === WIDE ? 26 : 0) * (rnd - 0.3));
-          if (!seen(px, py) || (n >= chars * 2 && f < 0.05)) continue;
-          const glyph = f < 0.6 ? ln.t[src] : RAMP[Math.floor(clamp(v, 0, 0.999) * 10)];
+          if (!seen(px, py) || (n >= at.length && f < 0.05)) continue;
+          const glyph = f < 0.6 ? letter : RAMP[Math.floor(clamp(v, 0, 0.999) * 10)];
           const toDot = span(t, 0.74, 0.9);
           if (toDot > rnd) {
             g.beginPath();
             g.arc(px, py, Math.sqrt(clamp(v)) * cw * 0.5 * k, 0, 7);
             g.fill();
           } else {
-            g.font = `${isLight ? 700 : 500} ${Math.max(6, ch * (isLight ? 1.3 : 1.15) * k)}px ${MONO}`;
+            const size = b.fs + (Math.max(6, ch * (isLight ? 1.3 : 1.15)) - b.fs) * Math.min(1, f * 5);
+            g.font = f < 0.2 ? `500 ${size * k}px ${css.fontFamily}` : `${isLight ? 700 : 500} ${size * k}px ${MONO}`;
             g.fillText(glyph, px, py);
           }
         }
-      g.globalAlpha = 1;
     });
   }, [theme]);
 
@@ -259,12 +255,28 @@ export function Canvas({ children }: { children: ReactNode }) {
         const cy = y + h / 2;
         const wide = l === WIDE;
         const from: Pt = wide ? [cx > 0 ? x - 10 : x + w + 10, cy] : [cx, cy > 0 ? y - 8 : y + h + 8];
-        const to: Pt = wide ? [cx > 0 ? 400 : -400, clamp(cy * 0.16, -40, 50) + 60] : [cx * 0.5, cy > 0 ? half + 16 : -half - 16];
+        const to: Pt = wide ? [(cx > 0 ? 1 : -1) * ((hero?.offsetWidth ?? 790) / 2 + 5), clamp(cy * 0.16, -40, 50) + 60] : [cx * 0.5, cy > 0 ? half + 16 : -half - 16];
         return { pts: dots([from, to], 10), word: el.dataset.src ?? "", side: (wide ? cx > 0 : cy > 0) ? 1 : -1, el };
       });
       const old = st.current;
       const stops = Array.from(world.current?.querySelectorAll<HTMLElement>(":scope > .n4-at") ?? []).map((el) => ({ el, x: el.offsetLeft + el.offsetWidth / 2 }));
-      st.current = { stops, p: old?.p ?? 0, pan: [0, 0], tones: old?.tones ?? [], l, paths: l.route.map((r) => dots(r.pts, 10)), webs };
+      // The printed letters, measured, in canvas pixels.
+      const letters = LINES.map((_, i) => {
+        const p = world.current!.querySelector<HTMLElement>(`[data-line="${i}"] p`)!;
+        const box = p.getBoundingClientRect();
+        const z = box.width / p.offsetWidth || 1;
+        const el = p.parentElement!;
+        const text = p.firstChild!;
+        const r = document.createRange();
+        return Array.from(p.textContent ?? "").flatMap((ch, n): [number, number, string][] => {
+          if (ch === " ") return [];
+          r.setStart(text, n);
+          r.setEnd(text, n + 1);
+          const q = r.getBoundingClientRect();
+          return [[el.offsetLeft + p.offsetLeft + ((q.left + q.right) / 2 - box.left) / z, el.offsetTop + p.offsetTop + ((q.top + q.bottom) / 2 - box.top) / z, ch]];
+        });
+      });
+      st.current = { stops, letters, p: old?.p ?? 0, pan: [0, 0], tones: old?.tones ?? [], l, paths: l.route.map((r) => dots(r.pts, 10)), webs };
       paint();
     };
     setup();
@@ -282,9 +294,15 @@ export function Canvas({ children }: { children: ReactNode }) {
         if (live && st.current) st.current.tones[i] = Array.from({ length: COLS * ROWS }, (_, n) => (d[n * 4] * 0.3 + d[n * 4 + 1] * 0.59 + d[n * 4 + 2] * 0.11) / 255);
       }, () => {});
     });
+    document.fonts.ready.then(() => live && setup());
+    const reel = world.current?.querySelector<HTMLVideoElement>(".n4-reel video");
+    const said = Array.from(world.current?.querySelectorAll<HTMLElement>("[data-from]") ?? []);
+    const say = () => said.forEach((el, i) => el.toggleAttribute("data-now", !!reel && !reel.ended && reel.currentTime > 0 && reel.currentTime >= Number(el.dataset.from) - 0.05 && reel.currentTime < Number(said[i + 1]?.dataset.from ?? 99) - 0.05));
+    ["timeupdate", "ended"].forEach((e) => reel?.addEventListener(e, say));
     window.addEventListener("resize", setup);
     return () => {
       live = false;
+      ["timeupdate", "ended"].forEach((e) => reel?.removeEventListener(e, say));
       window.removeEventListener("resize", setup);
     };
   }, [reduced, paint]);

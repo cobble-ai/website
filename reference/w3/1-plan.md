@@ -100,3 +100,14 @@ Worst first (from the review and my own look):
 3. The last screen didn't fit: the headline sat under the bar.
 
 Fixed: Add and Ask are now clean copies of the real app screens. The strip's height follows the window. The big 0:37 clock has its sentence beside it. The last screen fits in one window.
+
+## Independent review 5 (24 Dec, 01:40, a new reviewer)
+Scores: Wow 4, Great to look at 3, Clarity 5, Product as hero 4, Texture 4, Craft 3, On brand 4, Conversion 5, Phone 4, Light 4. Total 40.
+
+## Round 8 (24 Dec, 02:10)
+Worst first (from the review and my own look):
+1. The headline said nine, the picture showed six.
+2. The change demo was one small clip that swapped in place, easy to miss.
+3. The third step ended on an empty “ready” card, with no footage in it.
+
+Fixed: The headline counts what you see: six clips, one kept. The three versions of the line stand side by side and play left to right. The third step shows the real first cut, open in the editor. Stray caption letters and the drawn phone's side buttons are gone.

@@ -97,3 +97,14 @@ Worst first (from the review and my own look):
 3. The check showed a problem but not its fix.
 
 Fixed: The pieces move under their own names for the last map. Neighbouring stops fade while one is being read. The check swaps the wrong clip for the right one. The iPhone app sits beside the last headline.
+
+## Independent review 5 (24 Dec, 01:40, a new reviewer)
+Scores: Wow 4, Great to look at 3, Clarity 4, Product as hero 4, Texture 4, Craft 3, On brand 4, Conversion 4, Phone 4, Light 4. Total 38.
+
+## Round 8 (24 Dec, 02:10)
+Worst first (from the review and my own look):
+1. The recordings disagreed: the script, the timeline and the check showed different things for the same lines.
+2. Too many stops were a headline beside a half-empty screen.
+3. Letters crossed words that people were reading.
+
+Fixed: The script, the cut and the check are recorded again, from one project. The check shows line 4 before and after, side by side. The last line's clip fills the screen. The reel stop lists the plan and lights each line as it's said. Letters lift off from the exact place they were printed, and a line only comes back once they're gone. The whole phone shows at the end.
