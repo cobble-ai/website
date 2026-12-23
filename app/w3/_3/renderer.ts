@@ -18,7 +18,7 @@ uniform vec2 fit;      // cover scale
 uniform vec2 focus;    // cover offset
 uniform vec2 grid;     // dev grid size
 uniform float light;   // 1 = light mode
-uniform float gain;
+uniform vec2 levels;    // the darkest and the brightest tone worth telling apart
 uniform vec3 ink, bg;
 uniform float macro;
 uniform vec2 cells;    // a board of pictures: how many across and down (1, 1 = one picture)
@@ -35,12 +35,12 @@ float tone(vec2 c, float s){
   float a = avg(c, s);
   vec2 d = s*2.2/res;
   float n = .25*(lum(c+vec2(d.x,0.))+lum(c-vec2(d.x,0.))+lum(c+vec2(0.,d.y))+lum(c-vec2(0.,d.y)));
-  float v = smoothstep(.05, .82/gain, a + (a-n)*1.3);
-  return light>.5 ? pow(1.-v, 1.5) : pow(v, 1.5); // ink where the picture is dark on a light page, where it's bright on a dark one
+  float v = smoothstep(levels.x, levels.y, a + (a-n)*1.3);
+  return light>.5 ? pow(1.-v, 1.1) : pow(v, 1.4); // ink where the picture is dark on a light page, where it's bright on a dark one
 }
 float hash(vec2 q){ return fract(sin(dot(q, vec2(41.3,289.1)))*43758.5453); }
 float glyph(vec2 px, float s, float l){
-  vec2 cell = vec2(s*.62, s);
+  vec2 cell = vec2(s*.5, s); // two to a square, so no character is ever cut by the next stage
   vec2 g = floor(px/cell); vec2 f = fract(px/cell);
   float v = tone((g+.5)*cell/res, s);
   float k = floor(clamp(v,0.,.999)*10.);
@@ -100,6 +100,19 @@ export class Renderer {
   w = 1;
   h = 1;
   macro: number;
+  private levels: [number, number] | null = null;
+  /** Sets the tones by what is on screen now, so a bright room and a dark one both read. */
+  level() {
+    if (!this.src) return;
+    const c = document.createElement("canvas");
+    c.width = c.height = 24;
+    const g = c.getContext("2d", { willReadFrequently: true })!;
+    g.drawImage(this.src, 0, 0, 24, 24);
+    const d = g.getImageData(0, 0, 24, 24).data;
+    const l = Array.from({ length: 576 }, (_, i) => (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255).sort((a, b) => a - b);
+    const lo = l[60];
+    this.levels = [lo, Math.max(l[568], lo + 0.2)];
+  }
   /** 0 to 1: everything, from the top down. */
   me = 0;
   constructor(
@@ -128,7 +141,7 @@ export class Renderer {
     const loc = gl.getAttribLocation(this.prog, "p");
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    for (const n of ["vid", "atlas", "dev", "res", "fit", "focus", "grid", "light", "gain", "ink", "bg", "macro", "faint", "me", "cells"]) this.u[n] = gl.getUniformLocation(this.prog, n);
+    for (const n of ["vid", "atlas", "dev", "res", "fit", "focus", "grid", "light", "levels", "ink", "bg", "macro", "faint", "me", "cells"]) this.u[n] = gl.getUniformLocation(this.prog, n);
     const tex = (filter: number) => {
       const t = gl.createTexture()!;
       gl.bindTexture(gl.TEXTURE_2D, t);
@@ -287,7 +300,7 @@ export class Renderer {
     gl.uniform2f(u.cells, ...(this.opt.cells ?? [1, 1]));
     // The grid may not divide the picture exactly; sample it in cells, not in uv.
     gl.uniform1f(u.light, isLight ? 1 : 0);
-    gl.uniform1f(u.gain, this.opt.gain ?? 1.25);
+    gl.uniform2f(u.levels, ...(this.levels ?? [0.05, 0.82 / (this.opt.gain ?? 1.25)]));
     gl.uniform3f(u.ink, ...hex(isLight ? "--accent-text" : "--accent"));
     gl.uniform3f(u.bg, ...bg);
     gl.drawArrays(gl.TRIANGLES, 0, 3);

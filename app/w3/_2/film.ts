@@ -50,11 +50,11 @@ const CLOUD_WIDE: Float[] = [
   [0, 0.83, 0.44, 0.3, 1], [16, -0.8, -0.44, 0.31, 1], [5, -0.88, 0.45, 0.25, 1], [12, 0.88, -0.42, 0.26, 1],
 ];
 const CLOUD_PHONE: Float[] = [
-  [16, -0.52, 0.63, 0.44, 1], [0, 0.5, 0.63, 0.44, 1], [1, -0.5, -0.72, 0.48, 1], [5, 0.54, -0.72, 0.44, 1],
+  [16, -0.46, 0.63, 0.432, 1], [0, 0.46, 0.63, 0.432, 1], [1, -0.46, -0.73, 0.432, 1], [5, 0.46, -0.73, 0.432, 1],
 ];
 
 
-function textPoints(lines: { t: string; x: number; y: number; px: number; w?: string }[], W: number, H: number, scale: number, step = 2) {
+function textPoints(font: string, lines: { t: string; x: number; y: number; px: number; right?: boolean }[], W: number, H: number, scale: number, step = 2) {
   const c = document.createElement("canvas");
   c.width = W;
   c.height = H;
@@ -62,7 +62,7 @@ function textPoints(lines: { t: string; x: number; y: number; px: number; w?: st
   g.fillStyle = "#fff";
   g.textBaseline = "middle";
   for (const l of lines) {
-    g.font = `${l.w ?? "600"} ${l.px}px ${MONO}`;
+    g.font = `600 ${l.px}px ${font}`;
     g.fillText(l.t, l.x, l.y);
   }
   const d = g.getImageData(0, 0, W, H).data;
@@ -92,7 +92,8 @@ export type Film = {
 };
 
 export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElement, theme: Theme, phone: boolean): Promise<Film> {
-  await document.fonts.load('600 40px "Geist Mono"').catch(() => {});
+  await document.fonts.load('600 40px "Geist"').catch(() => {});
+  const SANS = getComputedStyle(canvas).fontFamily;
   const N = phone ? 9000 : 24000;
   const DOT = phone ? 0.8 : 0.77; // half as wide as a week
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
@@ -126,14 +127,17 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   }
   // 1: ideas. The first lines of three of his real posts. The middle one is the
   // reel this page ends on, so it is the one that gets picked.
+  const ruler = document.createElement("canvas").getContext("2d")!;
+  ruler.font = `600 72px ${SANS}`;
+  const wide = (t: string) => ruler.measureText(t).width;
   const TS = phone ? 0.0094 : 0.0118;
   const ideas = (
     phone
       ? [["day 1 of leaving school", 0, 5.2], ["pov: your app", 0, 2.35], ["launches in 2 days", 0, 1.55], ["wow I’m locked in", 0, -1.3]]
       : [["day 1 of leaving school", -3.4, 3.7], ["pov: your app launches in 2 days", 0.6, 1.2], ["wow I’m locked in", -2.2, -1.3]]
   ).map(([t, x, y]) => {
-    const line = { t: t as string, x: 700 - (t as string).length * 19.2, y: 50, px: 64 };
-    return { at: [x as number, y as number, -17], line, pts: textPoints([line], 1400, 100, TS, phone ? 3 : 2) };
+    const line = { t: t as string, x: 700 - wide(t as string) / 2, y: 50, px: 72 };
+    return { at: [x as number, y as number, -17], line, pts: textPoints(SANS, [line], 1400, 100, TS, phone ? 3 : 2) };
   });
   let n = 0;
   const ideaPts = ideas.flatMap((o) => o.pts.map(([x, y]) => [x + o.at[0], y + o.at[1], o.at[2]] as const));
@@ -152,6 +156,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   const LIST_H = LIST_STEP * 5 + 140;
   const listLines = PLAN.map((l, i) => ({ t: `${i + 1}  ${l.t}`, x: 10, y: 60 + i * LIST_STEP, px: 64 }));
   const listPts = textPoints(
+    SANS,
     listLines,
     900,
     LIST_H,
@@ -296,7 +301,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
         vA = fog*clear*uFade*step(.012,s)*mix(1.,smoothstep(uLow,uLow+.28,n.y),uBand);
         gl_PointSize = min(uMaxPx, s*uScale/dist);
         // No dots under a clip's words.
-        for(int g=0;g<6;g++){ vec2 o=abs(n-uGap[g].xy)-uGap[g].zw; vA*=step(0.,max(o.x,o.y)); }
+        for(int g=0;g<6;g++){ vec2 o=abs(n-uGap[g].xy)-uGap[g].zw; vA*=smoothstep(0.,.07,max(o.x,o.y)); }
         vA *= smoothstep(.6,2.2,gl_PointSize);
         gl_PointSize = max(gl_PointSize, 2.);
         vM = fract(id.y*91.7);
@@ -317,6 +322,13 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   const sheet = new THREE.TextureLoader().load(canvas.clientWidth < 600 ? DAY.sheet : "/w3/day/sheet-l.webp", () => (stale = true));
   sheet.generateMipmaps = true;
   sheet.anisotropy = 4;
+  // The six, and the wrong one, at full size: the camera gets close to them. The sheet stands in until they're here.
+  const picks = new THREE.TextureLoader().load("/w3/day/picks.webp", () => {
+    qm.uniforms.uSharp.value = 1;
+    stale = true;
+  });
+  picks.generateMipmaps = true;
+  picks.anisotropy = 4;
   const quad = new THREE.PlaneGeometry(1, 1);
   const ig = new THREE.InstancedBufferGeometry();
   ig.index = quad.index;
@@ -345,7 +357,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   const qm = new THREE.ShaderMaterial({
     transparent: true,
     side: THREE.DoubleSide,
-    uniforms: { uSheet: { value: sheet }, uMove: { value: 0 }, uShow: { value: 0 }, uPlay: { value: -1 }, uDot: { value: new THREE.Color() }, uBg: { value: new THREE.Color() }, uLight: { value: 0 }, uOut: { value: 0 }, uTurn: { value: 0.3 }, uFix: { value: 0 }, uFocus: { value: 0 }, uFrame: { value: new THREE.Color() }, uPack: { value: 0 }, uKeep: { value: 1 } },
+    uniforms: { uSheet: { value: sheet }, uPicks: { value: picks }, uSharp: { value: 0 }, uMove: { value: 0 }, uShow: { value: 0 }, uPlay: { value: -1 }, uDot: { value: new THREE.Color() }, uBg: { value: new THREE.Color() }, uLight: { value: 0 }, uOut: { value: 0 }, uTurn: { value: 0.3 }, uFix: { value: 0 }, uFocus: { value: 0 }, uFrame: { value: new THREE.Color() }, uPack: { value: 0 }, uKeep: { value: 1 } },
     vertexShader: `
       attribute float cell; attribute vec3 a,b; attribute vec4 c; attribute vec2 how; uniform float uMove,uShow,uPlay,uTurn,uFix,uPack,uFocus,uKeep; varying vec2 vUv,vAll; varying float vCell; varying float vShow; varying float vX,vPick,vY,vG,vWrong,vOff,vSix;
       void main(){ vCell=cell; vOff=cell==${OFF}.?1.:0.; vSix=how.x>1.?1.:0.; float f=clamp((uMove-how.y)/.46,0.,1.); f=f*f*(3.-2.*f);
@@ -359,8 +371,10 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
         vWrong=vOff*step(.985,f)*step(uFix,.5);
         gl_Position=projectionMatrix*modelViewMatrix*vec4(q+l,1.); vY=gl_Position.y/gl_Position.w; }`,
     fragmentShader: `
-      uniform sampler2D uSheet; uniform float uPlay,uLight,uOut; uniform vec3 uDot,uBg,uFrame; uniform float uFocus,uFix; varying vec2 vUv,vAll; varying float vCell,vShow,vX,vPick,vY,vG,vWrong,vOff,vSix;
-      vec3 pic(vec2 u){ float id=vWrong>.5?${WRONG}.:vCell; vec2 g=vec2(mod(id,8.),7.-floor(id/8.)); return texture2D(uSheet,(g+clamp(u,.004,.996))/8.).rgb; }
+      uniform sampler2D uSheet,uPicks; uniform float uSharp; uniform float uPlay,uLight,uOut; uniform vec3 uDot,uBg,uFrame; uniform float uFocus,uFix; varying vec2 vUv,vAll; varying float vCell,vShow,vX,vPick,vY,vG,vWrong,vOff,vSix;
+      vec3 pic(vec2 u){ float id=vWrong>.5?${WRONG}.:vCell;
+        if(uSharp>.5 && vSix>.5){ float k=vWrong>.5?6.:${PICKED.map((s, i) => `id==${s}.?${i}.:`).join("")}0.; return texture2D(uPicks,(vec2(mod(k,4.),1.-floor(k/4.))+clamp(u,.002,.998))/vec2(4.,2.)).rgb; }
+        vec2 g=vec2(mod(id,8.),7.-floor(id/8.)); return texture2D(uSheet,(g+clamp(u,.004,.996))/8.).rgb; }
       void main(){
         vec3 clean=pic(vUv);
         vec2 n=vec2(36.,27.); vec2 c=(floor(vUv*n)+.5)/n; vec3 q=pic(c); float l=dot(q,vec3(.3,.59,.11)); if(uLight>.5) l=pow(1.-l,1.3)*.6;
@@ -466,7 +480,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   scene.add(ghosts);
 
   // The words, once the dots have settled into them: solid, sharp letters.
-  const words = (lines: { t: string; x: number; y: number; px: number; right?: boolean }[], W: number, H: number, scale: number, at: readonly number[], font = MONO, res = 1.25) => {
+  const words = (lines: { t: string; x: number; y: number; px: number; right?: boolean }[], W: number, H: number, scale: number, at: readonly number[], font = SANS, res = 1.25, also?: (g: CanvasRenderingContext2D) => void) => {
     // Drawn at about the size it is shown, so it stays sharp.
     const c = document.createElement("canvas");
     c.width = Math.round(W * res);
@@ -480,9 +494,10 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
       g.textAlign = l.right ? "right" : "left";
       g.fillText(l.t, l.right ? W : l.x, l.y);
     }
+    also?.(g);
     const map = new THREE.CanvasTexture(c);
     map.anisotropy = 4;
-    map.generateMipmaps = font !== MONO && res > 0.7;
+    map.generateMipmaps = res === 1;
     if (!map.generateMipmaps) map.minFilter = THREE.LinearFilter;
     const m = new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false });
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(W * scale, H * scale), m);
@@ -495,14 +510,24 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   const listWords = words(listLines, 900, LIST_H, LS, [LIST_X, LIST_Y, -14]);
   // Under each clip, the line of the plan it answers.
   const CS = phone ? 0.0054 : 0.0046;
-  const sans = getComputedStyle(canvas).fontFamily;
   const lineWords = PLAN.map((l, i) => {
     const [x, y, z] = slotPos(i, phone);
-    return words([{ t: `${i + 1}  ${l.t}`, x: 0, y: 40, px: 64 }], 900, 80, CS, [x - SLOT_W / 2 + 450 * CS, y - SLOT_H / 2 - (phone ? 0.42 : 0.38), z], sans, 0.5);
+    return words([{ t: `${i + 1}  ${l.t}`, x: 0, y: 40, px: 64 }], 900, 80, CS, [x - SLOT_W / 2 + 450 * CS, y - SLOT_H / 2 - (phone ? 0.42 : 0.38), z], SANS, 0.5);
   });
   // And again on the timeline, so the order can be read off it.
   const RK = 0.0044;
-  const rideWords = PLAN.map((l, i) => words([{ t: `${i + 1}  ${l.t}`, x: 0, y: 40, px: 64 }], 900, 80, RK, [0, 0, 0], sans, 1));
+  const rideWords = PLAN.map((l, i) => words([{ t: `${i + 1}  ${l.t}`, x: 0, y: 40, px: 64 }], 900, 80, RK, [0, 0, 0], SANS, 1));
+  // Put right, line 5 gets its tick there and then.
+  const tick = words([], 80, 80, RK, [0, 0, 0], SANS, 1, (g) => {
+    g.strokeStyle = "#fff";
+    g.lineWidth = 9;
+    g.lineCap = g.lineJoin = "round";
+    g.beginPath();
+    g.moveTo(14, 42);
+    g.lineTo(31, 59);
+    g.lineTo(65, 21);
+    g.stroke();
+  });
   const isPicked = (i: number) => (phone ? i === 1 || i === 2 : i === 1);
 
   // The covers of what he posted, one per week, in place of the dots.
@@ -538,7 +563,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     const off = w ? DOT - 450 * WS : 450 * WS - DOT;
     const c = [x + (phone && w ? 450 * WS - DOT : off), y + (w ? -1 : 1) * (DOT + 0.42), 0.02] as const;
     const t = day(POST_WEEKS[w][0]);
-    return words([{ t, x: 0, y: 40, px: 64, right: !!w && !phone }], 900, 80, WS, c, sans, 0.5);
+    return words([{ t, x: 0, y: 40, px: 64, right: !!w && !phone }], 900, 80, WS, c, SANS, 0.5);
   });
 
   // The playhead.
@@ -732,7 +757,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
       m.material.opacity = idea * (isPicked(i) ? 1 : 1 - chosen * 0.36);
       m.material.color.copy(pm.uniforms.uFull.value).lerp(pm.uniforms.uAccent.value, isPicked(i) ? chosen : 0);
     });
-    const under = ss(0.345, 0.36, p) * (1 - ss(0.425, 0.435, p));
+    const under = ss(0.345, 0.36, p) * (1 - ss(0.418, 0.425, p));
     lineWords.forEach((m) => {
       m.visible = under > 0;
       m.material.opacity = under;
@@ -749,18 +774,43 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
       m.position.set(TL_X + XS[PICKED[i]] + wx * Math.cos(wt), PICKED[i] === OFF ? -1.46 : -1.54, -wx * Math.sin(wt) + (PICKED[i] === OFF ? 0.72 : 0.02));
       m.rotation.y = wt;
       const met = ss(XS[PICKED[i]] - 1.7, XS[PICKED[i]] - 0.7, headAt(p));
-      m.material.opacity = riding * met * (PICKED[i] === OFF ? 1 : 1 - 0.72 * qm.uniforms.uFocus.value);
+      // On its way out to the left it holds on to the page's margin, then goes as a whole.
+      let there = 1;
+      if (riding > 0) {
+        cam.updateMatrixWorld();
+        const [W, unit] = [canvas.clientWidth, canvas.clientHeight / (2 * tan)];
+        const v = v3.set(TL_X + XS[PICKED[i]] - WIDE / 2, m.position.y, 0).applyMatrix4(cam.matrixWorldInverse);
+        const px = W / 2 + (v.x / -v.z) * unit;
+        const slide = clamp(((W < 761 ? 20 : 40) - px) / (unit / -v.z), 0, WIDE);
+        m.position.x += slide * Math.cos(wt);
+        m.position.z -= slide * Math.sin(wt);
+        there = 1 - ss(0.42, 0.6, slide / WIDE);
+      }
+      m.material.opacity = there * riding * met * (PICKED[i] === OFF ? 1 : 1 - 0.72 * qm.uniforms.uFocus.value);
       // The floor stays clear of it.
       const g = pm.uniforms.uGap.value[i];
       if (riding > 0) {
         cam.updateMatrixWorld();
         const at = v3.set(TL_X + XS[PICKED[i]], m.position.y, 0.1).project(cam);
         const [px, py] = [2 / canvas.clientWidth, 2 / canvas.clientHeight];
+        if (there < 0.05) at.x = 9;
         const half = ((WIDE / 2) * canvas.clientHeight) / (2 * tan * cam.position.z);
         g.set(at.x, at.y, (half + 20) * px, 46 * py);
       } else g.set(9, 9, 0.01, 0.01);
       m.material.color.copy(pm.uniforms.uFull.value);
     });
+    {
+      const five = rideWords[PICKED.indexOf(OFF)];
+      const s = five.scale.x;
+      const done = ss(0.72, 0.92, qm.uniforms.uFix.value);
+      tick.visible = riding > 0 && done > 0;
+      tick.material.opacity = five.material.opacity * done;
+      tick.material.color.copy(pm.uniforms.uAccent.value);
+      const off = (-450 + wide(`5  ${PLAN[PICKED.indexOf(OFF)].t}`) * (64 / 72) + 62) * RK * s;
+      tick.scale.setScalar(s * mix(0.6, 1, done));
+      tick.position.set(five.position.x + off * Math.cos(five.rotation.y), five.position.y, five.position.z - off * Math.sin(five.rotation.y));
+      tick.rotation.y = five.rotation.y;
+    }
     listWords.visible = list > 0;
     listWords.material.opacity = list;
     listWords.material.color.copy(pm.uniforms.uFull.value);

@@ -37,7 +37,9 @@ export default function V3Page() {
 
         <section className="n3-ask" aria-labelledby="ask-h">
           <div>
-            <h2 id="ask-h">It asks. Then it cuts.</h2>
+            <h2 id="ask-h">
+              It asks. <span>Then it cuts.</span>
+            </h2>
             <p>How much of you? How much movement? Tap an answer, or let Cobble decide. Then say what to change, or change it by hand.</p>
             <p className="n3-small">Cobble on iPhone, out now.</p>
           </div>

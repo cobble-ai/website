@@ -23,7 +23,7 @@
 .n3-pic video { visibility: hidden; }
 .n3-pic[data-still] img { opacity: 1; }
 /* The clip as a strip of frames: dots until the playhead has been there. */
-.n3-strip { grid-column: 1; grid-row: 1; align-self: end; position: relative; margin: 0 56px 92px var(--edge); height: 64px; --at: 0; }
+.n3-strip { grid-column: 1; grid-row: 1; align-self: end; position: relative; margin: 0 56px 92px var(--edge); aspect-ratio: 1008 / 128; --at: 0; }
 .n3-strip::before { content: ""; position: absolute; inset: 0; background: var(--accent-text); mask: url(/w3/dev/strip-dark.png) 0 0 / 100% 100%; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .n3-strip::before { mask-image: url(/w3/dev/strip-light.png); } }
 :root[data-theme="light"] .n3-strip::before { mask-image: url(/w3/dev/strip-light.png); }
@@ -41,7 +41,7 @@
 .n3-band p { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.4; max-width: 38ch; margin: 28px 0; }
 
 /* One project, from clips to reel. */
-.n3-cut { height: 780vh; margin-top: var(--sec); }
+.n3-cut { height: 780vh; margin-top: 24px; }
 .n3-wall { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .n3-wall > canvas { position: absolute; left: 0; top: 68px; width: 100%; display: block; }
 .n3-wall > .n3-table { height: calc(100svh - 68px); visibility: hidden; }
@@ -87,6 +87,8 @@
 .n3 .n3-mac-s { display: none; }
 
 .n3-ask { padding: var(--sec) var(--edge) 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr) minmax(0, 0.95fr); gap: var(--gap); align-items: center; }
+.n3-ask h2 { font-size: clamp(38px, 3.8vw, 56px); }
+.n3-ask h2 span { display: block; white-space: nowrap; }
 .n3-ask p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; margin-top: 26px; max-width: 38ch; }
 .n3-ask .n3-dev { outline: 1px solid var(--line); outline-offset: -1px; width: 100%; height: auto; border-radius: var(--radius-xl); }
 /* The whole phone, in a plain outline. */
@@ -115,12 +117,12 @@
 
 @media (max-width: 860px) {
   .n3-pin { height: 170svh; }
-  .n3-strip { flex: none; align-self: stretch; order: 1; margin: 12px var(--edge) 0; height: 44px; }
+  .n3-strip { flex: none; align-self: stretch; order: 1; margin: 12px var(--edge) 0; }
   .n3-band { order: 2; }
   .n3-cut { margin-top: 32px; height: 700vh; }
   .n3-hero { display: flex; flex-direction: column; }
   .n3-pic { flex: 1; min-height: 0; margin-top: 64px; }
-  .n3-band { padding: 16px var(--edge) 20px; gap: 12px; }
+  .n3-band { padding: 26px var(--edge) 20px; gap: 12px; }
   .n3-band p { margin-bottom: 16px; }
   .n3-band .n3-cue { margin-top: 12px; }
   .n3-end { grid-template-columns: 1fr; }

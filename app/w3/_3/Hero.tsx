@@ -32,7 +32,7 @@ export function Hero({ children }: { children?: ReactNode }) {
     if (!live || !cv || !v || !box) return;
     let r: Renderer;
     try {
-      r = new Renderer(cv, { gain: 1.7 });
+      r = new Renderer(cv, { gain: 1.7, macro: cv.clientWidth < 600 ? 11 : 15 });
     } catch {
       return;
     }
@@ -55,6 +55,7 @@ export function Hero({ children }: { children?: ReactNode }) {
       const now = performance.now();
       if (!born && now > starts && v.readyState > 1) {
         born = now;
+        r.level();
         v.play().catch(() => {});
       }
       // A hair early, so a new clip is never seen clean first.
@@ -63,6 +64,7 @@ export function Hero({ children }: { children?: ReactNode }) {
         at = i;
         born = now;
         r.dev.fill(0);
+        r.level();
         r.me = 0;
       }
       if (born) r.me = Math.max(r.me, Math.min(1, (now - born) / (at ? 720 : 1000)));
@@ -81,6 +83,10 @@ export function Hero({ children }: { children?: ReactNode }) {
     const paint = () => {
       dirty = true;
       ask();
+    };
+    const first = () => {
+      r.level();
+      paint();
     };
     kick.current = paint;
     const onMove = (e: PointerEvent) => {
@@ -109,17 +115,18 @@ export function Hero({ children }: { children?: ReactNode }) {
     };
     v.addEventListener("playing", ask);
     v.addEventListener("ended", paint);
-    v.addEventListener("loadeddata", paint);
+    v.addEventListener("loadeddata", first);
     v.addEventListener("seeked", paint);
     cv.addEventListener("pointermove", onMove);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onSize);
+    if (v.readyState > 1) r.level();
     paint();
     return () => {
       cancelAnimationFrame(raf);
       v.removeEventListener("playing", ask);
       v.removeEventListener("ended", paint);
-      v.removeEventListener("loadeddata", paint);
+      v.removeEventListener("loadeddata", first);
       v.removeEventListener("seeked", paint);
       cv.removeEventListener("pointermove", onMove);
       window.removeEventListener("scroll", onScroll);

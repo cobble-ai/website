@@ -85,6 +85,18 @@ export function Cut() {
       if (!live) {
         [c.width, c.height] = [board.width, board.height];
         c.getContext("2d")!.drawImage(board, 0, 0);
+        // The one it left out, marked: there is no motion to say so.
+        const g2 = c.getContext("2d")!;
+        const o = at(OUT);
+        const [ox, oy] = [(o % cols) * cw * s, Math.floor(o / cols) * ch * s];
+        g2.fillStyle = getComputedStyle(el).getPropertyValue("--bg");
+        g2.globalAlpha = 0.8;
+        g2.fillRect(ox, oy, cw * s, ch * s);
+        g2.globalAlpha = 1;
+        g2.fillStyle = getComputedStyle(el).getPropertyValue("--text");
+        g2.font = `600 ${(phone ? 14 : 16) * s}px ${getComputedStyle(el).fontFamily}`;
+        g2.textAlign = "center";
+        g2.fillText("Left out", ox + (cw * s) / 2, oy + (ch * s) / 2 + 5 * s);
         finished();
         return;
       }
@@ -162,7 +174,7 @@ export function Cut() {
 
       // The reel: up out of the timeline, then as large as the screen allows.
       const up = out3((now - AT.up[0]) / (AT.up[1] - AT.up[0]));
-      const g2 = ss(AT.grow[0], AT.grow[1], now);
+      const g2 = ss(AT.grow[0], phone ? 0.745 : AT.grow[1], now);
       const ph = ty - labels - (phone ? 16 : 24);
       const top = phone ? 150 : 8;
       const bh = Math.min(h - top - (phone ? 80 : 24), ((phone ? w - edge * 2 : w * 0.4) * 16) / 9);
@@ -218,7 +230,7 @@ export function Cut() {
           const k = phone ? ss(0, 0.3, q) : 0;
           const lw = mix(cw, Math.min(cw, (w - pw) / 2 - 14), k);
           const lh = (ch * lw) / cw;
-          const lx = mix(x, w - lw - 6, k);
+          const lx = phone ? mix(x, w - lw - 6, k) : mix(x, w - edge - cw, ss(0, 0.4, q));
           if (left) g.drawImage(left, lx, y, lw, lh);
           if (q > 0.5) {
             g.globalAlpha = stay * ss(0.5, 0.8, q);
@@ -295,7 +307,7 @@ export function Cut() {
   const onScrub = useCallback((at: number) => {
     v.current = at;
     const small = window.innerWidth < 861; // there the words wait for the reel to pass
-    setBeat(at < AT.fold[0] ? 0 : at < AT.grow[0] + (small ? -0.005 : -0.01) ? 1 : at < AT.grow[0] + (small ? 0.106 : 0.03) ? 3 : 2);
+    setBeat(at < AT.fold[0] ? 0 : at < AT.grow[0] + (small ? -0.005 : -0.01) ? 1 : at < AT.grow[0] + (small ? 0.056 : 0.03) ? 3 : 2);
     paint.current();
   }, []);
   useScrub(root, onScrub);
@@ -319,8 +331,8 @@ export function Cut() {
           <p>Thirteen of them: eight of Peter talking, and five long ones full of short b‑roll shots. Cutting a 20 second reel by hand took him three hours.</p>
         </div>
         <div className="n3-say" {...say(1)}>
-          <h2>One stays out.</h2>
-          <p>Cobble puts his lines in the order he planned, then lays the b‑roll over them. The one that stays out wasn’t in the plan.</p>
+          <h2>Cobble cuts them.</h2>
+          <p>His lines go in the order he planned, with the b‑roll laid over them. One clip stays out: it wasn’t in the plan.</p>
         </div>
         <div className="n3-final" {...say(2)}>
           <h2>

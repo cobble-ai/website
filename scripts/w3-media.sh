@@ -104,3 +104,14 @@ for f in mac mac-s reel ask; do ffmpeg -nostdin -v error -y -i $O/$f.mp4 -frames
 node -e 'require("sharp")("assets-in/w3-app/day/plan-tab-full.png").resize(2400).webp({quality:80}).toFile("public/w3/day/app.webp")'
 # The page uses nine of the 58 stills on their own; the rest are only in the sheets.
 for f in public/w3/day/s/*.jpg; do case $(basename $f .jpg) in 00|01|04|05|11|12|16|29|41) ;; *) rm $f ;; esac; done
+
+# /w3/2: the six planned clips and the wrong one, at full size, for when the camera is close to them.
+python3 - <<'PY'
+import subprocess, re
+cuts=[float(x) for x in re.findall(r"[\d.]+", re.search(r"DAY_CUTS[^=]*=\s*\[([^\]]*)", open("content/w3.ts").read()).group(1))]
+for n,i in enumerate([0,1,4,11,29,41,16]):
+    t=cuts[i]+(cuts[i+1]-cuts[i])*0.55
+    subprocess.run(["ffmpeg","-nostdin","-v","error","-y","-ss",f"{t:.3f}","-i","assets-in/instagram/Dg4pt1jvIbm.mp4","-frames:v","1","-vf","crop=1064:798:8:566,scale=960:720",f"assets-in/pick-{n}.png"],check=True)
+PY
+ffmpeg -nostdin -v error -y -i assets-in/pick-%d.png -vf "tile=4x2" -frames:v 1 assets-in/picks.png
+node -e 'require("sharp")("assets-in/picks.png").webp({quality:80}).toFile("public/w3/day/picks.webp")'

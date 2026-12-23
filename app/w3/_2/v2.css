@@ -12,7 +12,7 @@
 .n2-bar > * { position: relative; }
 .n2-bar .vdl-btn { min-height: 44px; padding: 0 18px; font-size: 15px; }
 
-.n2-film { height: 1210vh; position: relative; }
+.n2-film { height: 1290vh; position: relative; }
 .n2-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .n2-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 700ms var(--ease-snap); }
 .n2-film[data-ready] canvas { opacity: 1; }
@@ -119,7 +119,7 @@
 @media (max-width: 760px) {
   .n2-now { grid-template-columns: minmax(0, 1fr); }
   .n2-now img { width: 240px; justify-self: center; order: 1; }
-  .n2-film { height: 1100vh; }
+  .n2-film { height: 1170vh; }
   .n2-film[data-still] .n2-still-hero { grid-template-columns: repeat(3, 1fr); }
   .n2-rail button { padding: 0 8px; font-size: 14px; }
   .n2-cues li { bottom: 80px; }

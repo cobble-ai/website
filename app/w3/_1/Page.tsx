@@ -100,7 +100,6 @@ export default function V1Page() {
             </ul>
             </div>
             <Shot src="captions" alt="The editor in Cobble on iPhone: Peter talking, the caption We build this, the timeline under it, and buttons for auto captions and the transcript" />
-            <Shot src="export" alt="Cobble's export screen: up to 4K, up to 60 frames a second, saved to Photos" />
           </div>
         </section>
 

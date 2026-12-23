@@ -50,7 +50,7 @@ export const AT = {
 // It eases past each planned clip, and stops at the end of the one that is off until it's right.
 const HEAD: [number, number][] = [
   [AT.ride, -2.2],
-  [AT.fix, XS[OFF] + 1.67],
+  [AT.fix - 0.006, XS[OFF] + 1.67],
   [0.629, XS[OFF] + 1.67], // it moves on once the camera has stepped back
   [AT.end, XS[SHOTS - 1] + 1.2],
 ];
@@ -73,16 +73,26 @@ export function passes(shot: number) {
   while (p < AT.end && headAt(p) < XS[shot] + 1.4) p += 0.001;
   return Number(p.toFixed(3));
 }
-/** The cut gets more scroll than the rest: SLOW more of the film, spent on p from ride to fix. */
-const SLOW = 0.1;
-const LONG = AT.fix - AT.ride + SLOW;
-export function toFilm(scroll: number) {
-  const u = scroll * (1 + SLOW);
-  return u < AT.ride ? u : u < AT.ride + LONG ? AT.ride + ((u - AT.ride) * (AT.fix - AT.ride)) / LONG : u - SLOW;
-}
+/** The cut and the check get more scroll than the rest: [from, to, how much more]. */
+const SLOW: readonly (readonly [number, number, number])[] = [
+  [AT.ride, AT.fix, 0.1],
+  [AT.fix, AT.press, 0.035],
+  [AT.press, AT.go, 0.035],
+];
+const ALL = 1 + SLOW.reduce((s, x) => s + x[2], 0);
 export function toScroll(p: number) {
-  const u = p < AT.ride ? p : p < AT.fix ? AT.ride + ((p - AT.ride) * LONG) / (AT.fix - AT.ride) : p + SLOW;
-  return u / (1 + SLOW);
+  let u = p;
+  for (const [a, b, more] of SLOW) u += more * Math.min(1, Math.max(0, (p - a) / (b - a)));
+  return u / ALL;
+}
+export function toFilm(scroll: number) {
+  let u = scroll * ALL;
+  for (const [a, b, more] of SLOW) {
+    if (u <= a) return u;
+    if (u < b + more) return a + ((u - a) * (b - a)) / (b - a + more);
+    u -= more;
+  }
+  return u;
 }
 /** It stays close, along the clips, until the wrong one is put right. Then it steps back to where the picture and the plan stand beside them. */
 export const BACK = [AT.go - 0.002, 0.632] as const;

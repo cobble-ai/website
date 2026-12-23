@@ -54,6 +54,9 @@
 .n1-pic video { object-fit: cover; object-position: 50% 50%; transition: opacity 420ms var(--ease-snap), clip-path 420ms var(--ease-snap); clip-path: inset(0 0 0 0); max-width: none; }
 .n1-pic canvas { object-fit: cover; object-position: 50% 84%; opacity: 0; }
 .n1-cell[data-gone] canvas { opacity: 1; }
+/* On a light page the dots are the loudest thing there, so once a clip is out they step back. */
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .n1-cell[data-gone] .n1-pic { opacity: 0.5; transition: opacity 700ms var(--ease-snap) 500ms; } }
+:root[data-theme="light"] .n1-cell[data-gone] .n1-pic { opacity: 0.5; transition: opacity 700ms var(--ease-snap) 500ms; }
 .n1-pic .n1-face { inset: 0 auto auto 0; width: var(--t); height: var(--t); }
 .n1-cell[data-gone] .n1-face { opacity: 0; transition: opacity 300ms var(--ease-snap); }
 [data-open] .n1-cell[data-gone] .n1-face { opacity: 1; }
@@ -93,27 +96,30 @@
 .n1-change > h2 { grid-column: 2; grid-row: 2; }
 .n1-change > div { grid-column: 2; grid-row: 3; }
 .n1-change > div > p:first-child { margin-top: 24px; font-size: clamp(18px, 1.6vw, 23px); line-height: 1.4; font-weight: 500; max-width: 34ch; text-wrap: pretty; }
-.n1-ask { display: grid; justify-items: start; gap: 12px; margin: clamp(28px, 3vw, 44px) 0 24px !important; }
-.n1-ask li { padding: 16px 26px; border-radius: 34px 34px 34px 8px; background: var(--surface-2); font-size: clamp(20px, 2vw, 30px); line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; transform-origin: 0 100%; transition: opacity var(--dur-base) var(--ease-snap) calc(var(--i) * 260ms), transform var(--dur-base) var(--ease-snap) calc(var(--i) * 260ms); }
-.n1-ask:not([data-on]) li { opacity: 0; transform: scale(0.92); }
+.n1-ask { display: grid; gap: 14px; margin: clamp(24px, 2.4vw, 36px) 0 20px !important; }
+.n1-ask li { display: flex; align-items: center; gap: 20px; transition: opacity var(--dur-base) var(--ease-snap) calc(var(--i) * 420ms), transform var(--dur-base) var(--ease-snap) calc(var(--i) * 420ms); }
+.n1-ask img { flex: none; width: clamp(132px, 13vw, 190px); height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-m); }
+.n1-ask li p { font-size: clamp(18px, 1.7vw, 25px); line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; }
+.n1-ask p[data-ask] { padding: 14px 24px; border-radius: 30px 30px 30px 8px; background: var(--surface-2); }
+.n1-ask:not([data-on]) li:not(:first-child) { opacity: 0; transform: translateY(10px); }
 
 .n1-clock { margin-top: 32px; }
 .n1-clock-top { display: flex; align-items: end; justify-content: space-between; gap: 16px 48px; }
 .n1-clock-top p { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4; max-width: 29ch; padding-bottom: 1.6vw; font-weight: 500; text-wrap: pretty; }
-.n1-clock-top > span { display: block; font-family: var(--font-display); font-weight: 900; letter-spacing: -0.045em; font-size: clamp(120px, 21vw, 300px); line-height: 0.92; font-variant-numeric: tabular-nums; }
-.n1-secs { display: grid; grid-template-columns: repeat(44, 1fr); height: 108px; margin: 32px 0 24px; }
+.n1-clock-top > span { display: block; font-family: var(--font-display); font-weight: 900; letter-spacing: -0.02em; font-size: clamp(120px, 21vw, 300px); line-height: 0.92; font-variant-numeric: tabular-nums; }
+.n1-secs { display: grid; grid-template-columns: repeat(43, minmax(0, 1fr)) 9px; height: 108px; margin: 32px 0 24px; }
 .n1-secs i { justify-self: start; width: 9px; border-radius: 4px; background: var(--text); }
 .n1-secs i[data-cut] { border-radius: 0; background: radial-gradient(circle, var(--dither-dot) 3px, transparent 3.5px) 0 0 / 9px 9px; }
 
-/* Two whole phones, and what they are, in words. */
-.n1-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 24px clamp(20px, 2.4vw, 36px); align-items: center; }
+/* One whole phone, large, and what is on it, in words. */
+.n1-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px clamp(32px, 8vw, 120px); align-items: center; }
 .n1-tools ul { margin-top: clamp(28px, 3vw, 44px); }
 .n1-tools li { padding: 20px 0; border-top: 1px solid var(--line); }
 .n1-tools li:last-child { border-bottom: 1px solid var(--line); }
 .n1-tools h3 { font-size: clamp(21px, 1.8vw, 26px); font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 6px; }
 .n1-tools li p { font-size: 17px; line-height: 1.5; max-width: 34ch; }
-.n1-tools .n1-phone { width: clamp(200px, 23vw, 320px); }
-.n1-phone { width: min(100%, 320px); padding: 9px; border-radius: 46px; border: 1px solid var(--line); background: var(--surface-1); }
+.n1-tools .n1-phone { width: min(400px, 34vw, calc((100svh - 100px) * 0.4617)); }
+.n1-phone { width: min(100%, 400px); padding: 9px; border-radius: 46px; border: 1px solid var(--line); background: var(--surface-1); }
 .n1-phone img { width: 100%; height: auto; border-radius: 37px; }
 
 .n1-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 32px 0; }
@@ -186,9 +192,9 @@
   .n1-change { grid-template-rows: none; row-gap: 28px; }
   .n1-change > :is(h2, img, div) { grid-column: 1; grid-row: auto; }
   .n1-change > div > p:first-child { margin-top: 0; }
-  .n1-ask li { padding: 13px 20px; border-radius: 28px 28px 28px 8px; }
+  .n1-ask li { gap: 14px; }
+  .n1-ask p[data-ask] { padding: 12px 16px; border-radius: 24px 24px 24px 8px; }
   .n1-tools .n1-phone { width: min(100%, 300px); justify-self: center; }
-  .n1-tools .n1-phone:last-child { display: none; }
   .n1-end { grid-template-columns: minmax(0, 1fr); }
   .n1-ready { width: 100%; }
   .n1-links { gap: 0 12px; }
@@ -197,8 +203,8 @@
   .n1-faces { width: 100%; }
   [data-open] .n1-kept .n1-pic { border-width: 5px; border-radius: 28px; }
   .n1-plans article { padding: 24px; }
-  .n1-clock-top > span { font-size: 43vw; }
-  .n1-secs { height: 72px; }
+  .n1-clock-top > span { font-size: 40vw; }
+  .n1-secs { height: 72px; grid-template-columns: repeat(43, minmax(0, 1fr)) 6px; }
   .n1-secs i { width: 5px; border-radius: 3px; }
   .n1-secs i[data-cut] { width: 6px; background: radial-gradient(circle, var(--dither-dot) 2px, transparent 2.4px) 0 0 / 6px 6px; }
 }

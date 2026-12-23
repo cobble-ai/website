@@ -12,7 +12,7 @@ export function useCtaAway(): boolean {
       es.forEach((e) => vis.set(e.target, e.isIntersecting));
       setAway(![...vis.values()].some(Boolean));
     }, { rootMargin: "-68px 0px 0px" }); // under the bar counts as gone
-    document.querySelectorAll("[data-main-cta]").forEach((el) => io.observe(el));
+    document.querySelectorAll("[data-main-cta]").forEach((el) => io.observe(el.querySelector(".vdl-btn") ?? el)) /* the button itself, not the code under it */;
     return () => io.disconnect();
   }, []);
   return away;
