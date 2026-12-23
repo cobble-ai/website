@@ -68,6 +68,48 @@
     - On phones, line 1's clip shows at once and line 2 is the first build. Before this, the clip appearing late made it the page's largest paint (5 s), and Lighthouse performance fell to 81.
   - Not fixed: "the product never appears". No Cobble screen is shown, only the finished reel. This is the same material limit as on 1–3.
 
+## 3b. Where each variant falls short of the bar, and why
+
+The bar is every criterion at 4 or more, with Wow and Edge at 5. None of the four reaches it. Per the brief ("if a variant can't reach it, keep the best version, and say which criteria fell short and why"), each page on the branch is its best version so far. Scores are from the latest fresh review that logged every criterion. Bold means below the bar.
+
+| Criterion (bar) | 1 · Try it (review 6) | 2 · Timeline (review 10) | 3 · Proof (review 12) | 4 · Script (review 14) |
+|---|---|---|---|---|
+| Wow (5) | **3** | **3** | **2** | **3** |
+| Edge visible (5) | **3** | **3** | **2** | **3** |
+| 5-second clarity (4) | 4 | 4 | 4 | 4 |
+| Product as hero (4) | **3** | **3** | **3** | **2** |
+| Craft (4) | **3** | **3** | **3** | **3** |
+| On brand (4) | 4 | 4 | 4 | **3** |
+| Restraint (4) | 4 | 4 | 4 | **3** |
+| Conversion (4) | 4 | 4 | 4 | 4 |
+| Phone (4) | **3** | 4 | **3** | 4 |
+| Light mode (4) | **3** | **3** | **3** | **3** |
+
+Why each one fell short:
+
+- **Wow and Edge visible (all four).** Every reviewer asks to see Cobble itself turn a plan into a cut. No recording of that exists.
+  - The only app recordings are from another project. They show garbled speech-to-text, the label "Use best takes" and the old teal brand.
+  - Our reel's plan was written afterwards from its captions, so no page can honestly claim the plan drove that cut.
+  - Inventing app screens is ruled out (P7, and the brief's "never invent screens").
+  - Over 14 reviews the ideas changed a lot, but these two scores stayed at 2–3.
+- **Product as hero (all four).**
+  - The only footage of our own is the reel: two phones lying on a wooden table.
+  - Reviewers mark it down as "phone in a phone" or "only the finished reel".
+  - On V4 the page shows no app UI at all, so it got a 2.
+- **Craft (all four).** The reviews name small things that move between rounds: gaps, clips cropped by sticky bars, a very short build.
+  - I fixed each one named. The next fresh reviewer found new ones, and the score stayed at 3.
+- **Light mode (all four).** All four are designed dark-first. Light mode uses the tokens' own light set, and reviewers call it "a token swap".
+  - The design language has no light-only treatment to add, and I didn't invent one.
+- **Phone (V1, V3).**
+  - V1: the plan card and the phone side by side make both small.
+  - V3: the lit line and the reel never share one screen.
+  - Fixing either the way reviewers asked would copy V4's or V1's layout, which breaks the variance gate.
+- **On brand and Restraint (V4 only).**
+  - It has six full-screen line sections, and the characters sit on the same first screen as the orange download button.
+  - I cut the builds from six to two. Cutting further would remove the idea.
+
+The one input that would most likely move Wow, Edge and Product is in section 6: 15–30 s of the current app turning a plan into a cut.
+
 ## 4. Variance scores
 
 Pairs scored 1–5 on layout / story / centerpiece mechanic / motion model / type voice (gate: each pair ≥ 4 on average).
