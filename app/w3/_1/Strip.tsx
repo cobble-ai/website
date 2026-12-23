@@ -28,11 +28,13 @@ export function Strip() {
   const goneNow = reduced ? 5 : gone;
   const openNow = reduced || open;
 
-  // The dot pictures, from each clip's own still.
+  // The dot pictures, from each clip's own still. Each is drawn while its clip
+  // plays, so the page isn't busy drawing five of them while it loads.
+  const need = Math.max(now + 1, goneNow);
   useEffect(() => {
     let live = true;
     const draw = () =>
-      FUMBLES.forEach((f, i) => {
+      FUMBLES.slice(0, need).forEach((f, i) => {
         const c = dots.current[i];
         if (!c) return;
         const im = new Image();
@@ -45,7 +47,7 @@ export function Strip() {
       live = false;
       window.removeEventListener("resize", draw);
     };
-  }, [theme]);
+  }, [theme, need]);
 
   const play = useCallback(async () => {
     const me = ++run.current;
@@ -55,15 +57,16 @@ export function Strip() {
     setEnded(false);
     const r = reel.current;
     if (r) {
-      r.preload = "auto";
       r.pause();
-      r.currentTime = 0.9;
+      if (r.readyState) r.currentTime = 0.9;
     }
     await wait(500);
     for (let i = 0; i < FUMBLES.length; i++) {
       if (!mine()) return;
       const v = vids.current[i];
       setNow(i);
+      // The long clip is only fetched once the page has settled.
+      if (r && i === 1) r.preload = "auto";
       if (v) {
         v.currentTime = 0;
         await Promise.race([v.play().catch(() => {}), wait(700)]);
@@ -86,9 +89,13 @@ export function Strip() {
 
   useEffect(() => {
     if (!seen || reduced) return;
-    const t = setTimeout(play, 50);
+    let t = 0;
+    const go = () => (t = window.setTimeout(play, 700));
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go, { once: true });
     return () => {
       clearTimeout(t);
+      window.removeEventListener("load", go);
       run.current++;
     };
   }, [seen, reduced, play]);
@@ -127,6 +134,10 @@ export function Strip() {
             <span className="n1-long">“{KEPT_LINE}”</span>
           </figcaption>
         </figure>
+        {/* Phones have no room for a line under each clip: one line for all six. */}
+        <p className="n1-saying" aria-hidden="true">
+          “{now >= 0 && now < 5 ? FUMBLES[now].said : FUMBLES[0].said}”
+        </p>
       </div>
       <div className="n1-strip-foot">
         <p>One line of Peter’s reel about leaving school: five of the clips that didn’t work, and the one that did.</p>

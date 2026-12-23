@@ -40,7 +40,7 @@ export function Wall({ children }: { children: ReactNode }) {
       const cw = w / cols;
       const ch = (cw * 4) / 3;
       c.style.height = `${rows * ch}px`;
-      k = cw < 80 ? 3 : 6;
+      k = cw < 80 ? 5 : 10;
       const s = Math.min(1.5, window.devicePixelRatio || 1);
       board.width = Math.round(w * s);
       board.height = Math.round(rows * ch * s);
@@ -71,7 +71,7 @@ export function Wall({ children }: { children: ReactNode }) {
       const rows = Math.ceil(N / cols);
       rr.raise((x, y) => {
         const i = Math.floor(y * rows) * cols + Math.floor(x * cols);
-        return i >= N ? 1 : (p.current * (N + spread) - i) / spread;
+        return i >= N ? 1 : (p.current * (N + spread - cols) + cols + spread * 0.6 - i) / spread; // the first row is clean on arrival
       });
       rr.draw();
     };

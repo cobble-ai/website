@@ -1,6 +1,5 @@
 import { APP_FACTS } from "@/content/w3";
 import { Download } from "../../v/_shared/Download";
-import { Mascot } from "../../v/_shared/Mascot";
 import { ThemeToggle } from "../../v/_shared/ThemeToggle";
 import { FAQ, FOOTER_LINKS, FOUNDERS, PLANS, PRICES, PRICING_SMALL, PRO_OFFER, REQUIRES } from "../_shared/facts";
 import { Change } from "./Change";
@@ -54,7 +53,7 @@ export default function V1Page() {
             You said it ten times. <span>Cobble keeps the good one.</span>
           </h1>
           <div className="n1-hero-row">
-            <p>The iPhone video editor that cuts your own clips into a reel. Drop them in, get a first cut, change anything.</p>
+            <p>Drop in your clips. Cobble picks the best ones and cuts the reel, on your iPhone.</p>
             <div data-main-cta>
               <Download id="hero-dl" />
             </div>
@@ -212,12 +211,16 @@ export default function V1Page() {
         </section>
 
         <section className="n1-end" aria-labelledby="end-h">
-          <Mascot mood="happy" size={132} className="n1-end-m" />
-          <h2 id="end-h">Your camera roll has a reel in it.</h2>
-          <p>Free to download. {REQUIRES}.</p>
-          <div data-main-cta>
-            <Download id="end-dl" />
+          <div>
+            <h2 id="end-h">Your camera roll has a reel in it.</h2>
+            <p>
+              Free to download. <span>{REQUIRES}.</span>
+            </p>
+            <div data-main-cta>
+              <Download id="end-dl" />
+            </div>
           </div>
+          <Shot src="ready" alt="Cobble on iPhone: Your first cut is ready. 0:44 to 0:37, 4 stumbles cut, captions on." />
         </section>
       </main>
 

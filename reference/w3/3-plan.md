@@ -50,3 +50,20 @@ Worst first:
 3. The wordmark crossed the QR code while scrolling.
 
 Fixed all three. Measured: 60 fps at both widths, no console errors, no sideways overflow.
+
+## Round 3 (23 Dec, 23:18)
+Scores: Wow 4, Great to look at 4, Clarity 4, Product as hero 4, Texture 5, Craft 4, On brand 4, Conversion 4, Phone 4, Light 4. Total 41.
+Worst first: 1. the finished reel was black on phones until it loaded; 2. thirteen columns in the wall left a thin strip; 3. the lost page had no picture.
+
+## Independent review 1 (23 Dec, 23:20, a reviewer who had not seen the work)
+Scores: Wow 4, Great to look at 3, Clarity 4, Product as hero 4, Texture 4, Craft 3, On brand 4, Conversion 3, Phone 3, Light 4. Total 36.
+
+## Round 4 (23 Dec, 23:48)
+Scores: Wow 5, Great to look at 5, Clarity 4, Product as hero 4, Texture 5, Craft 4, On brand 4, Conversion 4, Phone 4, Light 4. Total 43.
+
+Worst first (from the review and my own look):
+1. In dark mode the picture was a negative. Faces looked wrong.
+2. The hero scrolled away while it was still developing, so nobody saw it clean.
+3. "Say it. It's edited." showed soft footage of a phone, not the app.
+
+Fixed: a new, darker hero clip, drawn the right way round in both modes. The hero is pinned until it's clean. The real iPhone and Mac screens develop instead, and the Mac picture no longer shows the chat column. The mascot stands on the footer's line.

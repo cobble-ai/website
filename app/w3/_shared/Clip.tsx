@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useReducedMotion } from "./hooks";
+import { useNear, useReducedMotion } from "./hooks";
 
 /** A silent clip that plays once while it's on screen. It never loops and
  *  never plays by itself with reduced motion (the poster stays). */
@@ -28,6 +28,7 @@ export function Clip({
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const reduced = useReducedMotion();
+  const near = useNear(ref);
   useEffect(() => {
     const v = ref.current;
     if (!v || reduced || !play) return;
@@ -43,6 +44,6 @@ export function Clip({
     return () => io.disconnect();
   }, [reduced, play, threshold]);
   return (
-    <video ref={ref} className={className} src={src} poster={poster} width={width} height={height} muted playsInline preload="none" aria-label={label} onEnded={onEnd} />
+    <video ref={ref} className={className} src={src} poster={near ? poster : undefined} width={width} height={height} muted playsInline preload="none" aria-label={label} onEnded={onEnd} />
   );
 }

@@ -33,7 +33,7 @@ export const LEFT = {
   keptPoster: "/w3/left/kept.jpg",
   /** The reel from the kept line to the end (23.5 s), and a still of the line. */
   on: "/w3/left/on.mp4",
-  onPoster: "/w3/left/kept-face.jpg",
+  onPoster: "/w3/left/kept-face.webp",
   /** When the kept line starts in the reel. */
   keptAt: 5.1,
 } as const;
@@ -42,11 +42,11 @@ export const LEFT = {
  *  (25 Nov 2026, instagram.com/p/DgKvDvxsQDm). He says it: "a clip of me
  *  saying the same line and stuttering like 10 times". Five of them. */
 export const FUMBLES = [
-  { src: "/w3/raw/f1.mp4", poster: "/w3/raw/f1.jpg", said: "worst decision I’ve ev–", s: 1.14 },
-  { src: "/w3/raw/f2.mp4", poster: "/w3/raw/f2.jpg", said: "decision I’ve…", s: 0.7 },
-  { src: "/w3/raw/f3.mp4", poster: "/w3/raw/f3.jpg", said: "is the worst…", s: 0.56 },
-  { src: "/w3/raw/f4.mp4", poster: "/w3/raw/f4.jpg", said: "most of… my friend", s: 1.02 },
-  { src: "/w3/raw/f5.mp4", poster: "/w3/raw/f5.jpg", said: "most of m–", s: 0.47 },
+  { src: "/w3/raw/f1.mp4", poster: "/w3/raw/f1.webp", said: "worst decision I’ve ev–", s: 1.14 },
+  { src: "/w3/raw/f2.mp4", poster: "/w3/raw/f2.webp", said: "decision I’ve…", s: 0.7 },
+  { src: "/w3/raw/f3.mp4", poster: "/w3/raw/f3.webp", said: "is the worst…", s: 0.56 },
+  { src: "/w3/raw/f4.mp4", poster: "/w3/raw/f4.webp", said: "most of… my friend", s: 1.02 },
+  { src: "/w3/raw/f5.mp4", poster: "/w3/raw/f5.webp", said: "most of m–", s: 0.47 },
 ] as const;
 export const KEPT_LINE = "Most of my friends think this is the worst decision I’ve ever made.";
 

@@ -50,3 +50,16 @@ Fixed: the section now plays the first cut, then both changes, and stops on Pete
 
 ## Round 3 (23 Dec, 23:19)
 Scores: Wow 4, Great to look at 4, Clarity 5, Product as hero 4, Texture 4, Craft 4, On brand 4, Conversion 4, Phone 4, Light 4. Total 41. Sent to the first outside reviewer.
+
+## Independent review 1 (23 Dec, 23:20, a reviewer who had not seen the work)
+Scores: Wow 4, Great to look at 3, Clarity 4, Product as hero 4, Texture 4, Craft 3, On brand 4, Conversion 5, Phone 3, Light 4. Total 38.
+
+## Round 4 (23 Dec, 23:40)
+Scores: Wow 4, Great to look at 4, Clarity 5, Product as hero 4, Texture 4, Craft 4, On brand 4, Conversion 5, Phone 4, Light 4. Total 42.
+
+Worst first (from the review and my own look):
+1. The proof clip was big, soft and blue, with one of the app's hints printed over it. On a phone the long quote ran over the line below it.
+2. Step titles were as big as section titles, with long empty gaps and very dim text.
+3. The mascot sat on a headline. The big reel started downloading at once, which slowed the page.
+
+Fixed: two big asks with a smaller clip. Quotes have their own space on phones. Smaller step titles, shorter gaps, no dimming; with reduced motion each step has its own picture. The page ends on the app's own "Your first cut is ready" screen. The reel loads only once the first clips have played.

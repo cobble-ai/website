@@ -58,3 +58,20 @@ Worst first:
 Fixed: the button leaves with the title, so the small one takes over. Two clips now sit out of line until the playhead has passed them, then slide in. The bar gets a solid strip.
 
 Measured: 58 fps average at 1440 (95% of frames in 16.7 ms), 60 fps at phone width. No console errors, no sideways overflow at 1440, 1280, 768 and 375.
+
+## Round 3 (23 Dec, 23:15)
+Scores: Wow 4, Great to look at 4, Clarity 4, Product as hero 4, Texture 4, Craft 4, On brand 4, Conversion 4, Phone 3, Light 4. Total 39.
+Worst first: 1. the camera left the timeline too early; 2. words sat on plates over the dots; 3. the phone showed one clip at a time.
+
+## Independent review 1 (23 Dec, 23:20, a reviewer who had not seen the work)
+Scores: Wow 4, Great to look at 3, Clarity 4, Product as hero 3, Texture 4, Craft 3, On brand 3, Conversion 4, Phone 3, Light 3. Total 34.
+
+## Round 4 (23 Dec, 23:45)
+Scores: Wow 5, Great to look at 4, Clarity 4, Product as hero 4, Texture 5, Craft 4, On brand 4, Conversion 4, Phone 5, Light 4. Total 43.
+
+Worst first (from the review and my own look):
+1. The first screen was a wall of orange characters, like any "AI" site.
+2. The check was only words. You couldn't see a plan being checked.
+3. The end was a jump: the reel left, then 26 orange circles.
+
+Fixed: real stills from the reel float around the title. The six lines of the plan stay on screen and tick off as the playhead passes them; the clip that's out of place is one of them. The reel stands at the end of its own timeline, then shrinks into this week's dot. Subtitles have no plates; the scene fades behind them. Phones get their own camera: the clips stand up like cards.

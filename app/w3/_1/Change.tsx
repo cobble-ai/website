@@ -1,19 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion, useSeenOnce } from "../_shared/hooks";
+import { useNear, useReducedMotion, useSeenOnce } from "../_shared/hooks";
 
-// One real line, three real versions, each filmed in the app (25 Nov 2026).
-const VERSIONS = [
-  { id: "before", ask: null, label: "First cut", poster: "/w3/demo/line-before.jpg", src: "/w3/demo/line-before.mp4", w: 1060 },
-  { id: "pop", ask: "Make this line pop", label: "Make this line pop", poster: "/w3/dev/pop.jpg", src: "/w3/demo/line-pop.mp4", w: 1060 },
+// One real line, two real asks, each result filmed in the app (25 Nov 2026).
+const ASKS = [
+  { id: "pop", ask: "Make this line pop", got: "The line gets big, bold captions", poster: "/w3/dev/pop.jpg", src: "/w3/demo/line-pop.mp4" },
   {
     id: "red",
     ask: "Make this video fast and punchy, use big, bold red captions, zoom in on every single line",
-    label: "Fast and punchy, big bold red captions, zoom in on every line",
+    got: "Big red captions and a zoom",
     poster: "/w3/dev/red.jpg",
     src: "/w3/demo/line-red.mp4",
-    w: 1060,
   },
 ] as const;
 /** Where a change stops: Peter's face, mid-word, the same in both. */
@@ -21,6 +19,7 @@ const REST = 0.22;
 
 export function Change() {
   const [ref, seen] = useSeenOnce<HTMLDivElement>(0.55);
+  const near = useNear(ref);
   const reduced = useReducedMotion();
   const [pick, setPick] = useState(0);
   const touched = useRef(false);
@@ -38,20 +37,19 @@ export function Change() {
     });
   };
 
-  // On first sight: the first cut plays, then each change. Once.
+  // On first sight each ask plays its result. Once.
   useEffect(() => {
     if (!seen || reduced) return;
-    const v = vids.current[0];
-    v?.play().catch(() => {});
-    const ts = [1, 2].map((i) => setTimeout(() => !touched.current && show(i), i * 1900));
-    return () => ts.forEach(clearTimeout);
+    vids.current[0]?.play().catch(() => {});
+    const t = setTimeout(() => !touched.current && show(1), 2600);
+    return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seen, reduced]);
 
   return (
     <div className="n1-change" ref={ref}>
       <div className="n1-asks" role="group" aria-label="Pick what to ask for">
-        {VERSIONS.map((v, i) => (
+        {ASKS.map((v, i) => (
           <button
             key={v.id}
             type="button"
@@ -61,29 +59,31 @@ export function Change() {
               show(i);
             }}
           >
-            {v.ask ? `“${v.ask}”` : v.label}
+            “{v.ask}”
           </button>
         ))}
-        <p className="n1-note">Real asks and real results, from the same edit. Tap one.</p>
       </div>
-      <div className="n1-change-pic">
-        {VERSIONS.map((v, i) => (
-          <video
-            key={v.id}
-            ref={(el) => void (vids.current[i] = el)}
-            data-on={pick === i || undefined}
-            src={v.src}
-            poster={v.poster}
-            width={1060}
-            height={596}
-            onEnded={(e) => i > 0 && (e.currentTarget.currentTime = REST)}
-            muted
-            playsInline
-            preload={seen ? "auto" : "none"}
-            aria-hidden={pick !== i}
-            aria-label={`Peter says “But this time I’m going all in”. ${v.label}.`}
-          />
-        ))}
+      <div className="n1-change-side">
+        <div className="n1-change-pic">
+          {ASKS.map((v, i) => (
+            <video
+              key={v.id}
+              ref={(el) => void (vids.current[i] = el)}
+              data-on={pick === i || undefined}
+              src={v.src}
+              poster={near ? v.poster : undefined}
+              width={1060}
+              height={596}
+              onEnded={(e) => (e.currentTarget.currentTime = REST)}
+              muted
+              playsInline
+              preload={seen ? "auto" : "none"}
+              aria-hidden={pick !== i}
+              aria-label={`Peter says “But this time I’m going all in”. ${v.got}.`}
+            />
+          ))}
+        </div>
+        <p className="n1-note">Two things Peter asked for on one line of his reel, and what Cobble did. Filmed off his phone’s screen.</p>
       </div>
     </div>
   );

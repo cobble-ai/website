@@ -1,13 +1,16 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { useReducedMotion, useTheme, useWebGL } from "../_shared/hooks";
 import { Renderer } from "./renderer";
 
 // The first picture. It arrives as characters. Moving over it (or dragging a
 // finger, or scrolling) develops it. When most of it is clean, the rest
 // follows and the clip plays once more, clean.
-export function Hero() {
+/** The picture is pinned while it develops, so it's seen whole and clean before the
+ *  page moves on. The words beside it come in as children. */
+export function Hero({ children }: { children?: ReactNode }) {
+  const pin = useRef<HTMLDivElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -24,7 +27,7 @@ export function Hero() {
     if (!live || !cv || !v || !box) return;
     let r: Renderer;
     try {
-      r = new Renderer(cv, { gain: 1.35, focusY: 0.1 });
+      r = new Renderer(cv, { gain: 1.7, focusY: 0.1 });
     } catch {
       return;
     }
@@ -46,8 +49,8 @@ export function Hero() {
       }
       if (intro) {
         const k = Math.min(1, Math.max(0, (performance.now() - intro) / 1300));
-        const R = (r.w < 600 ? 0.36 : 0.3) * k;
-        r.raise((x, y) => 1.5 - (Math.hypot((x - 0.4) * (r.w / r.h), y - 0.27) / Math.max(0.001, R)) * 1.2);
+        const R = (r.w < 600 ? 0.34 : 0.31) * k;
+        r.raise((x, y) => 1.5 - (Math.hypot((x - 0.42) * (r.w / r.h), y - 0.55) / Math.max(0.001, R)) * 1.2);
         dirty = true;
         if (k >= 1) intro = 0;
       }
@@ -84,10 +87,13 @@ export function Hero() {
     };
     const onMove = (e: PointerEvent) => move(e.clientX, e.clientY, 0.11);
     const onScroll = () => {
-      const b = box.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, -b.top / (b.height * 0.55)));
+      const el = pin.current ?? box;
+      const b = el.getBoundingClientRect();
+      const room = pin.current ? Math.max(1, (b.height - window.innerHeight) * 0.72) : b.height * 0.55;
+      const p = Math.min(1, Math.max(0, -b.top / room));
       if (p <= 0) return;
-      r.raise((x, y) => p * 1.9 - (1 - y) * 0.9);
+      // From the face outwards.
+      r.raise((x, y) => p * 2.3 - Math.hypot(x - 0.42, y - 0.5) * 1.6);
       if (p >= 1) finish();
       paint();
     };
@@ -116,10 +122,20 @@ export function Hero() {
   }, [live]);
   useEffect(() => kick.current(), [theme]);
 
-  return (
-    <div className="n3-pic" ref={wrap} data-still={webgl === false || reduced || undefined}>
-      <video ref={video} src="/w3/dev/globe.mp4" poster="/w3/dev/globe.jpg" muted playsInline preload="auto" width={1080} height={980} aria-label="Peter holds up a globe: a clip from one of his reels" />
+  const still = webgl === false || reduced || undefined;
+  const pic = (
+    <div className="n3-pic" ref={wrap} data-still={still}>
+      <video ref={video} src="/w3/dev/chair.mp4" poster="/w3/dev/chair.jpg" muted playsInline preload="auto" width={1000} height={1112} aria-label="Peter looks up at the camera from his desk chair: a clip from one of his reels" />
       <canvas ref={canvas} aria-hidden="true" />
+    </div>
+  );
+  if (!children) return pic;
+  return (
+    <div className="n3-pin" ref={pin} data-still={still}>
+      <div className="n3-hero">
+        {pic}
+        {children}
+      </div>
     </div>
   );
 }

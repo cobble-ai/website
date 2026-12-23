@@ -45,3 +45,20 @@ Fixed: each piece sits in a frame of the app's own window colour. The recording 
 Scores: Wow 5, Great to look at 4, Clarity 4, Product as hero 5, Texture 4, Craft 4, On brand 4, Conversion 4, Phone 4, Light 4. Total 42. Sent to the first outside reviewer. 60 fps at both widths.
 
 **Honest label added:** the app and the footage are real, Claude's lines were written for the recording. It says so in the box and at the end of the page.
+
+## Independent review 1 (23 Dec, 23:20, a reviewer who had not seen the work)
+Scores: Wow 4, Great to look at 3, Clarity 4, Product as hero 3, Texture 4, Craft 2, On brand 3, Conversion 3, Phone 3, Light 3. Total 32.
+
+## Round 3 (23 Dec, 23:33)
+Scores: Wow 5, Great to look at 4, Clarity 4, Product as hero 4, Texture 4, Craft 3, On brand 4, Conversion 4, Phone 3, Light 4. Total 39.
+Worst first: 1. the map at the end was cut by the bar and small; 2. clips jumped to another frame when they left the board; 3. the reduced-motion page lost its last video.
+
+## Round 4 (23 Dec, 23:36)
+Scores: Wow 5, Great to look at 4, Clarity 4, Product as hero 4, Texture 4, Craft 4, On brand 4, Conversion 4, Phone 4, Light 5. Total 42.
+
+Worst first (from the review and my own look):
+1. Dotted lines ran over the download button on phones, and through clips.
+2. Long empty flights between small stations.
+3. The end showed the app's "done" screen with a keyboard, not the reel.
+
+Fixed: the stations now make one loop, closer together and about 1.7 times bigger. Each line of the script becomes a clip that really plays. Lines keep clear of the button. The real finished cut plays at the end, then the camera pulls back to show the whole route with a name on every stop.

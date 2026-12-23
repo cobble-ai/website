@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import { useReducedMotion, useScrub, useTheme } from "../_shared/hooks";
-import { LINES, LINE_LEN, PHONE, WIDE, camera, clamp, ease, lineAt, span, tile, type Layout } from "./world";
+import { CUT_AT, FAR, LINES, LINE_LEN, PHONE, WIDE, camera, clamp, ease, lineAt, span, tile, type Layout } from "./world";
 
 const RAMP = " .:-=+*#%@";
-const COLS = 30;
-const ROWS = 13;
+const COLS = 40;
+const ROWS = 22;
 
 type Pt = [number, number];
 /** Points every `gap` px along a smooth line through pts. */
@@ -50,6 +50,15 @@ export function Canvas({ children }: { children: ReactNode }) {
     const oy = vh / 2 - cam.y * k + s.pan[1];
     w.style.transform = `translate(${ox}px,${oy}px) scale(${k})`;
 
+    const stage = c.parentElement!;
+    if (stage.hasAttribute("data-far") !== p > FAR) {
+      stage.toggleAttribute("data-far", p > FAR);
+      window.dispatchEvent(new CustomEvent("n4-far", { detail: p > FAR }));
+    }
+    stage.toggleAttribute("data-out", p > 0.01);
+    const map = l === WIDE ? span(p, 0.955, 0.98) : 0;
+    w.style.setProperty("--map", String(map));
+
     // Pieces that wait for their moment.
     w.querySelectorAll<HTMLElement>("[data-at]").forEach((el) => {
       const on = p >= Number(el.dataset.at);
@@ -61,15 +70,24 @@ export function Canvas({ children }: { children: ReactNode }) {
         else if (v && !live && !v.paused) v.pause();
       }
     });
-    // Clips: on the board, then in the timeline.
-    const q = span(p, 0.6, 0.675);
+    // Clips: each plays in its slot on the board, then a copy flies to the reel.
+    const q = span(p, CUT_AT[0], CUT_AT[1]);
+    w.querySelectorAll<HTMLElement>("[data-slot]").forEach((el) => {
+      const i = Number(el.dataset.slot);
+      const on = p > lineAt(i) + LINE_LEN * 0.94;
+      if (on === el.hasAttribute("data-on")) return;
+      el.toggleAttribute("data-on", on);
+      const v = el.querySelector("video");
+      if (on && p < CUT_AT[0]) v?.play().catch(() => {});
+      else v?.pause();
+    });
     w.querySelectorAll<HTMLElement>("[data-tile]").forEach((el) => {
       const i = Number(el.dataset.tile);
       const t = tile(l, i, clamp(q * 1.6 - i * 0.1));
       el.style.transform = `translate(${t.x}px,${t.y}px)`;
       el.style.width = `${t.w}px`;
       el.style.height = `${t.h}px`;
-      el.style.opacity = p > lineAt(i) + LINE_LEN * 0.92 ? "1" : "0";
+      el.style.visibility = q > 0 ? "visible" : "hidden";
     });
 
     // Dots and characters.
@@ -88,39 +106,31 @@ export function Canvas({ children }: { children: ReactNode }) {
     const seen = (x: number, y: number) => x > -20 && x < vw + 20 && y > -20 && y < vh + 20;
     g.fillStyle = orange;
     const R = Math.max(1.1, 2.1 * Math.min(1, k * 1.2));
-    const line = (pts: Pt[], t: number, alpha = 1) => {
+    const line = (pts: Pt[], t: number, gap?: { x: number; y: number; w: number }) => {
       const n = Math.floor(pts.length * t);
       const skip = k < 0.45 ? 2 : 1;
-      g.globalAlpha = alpha;
       for (let i = 0; i < n; i += skip) {
         const [x, y] = [X(pts[i][0]), Y(pts[i][1])];
-        if (!seen(x, y)) continue;
+        if (!seen(x, y) || (gap && Math.abs(x - gap.x) < gap.w && Math.abs(y - gap.y) < 13)) continue;
         g.beginPath();
         g.arc(x, y, R, 0, 7);
         g.fill();
       }
-      g.globalAlpha = 1;
     };
     s.paths.forEach((pts, i) => line(pts, ease(span(p, l.route[i].a, l.route[i].b))));
     // The web of sources: lines come in, then words travel along them to the chat.
     const go = span(p, 0.03, 0.15);
     g.textAlign = "center";
     g.textBaseline = "middle";
+    g.font = `500 ${Math.max(13, 22 * k)}px "Geist Mono", ui-monospace, monospace`;
     s.webs.forEach(({ pts, word }, i) => {
-      line(pts, 1);
       const t = clamp(go * 1.5 - i * 0.08);
-      if (t <= 0 || t >= 1) return;
-      const css2 = getComputedStyle(c);
-      g.font = `500 ${Math.max(13, 24 * k)}px "Geist Mono", ui-monospace, monospace`;
-      [...word].forEach((ch, j) => {
-        const at = pts[Math.floor(clamp(t - j * 0.034) * (pts.length - 1))];
-        const [x, y] = [X(at[0]), Y(at[1])];
-        const r = 11 * Math.max(0.6, k);
-        g.fillStyle = css2.getPropertyValue("--bg");
-        g.fillRect(x - r, y - r * 1.2, r * 2, r * 2.4);
-        g.fillStyle = css2.getPropertyValue("--accent-text");
-        g.fillText(ch, x, y);
-      });
+      if (t <= 0 || t >= 1) return line(pts, 1);
+      const at = pts[Math.floor((0.2 + t * 0.62) * (pts.length - 1))];
+      const [x, y] = [X(at[0]), Y(at[1])];
+      line(pts, 1, { x, y, w: g.measureText(word).width / 2 + 8 });
+      g.fillStyle = css.getPropertyValue("--accent-text");
+      g.fillText(word, x, y);
       g.fillStyle = orange;
     });
     // A line becomes a shot: its letters break up, fly across and fill the frame.
@@ -130,13 +140,16 @@ export function Canvas({ children }: { children: ReactNode }) {
       const el = w.querySelector<HTMLElement>(`[data-line="${i}"]`);
       if (el) {
         el.toggleAttribute("data-spent", t > 0.12);
-        el.toggleAttribute("data-flying", t > 0.08 && t < 0.6);
+        el.toggleAttribute("data-flying", t > 0.05 && t < 0.62);
       }
       if (t <= 0 || t >= 1) return;
       const tones = s.tones[i];
       if (!tones) return;
       const [cw, ch] = [b.w / COLS, b.h / ROWS];
       const isLight = theme === "light";
+      const adv = b.fs * 0.51;
+      const per = Math.floor(b.tw / adv);
+      const rows = Math.ceil(ln.t.length / per);
       const y0 = b.y + i * b.step;
       for (let y = 0; y < ROWS; y++)
         for (let x = 0; x < COLS; x++) {
@@ -147,9 +160,8 @@ export function Canvas({ children }: { children: ReactNode }) {
           const f = ease(clamp((t - 0.05 - rnd * 0.3) / 0.45));
           const chars = ln.t.length;
           const src = n % chars;
-          const per = Math.floor(b.tw / (b.w > 150 ? 16.4 : 8.4));
-          const sx = b.tx + ((src % per) / per) * b.tw;
-          const sy = y0 + b.h / 2 + (Math.floor(src / per) - 0.5) * (b.w > 150 ? 42 : 20);
+          const sx = b.tx + (src % per) * adv;
+          const sy = y0 + b.ty + (Math.floor(src / per) - (rows - 1) / 2) * b.fs * 1.3;
           const dx = b.x + (x + 0.5) * cw;
           const dy = y0 + (y + 0.5) * ch;
           const px = X(sx + (dx - sx) * f);
@@ -172,17 +184,35 @@ export function Canvas({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (reduced) return;
     const setup = () => {
-      const l = window.innerWidth < 800 ? PHONE : WIDE;
+      const l = window.innerWidth < 1000 ? PHONE : WIDE;
+      const hero = world.current?.querySelector<HTMLElement>(".n4-hero");
+      const half = (hero?.offsetHeight ?? 560) / 2;
+      // On phones the sources stand clear of whatever height the first screen has.
+      if (l === PHONE)
+        world.current?.querySelectorAll<HTMLElement>("[data-src]").forEach((el, i) => {
+          const top = i < 3 ? -half - 178 + [16, 0, 10][i] : half + [76, 110, 60][i - 3];
+          // Moved with translate, so nothing counts as a layout shift.
+          el.style.translate = `0px ${top - parseFloat(el.style.getPropertyValue("--my"))}px`;
+        });
+      else {
+        // Between 1240 and 1440 the sources move in with the edges of the screen.
+        const dx = clamp((window.innerWidth - 1440) / 2, -86, 90);
+        world.current?.querySelectorAll<HTMLElement>("[data-src]").forEach((el, i) => {
+          const dy = parseFloat(el.style.getPropertyValue("--y")) * (clamp(window.innerHeight / 900, 0.72, 1) - 1);
+          el.style.translate = `${i < 3 ? -dx : dx}px ${dy}px`;
+        });
+      }
       const webs = Array.from(world.current?.querySelectorAll<HTMLElement>("[data-src]") ?? []).map((el) => {
         const cs = getComputedStyle(el);
-        const x = parseFloat(cs.left);
-        const y = parseFloat(cs.top);
+        const [tx, ty] = cs.translate.split(" ").map((v) => parseFloat(v) || 0);
+        const x = parseFloat(cs.left) + tx;
+        const y = parseFloat(cs.top) + (ty ?? 0);
         const [w, h] = [el.offsetWidth, el.offsetHeight];
         const cx = x + w / 2;
         const cy = y + h / 2;
         const wide = l === WIDE;
         const from: Pt = wide ? [cx > 0 ? x - 10 : x + w + 10, cy] : [cx, cy > 0 ? y - 8 : y + h + 8];
-        const to: Pt = wide ? [cx > 0 ? 392 : -392, clamp(cy * 0.16, -40, 60) + 70] : [cx * 0.5, cy > 0 ? 250 : -270];
+        const to: Pt = wide ? [cx > 0 ? 400 : -400, clamp(cy * 0.16, -40, 50) + 60] : [cx * 0.5, cy > 0 ? half + 16 : -half - 16];
         return { pts: dots([from, to], 10), word: el.dataset.src ?? "" };
       });
       const old = st.current;

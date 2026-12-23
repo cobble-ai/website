@@ -11,7 +11,7 @@ export function useCtaAway(): boolean {
     const io = new IntersectionObserver((es) => {
       es.forEach((e) => vis.set(e.target, e.isIntersecting));
       setAway(![...vis.values()].some(Boolean));
-    });
+    }, { rootMargin: "-68px 0px 0px" }); // under the bar counts as gone
     document.querySelectorAll("[data-main-cta]").forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);

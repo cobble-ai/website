@@ -84,7 +84,7 @@ export function Chat() {
           }}
         />
         <div className="n4-chat-row">
-          <p role="status">{note ? "This page is a recorded demo, so nobody read that. The real one runs on your own Claude, on your computer." : "Or play a real one:"}</p>
+          <p role="status">{note ? "This page is a recorded demo, so nobody read that. The real one runs on your own Claude, on your computer." : "Or play a recording:"}</p>
           <button type="submit" className="n4-send" aria-label="Send">
             <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
               <path d="M10 16V4M4.5 9.5L10 4l5.5 5.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />

@@ -32,7 +32,7 @@ float tone(vec2 c, float s){
   vec2 d = s*2.2/res;
   float n = .25*(lum(c+vec2(d.x,0.))+lum(c-vec2(d.x,0.))+lum(c+vec2(0.,d.y))+lum(c-vec2(0.,d.y)));
   float v = smoothstep(.05, .82/gain, a + (a-n)*1.3);
-  return pow(1.-v, light>.5 ? 1.5 : 1.35); // a negative, both modes: ink where the picture is dark
+  return light>.5 ? pow(1.-v, 1.5) : pow(v, 1.5); // ink where the picture is dark on a light page, where it's bright on a dark one
 }
 float hash(vec2 q){ return fract(sin(dot(q, vec2(41.3,289.1)))*43758.5453); }
 float glyph(vec2 px, float s, float l){

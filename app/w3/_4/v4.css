@@ -1,14 +1,14 @@
 .n4 { --edge: 20px; }
 .n4 h1, .n4 h2 { font-family: var(--font-display); font-weight: 900; letter-spacing: var(--display-tracking); margin: 0; text-wrap: balance; }
 .n4 p { margin: 0; }
-.n4-film { height: 1200vh; }
+.n4-film { height: 1150vh; }
 .n4-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; cursor: grab; }
 .n4-film[data-drag] .n4-stage { cursor: grabbing; }
 .n4-stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .n4-world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; transform: translate(50vw, 50svh); }
 .n4-at { position: absolute; left: var(--x); top: var(--y); width: var(--w); }
-.n4 .n4-at h2 { font-family: var(--font-ui); font-weight: 600; font-size: 46px; line-height: 1.06; letter-spacing: -0.035em; }
-.n4-at h2 + p { font-size: 20px; line-height: 1.45; color: var(--text-muted); margin-top: 12px; max-width: 38ch; text-wrap: pretty; }
+.n4 .n4-at h2 { font-size: 58px; line-height: 1; }
+.n4-at h2 + p { font-size: 22px; line-height: 1.45; color: var(--text-muted); margin-top: 12px; max-width: 38ch; text-wrap: pretty; }
 
 .n4-bar { position: sticky; top: 0; height: 64px; margin-bottom: -64px; background: var(--bg); z-index: 20; display: flex; justify-content: space-between; align-items: start; }
 .n4-bar > a { font-family: var(--font-display); font-weight: 900; font-size: 26px; letter-spacing: -0.03em; text-decoration: none; padding: 12px var(--edge); }
@@ -19,8 +19,15 @@
 .n4-hero { position: absolute; width: min(790px, 100vw); transform: translate(-50%, -50%); padding: 0 var(--edge); display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center; }
 .n4 h1 { font-size: clamp(38px, 4.9vw, 70px); line-height: 1; max-width: 14ch; }
 .n4-lede { font-size: 19px; line-height: 1.4; color: var(--text-muted); max-width: 46ch; margin-top: -8px !important; text-wrap: balance; }
+@media (min-width: 1000px) and (max-height: 819px) {
+  .n4-hero { gap: 18px; transform: translate(-50%, calc(-50% + 24px)); }
+  .n4 h1 { font-size: 54px; max-width: 22ch; }
+}
 .n4-board { display: contents; }
+.n4-hero-cta { display: flex; align-items: center; gap: 10px 22px; transition: opacity var(--dur-base) var(--ease-snap); }
+.n4-hero-cta > p { font-size: 15px; color: var(--text-muted); }
 .n4-hero-cta .vdl { justify-content: center; }
+[data-far] .n4-hero-cta { opacity: 0; }
 
 .n4-chat { position: relative; width: 100%; text-align: left; }
 .n4-chat form { border-radius: var(--radius-2xl); background: var(--surface-1); border: 1px solid var(--text-muted); padding: 22px 24px 20px; }
@@ -47,14 +54,20 @@
 .n4-piece[data-on] { opacity: 1; }
 .n4-piece img, .n4-piece video { width: 100%; height: auto; border-radius: var(--radius-m); max-width: none; }
 /* The Mac app is dark in both modes, so its pieces stand on its own window colour. */
-.n4-wide, .n4-tl, .n4-piece[data-video] { background: #13110F; border-radius: var(--radius-l); padding: 24px; outline: 1px solid var(--line); }
-.n4-wide img, .n4-tl img, .n4-piece[data-video] video { border-radius: 0; }
-.n4-piece.n4-done { padding: 0; overflow: hidden; }
+.n4-wide, .n4-making, .n4-piece[data-video] { background: #13110F; border-radius: var(--radius-l); padding: 24px; outline: 1px solid var(--line); }
+.n4-wide img, .n4-making img, .n4-piece[data-video] video { border-radius: 0; }
+.n4-making { padding: 0; overflow: hidden; }
+.n4-making img { display: block; }
 .n4-small { display: none; }
 .n4-small img { background: #13110F; }
-.n4-weeks { display: grid; grid-template-columns: repeat(13, 1fr); gap: 9px; margin-top: 30px; }
-.n4-weeks i { aspect-ratio: 1; border-radius: 50%; border: 2px dotted var(--text-muted); }
-.n4-weeks i[data-on] { background: var(--dither-dot); border: 0; }
+.n4-piece.n4-reel { padding: 0; outline: 0; background: none; }
+.n4-piece.n4-reel video { border-radius: var(--radius-xl); background: var(--footage-bg); display: block; }
+.n4-m { position: absolute; right: 34px; top: -72px; }
+/* The map at the end: one name for each stop, and the line in the middle. */
+.n4-names { opacity: var(--map, 0); font-family: var(--font-display); font-weight: 900; letter-spacing: var(--display-tracking); pointer-events: none; }
+.n4-names > * { position: absolute; white-space: nowrap; line-height: 1; }
+.n4-names b { font-size: 190px; }
+.n4-names strong { left: -860px; top: 1170px; font-size: 262px; font-weight: 900; }
 
 .n4-end { min-height: 74svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; padding: 96px var(--edge); }
 .n4 .n4-end h2 { font-size: clamp(42px, 6.4vw, 100px); line-height: 0.98; max-width: 13ch; }
@@ -64,23 +77,33 @@
 .n4-foot nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .n4-foot a { min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; text-decoration: none; color: var(--text-muted) !important; }
 .n4-theme { min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-l); background: var(--surface-2); color: var(--text); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
-.n4-line { height: 162px; display: flex; align-items: center; gap: 16px; transition: opacity 200ms var(--ease-snap); }
+.n4-line { height: 270px; display: flex; align-items: center; gap: 16px; transition: opacity 200ms var(--ease-snap); }
 .n4-line span { width: 64px; flex: none; color: var(--accent-text); font-size: 18px; font-weight: 500; }
 .n4-line p { font-size: 34px; letter-spacing: -0.015em; line-height: 1.3; font-weight: 500; }
-.n4-line[data-spent] { opacity: 0.42; }
+.n4-line[data-spent] { color: var(--text-muted); }
 .n4-line[data-flying] { opacity: 0.1; }
-@media (min-width: 800px) { .n4-src-l p { text-align: right; } }
-.n4-tile { position: absolute; left: 0; top: 0; opacity: 0; }
+@media (min-width: 1000px) { .n4-src-l p { text-align: right; } }
+/* Too narrow for the clips to stand beside the box: they come in as it zooms out. */
+@media (min-width: 500px) and (max-width: 1239px) {
+  .n4-src { opacity: 0; transition: opacity var(--dur-slow) var(--ease-snap); }
+  [data-out] .n4-src { opacity: 1; }
+}
+.n4-slot { opacity: 0; }
+.n4-slot[data-on] { opacity: 1; }
+.n4-slot video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-m); }
+.n4-tile { position: absolute; left: 0; top: 0; visibility: hidden; z-index: 2; }
 .n4-tile img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-s); max-width: none; }
-@media (max-width: 799px) {
+@media (max-width: 999px) {
   .n4-at { left: var(--mx); top: var(--my); width: var(--mw); }
-  .n4 .n4-at h2 { font-size: 32px; }
+  .n4 .n4-at h2 { font-size: 34px; }
   .n4-wide { display: none; }
   .n4-small { display: grid; gap: 10px; }
-  .n4-tl img { height: 176px; object-fit: cover; object-position: 0 0; }
-  .n4-done video { height: 390px; object-fit: cover; object-position: 0 0; }
-  .n4-tl, .n4-piece[data-video] { padding: 10px; }
-  .n4-film { height: 1000vh; }
+  .n4-piece[data-video] { padding: 10px; }
+  .n4-names { display: none; }
+  .n4-m { right: 20px; }
+  .n4-crop video { height: 420px; object-fit: cover; object-position: 0 0; }
+  .n4-hero-cta { flex-direction: column; }
+  .n4-film { height: 1100vh; }
   .n4 h1 { font-size: 36px; }
   .n4-hero { gap: 16px; }
   .n4-lede { font-size: 16px; }
@@ -90,17 +113,19 @@
   .n4-play { padding: 12px; }
   .n4-play-foot { flex-direction: column; align-items: start; }
   .n4-at h2 + p { font-size: 17px; }
-  .n4-line { height: 69px; gap: 0; }
+  .n4-line { height: 56px; gap: 0; }
   .n4-line span { display: none; }
-  .n4-line p { font-size: 15px; }
+  .n4-line p { font-size: 18px; line-height: 1.3; }
   .n4-src p { font-size: 15px; }
+  /* The top three hang half under the bar: no room for a name. */
+  .n4-src:nth-child(-n + 4) p { display: none; }
 }
 
 /* Reduced motion: the same story as an ordinary page, everything in its end state. */
 @media (prefers-reduced-motion: reduce) {
   .n4-film, .n4-stage { height: auto; }
   .n4-stage { position: static; overflow: clip; cursor: auto; }
-  .n4-stage > canvas, .n4-src { display: none; }
+  .n4-stage > canvas, .n4-src, .n4-tile, .n4-names { display: none; }
   .n4-world { position: static; width: auto; height: auto; transform: none !important; max-width: 1080px; margin: 0 auto; padding: 96px 20px 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .n4-hero { position: static; transform: none; margin: 0 auto 72px; }
   .n4-at { position: static; width: 100%; }
@@ -109,8 +134,10 @@
   .n4-piece video { max-height: 80vh; width: auto; max-width: 100%; }
   .n4-board { display: grid; grid-template-columns: minmax(0, 1fr) min(288px, 42%); gap: 14px 24px; grid-auto-flow: dense; order: 0; }
   .n4-line { grid-column: 1; height: auto; min-height: 80px; }
-  .n4-tile { position: static; opacity: 1 !important; transform: none !important; width: 100% !important; height: auto !important; grid-column: 2; aspect-ratio: 16 / 9; }
-  .n4-weeks { max-width: 440px; }
+  .n4-slot { grid-column: 2; opacity: 1; }
+  .n4-reel { position: relative; left: 0; top: 0; margin-top: 60px; }
+  .n4-piece[data-video] { width: fit-content; max-width: 100%; }
+  .n4-hero-cta { flex-direction: column; }
 }
 
 .n4 .n4-small-print { font-size: 15px; color: var(--text-muted); max-width: 46ch; }

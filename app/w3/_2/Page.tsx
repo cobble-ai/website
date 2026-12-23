@@ -10,24 +10,24 @@ import "./v2.css";
 const posted = POST_WEEKS.filter((w) => w[1] > 0).length;
 
 const CUES: Cue[] = [
-  { id: "field", from: 0.065, to: 0.115, text: "Everything you could make a video about." },
+  { id: "field", from: 0.065, to: 0.11, text: "It starts with your week. All of it." },
   { id: "ideas", from: 0.135, to: 0.215, text: "Tell Cobble what happened. It finds the ones worth posting." },
   { id: "list", from: 0.255, to: 0.33, text: "One of them becomes a plan, shot by shot." },
-  { id: "slots", from: 0.375, to: 0.432, text: "Every line gets a place to land." },
-  { id: "clips", from: 0.445, to: 0.505, text: "You film it. Your clips fill the gaps." },
-  { id: "tl", from: 0.55, to: 0.645, text: "Cobble lays them down in order. All 58." },
-  { id: "check", from: 0.655, to: 0.75, text: "Then it plays the cut against the plan, and catches what’s out of place." },
-  { id: "post", from: 0.88, to: 0.925, text: "Post it." },
-  { id: "weeks", from: 0.935, to: 1.1, text: `Then do it again. Peter’s last 26 weeks: a reel went up in ${posted}.` },
+  { id: "slots", from: 0.375, to: 0.43, text: "Every line gets a place to land." },
+  { id: "clips", from: 0.44, to: 0.5, text: "You film it. Your clips fill the gaps." },
+  { id: "tl", from: 0.54, to: 0.615, text: "Cobble lays them down in order. All 58." },
+  { id: "check", from: 0.625, to: 0.735, text: "Then it checks the cut against the plan, and fixes what’s off." },
+  { id: "post", from: 0.79, to: 0.87, text: "That’s your reel. Post it." },
+  { id: "weeks", from: 0.93, to: 1.1, text: `Then do it again. Peter’s last 26 weeks: a reel went up in ${posted}.` },
 ];
 const STAGES: Stage[] = [
-  { label: "Idea", at: 0 },
-  { label: "Plan", at: 0.29 },
-  { label: "Film", at: 0.47 },
-  { label: "Cut", at: 0.6 },
-  { label: "Check", at: 0.7 },
-  { label: "Reel", at: 0.83 },
-  { label: "Again", at: 1 },
+  { label: "Idea", at: 0, from: -1 },
+  { label: "Plan", at: 0.29, from: 0.215 },
+  { label: "Film", at: 0.475, from: 0.435 },
+  { label: "Cut", at: 0.58, from: 0.53 },
+  { label: "Check", at: 0.665, from: 0.625 },
+  { label: "Reel", at: 0.83, from: 0.755 },
+  { label: "Again", at: 1, from: 0.9 },
 ];
 // The still version, for reduced motion and for browsers with no WebGL.
 const BOARD = [
@@ -54,7 +54,7 @@ export default function V2Page() {
               <div data-main-cta="">
                 <Download id="hero-dl" />
               </div>
-              <p className="n2-scroll">Scroll to play it. Scroll back to rewind.</p>
+              <p className="n2-scroll">Scroll to play it. The iPhone editor is out today.</p>
             </>
           }
           still={

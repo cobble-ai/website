@@ -102,3 +102,17 @@ export function useIdle(): boolean {
   }, []);
   return idle;
 }
+
+/** True from the moment the element is within about a screen of the viewport.
+ *  For pictures that shouldn't be fetched while the page is still opening. */
+export function useNear(ref: RefObject<HTMLElement | null>): boolean {
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setNear(true), io.disconnect()), { rootMargin: "90% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref]);
+  return near;
+}

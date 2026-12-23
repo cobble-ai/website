@@ -40,16 +40,12 @@ done
 
 # --- The app in his hand, same demo.
 P="scale=900:900"
-cut DgKvDvxsQDm 9.30 4.60 "$P" 25 demo/pile
 cut DgKvDvxsQDm 26.55 4.30 "$P" 25 demo/add
 cut DgKvDvxsQDm 31.05 3.30 "$P" 25 demo/asks
 cut DgKvDvxsQDm 34.42 6.30 "$P" 25 demo/cut
-cut DgKvDvxsQDm 53.6 6.8 "$P" 25 demo/yellow
-still DgKvDvxsQDm 9.9 "$P" demo/pile
 still DgKvDvxsQDm 28.6 "$P" demo/add
 still DgKvDvxsQDm 31.9 "$P" demo/asks
 still DgKvDvxsQDm 36.2 "$P" demo/cut
-still DgKvDvxsQDm 59.4 "$P" demo/yellow
 # Before/after of one line in the app's preview (picture only).
 cut DgKvDvxsQDm 66.42 1.3 "crop=1060:596:10:246" 23 demo/line-before 15
 cut DgKvDvxsQDm 68.70 1.3 "crop=1060:596:10:220" 23 demo/line-pop 15
@@ -83,7 +79,6 @@ echo cuts done
 # --- "Serial underachiever" (9 Sep), for /w3/3: the globe and the magnifying glass.
 # Cropped to the part of the picture with no captions on it.
 mkdir -p $OUT/dev
-cut DdDyyMxpeB0 6.84 1.76 "crop=1080:980:0:400" 23 dev/globe 6
 cut DdDyyMxpeB0 29.70 1.04 "crop=1080:850:0:530" 23 dev/glass 6
 
 # The same reel from the kept line on, for the hero of /w3/1.
@@ -102,3 +97,13 @@ ffmpeg -v error -y -ss 1.3 -t 14 -i public/hero/main.mp4 -an -vf "crop=720:760:0
 ffmpeg -v error -y -ss 0.05 -i public/w3/dev/out.mp4 -frames:v 1 -q:v 4 public/w3/dev/out.jpg
 # The two edits of one line, at the moment they rest on.
 for a in pop red; do ffmpeg -v error -y -ss 0.22 -i public/w3/demo/line-$a.mp4 -frames:v 1 -q:v 3 public/w3/dev/$a.jpg; done
+
+# The same sheet at full size, for /w3/2 on wide screens.
+ffmpeg -nostdin -v error -y -i public/w3/day/s/%02d.jpg -vf "scale=480:360,tile=8x8" -frames:v 1 -q:v 5 assets-in/sheet-l.jpg
+node -e 'require("sharp")("assets-in/sheet-l.jpg").webp({quality:78}).toFile("public/w3/day/sheet-l.webp")'
+
+# /w3/3: the hero clip (reel DdDyyMxpeB0, no captions in the crop), and the Mac
+# editor without its chat column (whole, then viewer and timeline for phones).
+ffmpeg -nostdin -v error -y -ss 15.34 -t 1.5 -i assets-in/instagram/DdDyyMxpeB0.mp4 -an -vf "crop=1080:1200:0:140,scale=1000:-2" -c:v libx264 -pix_fmt yuv420p -preset slow -crf 22 -g 15 -movflags +faststart public/w3/dev/chair.mp4
+ffmpeg -nostdin -v error -y -ss 0.35 -i public/w3/dev/chair.mp4 -frames:v 1 -q:v 3 public/w3/dev/chair.jpg
+node -e 'const s=require("sharp"),p="assets-in/w3-app/stills/full-editor-dark.png",c=(l,t,w,h,o)=>s(p).extract({left:l,top:t,width:w,height:h}).webp({quality:86}).toFile("public/w3/dev/"+o+".webp");c(706,160,2162,1628,"mac");c(1352,160,938,1096,"mac-view");c(1048,1346,1420,336,"mac-line")'
