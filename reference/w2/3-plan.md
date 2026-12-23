@@ -75,3 +75,6 @@ No hard-constraint break found. Stopped here: six rounds stayed in 31–36, and 
 
 ### Reviews 10–11 — 31, then 34/50
 R10: hero plan dissolves into the floor (X7); nothing on phones. Fixed: characters land in the empty phone screen, then cut to the reel; lines left out on phones (no gap); hold 0.9 s. R11: empty phone for ~2 s, centerpiece still reads as captions beside a video, same reel twice.
+
+### Review 12 (after the 1.5 s hero and preload) — 32/50
+Wow 2 · Edge 2 · Clarity 4 · Product 3 · Craft 3 · Brand 4 · Restraint 4 · Conversion 4 · Phone 3 · Light 3. No hard-constraint break. Worst: the plan was written from the captions, so nothing shows a plan becoming a cut; phone-in-phone reel; on phones the lit line and the reel never share a screen.

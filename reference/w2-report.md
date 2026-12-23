@@ -3,7 +3,7 @@
 ## 1. In short
 
 - Three complete, different home pages are live on the branch preview at `/v/1`, `/v/2` and `/v/3`, with a side-by-side page at `/v`. Each one shows our real reel's plan becoming the cut.
-- All three pass the build, Lighthouse mobile (performance 100 / 100 / 94, accessibility 100 on all three) and both colour modes. None reaches the bar (Wow and Edge = 5): in the last round, fresh independent reviewers scored them 32, 35 and 34 out of 50 (reviews 10–11, on the final build). Wow is 2–3 on all three; Edge visible is 3 on V1 and V2 and 2 on V3. Reviewer scores move about ±3 between rounds.
+- All three pass the build, Lighthouse mobile (performance 100 / 100 / 94, accessibility 100 on all three) and both colour modes. None reaches the bar (Wow and Edge = 5): in the last round, fresh independent reviewers scored them 32, 35 and 32 out of 50 (reviews 10–12, on the final build; every fix has now had a fresh review). Wow is 2–3 on all three; Edge visible is 3 on V1 and V2 and 2 on V3. Reviewer scores move about ±3 between rounds.
 - The limit is the material, not the build. Adding the live site's real Cobble screen recordings lifted the scores, but reviewers then hit what is in those recordings: garbled transcript lines, the word "takes", old-brand teal. A fresh 20-second recording of the current app turning a plan into a cut is the one thing that would move Wow and Edge.
 
 ## 2. How to look
@@ -112,7 +112,7 @@ Reviews 10–11, all on the final build:
 |---|---|---|---|
 | 1 | 31 (Edge 4) | 32 | Review 11 caught two rule breaks I had just added: on phones the timeline ran top to bottom (P6) and characters crossed placed clips (X4). I reverted it; the strip is horizontal again. |
 | 2 | 35 | — | Not changed. Their fixes (the snap in the hero, no screen recording) would make its hero the same as V1's. |
-| 3 | 31 | 34 | The hero's characters now land in the empty phone screen as its first frame, then it cuts to the reel (X7: ASCII must become something). On phones the lines are left out, which removes the gap under the hero. The whole moment now takes about 1.5 s (was about 3 s), and the reel loads up front so it cuts in without a black frame. |
+| 3 | 31 | 34, then 32 (review 12, after the last fixes) | The hero's characters now land in the empty phone screen as its first frame, then it cuts to the reel (X7: ASCII must become something). On phones the lines are left out, which removes the gap under the hero. The whole moment now takes about 1.5 s (was about 3 s), and the reel loads up front so it cuts in without a black frame. |
 
 The most common ask in the late reviews is "put the plan → cut moment in every hero". V1 already does that. Doing it in V2 and V3 too would make the three heroes the same, which the prompt's variance gate forbids, so I didn't.
 
