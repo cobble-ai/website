@@ -189,3 +189,13 @@ The current site still renders the same: 7 pages, 2 widths, 2 modes, 28 of 28 pi
 **Optional**
 - **Putting V1 live:** `app/page.tsx` would show `app/w3/_1/Page.tsx` instead of the current home, without the "noindex" tag, and with the page title and share picture of today's home. The other three stay on the branch. It's a small change. I didn't do it in this run.
 - Record the one change from section 8.
+
+## Added 24 December: draft 5, the board (`/w3/5`)
+
+Drafts 2 and 4 together, after Peter's notes. One board holds the whole job. Scrolling moves a camera along one line, from your reels and camera roll to a posted reel. Drag, zoom (mouse wheel, pinch, buttons) or press "Move around the board" to leave the film and look round.
+
+- Lighthouse on the production build, phone settings: speed 88, accessibility 100, layout shift 0.
+- 60 frames a second at 1440 wide; about 30 at worst on a machine slowed four times.
+- Left out of the camera roll on purpose: the table of users' emails, the video call with other people, and a few screens. The "killed CapCut" cover is left out too.
+- It shows planning, so it belongs to the Desktop launch. Only the end section says that planning comes later.
+- Draft 4: the text box now has one border when you click it, not two.

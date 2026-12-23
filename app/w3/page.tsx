@@ -3,9 +3,10 @@ import type { Metadata } from "next";
 import { ThemeToggle } from "../v/_shared/ThemeToggle";
 import "./_index/index.css";
 
-export const metadata: Metadata = { title: "Cobble · four drafts of the home page", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Cobble · five drafts of the home page", robots: { index: false, follow: false } };
 
 const DRAFTS = [
+  { n: 5, name: "The board", when: "For the Desktop launch", angle: "Drafts 2 and 4 together. One line runs from your reels and camera roll to the next post. Scroll to follow it, or take hold of the board.", first: "Open it on a computer first, in dark mode. Scroll to the end, then drag and zoom." },
   { n: 1, name: "Now", when: "Could go live today", angle: "The iPhone editor, as it is. Six tries at one line go in, the good one becomes the reel.", first: "Open it on your phone first, in dark mode. Watch the strip at the top." },
   { n: 2, name: "Scroll film", when: "For the Desktop launch", angle: "One camera move from an idea, through the real app, to a posted reel. Your scroll is the play button.", first: "Open it on a computer first, in dark mode. Scroll slowly." },
   { n: 3, name: "Rendered in characters", when: "For the Desktop launch", angle: "Real footage drawn as characters. You develop it into the clean picture.", first: "Open it on a computer first, in light mode. Move over the picture." },
@@ -26,7 +27,7 @@ export default function W3Index() {
   return (
     <main className="v-root ix">
       <header>
-        <h1>Four drafts of the home page</h1>
+        <h1>Five drafts of the home page</h1>
         <p>None of these are linked from the site, and search engines are told to skip them.</p>
         <ThemeToggle className="ix-theme" />
       </header>

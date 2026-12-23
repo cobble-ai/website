@@ -41,7 +41,9 @@
 
 .n4-chat { position: relative; width: 100%; text-align: left; }
 .n4-chat form { border-radius: var(--radius-2xl); background: var(--surface-1); border: 1px solid var(--text-muted); padding: 22px 24px 20px; }
-.n4-chat form:focus-within { border-color: var(--text); outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.n4-chat form:focus-within { border-color: var(--accent-text); outline: 1px solid var(--accent-text); }
+/* The ring is the box's own border, never a second one round the text. */
+.n4 .n4-chat textarea:focus-visible { outline: none; }
 .n4-chat textarea { display: block; width: 100%; border: 0; background: none; color: var(--text); font: inherit; font-size: clamp(22px, 2.1vw, 30px); line-height: 1.3; resize: none; outline: none; padding: 0; }
 .n4-chat textarea::placeholder { color: var(--text-muted); opacity: 1; }
 .n4-chat-row { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-top: 10px; }
