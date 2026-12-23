@@ -51,10 +51,10 @@ const MOMENTS: Record<string, Moment[]> = {
 ...both({ name: "cut", every: 250, step: async (p, i) => p.evaluate((f) => { const el = document.querySelector<HTMLElement>(".n3-cut"); if (el) window.scrollTo(0, el.offsetTop + f * (el.offsetHeight - innerHeight)); }, i / 11) }),
   ],
   "4": [
-    ...both({ name: "web", step: depth(0.02, 0.19), every: 320 }),
-    ...both({ name: "lines", step: depth(0.4, 0.7), every: 320 }),
-    ...both({ name: "cut-and-check", step: depth(0.7, 0.856), every: 320 }),
-    { name: "loop", step: depth(0.846, 1), every: 320 },
+    ...both({ name: "web", step: depth(0.02, 0.18), every: 320 }),
+    ...both({ name: "lines", step: depth(0.385, 0.64), every: 320 }),
+    ...both({ name: "cut-and-check", step: depth(0.632, 0.862), every: 320 }),
+    { name: "loop", step: depth(0.852, 1), every: 320 },
   ],
 };
 const SCREENS = [[375, 812], [768, 1024], [1280, 800], [1440, 900]] as const;

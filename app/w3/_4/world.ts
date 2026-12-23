@@ -59,6 +59,8 @@ export const WIDE: Layout = {
     { p: 0.65, x: 1460, y: 2120, s: 1 },
     { p: 0.672, x: 1460, y: 3046, s: 1 },
     { p: 0.735, x: 1460, y: 3046, s: 1 },
+    // Half way, back far enough to see all seven clips go across into the app: it is one board.
+    { p: 0.7575, x: 2010, y: 2420, s: 0.42 },
     { p: 0.7772, x: 2886, y: 2710, s: 1 },
     { p: 0.8255, x: 2886, y: 2710, s: 1 },
     { p: 0.8588, x: 4260, y: 2710, s: 1 },
@@ -130,6 +132,7 @@ export const PHONE: Layout = {
     { p: 0.435, x: 0, y: 2556, s: 1 },
     ...TURNS.map(([a, len], i) => ({ p: a + len * 0.7, x: 0, y: i ? 2664 + Math.min(i, 5.3) * 276 : 2566, s: 1 })),
     { p: 0.735, x: 0, y: 2664 + 5.3 * 276, s: 1 },
+    { p: 0.7525, x: 0, y: 4440, s: 0.6 },
     { p: 0.7697, x: 0, y: 4765, s: 1 },
     { p: 0.818, x: 0, y: 4765, s: 1 },
     { p: 0.8477, x: 0, y: 5510, s: 1 },
@@ -137,9 +140,9 @@ export const PHONE: Layout = {
     { p: 0.9183, x: 0, y: 6220, s: 1 },
     { p: 0.948, x: 0, y: 6220, s: 1 },
     // Back far enough to see where it all came from, then in on the map.
-    { p: 0.9673, x: 0, y: 6700, s: 0.42 },
-    { p: 0.9852, x: 0, y: 7380, s: 1 },
-    { p: 1, x: 0, y: 7380, s: 1 },
+    { p: 0.9673, x: 0, y: 6560, s: 0.5 },
+    { p: 0.9852, x: 0, y: 7050, s: 1 },
+    { p: 1, x: 0, y: 7050, s: 1 },
   ],
   // Each line starts and stops clear of the piece above it and the name below it.
   route: [
@@ -147,9 +150,9 @@ export const PHONE: Layout = {
     { pts: [[0, 1260], [0, 1530]], a: 0.265, b: 0.31 },
     { pts: [[0, 4290], [0, 4430]], a: 0.786, b: 0.7995 },
     { pts: [[0, 5112], [0, 5180]], a: 0.818, b: 0.8403 },
-    { pts: [[0, 6574], [0, 7060]], a: 0.948, b: 0.9717 },
+    { pts: [[0, 6578], [0, 6740]], a: 0.948, b: 0.9717 },
     // On the map: down past all six, into the reel.
-    { pts: [[-60, 7156], [-60, 7700]], a: 0, b: 0.75, map: true },
+    { pts: [[-60, 6826], [-60, 7370]], a: 0, b: 0.75, map: true },
   ],
   board: { x: -167, y: 2538, w: 334, h: 188, step: 276 },
   app: { x: -167, y: 4622, w: 334, h: 474, top: 0.9436, bottom: 0.9937, clips: [[4, 214], [217, 366], [370, 531], [533, 635], [637, 751], [754, 894], [896, 987]].map(([a, b]) => [a / 1000, b / 1000] as const) },
@@ -160,14 +163,19 @@ export const span = (p: number, a: number, b: number) => clamp((p - a) / (b - a)
 
 /** The last part of the scroll: the map stands still and the line runs through it. */
 export const TAIL = 0.06;
-/** The zoom out at the end gets more scroll than the rest: it's what the page was for.
- *  In screens of scroll: the whole way without it, where the zoom starts and ends, and what it gets on top.
- *  Together with it that's the height of .n4-film, less one screen. */
-const ZOOM = { wide: [14.45, 13.03, 13.4, 0.8], phone: [13.7, 12.21, 12.69, 0.6] } as const;
+/** Two moves get more scroll than the rest: the clips crossing the board into the app, and the
+ *  zoom out at the end. In screens of scroll: the whole way without the extra, then for each move
+ *  where it starts, where it ends and what it gets on top. All of it together is the height of
+ *  .n4-film, less one screen. */
+const PACE = {
+  wide: { all: 14.45, slow: [[9.98, 10.66, 0.6], [13.03, 13.4, 0.8]] },
+  phone: { all: 13.7, slow: [[9.46, 9.92, 0.4], [12.21, 12.69, 0.6]] },
+} as const;
 export function unroll(l: Layout, raw: number) {
-  const [all, a, b, more] = l === WIDE ? ZOOM.wide : ZOOM.phone;
-  const y = raw * (all + more);
-  return (y < a ? y : y < b + more ? a + ((y - a) * (b - a)) / (b - a + more) : y - more) / all;
+  const { all, slow } = l === WIDE ? PACE.wide : PACE.phone;
+  let y = raw * (all + slow[0][2] + slow[1][2]);
+  for (const [a, b, more] of slow) y = y < a ? y : y < b + more ? a + ((y - a) * (b - a)) / (b - a + more) : y - more;
+  return y / all;
 }
 
 /** The board is laid out as soon as the camera starts to pull back (wide screens). */

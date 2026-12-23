@@ -24,8 +24,8 @@ const CUES: Cue[] = [
   { id: "fix", where: COMPUTER, from: AT.press + 0.008, to: AT.go + 0.004, text: "One press puts the right one in." },
   { id: "rest", where: COMPUTER, from: AT.go + 0.004, to: 0.674, text: "Then on, to the last line." },
   { id: "app", where: COMPUTER, from: 0.674, to: AT.grow + 0.012, text: "Here it is in the real app. Six lines planned, six lines ticked.", note: "We worked this plan back from a reel Peter had already finished." },
-  { id: "post", from: AT.grow + 0.012, to: AT.again, text: "That’s your reel. Post it.", plays: true },
-  { id: "weeks", from: AT.again, to: 1.1, text: `Then do it again. Peter, who makes Cobble, posted in ${posted} of the last 26 weeks.` },
+  { id: "post", from: AT.grow + 0.012, to: AT.again + 0.014, text: "That’s your reel. Post it.", plays: true },
+  { id: "weeks", from: AT.again + 0.014, to: 1.1, text: `Then do it again. Peter, who makes Cobble, posted in ${posted} of the last 26 weeks.` },
 ];
 const STAGES: Stage[] = [
   { label: "Idea", at: 0.115, from: -1 },

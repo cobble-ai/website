@@ -19,8 +19,8 @@ const out3 = (x: number) => 1 - (1 - clamp(x)) ** 3;
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /** The cut is made one line at a time: when line n's clips leave the wall, and how long they fly (shares of the cut). */
-const LEAVE = (n: number) => 0.1 + n * 0.105;
-const FLY = 0.2;
+const LEAVE = (n: number) => 0.1 + n * 0.112;
+const FLY = 0.15;
 const lineOf = (sec: number) => MAIN.reduce((n, c, i) => (sec >= c[0] - 0.05 ? i : n), 0);
 /** Where each part of the section starts and ends, as shares of its scroll. */
 const AT = { dev: 0.3, fold: [0.36, 0.56], up: [0.392, 0.42], play: 0.585, grow: [0.68, 0.8] } as const;
@@ -113,7 +113,7 @@ export function Cut() {
       draw();
     };
     /** The clips on their way to their places in the cut (q = 1: there), and what he says in each. */
-    const track = (g: CanvasRenderingContext2D, cs: CSSStyleDeclaration, q: number, alpha: number, edge: number, tw: number, th: number, ty: number, cell: (i: number) => readonly [number, number], [cw, ch]: [number, number], at = -1) => {
+    const track = (g: CanvasRenderingContext2D, cs: CSSStyleDeclaration, q: number, alpha: number, edge: number, tw: number, th: number, ty: number, cell: (i: number) => readonly [number, number], [cw, ch]: [number, number], at = -1, /** Where the clips come from: left edge, width to spread over, top. */ lane?: [number, number, number]) => {
       const phone = th < 50;
       const muted = cs.getPropertyValue("--text-muted").trim();
       const fly = (items: typeof MAIN, y1: number, wait: number, landed: boolean) =>
@@ -121,7 +121,8 @@ export function Cut() {
           g.globalAlpha = alpha;
           const k = ss(0, 1, (q - LEAVE(lineOf(sec)) - wait) / FLY);
           if (k <= 0 || k >= 1 !== landed) return; // still on the wall
-          const [x0, y0] = cell(i % N);
+          // On a wide screen they all come in from the right, where the timeline is still empty: never behind the reel, never over a line that's done.
+          const [x0, y0] = phone || !lane ? cell(i % N) : [lane[0] + ((i * 5) % 4) * (lane[1] / 4), lane[2] + ((i * 3) % 3) * 34];
           const x = mix(x0, edge + (sec / SECONDS) * tw, k);
           const y = mix(y0, y1, k);
           g.globalAlpha = alpha * ss(0, 0.12, k);
@@ -284,7 +285,7 @@ export function Cut() {
       const gone = ss(AT.grow[0], AT.grow[0] + 0.03, now); // the timeline makes room for the reel
       if (q > 0 && gone < 1) {
         g.globalAlpha = 1 - gone;
-        track(g, cs, q, 1 - gone, edge, tw, th, ty, cell, [cw, ch], vid.dataset.began || vid.dataset.line ? vid.currentTime : -1);
+        track(g, cs, q, 1 - gone, edge, tw, th, ty, cell, [cw, ch], vid.dataset.began || vid.dataset.line ? vid.currentTime : -1, [(w + (ph * 9) / 16) / 2 + 40, Math.max(0, (w - (ph * 9) / 16) / 2 - edge - 40 - cw), Math.max(ch + 210, ph - ch - 76)]);
         g.globalAlpha = (1 - gone) * up;
         g.fillStyle = theme === "light" ? accent : cs.getPropertyValue("--accent").trim();
         g.fillRect(edge + clamp((vid.dataset.began || vid.dataset.line ? vid.currentTime : 0) / SECONDS) * tw - 1, ty - 6, 2, th * 2 + 16);
@@ -364,11 +365,11 @@ export function Cut() {
         {webgl !== null && <canvas ref={cut} key={`t${live}`} className="n3-table" aria-hidden="true" />}
         <div className="n3-say" {...say(0)}>
           <h2>The clips go in.</h2>
-          <p>Stills from thirteen clips: eight of Peter talking, five of b‑roll. By hand, he says, a 20 second reel takes three hours.</p>
+          <p>Thirteen clips Peter filmed: eight of him talking, five of b‑roll. He makes Cobble. By hand, he says, a 20 second reel takes three hours.</p>
         </div>
         <div className="n3-say n3-row" {...say(1)}>
           <h2>Cobble cuts them.</h2>
-          <p>One line at a time, in the order he planned, with the b‑roll laid over it. One clip stays out: it wasn’t in the plan.</p>
+          <p>One line of his script at a time, with the b‑roll laid over it. One clip stays out: it wasn’t in the script. This is on a Mac, coming next.</p>
         </div>
         <div className="n3-final" {...say(2)}>
           <h2>

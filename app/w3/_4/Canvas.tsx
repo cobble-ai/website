@@ -89,6 +89,8 @@ export function Canvas({ children }: { children: ReactNode }) {
     w.style.setProperty("--map", String(map));
     // The words beside the reel are gone before anything starts to move.
     w.style.setProperty("--said", String(1 - span(p, 0.955, 0.9595)));
+    // The words under the clips are gone before the clips fly over them.
+    w.style.setProperty("--lines", String(1 - span(p, 0.734, 0.7405)));
     // On the way back to the map every piece moves under its name, and grows.
     if (l === WIDE)
       w.querySelectorAll<HTMLElement>("[data-map]").forEach((el) => {

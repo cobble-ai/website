@@ -814,7 +814,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
         const slide = clamp(((W < 761 ? 20 : 40) - px) / (unit / -v.z), 0, WIDE);
         m.position.x += slide * Math.cos(wt);
         m.position.z -= slide * Math.sin(wt);
-        there = 1 - ss(0.42, 0.6, slide / WIDE);
+        there = 1 - ss(0.24, 0.42, slide / WIDE);
       }
       m.material.opacity = there * riding * met * (PICKED[i] === OFF ? 1 : 1 - 0.72 * qm.uniforms.uFocus.value);
       // The floor stays clear of it.
@@ -862,8 +862,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     qm.uniforms.uFocus.value = ss(AT.fix - 0.006, AT.fix + 0.008, p) * (1 - ss(AT.go - 0.004, AT.go + 0.006, p));
     const pack = clamp((p - AT.end - 0.008) / 0.03);
     qm.uniforms.uPack.value = pack;
-    // The six land as pictures, then wait as dots for the playhead.
-    qm.uniforms.uKeep.value = 1 - ss(0.457, 0.468, p);
+    qm.uniforms.uKeep.value = 1; // what he filmed stays clean: only the quick shots in between are still dots
     qm.uniforms.uOut.value = ss(0.7, 0.71, p);
     shots.visible = p > 0.33 && p < 0.725;
     head.position.set(px, 0.13, -0.1); // down to the clips' lower edge, clear of their words

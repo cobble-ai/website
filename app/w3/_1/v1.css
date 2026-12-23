@@ -116,7 +116,9 @@
 .n1-tools li:last-child { border-bottom: 1px solid var(--line); }
 .n1-tools h3 { font-size: clamp(21px, 1.8vw, 26px); font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 6px; }
 .n1-tools li p { font-size: 17px; line-height: 1.5; max-width: 34ch; }
-.n1-tools .n1-phone { width: min(400px, 34vw, calc((100svh - 100px) * 0.4617)); }
+/* Closer in, from the picture down to the buttons: the part this section is about, large enough to read. */
+.n1-tools .n1-phone { width: min(470px, 36vw, calc((100svh - 120px) * 0.56)); }
+.n1-tools .n1-phone img { aspect-ratio: 940 / 1610; object-fit: cover; object-position: 50% 100%; }
 .n1-phone { width: min(100%, 400px); padding: 9px; border-radius: 46px; border: 1px solid var(--line); background: var(--surface-1); }
 .n1-phone img { width: 100%; height: auto; border-radius: 37px; }
 
@@ -195,7 +197,7 @@
   .n1-change > :is(h2, img, div) { grid-column: 1; grid-row: auto; }
   .n1-change > div > p:first-child { margin-top: 0; }
   .n1-ask li { padding: 12px 18px; border-radius: 24px 24px 24px 8px; }
-  .n1-tools .n1-phone { width: min(100%, 300px); justify-self: center; }
+  .n1-tools .n1-phone { width: 100%; max-width: 400px; justify-self: center; }
   .n1-end { grid-template-columns: minmax(0, 1fr); }
   .n1-ready { width: 100%; margin-bottom: 2px; }
   .n1-links { gap: 0 12px; }
