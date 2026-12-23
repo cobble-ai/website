@@ -236,6 +236,8 @@ export function Cut() {
       const lit = vid.dataset.began ? lineOf(vid.currentTime) : Number(vid.dataset.line ?? -1);
       el.style.setProperty("--ph", `${ph}px`);
       el.style.setProperty("--side", `${(w - (ph * 9) / 16) / 2}px`);
+      // It comes in once the wall behind it has gone.
+      el.querySelector(".n3-script")?.toggleAttribute("data-on", now > AT.fold[0] + 0.1 * (AT.fold[1] - AT.fold[0]) && now < AT.grow[0] - 0.01);
       el.querySelectorAll(".n3-script li").forEach((li, i) => li.toggleAttribute("data-now", i === lit));
       if (!on) return;
 
@@ -379,7 +381,7 @@ export function Cut() {
           <h2>Cobble cuts them.</h2>
           <p>One line of his script at a time, with the b‑roll laid over it. One clip stays out: it wasn’t in the script. This is on a Mac, coming next.</p>
         </div>
-        <ol className="n3-script" {...say(1)}>
+        <ol className="n3-script">
           {SCRIPT.map((t) => (
             <li key={t}>{t}</li>
           ))}

@@ -213,3 +213,73 @@ Worst first:
 ## Round 16
 
 Fixed: the label wraps. That thumbnail is a crop beside the caption.
+
+## Independent review 14 (24 Dec, 04:54, a new reviewer)
+
+Scores: Wow 4 · Look 3 · Clarity 5 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 5 · Phone 4 · Light 4 = 40.
+
+Worst first:
+1. The still hero (reduced motion) was a blurry crop.
+2. The good clip was framed worst of the six.
+3. The change section shows no before and after (only a filmed one exists).
+
+## Round 17
+
+Fixed: the still hero is a whole frame of the reel. The good one shows the whole face. The phone's button is as wide as the clips.
+
+## Independent review 15 (24 Dec, 05:11, a new reviewer)
+
+Scores: Wow 4 · Look 3 · Clarity 5 · Product 4 · Texture 4 · Craft 4 · Brand 4 · Conversion 5 · Phone 4 · Light 4 = 41.
+
+Worst first:
+1. The change section shows no before and after.
+2. The five folded strips are too thin to read as faces.
+3. The timeline phone was small, with tiny labels.
+
+## Round 18
+
+Fixed: the timeline phone is a quarter larger, cropped to the part the section is about.
+
+**Blind head-to-head on round 17 (24 Dec, 05:10):** variant 1 won all 7 questions, 88% sure, with the sides swapped.
+
+## Independent review 16 (24 Dec, 05:22, a new reviewer)
+
+Scores: Wow 4 · Look 3 · Clarity 5 · Product 4 · Texture 4 · Craft 4 · Brand 4 · Conversion 5 · Phone 4 · Light 4 = 41.
+
+Worst first:
+1. "Then just say what to change" shows no change, and the request doesn't match the picture.
+2. The hero's last frame is weaker than its build-up: thin strips, faces gone.
+3. The lower half loses energy.
+
+## Round 19
+
+Fixed: the five that didn't work become a small sheet of faces, not thin strips. The full line is named under them. The timeline is now the big picture in "It's your edit".
+
+## Independent review 17 (24 Dec, 05:42, a new reviewer)
+
+Scores: Wow 4 · Look 3 · Clarity 5 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 5 · Phone 4 · Light 4 = 40.
+
+Worst first:
+1. The caption in the reel runs into Peter's face. (It's in the posted reel.)
+2. "Say what to change" still shows no change.
+3. The sheet of five had a hole in it.
+
+## Blind head-to-head, round 19 (24 Dec, 05:40)
+
+This page won all seven questions, 88% sure. That is the seventh win in seven rounds.
+The current home does better: one clear idea (each line gets its clip), a real reel split into its parts, more character in the details.
+
+## Round 20
+
+Fixed: "Five that didn't work." stands in the empty place, so there is no hole. The dots step back more. The change section shows one request and its answer, close up.
+
+## Independent review 18 (24 Dec, 05:54, a new reviewer)
+
+Scores: Wow 4 · Look 3 · Clarity 5 · Product 4 · Texture 4 · Craft 4 · Brand 4 · Conversion 5 · Phone 4 · Light 4 = 41.
+
+Worst first:
+1. The change section shows no result.
+2. The finished reel is shown wide, not tall.
+3. Nothing after the first ten seconds is as strong.
+
+Fixed after it, not scored again: Nothing: these need new material.

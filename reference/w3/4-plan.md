@@ -202,3 +202,66 @@ Worst first:
 ## Round 16
 
 Fixed: a piece stays for as long as any of it is in the picture, so you see the neighbours as you travel. The middle line is straight. The labels stand under the words. The phone's script starts on the hook.
+
+## Independent review 14 (24 Dec, 04:54, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 39.
+
+Worst first:
+1. The board at the end wasn't the board you crossed: cut, check and reel ran the other way.
+2. The last line's characters were huge and a mess.
+3. The button and the steps sell different things.
+
+## Round 17
+
+Fixed: the whole second row was moved, so the camera runs script, clips, cut, check, reel from left to right, as the last picture has it. The end is now one zoom out, with twice the scroll. The large clips have more, smaller characters.
+
+## Independent review 15 (24 Dec, 05:11, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 5 · Craft 4 · Brand 4 · Conversion 4 · Phone 3 · Light 4 = 40.
+
+Worst first:
+1. The board is hidden until the end.
+2. The phone's ending has an empty stretch.
+3. Dimmed words were too faint.
+
+## Round 18
+
+Fixed: half way the camera pulls back, so you see the clips cross the board into the app. The phone's map sits right under the reel. Names and card text keep their colour; only pictures step back.
+
+## Independent review 16 (24 Dec, 05:22, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 5 · Craft 3 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 40.
+
+Worst first:
+1. The clips' trip to the timeline is messy: copies on top of originals, a big face over the timeline.
+2. The pull-back starts empty.
+3. The promise and the button don't match.
+
+## Round 19
+
+Fixed: the clips themselves leave their places, one by one. They go down one lane, under the app, and up into the timeline in order. No copies. The whole board is there from the start of the zoom out. "On iPhone today" is larger than "coming next".
+
+## Independent review 17 (24 Dec, 05:42, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 4 · Phone 3 · Light 4 = 38.
+
+Worst first:
+1. The dotted line ran over the flying clips.
+2. On phones a label touched the first line.
+3. The flying clips are small.
+
+## Round 20
+
+Fixed: the line only comes once the clips are in. The clips are larger on their way, and the camera is closer. The phone's label has room. The check panel closes as soon as it matches.
+
+## Independent review 18 (24 Dec, 05:54, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 5 · Craft 4 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 41.
+
+Worst first:
+1. The cut is told, not shown.
+2. The trip to the editor has weak frames.
+3. The script says 5 where the copy says seven.
+
+Fixed after it, not scored again: The copy says "A hook, five lines and an end." "7 of 7 match." comes in as the panel closes, so there is no hole on a phone.

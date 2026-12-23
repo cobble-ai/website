@@ -207,3 +207,66 @@ Worst first:
 ## Round 16
 
 Fixed: “Cobble on a Mac, coming next.” The app's screens come in clean; only footage is ever characters. The reel is larger, and the line it's on lights up, on phones too.
+
+## Independent review 14 (24 Dec, 04:54, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 5 · Craft 4 · Brand 4 · Conversion 5 · Phone 4 · Light 4 = 42.
+
+Worst first:
+1. The cut is a smaller picture than the first screen.
+2. Flying clips crossed the labels.
+3. On a phone one screen had no words.
+
+## Round 17
+
+Fixed: a label comes once its clips have landed. “Out comes a reel.” comes sooner on phones. The header button waits until the big one is nearly gone.
+
+## Independent review 15 (24 Dec, 05:11, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 5 · Craft 4 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 41.
+
+Worst first:
+1. The reel was cut on a Mac, the button gets the iPhone app.
+2. Clips came from both sides, behind the reel and over labels.
+3. Peter was never introduced.
+
+## Round 18
+
+Fixed: on wide screens the clips come in from the empty right side, one line at a time, never behind the reel. The words say who Peter is, and that this is on a Mac, coming next.
+
+## Independent review 16 (24 Dec, 05:22, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 5 · Craft 4 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 41.
+
+Worst first:
+1. The main demo is on a Mac, and the button gives the iPhone app.
+2. The cut is the weakest picture on the page.
+3. On phones a clip covers a label.
+
+## Round 19
+
+Fixed: on phones the clips come in from the empty side. The characters are lighter in light mode.
+
+## Independent review 17 (24 Dec, 05:42, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 4 · Brand 4 · Conversion 4 · Phone 4 · Light 3 = 39.
+
+Worst first:
+1. The Mac again.
+2. Characters are hard to read in light mode.
+3. The left half of the cut is empty.
+
+## Round 20
+
+Fixed: the script stands left of the reel while it is cut, and each line lights up as its clips land. Lighter characters again in light mode. On phones the clips fly at the timeline's own height.
+
+## Independent review 18 (24 Dec, 05:54, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 39.
+
+Worst first:
+1. The Mac product beside an iPhone button.
+2. The script fades in over the clips.
+3. Large areas of characters don't read as pictures.
+
+Fixed after it, not scored again: The script waits until the wall behind it has gone.

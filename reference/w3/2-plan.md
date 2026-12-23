@@ -224,3 +224,66 @@ Worst first:
 ## Round 16
 
 Fixed: every step says it. The window opens without the bars, then they come in. The handles go when the picture leaves. The quick shots come up sooner.
+
+## Independent review 14 (24 Dec, 04:54, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 4 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 40.
+
+Worst first:
+1. “Cut” was called both “on iPhone now” and “coming next”.
+2. The still page had no “coming next” labels.
+3. Dots lay over clean clips as the timeline formed.
+
+## Round 17
+
+Fixed: the cut's label says both halves. The still page has the labels. The quick shots only start once the planned clips are down, so nothing lies over them.
+
+## Independent review 15 (24 Dec, 05:11, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 4 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 40.
+
+Worst first:
+1. The film shows the computer product, the button gets the iPhone app.
+2. Clean clips turned back into dots so the playhead could redraw them.
+3. The caption touched the shrinking reel.
+
+## Round 18
+
+Fixed: filmed clips stay clean. Only the quick shots between them are dots until the playhead gets there. The caption waits for the reel. Labels go before they touch the next one.
+
+## Independent review 16 (24 Dec, 05:22, a new reviewer)
+
+Scores: all ten 4 = 40.
+
+Worst first:
+1. The film shows what isn't out yet, and the button gives the iPhone app.
+2. The camera only feels like one move in the middle.
+3. The start of the cut is half empty.
+
+## Round 19
+
+Fixed: the playhead stops on the last clip's edge. The black specks on the plan are gone. Fewer loose characters on the first screen.
+
+## Independent review 17 (24 Dec, 05:42, a new reviewer)
+
+Scores: all ten 4 = 40.
+
+Worst first:
+1. One shot in the finished reel shows another editor's timeline. (It's Peter's real reel, so it stays.)
+2. The start of the cut is still empty.
+3. The wrong clip goes back under dots when it's swapped.
+
+## Round 20
+
+Fixed: the camera starts the cut closer, and the dots of the quick shots come in as the clips land. The wrong clip is wiped out clean, and only the right one starts as dots.
+
+## Independent review 18 (24 Dec, 05:54, a new reviewer)
+
+Scores: all ten 4 = 40.
+
+Worst first:
+1. The film shows the computer app, the button gives the iPhone app.
+2. The cut starts slow and flat.
+3. The cut is weaker on a phone.
+
+Fixed after it, not scored again: A clip's label waits until all of it is on the page, so it no longer runs into the caption.

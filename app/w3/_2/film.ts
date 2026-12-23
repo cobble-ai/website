@@ -826,6 +826,8 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
         const [px, py] = [2 / canvas.clientWidth, 2 / canvas.clientHeight];
         const end = (d: number) => v3.set(m.position.x + d * Math.cos(wt), m.position.y, m.position.z - d * Math.sin(wt)).project(cam).x;
         const [x0, x1] = [end(-450 * RK * small), end((wide(`${i + 1}  ${l.t}`) * (64 / 72) - 450) * RK * small)];
+        // On a wide screen it waits until all of it is on the page.
+        if (canvas.clientWidth > 760) m.material.opacity *= 1 - ss(0.96, 1.06, x1);
         g.set(there < 0.05 ? 9 : (x0 + x1) / 2, v3.y, (x1 - x0) / 2 + 24 * px, 46 * py);
       } else g.set(9, 9, 0.01, 0.01);
       m.material.color.copy(pm.uniforms.uFull.value);
