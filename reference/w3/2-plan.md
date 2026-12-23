@@ -88,3 +88,14 @@ Worst first (from the review and my own look):
 3. On phones the timeline was a pile of overlapping cards.
 
 Fixed: the clips now fly off the 3D timeline into the real app (a real screen, with this reel and these six lines in it), the reel grows out of its viewer, plays from the top, then becomes this week’s dot. There is always one caption. The idea that gets picked is the title of the reel at the end. The camera stops while the check puts a clip back. Phones face the timeline straight on. In light mode the dots take the clip’s own colours.
+
+## Independent review 3 (24 Dec, 00:30, a new reviewer)
+Scores: Wow 4, Great to look at 4, Clarity 4, Product as hero 4, Texture 4, Craft 3, On brand 3, Conversion 4, Phone 4, Light 4. Total 38.
+
+## Round 6 (24 Dec, 01:00)
+Worst first (from the review and my own look):
+1. The check was hard to follow: the "wrong" clip was the right clip, a little out of line.
+2. The app was too small to read the ticks.
+3. The weeks at the end were empty circles.
+
+Fixed: The check now finds a clearly wrong clip (Peter pulling a face instead of drawing) and swaps it. The view moves in on the plan and the picture. Words become solid letters once the dots have settled. The 18 weeks show the covers of his real posts. A section after the film shows the iPhone app. Play, pause and replay tested.

@@ -80,3 +80,14 @@ Worst first (from the review and my own look):
 3. The ending repeated the first screen.
 
 Fixed: the hero says what is on iPhone and what is on a Mac. A real phone recording comes first, then the real Mac editor playing, then the reel Cobble really exported. Screens develop on black in both modes.
+
+## Independent review 3 (24 Dec, 00:30, a new reviewer)
+Scores: Wow 4, Great to look at 4, Clarity 4, Product as hero 4, Texture 4, Craft 3, On brand 4, Conversion 4, Phone 4, Light 3. Total 38.
+
+## Round 6 (24 Dec, 01:00)
+Worst first (from the review and my own look):
+1. In light mode the room was as loud as the face.
+2. The wall of frames didn't lead anywhere.
+3. The reel had black bars.
+
+Fixed: The room steps back in light mode and the face comes out with its hair, ears and chin. The wall folds into a timeline and your scroll plays it. New recordings of the Mac editor where every shot fills the frame. The page ends on the magnifying glass.

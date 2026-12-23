@@ -75,3 +75,14 @@ Worst first (from the review and my own look):
 3. The end map could not be read on a phone.
 
 Fixed: the pictures move apart as the camera leaves. Every screen is cut along its own edge. The seven clips land on the real app’s own timeline, which then plays. The map got names, bigger pictures and its own phone version.
+
+## Independent review 3 (24 Dec, 00:30, a new reviewer)
+Scores: Wow 4, Great to look at 3, Clarity 4, Product as hero 4, Texture 4, Craft 3, On brand 3, Conversion 4, Phone 3, Light 3. Total 35.
+
+## Round 6 (24 Dec, 01:00)
+Worst first (from the review and my own look):
+1. The check showed two side notes about other lines.
+2. The story cards were small black boxes with a lot of empty canvas under them.
+3. The map at the end didn't work on phones.
+
+Fixed: New recording: one difference, one press, seven of seven. The story cards are rebuilt larger, each with a real frame, and one gets picked. The phone map is two columns with a name over each picture. First screens reworked for phones and tablets. The page says why the clips already have captions.

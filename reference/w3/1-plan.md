@@ -78,3 +78,14 @@ Worst first (from the review and my own look):
 3. The dotted faces fell apart on phones and in light mode.
 
 Fixed: the good clip opens into an iPhone. Dots now only mean "not in the reel", and "The dots are what’s gone" counts 0:44 down to 0:37 with them. Bigger dots. The two weakest sections went; three close-ups of the real editor came in.
+
+## Independent review 3 (24 Dec, 00:30, a new reviewer)
+Scores: Wow 4, Great to look at 3, Clarity 5, Product as hero 4, Texture 4, Craft 3, On brand 4, Conversion 5, Phone 4, Light 4. Total 40.
+
+## Round 6 (24 Dec, 01:00)
+Worst first (from the review and my own look):
+1. The page went quiet after the first screen.
+2. The filmed phone looked rough beside the App Store screens, and its numbers (0:24) didn't match theirs (0:44 to 0:37).
+3. The dotted faces were stretched into columns nobody could read.
+
+Fixed: The five clips now fold into a small block of dotted faces you can recognise. "Then just say what to change" plays one real line three ways: first cut, "Make this line pop", "Use big, bold red captions". The three steps stand side by side. One set of numbers. The reel can be paused. The QR code is a small note under the button. The founders' age is off the page until Peter says which one is right.
