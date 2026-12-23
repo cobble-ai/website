@@ -2,14 +2,29 @@
 
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import { useReducedMotion, useScrub, useTheme } from "../_shared/hooks";
-import { CUT_AT, FAR, LINES, PHONE, WIDE, camera, clamp, ease, mapAt, slot, span, tile, turn, words, type Layout } from "./world";
+import { CUT_AT, FAR, LINES, OUT, PHONE, WIDE, camera, clamp, ease, mapAt, slot, span, tile, turn, words, type Layout } from "./world";
 
 const RAMP = " .:-=+*#%@";
 const MONO = '"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace';
 const COLS = 40;
 const ROWS = 22;
+/** The same for the reel on the first screen. */
+const [OC, OR] = [30, 53];
 
 type Pt = [number, number];
+/** Where each printed letter stands, in canvas pixels, given where the canvas's zero point is. */
+function measure(el: HTMLElement, zero: DOMRect): [number, number, string][] {
+  const z = el.getBoundingClientRect().width / el.offsetWidth || 1;
+  const text = el.firstChild!;
+  const r = document.createRange();
+  return Array.from(el.textContent ?? "").flatMap((ch, n): [number, number, string][] => {
+    if (ch === " ") return [];
+    r.setStart(text, n);
+    r.setEnd(text, n + 1);
+    const q = r.getBoundingClientRect();
+    return [[((q.left + q.right) / 2 - zero.left) / z, ((q.top + q.bottom) / 2 - zero.top) / z, ch]];
+  });
+}
 /** Points every `gap` px along a smooth line through pts. */
 function dots(pts: Pt[], gap: number): Pt[] {
   const out: Pt[] = [];
@@ -34,7 +49,7 @@ export function Canvas({ children }: { children: ReactNode }) {
   const cv = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
   const theme = useTheme();
-  const st = useRef<{ p: number; pan: Pt; tones: number[][]; /** Where each printed letter of each line stands. */ letters: [number, number, string][][]; l: Layout; paths: Pt[][]; webs: { pts: Pt[]; word: string; side: number; el: HTMLElement }[]; stops: { el: HTMLElement; x: number }[] } | null>(null);
+  const st = useRef<{ p: number; pan: Pt; tones: number[][]; /** Where each printed letter of each line stands. */ letters: [number, number, string][][]; /** The first screen: the told line, and the frame its letters fill. */ told: { at: [number, number, string][]; box: { x: number; y: number; w: number; h: number }; fs: number } | null; intro: number; toldTones: number[]; l: Layout; paths: Pt[][]; webs: { pts: Pt[]; word: string; side: number; el: HTMLElement }[]; stops: { el: HTMLElement; x: number }[] } | null>(null);
 
   const paint = useCallback(() => {
     const s = st.current;
@@ -85,10 +100,12 @@ export function Canvas({ children }: { children: ReactNode }) {
     // The check is turned by the scroll itself: the press, then seven out of seven.
     w.querySelectorAll<HTMLElement>("[data-scrub]").forEach((el) => {
       const v = el.querySelector("video");
-      const [a, b, t0, t1] = el.dataset.scrub!.split(",").map(Number);
+      const [a, b, t0, t1, cutA, cutB] = el.dataset.scrub!.split(",").map(Number);
       if (!v || p < a - 0.12 || p > b + 0.12) return;
       if (v.preload !== "auto") v.preload = "auto";
-      const t = t0 + (t1 - t0) * span(p, a, b);
+      // The app's own second of thinking is skipped.
+      const u = t0 + (t1 - t0 - (cutB - cutA)) * span(p, a, b);
+      const t = u > cutA ? u + cutB - cutA : u;
       if (v.readyState && !v.seeking && Math.abs(v.currentTime - t) > 0.04) v.currentTime = t;
     });
     // Clips: each plays in its slot on the board, then a copy flies to the reel.
@@ -173,42 +190,31 @@ export function Canvas({ children }: { children: ReactNode }) {
       g.fillStyle = orange;
     });
     g.globalAlpha = 1;
-    // A line becomes a shot: its letters break up, fly across and fill the frame.
-    LINES.forEach((ln, i) => {
-      const t = turn(p, i);
-      const el = w.querySelector<HTMLElement>(`[data-line="${i}"]`);
-      if (el) {
-        el.toggleAttribute("data-spent", t > 0.12);
-        el.toggleAttribute("data-flying", t > 0 && t < 0.8);
-      }
-      if (t <= 0 || t >= 0.94) return; // the clip itself takes over at 0.94
-      const tones = s.tones[i];
-      if (!tones) return;
-      const at = s.letters[i];
-      if (!at?.length) return;
-      const box = slot(l, i);
-      const fs = words(l, i).fs;
-      const [cw, ch] = [box.w / COLS, box.h / ROWS];
-      const isLight = theme === "light";
+    const isLight = theme === "light";
+    /** Letters break up, fly across and fill a frame with a picture. t: 0 to 1. */
+    const fly = (t: number, tones: number[] | undefined, at: [number, number, string][] | undefined, box: { x: number; y: number; w: number; h: number }, cols: number, rows: number, fs: number, path: "bend" | "sway" | "line" | "side" | "hop") => {
+      if (t <= 0 || t >= 0.94 || !tones?.length || !at?.length) return; // the clip itself takes over at 0.94
+      const [cw, ch] = [box.w / cols, box.h / rows];
       // A dark clip would be a solid block of ink on the light page: hold the average down.
       const mean = isLight ? tones.reduce((a, v) => a + Math.pow(1 - v, 1.2), 0) / tones.length : 0;
       const hold = mean > 0.5 ? 0.5 / mean : 1;
-      for (let y = 0; y < ROWS; y++)
-        for (let x = 0; x < COLS; x++) {
-          const n = y * COLS + x;
+      for (let y = 0; y < rows; y++)
+        for (let x = 0; x < cols; x++) {
+          const n = y * cols + x;
           let v = tones[n];
           v = isLight ? Math.pow(1 - v, 1.2) * hold : Math.pow(v, 0.8) * 1.2;
           const rnd = ((n * 7919) % 101) / 101;
           const f = ease(clamp((t - 0.09 - rnd * 0.28) / 0.45));
           // Every letter starts exactly on the printed one, in its own type.
-          const src = n % at.length;
-          const [sx, sy, letter] = at[src];
+          const [sx, sy, letter] = at[n % at.length];
           const dx = box.x + (x + 0.5) * cw;
           const dy = box.y + (y + 0.5) * ch;
           // The first line has a heading above it: its letters go sideways first, then spread.
-          const [fx, fy] = l === WIDE && i === 0 ? [Math.pow(f, 0.6), f * f * f] : [f, f];
+          const [fx, fy] = path === "bend" ? [Math.pow(f, 0.6), f * f * f] : path === "side" ? [Math.pow(f, 0.4), f ** 5] : path === "hop" ? (f < 0.5 ? [0, 0] : [1, 1]) : [f, f];
+          // On a phone the way down is full of words and a button: the letters go out in the box and come up in the frame.
+          if (path === "hop") g.globalAlpha = Math.abs(f * 2 - 1);
           const px = X(sx + (dx - sx) * fx);
-          const py = Y(sy + (dy - sy) * fy - Math.sin(f * 3.14) * (l === WIDE && i ? 26 : 0) * (rnd - 0.3));
+          const py = Y(sy + (dy - sy) * fy - Math.sin(f * 3.14) * (path === "sway" ? 26 : 0) * (rnd - 0.3));
           if (!seen(px, py) || (n >= at.length && f < 0.05)) continue;
           const glyph = f < 0.6 ? letter : RAMP[Math.floor(clamp(v, 0, 0.999) * 10)];
           const toDot = span(t, 0.74, 0.9);
@@ -222,7 +228,42 @@ export function Canvas({ children }: { children: ReactNode }) {
             g.fillText(glyph, px, py);
           }
         }
+      g.globalAlpha = 1;
+    };
+    // A line becomes a shot.
+    LINES.forEach((ln, i) => {
+      const t = turn(p, i);
+      const el = w.querySelector<HTMLElement>(`[data-line="${i}"]`);
+      if (el) {
+        el.toggleAttribute("data-spent", t > 0.12);
+        el.toggleAttribute("data-flying", t > 0 && t < 0.8);
+      }
+      fly(t, s.tones[i], s.letters[i], slot(l, i), COLS, ROWS, words(l, i).fs, l === WIDE ? (i ? "sway" : "bend") : "line");
     });
+    // The same thing once on the first screen, by itself: what you told it becomes the reel.
+    if (s.told) {
+      const t = Math.max(s.intro, span(p, 0.004, 0.03));
+      stage.dataset.told = t <= 0 ? "wait" : t < 0.94 ? "fly" : "done";
+      if (t > 0 && l === WIDE) {
+        const y = s.told.box.y + s.told.box.h * 0.6;
+        const x1 = s.told.box.x - 8;
+        g.globalAlpha = 1 - map;
+        for (let x = x1; x > x1 - 34; x -= 10) {
+          g.beginPath();
+          g.arc(X(x), Y(y), R, 0, 7);
+          g.fill();
+        }
+        g.globalAlpha = 1;
+      }
+      const [cols, rows] = l === WIDE ? [OC, OR] : [COLS, ROWS];
+      fly(t, l === WIDE ? s.toldTones : s.tones[0], s.told.at, s.told.box, cols, rows, s.told.fs, l === WIDE ? "side" : "hop");
+      const out = w.querySelector<HTMLElement>(".n4-out")!;
+      if (t >= 0.94 !== out.hasAttribute("data-on")) {
+        out.toggleAttribute("data-on", t >= 0.94);
+        const v = out.querySelector<HTMLVideoElement>(l === WIDE ? ".n4-out-d" : ".n4-out-m");
+        if (t >= 0.94 && p < 0.1) v?.play().catch(() => {});
+      }
+    }
   }, [theme]);
 
   useEffect(() => {
@@ -263,6 +304,19 @@ export function Canvas({ children }: { children: ReactNode }) {
         return { pts: dots([from, to], 10), word: el.dataset.src ?? "", side: (wide ? cx > 0 : cy > 0) ? 1 : -1, el };
       });
       const old = st.current;
+      // The told line and its frame. In between phone and wide there's no room beside the box, so no flight.
+      const roomy = l === WIDE ? window.innerWidth >= 1240 : window.innerWidth < 500;
+      const out = world.current?.querySelector<HTMLElement>(".n4-out");
+      const say = world.current?.querySelector<HTMLElement>(".n4-told");
+      let told: NonNullable<typeof st.current>["told"] = null;
+      if (roomy && out && say) {
+        const dx = l === WIDE ? clamp((window.innerWidth - 1440) / 2, -86, 90) : 0;
+        const [bx, by, bw] = l === WIDE ? [OUT[0] + dx, OUT[1], OUT[2]] : [-167, half + 18, 334];
+        const box = { x: bx, y: by, w: bw, h: l === WIDE ? (bw * 16) / 9 : (bw * 9) / 16 };
+        out.style.translate = `${box.x - parseFloat(out.style.getPropertyValue(l === WIDE ? "--x" : "--mx"))}px ${box.y - parseFloat(out.style.getPropertyValue(l === WIDE ? "--y" : "--my"))}px`;
+        const at = old?.told?.at.length && old.p > 0.02 ? old.told.at : measure(say, world.current!.getBoundingClientRect());
+        told = { at, box, fs: parseFloat(getComputedStyle(say).fontSize) };
+      }
       const stops = Array.from(world.current?.querySelectorAll<HTMLElement>(":scope > .n4-at") ?? []).map((el) => ({ el, x: el.offsetLeft + el.offsetWidth / 2 }));
       // The printed letters, measured, in canvas pixels.
       const letters = LINES.map((_, i) => {
@@ -280,24 +334,41 @@ export function Canvas({ children }: { children: ReactNode }) {
           return [[el.offsetLeft + p.offsetLeft + ((q.left + q.right) / 2 - box.left) / z, el.offsetTop + p.offsetTop + ((q.top + q.bottom) / 2 - box.top) / z, ch]];
         });
       });
-      st.current = { stops, letters, p: old?.p ?? 0, pan: [0, 0], tones: old?.tones ?? [], l, paths: l.route.map((r) => dots(r.pts, 10)), webs };
+      st.current = { stops, letters, told, intro: old?.intro ?? 0, toldTones: old?.toldTones ?? [], p: old?.p ?? 0, pan: [0, 0], tones: old?.tones ?? [], l, paths: l.route.map((r) => dots(r.pts, 10)), webs };
       paint();
     };
     setup();
     let live = true;
-    LINES.forEach((_, i) => {
+    const read = (src: string, cols: number, rows: number, done: (t: number[]) => void) => {
       const im = new Image();
-      im.src = `/w3/canvas/l${i}.jpg`;
-      im.decode().then(() => {
+      im.src = src;
+      return im.decode().then(() => {
         const c = document.createElement("canvas");
-        c.width = COLS;
-        c.height = ROWS;
+        c.width = cols;
+        c.height = rows;
         const g = c.getContext("2d", { willReadFrequently: true })!;
-        g.drawImage(im, 0, 0, COLS, ROWS);
-        const d = g.getImageData(0, 0, COLS, ROWS).data;
-        if (live && st.current) st.current.tones[i] = Array.from({ length: COLS * ROWS }, (_, n) => (d[n * 4] * 0.3 + d[n * 4 + 1] * 0.59 + d[n * 4 + 2] * 0.11) / 255);
+        g.drawImage(im, 0, 0, cols, rows);
+        const d = g.getImageData(0, 0, cols, rows).data;
+        if (live && st.current) done(Array.from({ length: cols * rows }, (_, n) => (d[n * 4] * 0.3 + d[n * 4 + 1] * 0.59 + d[n * 4 + 2] * 0.11) / 255));
       }, () => {});
+    };
+    const lines = LINES.map((_, i) => read(`/w3/canvas/l${i}.jpg`, COLS, ROWS, (t) => (st.current!.tones[i] = t)));
+    // The first screen tells its story by itself, once: a moment to read, then two and a half seconds.
+    let raf = 0;
+    const wide = window.innerWidth >= 1000;
+    const start = (wide ? read("/w3/canvas/out.jpg", OC, OR, (t) => (st.current!.toldTones = t)) : lines[0]).then(() => document.fonts.ready).then(() => {
+      if (!live || st.current?.intro) return;
+      const t0 = performance.now() + 1200;
+      const step = () => {
+        const s = st.current;
+        if (!live || !s) return;
+        s.intro = clamp((performance.now() - t0) / 2600);
+        if (s.intro > 0) paint();
+        if (s.intro < 1) raf = requestAnimationFrame(step);
+      };
+      step();
     });
+    void start;
     document.fonts.ready.then(() => live && setup());
     const reel = world.current?.querySelector<HTMLVideoElement>(".n4-reel video");
     const said = Array.from(world.current?.querySelectorAll<HTMLElement>("[data-from]") ?? []);
@@ -306,6 +377,7 @@ export function Canvas({ children }: { children: ReactNode }) {
     window.addEventListener("resize", setup);
     return () => {
       live = false;
+      cancelAnimationFrame(raf);
       ["timeupdate", "ended"].forEach((e) => reel?.removeEventListener(e, say));
       window.removeEventListener("resize", setup);
     };

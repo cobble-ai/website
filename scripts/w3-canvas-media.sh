@@ -31,3 +31,7 @@ ffmpeg -nostdin -v error -y -ss 0.5 -i $R/v3/cut.raw.mp4 -filter_complex "[0:v]f
 for f in cut cut-s; do ffmpeg -nostdin -v error -y -i $O/$f.mp4 -frames:v 1 -q:v 4 $O/$f.jpg; done
 ffmpeg -nostdin -v error -y -ss 7.6 -i assets-in/instagram/DdDyyMxpeB0.mp4 -frames:v 1 -vf "crop=1080:980:0:400,scale=480:-2" -q:v 4 $O/p-day1.jpg
 ffmpeg -nostdin -v error -y -ss 9.9 -i assets-in/instagram/DgKvDvxsQDm.mp4 -frames:v 1 -vf "scale=480:-2" -q:v 4 $O/p-demo.jpg
+
+# The first screen: the start of the same reel, and the frame the letters turn into.
+ffmpeg -nostdin -v error -y -t 6.5 -i public/w3/dev/reel.mp4 -an -vf "scale=560:-2,fps=30" -c:v libx264 -pix_fmt yuv420p -preset slow -crf 25 -g 60 -movflags +faststart $O/out.mp4
+ffmpeg -nostdin -v error -y -ss 1.5 -i public/w3/dev/reel.mp4 -frames:v 1 -vf scale=560:-2 -q:v 4 $O/out.jpg

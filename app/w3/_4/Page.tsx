@@ -9,7 +9,7 @@ import { Bar } from "./Bar";
 import { Chat } from "./Chat";
 import { Film } from "./Film";
 import { Mascot } from "../../v/_shared/Mascot";
-import { LINES, MAP, PHONE, REEL, SPOT, WIDE, slot, words } from "./world";
+import { LINES, MAP, OUT, PHONE, REEL, SPOT, WIDE, slot, words } from "./world";
 import "./v4.css";
 
 type Box = [x: number, y: number, w: number];
@@ -35,9 +35,6 @@ const SOURCES = [
   { src: "/w3/canvas/p-day1.jpg", t: "Your last reels", word: "day 1", d: [-692, -336, 200] as Box, m: [-167, -560, 104] as Box },
   { src: "/w3/day/s/12.jpg", t: "The notebook", word: "locked in", d: [-692, -64, 200] as Box, m: [-52, -560, 104] as Box },
   { src: "/w3/canvas/p-demo.jpg", t: "What you filmed", word: "my clips", d: [-692, 208, 200] as Box, m: [63, -560, 104] as Box },
-  { src: "/w3/day/s/00.jpg", t: "This morning", word: "7:41", d: [492, -336, 200] as Box, m: [-167, 330, 104] as Box },
-  { src: "/w3/left/reel.jpg", t: "The big one", word: "I left school", d: [492, -64, 200] as Box, m: [-52, 330, 104] as Box },
-  { src: "/w3/day/s/29.jpg", t: "A sketch", word: "shot 2", d: [492, 208, 200] as Box, m: [63, 330, 104] as Box },
 ];
 /** Names on the map at the end: one word for each stop on the way. */
 const NAMES: [string, number, number][] = [
@@ -87,6 +84,12 @@ export default function V4Page() {
             </At>
           ))}
 
+          {/* What comes out of the box: on a wide screen the reel itself, on a phone the clip of that line. */}
+          <At d={[...OUT]} m={[-167, 330, 334]} className="n4-out">
+            <video className="n4-out-d" src="/w3/canvas/out.mp4" poster="/w3/canvas/out.jpg" width={560} height={996} muted playsInline preload="none" aria-label="The start of the reel Cobble cut from Peter's clips: I'm 16, and I just dropped out to build a startup" />
+            <video className="n4-out-m" src="/w3/canvas/l0.mp4" poster="/w3/canvas/l0.jpg" width={720} height={406} muted playsInline preload="none" aria-label="Peter says: I'm 16 and I just dropped out to build a startup" />
+          </At>
+
           <At d={[804, -326, 900]} m={[-167, 712, 334]} at={0.162} className="n4-piece">
             <Head h="It finds the story" p="Three ways into what you told it. Pick one, mix two, or say no." />
           </At>
@@ -126,7 +129,7 @@ export default function V4Page() {
             <Head h="Every line gets its clip" p="A line from the script, and the moment Peter says it." />
           </At>
           <At d={[3096, 2048, 420]} m={[0, 0, 0]} className="n4-lg n4-note">
-            <p>Seven lines, each with its clip. Anything that doesn’t fit the plan stays out.</p>
+            <p>Seven lines, each with its clip. Next, Cobble cuts them, and checks them against the plan.</p>
           </At>
           <div className="n4-board">
             {LINES.map((l, i) => (
@@ -160,15 +163,15 @@ export default function V4Page() {
           <At d={[-596, 2306, 450]} m={[-167, 5220, 334]}>
             <Head h="It checks its own work" p="Line 4 was meant to be b‑roll, and it got his face. One press, and all seven match." />
           </At>
-          <At d={[-596, 2648, 450]} m={[-167, 5384, 334]} at={0.8328} className="n4-piece n4-crop" data-scrub="0.8552,0.8848,1.2,3.2">
+          <At d={[-596, 2648, 450]} m={[-167, 5384, 334]} at={0.8328} className="n4-piece n4-crop" data-scrub="0.8552,0.8848,1.2,3.2,1.9,2.65">
             <Film name="check" ready w={880} h={520} alt="Cobble's check: line 4 shows his face where the plan says b-roll. One press on Use the plan, and all seven lines match." />
           </At>
           <At d={[-94, 2262, 392]} m={[-167, 5602, 160]} at={0.8328} className="n4-piece n4-ba" data-map={SPOT.check.join()}>
-            <p>Line 4 in the cut</p>
+            <p>Before: line 4 got his face</p>
             <img src="/w3/canvas/check-a.jpg" alt="Line 4 before: Peter's face" width={438} height={730} loading="lazy" />
           </At>
           <At d={[324, 2262, 392]} m={[7, 5602, 160]} at={0.8328} className="n4-piece n4-ba" data-map={SPOT.fixed.join()}>
-            <p>Line 4 in the plan</p>
+            <p>After: the shot he planned</p>
             <span>B‑roll: hands typing on the keyboard</span>
             <img data-at="0.8721" src="/w3/canvas/check-b.jpg" alt="Line 4 after: a hand typing on a keyboard" width={396} height={660} loading="lazy" />
           </At>

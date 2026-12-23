@@ -70,6 +70,10 @@ export function Chat() {
         <label className="v-sr" htmlFor="n4-in">
           What happened this week?
         </label>
+        {/* An example, already told. Its letters fly out and become the reel (Canvas.tsx); then the box is yours. */}
+        <p className="n4-told" aria-hidden="true">
+          I just dropped out to build a startup.
+        </p>
         <textarea
           id="n4-in"
           rows={2}

@@ -33,6 +33,9 @@ export type Layout = {
 const TURNS = [[0.427, 0.046], [0.51, 0.042], [0.527, 0.042], [0.544, 0.042], [0.561, 0.042], [0.578, 0.042], [0.666, 0.046]] as const;
 export const turn = (p: number, i: number) => clamp((p - TURNS[i][0]) / TURNS[i][1]);
 
+/** On the first screen, wide: the reel that comes out of the box (left, top, width; it's 9:16). */
+export const OUT = [424, -262, 278] as const;
+
 /** The finished reel on wide screens (left, top, width), and the camera in front of it. */
 export const REEL = [-1590, 2222, 440] as const;
 const POST = { x: -1424, y: 2610 };
@@ -65,7 +68,7 @@ export const WIDE: Layout = {
     { p: 1, x: 1458, y: 664, s: 0.29 },
   ],
   route: [
-    { pts: [[410, 112], [788, 112]], a: 0.12, b: 0.19 },
+    { pts: [[716, 112], [788, 112]], a: 0.12, b: 0.19 },
     { pts: [[2130, 96], [2750, 96]], a: 0.265, b: 0.315 },
     { pts: [[3088, 434], [3088, 838]], a: 0.39, b: 0.43 },
     { pts: [[2204, 2600], [2130, 2600]], a: 0.74, b: 0.7697 },
