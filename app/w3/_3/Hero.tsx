@@ -4,9 +4,9 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { useReducedMotion, useTheme, useWebGL } from "../_shared/hooks";
 import { Renderer } from "./renderer";
 
-// The first picture. It arrives as characters. Moving over it (or dragging a
-// finger, or scrolling) develops it. When most of it is clean, the rest
-// follows and the clip plays once more, clean.
+// The first picture. It arrives as characters. Then the person comes clean along their
+// own outline, and the room stays characters until it's moved over, or scrolled. When
+// most of it is clean, the rest follows and the clip plays once more.
 /** His head in the clip, as shares of its width and height. */
 const FACE = { x: 0.42, y: 0.5, w: 0.24, h: 0.33 };
 
@@ -20,6 +20,7 @@ export function Hero({ children }: { children?: ReactNode }) {
   const webgl = useWebGL();
   const reduced = useReducedMotion();
   const theme = useTheme();
+  const strip = useRef<HTMLDivElement>(null);
   const kick = useRef<() => void>(() => {});
   const live = webgl === true && !reduced;
 
@@ -30,7 +31,7 @@ export function Hero({ children }: { children?: ReactNode }) {
     if (!live || !cv || !v || !box) return;
     let r: Renderer;
     try {
-      r = new Renderer(cv, { gain: 1.7, focusY: 0.1, who: [FACE.x, FACE.y, FACE.w, FACE.h] });
+      r = new Renderer(cv, { gain: 1.7, focusY: 0.1, matte: true });
     } catch {
       return;
     }
@@ -41,7 +42,8 @@ export function Hero({ children }: { children?: ReactNode }) {
     let finishing = 0;
     let t0 = 0;
     let done = false;
-    let intro = performance.now() + 500; // one small spot develops by itself, once, to show what's under there
+    let intro = performance.now() + 700; // the person develops by themselves, once
+    v.pause();
     const frame = () => {
       raf = 0;
       if (finishing && !done) {
@@ -54,14 +56,16 @@ export function Hero({ children }: { children?: ReactNode }) {
         }
       }
       if (intro) {
-        const k = Math.min(1, Math.max(0, (performance.now() - intro) / 1300));
-        r.raisePic((x, y) => k * 1.95 - Math.hypot((x - FACE.x) / FACE.w, (y - FACE.y) / FACE.h) * 1.3);
+        const k = Math.min(1, Math.max(0, (performance.now() - intro) / 1500));
+        if (k > 0.1 && v.paused && !v.ended) v.play().catch(() => {});
+        r.me = k;
         dirty = true;
         if (k >= 1) intro = 0;
       }
       if (dirty || !v.paused) {
         dirty = false;
         r.draw();
+        strip.current?.style.setProperty("--at", String(v.duration ? Math.min(1, v.currentTime / v.duration) : 0));
         box.dataset.ready = "";
       }
       if (!v.paused || intro || (finishing && !done)) ask();
@@ -98,7 +102,7 @@ export function Hero({ children }: { children?: ReactNode }) {
       const p = Math.min(1, Math.max(0, -b.top / room));
       if (p <= 0) return;
       // From the face outwards.
-      r.raisePic((x, y) => 0.65 + p * 2.9 - Math.hypot((x - FACE.x) / FACE.w, (y - FACE.y) / FACE.h) * (1.3 - p * 0.55));
+      r.raisePic((x, y) => p * 2.9 - Math.hypot((x - FACE.x) / FACE.w, (y - FACE.y) / FACE.h) * (1.3 - p * 0.55));
       if (p >= 1) finish();
       paint();
     };
@@ -106,7 +110,6 @@ export function Hero({ children }: { children?: ReactNode }) {
       r.resize();
       paint();
     };
-    v.play().catch(() => paint());
     v.addEventListener("playing", ask);
     v.addEventListener("loadeddata", paint);
     v.addEventListener("seeked", paint);
@@ -130,7 +133,9 @@ export function Hero({ children }: { children?: ReactNode }) {
   const still = webgl === false || reduced || undefined;
   const pic = (
     <div className="n3-pic" ref={wrap} data-still={still}>
-      <video ref={video} src="/w3/dev/chair.mp4" poster="/w3/dev/chair.jpg" muted playsInline preload="auto" width={1000} height={1112} aria-label="Peter looks up at the camera from his desk chair: a clip from one of his reels" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/w3/dev/chair.jpg" width={1000} height={1112} alt="Peter looks up at the camera from his desk chair: a clip from one of his reels" />
+      <video ref={video} src="/w3/dev/chair-cut.mp4" muted playsInline preload={still ? "none" : "auto"} width={1000} height={1668} aria-hidden="true" tabIndex={-1} />
       <canvas ref={canvas} aria-hidden="true" />
     </div>
   );
@@ -140,6 +145,10 @@ export function Hero({ children }: { children?: ReactNode }) {
       <div className="n3-hero">
         {pic}
         {children}
+        <div className="n3-strip" ref={strip} aria-hidden="true">
+          <i />
+          <b />
+        </div>
       </div>
     </div>
   );

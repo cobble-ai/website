@@ -32,10 +32,11 @@ export function FooterMark({ as = "dots" }: { as?: "dots" | "chars" }) {
       }
       const cols = Math.ceil(w / cell);
       const rows = Math.ceil(h / cell);
+      const word = c.nextElementSibling!.getBoundingClientRect().width * 1.02;
       for (let y = 0; y < rows; y++)
         for (let x = 0; x < cols; x++) {
-          // Strong at the bottom centre, gone by the sides and by 70% of the height.
-          const v = 1 - Math.hypot(((x + 0.5) / cols - 0.5) * 2, (1 - (y + 0.5) / rows) / 0.72);
+          // Strong at the bottom centre, gone by the edges of the word and by 70% of the height.
+          const v = 1 - Math.hypot(((x + 0.5) / cols - 0.5) * 2 * (w / word), (1 - (y + 0.5) / rows) / 0.72);
           const t = (BAYER[(y % 4) * 4 + (x % 4)] + 0.5) / 16;
           if (v < t) continue;
           const [px, py] = [(x + 0.5) * cell, h - (rows - y - 0.5) * cell];

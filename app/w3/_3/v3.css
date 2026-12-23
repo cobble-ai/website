@@ -20,7 +20,16 @@
 .n3-pic { position: relative; grid-column: 2; grid-row: 1; background: var(--bg); overflow: hidden; cursor: crosshair; touch-action: pan-y; }
 .n3-pic video, .n3-pic img, .n3-pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .n3-pic video, .n3-pic img { object-fit: cover; object-position: 50% 55%; opacity: 0; }
-.n3-pic[data-still] :is(video, img) { opacity: 1; }
+.n3-pic video { visibility: hidden; }
+.n3-pic[data-still] img { opacity: 1; }
+/* The clip as a strip of frames: dots until the playhead has been there. */
+.n3-strip { grid-column: 1; grid-row: 1; align-self: end; position: relative; margin: 0 56px 92px var(--edge); height: 64px; --at: 0; }
+.n3-strip::before { content: ""; position: absolute; inset: 0; background: var(--accent-text); mask: url(/w3/dev/strip-dark.png) 0 0 / 100% 100%; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .n3-strip::before { mask-image: url(/w3/dev/strip-light.png); } }
+:root[data-theme="light"] .n3-strip::before { mask-image: url(/w3/dev/strip-light.png); }
+.n3-strip i { position: absolute; inset: 0; background: url(/w3/dev/strip.webp) 0 0 / 100% 100%; clip-path: inset(0 calc((1 - var(--at)) * 100%) 0 0); }
+.n3-strip b { position: absolute; top: -8px; bottom: -8px; left: calc(var(--at) * 100%); width: 2px; background: var(--text); }
+.n3-pin[data-still] .n3-strip { --at: 1; }
 .n3-pic[data-still] canvas { display: none; }
 .n3-band { grid-column: 1; grid-row: 1; padding: 92px 0 40px var(--edge); display: flex; flex-direction: column; justify-content: space-between; z-index: 1; }
 .n3-cue span { display: none; }
@@ -69,9 +78,9 @@
 .n3-mac { max-height: calc(100svh - 110px); margin: 0 auto; }
 .n3 .n3-mac-s { display: none; }
 
-.n3-ask { padding: var(--sec) var(--edge) 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: center; }
+.n3-ask { padding: var(--sec) var(--edge) 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-items: center; }
 .n3-ask p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; margin-top: 26px; max-width: 38ch; }
-.n3-ask .n3-dev { outline: 1px solid var(--line); outline-offset: -1px; width: min(100%, 68svh); height: auto; justify-self: start; border-radius: var(--radius-xl); }
+.n3-ask .n3-dev { outline: 1px solid var(--line); outline-offset: -1px; width: 100%; height: auto; border-radius: var(--radius-xl); }
 .n3 .n3-small { font-size: 15px; color: var(--text-muted); margin: 16px 0 0; }
 .n3-dev[data-dark] { background: var(--footage-bg); }
 
@@ -95,6 +104,7 @@
 
 @media (max-width: 860px) {
   .n3-pin { height: 185svh; }
+  .n3-strip { display: none; }
   .n3-cut { margin-top: 32px; height: 700vh; }
   .n3-hero { display: flex; flex-direction: column; }
   .n3-pic { flex: 1; min-height: 0; margin-top: 64px; }
@@ -102,7 +112,8 @@
   .n3-band p { margin-bottom: 16px; }
   .n3-band .n3-cue { margin-top: 12px; }
   .n3-end { grid-template-columns: 1fr; }
-  .n3-head, .n3-ask { grid-template-columns: 1fr; }
+  .n3-head { grid-template-columns: 1fr; }
+  .n3-ask { grid-template-columns: 1fr; gap: 28px; }
   .n3 .n3-mac { display: none; }
   .n3 .n3-mac-s { display: block; }
   .n3 h1 { font-size: 15vw; }
@@ -114,6 +125,7 @@
   .n3-final > div { margin-top: 8px; }
   .n3-final p { font-size: 17px; max-width: none; margin: 0; }
   .n3-final .n3-quiet { position: absolute; left: var(--edge); bottom: 20px; }
+  .n3-cut[data-still] .n3-final .n3-quiet { position: static; margin-top: 16px; }
   .n3-faq { grid-template-columns: 1fr; }
   .n3-ask .n3-dev { width: 100%; height: auto; }
 }

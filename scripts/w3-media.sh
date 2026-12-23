@@ -91,13 +91,19 @@ node -e 'require("sharp")("assets-in/sheet-l.jpg").webp({quality:78}).toFile("pu
 
 # /w3/3: the hero clip (reel DdDyyMxpeB0, no captions in the crop), and the Mac
 # editor without its chat column (whole, then viewer and timeline for phones).
-ffmpeg -nostdin -v error -y -ss 15.34 -t 1.5 -i assets-in/instagram/DdDyyMxpeB0.mp4 -an -vf "crop=1080:1200:0:140,scale=1000:-2" -c:v libx264 -pix_fmt yuv420p -preset slow -crf 22 -g 15 -movflags +faststart public/w3/dev/chair.mp4
-ffmpeg -nostdin -v error -y -ss 0.35 -i public/w3/dev/chair.mp4 -frames:v 1 -q:v 3 public/w3/dev/chair.jpg
+ffmpeg -nostdin -v error -y -ss 15.69 -i assets-in/instagram/DdDyyMxpeB0.mp4 -frames:v 1 -vf "crop=1080:1200:0:140,scale=1000:1112" -q:v 3 public/w3/dev/chair.jpg
+# The same clip with the person's outline stacked under it (found on this Mac, see w3-matte.m), and its strip of frames.
+T=$(mktemp -d); mkdir "$T/in" "$T/out"
+clang -fobjc-arc -framework Foundation -framework Vision -framework CoreImage -framework CoreGraphics -framework ImageIO scripts/w3-matte.m -o "$T/matte"
+ffmpeg -nostdin -v error -y -ss 15.34 -t 1.5 -i assets-in/instagram/DdDyyMxpeB0.mp4 -an -vf "crop=1080:1200:0:140,scale=1000:1112" -r 30 "$T/in/%03d.png"
+"$T/matte" "$T/in" "$T/out"
+ffmpeg -nostdin -v error -y -framerate 30 -i "$T/in/%03d.png" -framerate 30 -i "$T/out/%03d.png" -filter_complex "[1]scale=500:556,format=gray,erosion,erosion,erosion,erosion,erosion,erosion,erosion,dilation,dilation,dilation,dilation,dilation,dilation,dilation,gblur=1.2,scale=1000:556,format=yuv420p[m];[0]format=yuv420p[p];[p][m]vstack" -c:v libx264 -pix_fmt yuv420p -preset slow -crf 23 -g 15 -movflags +faststart public/w3/dev/chair-cut.mp4
+node scripts/w3-strip.mjs "$T/in"
 
 # --- Real recordings for /w3/3: the phone, the Mac editor playing a cut, and the cut it exported.
 R=assets-in/w3-app; O=public/w3/dev; V="-an -c:v libx264 -pix_fmt yuv420p -preset slow -movflags +faststart"
 # One edit by hand: line 4 runs two seconds long, its end is dragged in, the rest closes up, and it plays over the join.
-ffmpeg -nostdin -v error -y -ss 0.3 -i $R/edit/trim-hand.raw.mp4 -vf "crop=2162:1628:706:160,scale=1440:-2,fps=30" $V -crf 26 -g 60 $O/mac.mp4
+ffmpeg -nostdin -v error -y -ss 0.3 -i $R/edit/trim-hand.raw.mp4 -vf "crop=2162:1441:706:241,scale=1500:-2,fps=30" $V -crf 26 -g 60 $O/mac.mp4
 ffmpeg -nostdin -v error -y -ss 0.3 -i $R/edit/trim-hand.raw.mp4 -filter_complex "[0:v]fps=30,split[a][b];[a]crop=938:1096:1352:160,scale=900:-2[v];[b]crop=938:336:1690:1346,scale=900:-2,pad=900:ih+12:0:12:0x121110[t];[v][t]vstack" $V -crf 27 -g 60 $O/mac-s.mp4
 ffmpeg -nostdin -v error -y -ss 0.3 -i $R/v2/export.mp4 -vf "scale=810:-2,fps=30" $V -crf 28 -g 60 $O/reel.mp4
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i /tmp/w3-ask.txt $V -crf 21 -g 30 $O/ask.mp4
