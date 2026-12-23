@@ -129,3 +129,16 @@ Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 5 · Craft 3 · Bra
 ## Round 10
 
 Fixed: the first picture has no cutout any more. It develops from the top down over a clean band, as far as the chin; the visitor does the rest. The editor is a whole phone. The Mac window stands on the page's margin. The words say what the clips were and that the captions were on them. The ask screen never cuts a line in half.
+
+## Independent review 8 (24 Dec, 03:00, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 4 · Brand 4 · Conversion 5 · Phone 4 · Light 4 = 41.
+
+Worst first:
+1. The first screen was one picture developing: good, but a single trick.
+2. The strip of clips was missing on phones.
+3. The ask screen was cut in half while it developed.
+
+## Round 11
+
+Fixed: six clips develop one after the other in the first picture and fill a strip under it, on phones too. A designed still version. The ask screen always shows whole lines.

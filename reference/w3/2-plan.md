@@ -145,3 +145,17 @@ Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 3 · Bra
 ## Round 10
 
 Fixed: the camera rides close along the clips at an angle, then steps back to the whole timeline. The cut gets more of the scroll. The app window is the only one with a frame. The phone's first screen has six clips and nothing on top of anything.
+
+## Independent review 8 (24 Dec, 03:00, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 5 · Craft 4 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 41.
+
+Worst first:
+1. The camera stepped back too early, so the best moment (the wrong clip becomes the right one) was small.
+2. Ideas you don't pick were too faint to read.
+3. Small duplicate clips behind the headline, and a flat cut under the bar.
+4. The weeks at the end were small, in a row wider than 1200 px.
+
+## Round 11
+
+Fixed: the camera stays close until the wrong clip, stops square on to it, and it breaks into dots that come back as the right one. Then it steps back into the app. Four large clips behind the headline. Readable ideas. Weeks nine to a row, bigger.

@@ -47,12 +47,11 @@ export const AT = {
   again: 0.905,
 } as const;
 
-// It eases past each planned clip, waits on the one that is off, and waits again once it's right.
+// It eases past each planned clip, and stops at the end of the one that is off until it's right.
 const HEAD: [number, number][] = [
   [AT.ride, -2.2],
-  [AT.fix, XS[OFF] + 0.95],
-  [AT.fixed, XS[OFF] + 1.15],
-  [AT.go, XS[OFF] + 1.3],
+  [AT.fix, XS[OFF] + 1.67],
+  [AT.go, XS[OFF] + 1.67],
   [AT.end, XS[SHOTS - 1] + 1.2],
 ];
 /** Where the playhead is, measured from the first clip. It stops for the clip that is off. */
@@ -63,7 +62,7 @@ export function headAt(p: number) {
     const [b, y] = HEAD[i];
     if (p > b) continue;
     const t = (p - a) / (b - a);
-    return x + (y - x) * (i === 1 ? 1 - (1 - t) ** 1.35 : i === 4 ? t ** 1.5 : t);
+    return x + (y - x) * (i === 1 ? 1 - (1 - t) ** 1.45 : i === 3 ? t ** 1.3 : t);
   }
   return HEAD[HEAD.length - 1][1];
 }
@@ -85,8 +84,8 @@ export function toScroll(p: number) {
   const u = p < AT.ride ? p : p < AT.fix ? AT.ride + ((p - AT.ride) * LONG) / (AT.fix - AT.ride) : p + SLOW;
   return u / (1 + SLOW);
 }
-/** It starts close, along the clips, then steps back to where the picture and the plan stand beside them. */
-export const BACK = [0.493, 0.51] as const;
+/** It stays close, along the clips, until the wrong one is put right. Then it steps back to where the picture and the plan stand beside them. */
+export const BACK = [AT.go - 0.002, 0.642] as const;
 /** Which clip a moment of the reel belongs to. */
 export function shotOf(t: number) {
   let i = DAY_CUTS.length - 1;
@@ -99,7 +98,7 @@ export function timeAt(p: number) {
   let i = 0;
   while (i < SHOTS - 1 && x > XS[i] + widthAt(i) / 2 + 0.035) i++;
   const f = Math.min(0.96, Math.max(0.04, (x - XS[i]) / widthAt(i) + 0.5));
-  if (i === OFF && p < AT.press + 0.012) i = WRONG;
+  if (i === OFF && p < AT.press + 0.018) i = WRONG;
   return DAY_CUTS[i] + ((DAY_CUTS[i + 1] ?? DAY.duration) - DAY_CUTS[i]) * f;
 }
 /** Where the picture stands while the playhead runs under it, in pixels: over the timeline, beside the plan. */

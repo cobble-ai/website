@@ -135,3 +135,16 @@ Scores: Wow 4 · Look 3 · Clarity 5 · Product 4 · Texture 4 · Craft 3 · Bra
 ## Round 10
 
 Fixed: the soft pictures filmed off a phone are gone; the app's own answer stands large next to three real requests. The tools section shows the captions screen, so one shot isn't used three times. The end card is only the app's words, with no second button. The fifth clip has turned to dots before anything moves, and the good one has its full line and a label. No line of text is cut in half. Dotted faces read in light mode.
+
+## Independent review 8 (24 Dec, 03:00, a new reviewer)
+
+Scores: Wow 4 · Look 3 · Clarity 5 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 4 · Phone 4 · Light 3 = 38.
+
+Worst first:
+1. Faces were cut by tile edges, and one label said something the picture didn't show yet.
+2. App pictures had different edges and sizes.
+3. Light mode halftone was weak.
+
+## Round 11
+
+Fixed: whole faces in the final tiles, labels that stay true all the way through, one rim on every app picture, three real requests under one picture, stronger dots in light mode.

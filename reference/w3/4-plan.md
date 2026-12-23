@@ -124,3 +124,16 @@ Scores: Wow 4 · Look 3 · Clarity 4 · Product 4 · Texture 4 · Craft 3 · Bra
 ## Round 10
 
 Fixed: the clips land on one grid. The camera holds on to the reel while the board opens around it. The empty place for line 4 says what is missing before it's filled. The first screen's pictures line up and their lines reach the chat box.
+
+## Independent review 8 (24 Dec, 03:00, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 39.
+
+Worst first:
+1. Nothing happened on the first screen.
+2. The check was hard to follow: what was wrong, and what changed.
+3. A dead second in the recording.
+
+## Round 11
+
+Fixed: on the first screen a told line flies out of its box and becomes the reel. The check has a before and an after. The dead second is skipped.

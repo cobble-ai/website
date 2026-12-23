@@ -32,11 +32,11 @@ const TL_X = 46; // the timeline starts here
 const TL_END = TL_X + XS[N_SHOTS - 1];
 // The finished reel stands at the end of the timeline, on the same floor.
 const REEL = [TL_END + 24, 1.6, 0] as const;
-// The week grid, around the same spot: two rows of 13 (half a year), or six to a row on a phone.
+// The week grid, around the same spot: nine to a row (half a year), or six on a phone.
 const weekPos = (w: number, phone: boolean) => {
-  const wide = phone ? 6 : 13;
-  const step = phone ? 1.96 : 1.36;
-  return [REEL[0] + ((w % wide) - (wide - 1) / 2) * step, (phone ? 5.4 : 2.4) - Math.floor(w / wide) * (phone ? step : 1.72)] as const;
+  const wide = phone ? 6 : 9;
+  const step = phone ? 1.96 : 1.78;
+  return [REEL[0] + ((w % wide) - (wide - 1) / 2) * step, (phone ? 5.4 : 3.25) - Math.floor(w / wide) * (phone ? step : 1.86)] as const;
 };
 // The real app (public/w3/day/app.webp, 2880 wide as recorded): where things are on it.
 const APP = { w: 2880, h: 1800, view: [1280, 276.5, 855, 641.5], row: [934, 1304, 283], pps: 101.125, phone: [1128, 160, 1160, 1624], plan: [592, 232, 1566, 880] } as const;
@@ -47,13 +47,10 @@ const POSTED = POST_WEEKS.flatMap(([, n], w) => (n > 0 ? [w] : []));
 // [shot, x, y (both -1 to 1 on the screen), width as a share of the screen, how clean]
 type Float = [number, number, number, number, number];
 const CLOUD_WIDE: Float[] = [
-  [0, 0.84, 0.6, 0.26, 1], [16, -0.8, -0.52, 0.27, 1], [5, -0.86, 0.5, 0.2, 1], [12, 0.8, -0.5, 0.23, 1], [1, -1.0, 0.1, 0.17, 1],
-  [4, 0.44, 0.88, 0.14, 1], [14, 1.02, 0.02, 0.17, 1], [20, -0.36, 0.86, 0.15, 1], [41, 0.36, -0.86, 0.15, 1], [8, -0.4, -0.88, 0.12, 1],
-  [48, 0.06, 0.76, 0.06, 1],
-  [9, -0.12, 0.86, 0.045, 1], [19, 0.26, 0.8, 0.04, 1], [0, 0.16, -0.84, 0.05, 1], [12, -0.2, -0.86, 0.045, 1],
+  [0, 0.83, 0.44, 0.3, 1], [16, -0.8, -0.44, 0.31, 1], [5, -0.88, 0.45, 0.25, 1], [12, 0.88, -0.42, 0.26, 1],
 ];
 const CLOUD_PHONE: Float[] = [
-  [16, -0.6, 0.65, 0.46, 1], [0, 0.54, 0.65, 0.44, 1], [1, -0.5, -0.72, 0.48, 1], [5, 0.54, -0.72, 0.44, 1], [12, -0.28, -1.02, 0.2, 1], [41, 0.34, -1.02, 0.2, 1],
+  [16, -0.52, 0.63, 0.44, 1], [0, 0.5, 0.63, 0.44, 1], [1, -0.5, -0.72, 0.48, 1], [5, 0.54, -0.72, 0.44, 1],
 ];
 
 
@@ -97,7 +94,7 @@ export type Film = {
 export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElement, theme: Theme, phone: boolean): Promise<Film> {
   await document.fonts.load('600 40px "Geist Mono"').catch(() => {});
   const N = phone ? 9000 : 24000;
-  const DOT = phone ? 0.8 : 0.6; // half as wide as a week
+  const DOT = phone ? 0.8 : 0.77; // half as wide as a week
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, phone ? 2 : 1.5));
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
@@ -304,7 +301,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
         gl_PointSize = max(gl_PointSize, 2.);
         vM = fract(id.y*91.7);
         float mine = ${phone ? "step(1.,b.y)*step(b.y,3.)" : "step(.4,b.y)*step(b.y,2.)"};
-        vP = k<1. ? 0. : uPick*mine; vA *= 1.-uPick*(1.-mine)*.72;
+        vP = k<1. ? 0. : uPick*mine; vA *= 1.-uPick*(1.-mine)*.36;
       }`,
     fragmentShader: `
       uniform sampler2D uAtlas; uniform vec3 uText,uAccent; uniform float uMix,uInk; uniform vec3 uFull; varying float vG,vA,vM,vP;
@@ -358,12 +355,12 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
         vAll=uv; vUv=vec2(.5+(uv.x-.5)*min(1.,size.x/size.y*.75),uv.y);
         l = vec3(l.x*cos(turn), l.y, -l.x*sin(turn));
         vec3 q = mix(a,b,f); q.y += sin(f*3.14159)*1.2; vX=b.x+(uv.x-.5)*size.x;
-        float up=vOff*f*(1.-uFix); q.y += .2*up; q.z += .7*vOff*max(up,uFocus)*(1.-g); q=mix(q,vec3(c.xy,.03),g); q.y += sin(g*3.14159)*.5; vShow = uShow; vPick = vSix*uKeep;
-        vWrong=vOff*step(.985,f)*(1.-uFix);
+        float up=vOff*f*(1.-smoothstep(.5,1.,uFix)); q.y += .2*up; q.z += .7*vOff*max(up,uFocus)*(1.-g); q=mix(q,vec3(c.xy,.03),g); q.y += sin(g*3.14159)*.5; vShow = uShow; vPick = vSix*uKeep;
+        vWrong=vOff*step(.985,f)*step(uFix,.5);
         gl_Position=projectionMatrix*modelViewMatrix*vec4(q+l,1.); vY=gl_Position.y/gl_Position.w; }`,
     fragmentShader: `
-      uniform sampler2D uSheet; uniform float uPlay,uLight,uOut; uniform vec3 uDot,uBg,uFrame; uniform float uFocus; varying vec2 vUv,vAll; varying float vCell,vShow,vX,vPick,vY,vG,vWrong,vOff,vSix;
-      vec3 pic(vec2 u){ float id=vWrong*1.01>.001+fract(sin(dot(floor(vUv*vec2(24.,18.))+1.,vec2(41.3,17.9)))*4e4)?${WRONG}.:vCell; vec2 g=vec2(mod(id,8.),7.-floor(id/8.)); return texture2D(uSheet,(g+clamp(u,.004,.996))/8.).rgb; }
+      uniform sampler2D uSheet; uniform float uPlay,uLight,uOut; uniform vec3 uDot,uBg,uFrame; uniform float uFocus,uFix; varying vec2 vUv,vAll; varying float vCell,vShow,vX,vPick,vY,vG,vWrong,vOff,vSix;
+      vec3 pic(vec2 u){ float id=vWrong>.5?${WRONG}.:vCell; vec2 g=vec2(mod(id,8.),7.-floor(id/8.)); return texture2D(uSheet,(g+clamp(u,.004,.996))/8.).rgb; }
       void main(){
         vec3 clean=pic(vUv);
         vec2 n=vec2(36.,27.); vec2 c=(floor(vUv*n)+.5)/n; vec3 q=pic(c); float l=dot(q,vec3(.3,.59,.11)); if(uLight>.5) l=pow(1.-l,1.3)*.6;
@@ -373,6 +370,8 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
         float ready = uPlay<0. ? vShow : smoothstep(vX-.5,vX+.1,uPlay+(h-.5)*.7);
         if(uPlay>=0.) ready = max(ready, step(fract(sin(dot(floor(vUv*n)+1.,vec2(39.3,11.1)))*4e4)+.001, vPick*1.02));
         ready = max(ready, vOff*smoothstep(.2,1.,uFocus)*1.02);
+        // The wrong one breaks into dots, and the dots come back as the right one.
+        if(vOff>.5 && uFix>0.) ready = step(h+.02, max(1.-uFix*2.6, (uFix-.56)*2.5));
         vec3 col = mix(mix(uBg,mix(uDot,mix(q,uDot,.25),uLight),dot_),clean,step(.5,ready));
         // The quick cuts stay behind the six. While the check has stopped on one clip, all
         // the rest step back and it gets a line around it.
@@ -402,8 +401,9 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   const placeCloud = (asp: number) => {
     const push = phone ? clamp(1 + (812 - canvas.clientHeight) / 480, 1, 1.13) : 1; // out of the way of the title
     FL.forEach(([shot, x, y, w, clean], i) => {
-      const d = 4 / (2 * tan * asp * w);
-      ca.set([x * d * tan * asp, y * push * d * tan, 12 - d], i * 3);
+      // The two above it shrink on a short phone, so the bar never cuts them.
+      const d = 4 / (2 * tan * asp * w * (phone && y > 0 ? clamp((canvas.clientHeight - 460) / 350, 0.5, 1) : 1));
+      ca.set([x * d * tan * asp, y * (y > 0 ? 1 : push) * d * tan, 12 - d], i * 3);
       cc.set([shot, clean === 1 ? 1.02 : clean], i * 2);
     });
   };
@@ -543,7 +543,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
 
   // The playhead.
   const headMat = new THREE.MeshBasicMaterial({ transparent: true, depthTest: false });
-  const head = new THREE.Mesh(new THREE.PlaneGeometry(0.026, 3.1), headMat);
+  const head = new THREE.Mesh(new THREE.PlaneGeometry(0.026, 2.74), headMat);
   head.renderOrder = 3;
   scene.add(head);
 
@@ -653,21 +653,24 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   };
   // First close, just ahead of the playhead and looking back along the clips. Then square
   // on to the strip, with the playhead under the middle of the picture above it.
-  const ride = (x: number, back = 1) => {
+  // In between it stops, square on to the clip that is off.
+  const ride = (x: number, back = 1, stop = 0) => {
     const [w, h] = [canvas.clientWidth || 1440, canvas.clientHeight || 900];
     const v = viewer(w, h);
     const u = 2.475 / v.tall; // a clip on the strip is this tall
     const far = (u * h) / (2 * tan);
     const [cx, cy] = [x - (v.x - w / 2) * u, (v.strip - h / 2) * u];
     const close = w < 761 ? [x + 2.6, 1.1, 10.2, x - 1.1, -0.25, 0] : [x + 3.6, 0.9, 6.4 + clamp((880 - h) / 200, 0, 1), x - 1.9, -0.45, 0];
-    return [cx + 1.2, cy + 1.1, far, cx, cy, 0].map((to, i) => mix(close[i], to, back));
+    const ox = TL_X + XS[OFF];
+    const at = w < 761 ? [ox + 0.7, 0.2, 11.6 * clamp(0.47 / cam.aspect, 0.8, 1.05), ox, -0.75, 0] : [ox + 0.9, 0.05, Math.max(6.9 + clamp((880 - h) / 200, 0, 1), 6.5 / cam.aspect), ox, -0.42, 0];
+    return [cx + 1.2, cy + 1.1, far, cx, cy, 0].map((to, i) => mix(mix(close[i], at[i], stop), to, back));
   };
   let keys = path();
   const look = new THREE.Vector3();
   const v3 = new THREE.Vector3();
   const place = (p: number) => {
     if (p >= AT.ride && p <= AT.end) {
-      const v = ride(TL_X + headAt(p), ss(BACK[0], BACK[1], p));
+      const v = ride(TL_X + headAt(p), ss(BACK[0], BACK[1], p), ss(AT.fix - 0.02, AT.fix, p));
       cam.position.set(v[0], v[1], v[2]);
       cam.lookAt(look.set(v[3], v[4], v[5]));
       return;
@@ -692,7 +695,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     [AT.slots - 0.005, 0.3, 3],
     [0.318, 0.336, 4],
     [AT.cut, 0.475, 5],
-    [0.903, 0.95, 6],
+    [0.903, 0.938, 6],
   ];
   const render = (p: number) => {
     last = p;
@@ -726,7 +729,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     const chosen = pm.uniforms.uPick.value;
     ideaWords.forEach((m, i) => {
       m.visible = idea > 0;
-      m.material.opacity = idea * (isPicked(i) ? 1 : 1 - chosen * 0.72);
+      m.material.opacity = idea * (isPicked(i) ? 1 : 1 - chosen * 0.36);
       m.material.color.copy(pm.uniforms.uFull.value).lerp(pm.uniforms.uAccent.value, isPicked(i) ? chosen : 0);
     });
     const under = ss(0.345, 0.36, p) * (1 - ss(0.425, 0.435, p));
@@ -739,8 +742,11 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     const riding = (canvas.clientWidth < 761 ? 1 - ss(BACK[0], BACK[1], p) : 1) * ss(0.468, 0.478, p) * (1 - ss(AT.end - 0.006, AT.end + 0.002, p));
     rideWords.forEach((m, i) => {
       m.visible = riding > 0;
-      const [wx, wt] = [450 * RK - WIDE / 2, qm.uniforms.uTurn.value];
-      m.position.set(TL_X + XS[PICKED[i]] + wx * Math.cos(wt), PICKED[i] === OFF ? -1.52 : -1.54, -wx * Math.sin(wt) + (PICKED[i] === OFF ? 0.72 : 0.02));
+      // The one the camera stops at is nearer, so its words are set smaller.
+      const small = PICKED[i] === OFF ? mix(0.66, 1, ss(BACK[0], BACK[1], p)) : 1;
+      m.scale.setScalar(small);
+      const [wx, wt] = [450 * RK * small - WIDE / 2, qm.uniforms.uTurn.value];
+      m.position.set(TL_X + XS[PICKED[i]] + wx * Math.cos(wt), PICKED[i] === OFF ? -1.46 : -1.54, -wx * Math.sin(wt) + (PICKED[i] === OFF ? 0.72 : 0.02));
       m.rotation.y = wt;
       const met = ss(XS[PICKED[i]] - 1.7, XS[PICKED[i]] - 0.7, headAt(p));
       m.material.opacity = riding * met * (PICKED[i] === OFF ? 1 : 1 - 0.72 * qm.uniforms.uFocus.value);
@@ -751,7 +757,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
         const at = v3.set(TL_X + XS[PICKED[i]], m.position.y, 0.1).project(cam);
         const [px, py] = [2 / canvas.clientWidth, 2 / canvas.clientHeight];
         const half = ((WIDE / 2) * canvas.clientHeight) / (2 * tan * cam.position.z);
-        g.set(at.x, at.y, (half + 16) * px, 34 * py);
+        g.set(at.x, at.y, (half + 20) * px, 46 * py);
       } else g.set(9, 9, 0.01, 0.01);
       m.material.color.copy(pm.uniforms.uFull.value);
     });
@@ -770,10 +776,10 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     const flying = p > 0.42;
     const px = TL_X + headAt(p);
     qm.uniforms.uPlay.value = flying ? px : -1;
-    const turn = mix(phone ? 0.16 : 0.3, 0.1, ss(BACK[0], BACK[1], p));
+    const turn = mix(phone ? 0.16 : 0.3, 0.1, ss(AT.fix - 0.02, AT.fix, p));
     qm.uniforms.uTurn.value = turn;
     if (flying && p < AT.ride) qm.uniforms.uShow.value = 1;
-    qm.uniforms.uFix.value = ss(AT.press + 0.006, AT.press + 0.024, p);
+    qm.uniforms.uFix.value = clamp((p - AT.press - 0.004) / 0.028);
     qm.uniforms.uFocus.value = ss(AT.fix - 0.006, AT.fix + 0.008, p) * (1 - ss(AT.go - 0.004, AT.go + 0.006, p));
     const pack = clamp((p - AT.end) / 0.05);
     qm.uniforms.uPack.value = pack;
@@ -781,10 +787,10 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     qm.uniforms.uKeep.value = 1 - ss(0.456, 0.47, p);
     qm.uniforms.uOut.value = ss(0.712, 0.722, p);
     shots.visible = p > 0.33 && p < 0.725;
-    head.position.set(px, 0, -0.1);
-    head.lookAt(cam.position.x, 0, cam.position.z);
+    head.position.set(px, 0.13, -0.1); // down to the clips' lower edge, clear of their words
+    head.lookAt(cam.position.x, 0.13, cam.position.z);
     head.visible = p > 0.455 && p < AT.end + 0.01;
-    headMat.opacity = ss(0.455, 0.47, p) * (1 - ss(AT.end - 0.01, AT.end + 0.008, p));
+    headMat.opacity = (1 - qm.uniforms.uFocus.value) * ss(0.455, 0.47, p) * (1 - ss(AT.end - 0.01, AT.end + 0.008, p));
     const zoom = ss(0.742, 0.753, p);
     if (zoom !== zoomed) fitApp(canvas.clientWidth, canvas.clientHeight, (zoomed = zoom));
     app.visible = p > 0.68 && p < 0.84;
