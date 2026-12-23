@@ -20,10 +20,12 @@ export function Strip() {
   const [gone, setGone] = useState(0); // how many have turned into dots
   const [open, setOpen] = useState(false); // the good one has opened out
   const [ended, setEnded] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const vids = useRef<(HTMLVideoElement | null)[]>([]);
   const dots = useRef<(HTMLCanvasElement | null)[]>([]);
   const reel = useRef<HTMLVideoElement>(null);
   const run = useRef(0);
+  const paused = useRef(false); // the visitor pressed Pause
 
   const goneNow = reduced ? 5 : gone;
   const openNow = reduced || open;
@@ -39,7 +41,7 @@ export function Strip() {
         if (!c) return;
         const im = new Image();
         im.src = f.poster;
-        im.decode().then(() => live && halftone(c, im, im.naturalWidth, im.naturalHeight, theme, 6), () => {});
+        im.decode().then(() => live && halftone(c, im, im.naturalWidth, im.naturalHeight, theme, c.clientWidth < 140 ? 4 : 6), () => {});
       });
     draw();
     window.addEventListener("resize", draw);
@@ -51,6 +53,7 @@ export function Strip() {
 
   const play = useCallback(async () => {
     const me = ++run.current;
+    paused.current = false;
     const mine = () => me === run.current;
     setOpen(false);
     setGone(0);
@@ -93,10 +96,11 @@ export function Strip() {
     const go = () => (t = window.setTimeout(play, 700));
     if (document.readyState === "complete") go();
     else window.addEventListener("load", go, { once: true });
+    const r = run;
     return () => {
       clearTimeout(t);
       window.removeEventListener("load", go);
-      run.current++;
+      r.current++;
     };
   }, [seen, reduced, play]);
 
@@ -107,11 +111,20 @@ export function Strip() {
     if (!el || !v || !open || reduced) return;
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) v.pause();
-      else if (!v.ended && v.currentTime > 0) v.play().catch(() => {});
+      else if (!v.ended && v.currentTime > 0 && !paused.current) v.play().catch(() => {});
     });
     io.observe(el);
     return () => io.disconnect();
   }, [open, reduced, root]);
+
+  const toggle = () => {
+    const v = reel.current;
+    if (!v) return;
+    if (ended && !reduced) return void play();
+    paused.current = !v.paused;
+    if (v.paused) v.play().catch(() => {});
+    else v.pause();
+  };
 
   return (
     <div className="n1-strip-wrap" ref={root}>
@@ -127,29 +140,23 @@ export function Strip() {
         ))}
         <figure className="n1-cell n1-kept" data-now={openNow || undefined}>
           <div className="n1-pic">
-            <video ref={reel} src={LEFT.on} poster={LEFT.onPoster} muted playsInline preload="none" width={1080} height={608} onEnded={() => setEnded(true)} aria-label={`The good one, playing on into the finished reel. Peter says: ${KEPT_LINE}`} />
+            <video ref={reel} src={LEFT.on} poster={LEFT.onPoster} muted playsInline preload="none" width={1080} height={608} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setEnded(true)} aria-label={`The good one, playing on into the finished reel. Peter says: ${KEPT_LINE}`} />
           </div>
-          <figcaption>
-            <span className="n1-short">“Most of my friends…”</span>
-            <span className="n1-long">The reel it ended up in.</span>
-          </figcaption>
+<figcaption>“Most of my friends…”</figcaption>
         </figure>
+        <p className="n1-five" aria-hidden="true">
+          Five that didn’t work.
+        </p>
         {/* Phones have no room for a line under each clip: one line for all six. */}
         <p className="n1-saying" aria-hidden="true">
           “{now >= 0 && now < 5 ? FUMBLES[now].said : FUMBLES[0].said}”
         </p>
       </div>
       <div className="n1-strip-foot">
-        <p>One line of Peter’s reel about leaving school: five of the clips that didn’t work, and the one that did.</p>
-        {reduced ? (
-          <button type="button" className="n1-quiet" onClick={() => (reel.current?.paused ? reel.current.play() : reel.current?.pause())}>
-            Play or pause the reel
-          </button>
-        ) : (
-          <button type="button" className="n1-quiet" data-on={ended || undefined} tabIndex={ended ? 0 : -1} aria-hidden={!ended} onClick={play}>
-            Watch it again
-          </button>
-        )}
+        <p>One line from Peter’s reel about leaving school. Five clips didn’t work. This is the reel the good one ended up in.</p>
+        <button type="button" className="n1-quiet" data-on={openNow || undefined} disabled={!openNow} onClick={toggle}>
+          {playing ? "Pause" : ended ? "Watch it again" : "Play"}
+        </button>
       </div>
     </div>
   );

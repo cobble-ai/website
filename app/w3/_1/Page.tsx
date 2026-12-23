@@ -2,6 +2,8 @@ import { APP_FACTS } from "@/content/w3";
 import { Download } from "../../v/_shared/Download";
 import { ThemeToggle } from "../../v/_shared/ThemeToggle";
 import { FAQ, FOOTER_LINKS, FOUNDERS, PLANS, PRICING_SMALL, PRO_OFFER, REQUIRES } from "../_shared/facts";
+import { FooterMark } from "../_shared/FooterMark";
+import { Ask } from "./Ask";
 import { Seconds } from "./Seconds";
 import { Steps } from "./Steps";
 import { Strip } from "./Strip";
@@ -61,7 +63,7 @@ export default function V1Page() {
 
         <section className="n1-sec" aria-labelledby="how-h">
           <h2 id="how-h" className="n1-h2">
-            One real edit, filmed on Peter’s phone.
+            Drop in your clips. Get back a cut.
           </h2>
           <Steps />
         </section>
@@ -70,19 +72,8 @@ export default function V1Page() {
           <h2 id="change-h" className="n1-h2">
             Then just say what to change.
           </h2>
-          <div className="n1-change">
-            <div>
-              <blockquote>“Make the opening punchier.”</blockquote>
-              <p>Cobble cuts the slow lead‑in, so it opens on your first line, and adds a quick zoom.</p>
-              <p className="n1-also">Peter has also asked for:</p>
-              <ul>
-                <li>“Make this line pop”</li>
-                <li>“Use big, bold red captions”</li>
-                <li>“Zoom in on every single line”</li>
-              </ul>
-            </div>
-            <Shot src="ask" alt="Cobble on iPhone. Someone asks: Make the opening punchier. Cobble answers: Cut the slow lead-in so it opens on your first line, and added a quick zoom on it." />
-          </div>
+          <Ask />
+          <p className="n1-note">One line of Peter’s reel, filmed on his phone. He asked out loud, Cobble changed it.</p>
         </section>
 
         <section className="n1-sec" aria-labelledby="gone-h">
@@ -148,7 +139,7 @@ export default function V1Page() {
               <p className="n1-offer">{PRO_OFFER}.</p>
             </article>
           </div>
-          <p className="n1-note">{PRICING_SMALL}</p>
+          <p className="n1-note n1-wide">{PRICING_SMALL}</p>
         </section>
 
         <section className="n1-sec n1-us" aria-labelledby="us-h">
@@ -202,15 +193,19 @@ export default function V1Page() {
             <p>
               Free to download. <span>{REQUIRES}.</span>
             </p>
-            <div data-main-cta>
+            <div className="w3-cta" data-main-cta>
               <Download id="end-dl" />
             </div>
           </div>
-          <Shot src="ready" alt="Cobble on iPhone: Your first cut is ready. 0:44 to 0:37, 4 stumbles cut, captions on." />
+          <Shot src="ask" alt="Cobble on iPhone. Someone asks: Make the opening punchier. Cobble answers: Cut the slow lead-in so it opens on your first line, and added a quick zoom on it." />
         </section>
       </main>
 
-      <footer className="n1-foot">
+      <footer>
+        <div className="n1-mark">
+          <FooterMark />
+        </div>
+        <div className="n1-foot">
         <nav aria-label="Footer">
           {FOOTER_LINKS.map((l) => (
             <a key={l.label} href={l.href}>
@@ -219,6 +214,7 @@ export default function V1Page() {
           ))}
         </nav>
         <ThemeToggle className="n1-quiet" />
+        </div>
       </footer>
     </div>
   );

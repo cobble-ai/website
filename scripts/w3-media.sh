@@ -35,15 +35,13 @@ for s in "19.32 1.14" "20.54 0.70" "21.30 0.56" "21.94 1.02" "23.03 0.47"; do
 done
 
 # --- The app in his hand, same demo. Close on the phone, above the demo's own captions.
-P="crop=680:840:200:0"; P3="crop=776:958:146:0,scale=680:840"
+P="crop=680:840:200:0";
 cut DgKvDvxsQDm 27.60 1.62 "$P" 23 demo/add
 cut DgKvDvxsQDm 31.05 3.30 "$P" 23 demo/asks
-cut DgKvDvxsQDm 34.45 0.78 "$P3" 22 demo/cut 6
 still DgKvDvxsQDm 28.6 "$P" demo/add
 still DgKvDvxsQDm 31.9 "$P" demo/asks
-still DgKvDvxsQDm 35.2 "$P3" demo/cut
 # The real app screens, cropped to the part being talked about.
-for v in "1-first-cut tl 133 1656 940 772" "4-captions cap 133 710 940 860" "6-export out 133 1486 940 570"; do set -- $v
+for v in "1-first-cut tl 133 1656 940 772" "4-captions cap 133 710 940 860" "6-export out 133 1486 940 570" "2-best-takes first 133 950 940 1161"; do set -- $v
 node -e 'const [s,o,l,t,w,h]=process.argv.slice(1);require("sharp")(`assets-in/appstore/${s}.png`).extract({left:+l,top:+t,width:+w,height:+h}).webp({quality:90}).toFile(`public/w3/ui/${o}.webp`)' $1 $2 $3 $4 $5 $6; done
 # Before/after of one line in the app's preview (picture only).
 cut DgKvDvxsQDm 66.42 1.3 "crop=1060:596:10:246" 23 demo/line-before 15
@@ -54,7 +52,7 @@ still DgKvDvxsQDm 69.3 "crop=1060:596:10:220" demo/line-pop
 still DgKvDvxsQDm 88.32 "crop=1060:596:10:226" demo/line-red
 
 # --- Screens of the app that is in the App Store today (inside of the drawn phone only).
-for n in 2-best-takes:ready 3-ask-cobble:ask; do
+for n in 3-ask-cobble:ask; do
   node -e 'require("sharp")(process.argv[1]).extract({left:133,top:470,width:940,height:2036}).webp({quality:86}).toFile(process.argv[2])' "assets-in/appstore/${n%%:*}.png" "$OUT/ui/${n##*:}.webp"
 done
 
@@ -107,7 +105,6 @@ R=assets-in/w3-app; O=public/w3/dev; V="-an -c:v libx264 -pix_fmt yuv420p -prese
 ffmpeg -nostdin -v error -y -ss 0.45 -i $R/play-dark.raw.mp4 -vf "crop=2162:1628:706:160,scale=1440:-2,fps=30" $V -crf 27 -g 60 $O/mac.mp4
 ffmpeg -nostdin -v error -y -ss 0.45 -i $R/play-dark.raw.mp4 -filter_complex "[0:v]fps=30,split[a][b];[a]crop=938:1096:1352:160,scale=900:-2[v];[b]crop=1420:336:1048:1346,scale=900:-2,pad=900:ih+12:0:12:0x121110[t];[v][t]vstack" $V -crf 27 -g 60 $O/mac-s.mp4
 ffmpeg -nostdin -v error -y -ss 0.42 -i $R/export-dark.mp4 -vf "scale=810:-2,fps=30" $V -crf 27 -g 60 $O/reel.mp4
-printf "file '%s'\nfile '%s'\n" "$PWD/public/w3/demo/asks.mp4" "$PWD/public/w3/demo/cut.mp4" > /tmp/w3-ask.txt
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i /tmp/w3-ask.txt $V -crf 21 -g 30 $O/ask.mp4
 for f in mac mac-s reel ask; do ffmpeg -nostdin -v error -y -i $O/$f.mp4 -frames:v 1 -q:v 4 $O/$f.jpg; done
 
