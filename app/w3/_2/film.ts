@@ -27,7 +27,7 @@ const SLOT_X = 30;
 const SLOT_W = 4;
 const SLOT_H = 3;
 const slotPos = (i: number, phone: boolean) =>
-  phone ? ([SLOT_X + (i % 2) * 4.3 - 2.15, 5 - Math.floor(i / 2) * 3.35, -14] as const) : ([SLOT_X + (i % 3) * 4.7 - 4.7, 1.75 - Math.floor(i / 3) * 3.7, -14] as const);
+  phone ? ([SLOT_X + (i % 2) * 4.3 - 2.15, 5.1 - Math.floor(i / 2) * 3.85, -14] as const) : ([SLOT_X + (i % 3) * 4.7 - 4.7, 1.75 - Math.floor(i / 3) * 3.95, -14] as const);
 const TL_X = 46; // the timeline starts here
 const TL_END = TL_X + (N_SHOTS - 1) * TL_STEP;
 // The finished reel stands at the end of the timeline, on the same floor.
@@ -36,7 +36,7 @@ const WEEK = 1.96; // the week grid, around the same spot
 const DOT = 0.8;
 const weekPos = (w: number, phone: boolean) => {
   const wide = phone ? 6 : 9;
-  return [REEL[0] + ((w % wide) - (wide - 1) / 2) * WEEK, (phone ? 5.4 : 3.5) - Math.floor(w / wide) * WEEK] as const;
+  return [REEL[0] + ((w % wide) - (wide - 1) / 2) * WEEK, (phone ? 5.4 : 3.95) - Math.floor(w / wide) * WEEK] as const;
 };
 // The real app (public/w3/day/app.webp, 2880 wide as recorded): where things are on it.
 const APP = { w: 2880, h: 1800, view: [1280, 276.5, 855, 641.5], row: [934, 1304, 283], pps: 101.125, phone: [1128, 160, 1160, 1624], plan: [592, 232, 1566, 880] } as const;
@@ -147,8 +147,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     put(1, n++, q[0], q[1], q[2], 0, phone ? 0.036 : 0.036);
   }
   for (; n < N; n++) {
-    if (n % 9) hide(1, n, 0, 0, -30);
-    else put(1, n, (r() - 0.5) * 90, (r() - 0.5) * 50, -24 - r() * 70, 1 + Math.floor(r() * 5), 0.4);
+    hide(1, n, 0, 0, -30);
   }
   // 2: the shot list.
   const LIST_Y = phone ? 1.4 : 0.55;
@@ -339,10 +338,10 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   const qm = new THREE.ShaderMaterial({
     transparent: true,
     side: THREE.DoubleSide,
-    uniforms: { uSheet: { value: sheet }, uMove: { value: 0 }, uShow: { value: 0 }, uPlay: { value: -1 }, uDot: { value: new THREE.Color() }, uBg: { value: new THREE.Color() }, uLight: { value: 0 }, uOut: { value: 0 }, uTurn: { value: phone ? 0.1 : 0.3 }, uFix: { value: 0 }, uPack: { value: 0 } },
+    uniforms: { uSheet: { value: sheet }, uMove: { value: 0 }, uShow: { value: 0 }, uPlay: { value: -1 }, uDot: { value: new THREE.Color() }, uBg: { value: new THREE.Color() }, uLight: { value: 0 }, uOut: { value: 0 }, uTurn: { value: phone ? 0.1 : 0.3 }, uFix: { value: 0 }, uFocus: { value: 0 }, uFrame: { value: new THREE.Color() }, uPack: { value: 0 } },
     vertexShader: `
-      attribute float cell; attribute vec3 a,b; attribute vec4 c; uniform float uMove,uShow,uPlay,uTurn,uFix,uPack; varying vec2 vUv; varying float vCell; varying float vShow; varying float vX,vPick,vY,vG,vWrong;
-      void main(){ vCell=cell; float d=cell/58.*.5; float f=clamp((uMove-d)/.5,0.,1.); f=f*f*(3.-2.*f);
+      attribute float cell; attribute vec3 a,b; attribute vec4 c; uniform float uMove,uShow,uPlay,uTurn,uFix,uPack; varying vec2 vUv; varying float vCell; varying float vShow; varying float vX,vPick,vY,vG,vWrong,vOff;
+      void main(){ vCell=cell; vOff=cell==${OFF}.?1.:0.; float d=cell/58.*.5; float f=clamp((uMove-d)/.5,0.,1.); f=f*f*(3.-2.*f);
         float g=clamp((uPack-(1.-cell/57.)*.45)/.55,0.,1.); g=1.-pow(1.-g,3.); vG=g;
         float turn = f*uTurn*(1.-g); vec2 size=mix(vec2(mix(4.,3.3,f),mix(3.,2.475,f)),c.zw,g); vec3 l=vec3(position.xy*size,0.);
         vUv=vec2(.5+(uv.x-.5)*mix(1.,c.z/c.w*.75,g),uv.y);
@@ -352,7 +351,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
         vWrong=cell==${OFF}.?step(.985,f)*(1.-uFix):0.;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(q+l,1.); vY=gl_Position.y/gl_Position.w; }`,
     fragmentShader: `
-      uniform sampler2D uSheet; uniform float uPlay,uLight,uOut; uniform vec3 uDot,uBg; varying vec2 vUv; varying float vCell,vShow,vX,vPick,vY,vG,vWrong;
+      uniform sampler2D uSheet; uniform float uPlay,uLight,uOut; uniform vec3 uDot,uBg,uFrame; uniform float uFocus; varying vec2 vUv; varying float vCell,vShow,vX,vPick,vY,vG,vWrong,vOff;
       vec3 pic(vec2 u){ float id=vWrong*1.01>.001+fract(sin(dot(floor(vUv*vec2(24.,18.))+1.,vec2(41.3,17.9)))*4e4)?${WRONG}.:vCell; vec2 g=vec2(mod(id,8.),7.-floor(id/8.)); return texture2D(uSheet,(g+clamp(u,.004,.996))/8.).rgb; }
       void main(){
         vec3 clean=pic(vUv);
@@ -363,6 +362,9 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
         float ready = uPlay<0. ? vShow : smoothstep(vX-1.6,vX+.2,uPlay+(h-.5)*.5-(vUv.x-.5)*1.2);
         if(uPlay>=0.) ready = max(ready, step(fract(sin(dot(floor(vUv*n),vec2(39.3,11.1)))*4e4), vPick*1.02));
         vec3 col = mix(mix(uBg,mix(uDot,mix(q,uDot,.25),uLight),dot_),clean,step(.5,ready));
+        // While the check has stopped on one clip, the rest step back and it gets a line around it.
+        vec2 e=min(vUv,1.-vUv)*vec2(4.,3.); float w=fwidth(e.x)+fwidth(e.y);
+        col = mix(mix(col,uBg,uFocus*.72*(1.-vOff)), uFrame, uFocus*vOff*(1.-smoothstep(.055,.055+w,min(e.x,e.y))));
         float a = (uPlay<0. ? step(h, vShow*1.02) : 1.);
         float band = mix(smoothstep(${phone ? "-.56,-.4" : "-.66,-.5"},vY),1.,smoothstep(0.,.3,vG));
         gl_FragColor=vec4(uPlay<0.?clean:col, a*(1.-uOut)*(uPlay<0.?1.:band)); if(gl_FragColor.a<.01)discard; }`,
@@ -418,8 +420,45 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   cloud.renderOrder = 1;
   scene.add(cloud);
 
+  // The same shots again while the idea and the plan are on screen: not filmed yet, so
+  // still dots. They stand at the edges, clear of the words.
+  const GH: Float[] = phone
+    ? [[5, -0.66, 0.78, 0.38, 0], [0, 0.74, 0.76, 0.32, 0], [16, 0.62, -0.42, 0.42, 0], [1, -0.76, -0.42, 0.32, 0]]
+    : [[0, -1.08, 0.3, 0.2, 0], [5, 0.96, 0.62, 0.2, 0], [16, -0.98, -0.3, 0.2, 0], [1, 0.8, -0.36, 0.16, 0], [4, -0.62, 0.86, 0.12, 0], [41, 0.58, 0.88, 0.13, 0]];
+  const gg = cg.clone() as THREE.InstancedBufferGeometry;
+  const gc = new Float32Array(GH.length * 2);
+  const ga = new Float32Array(GH.length * 3);
+  const placeGhosts = (asp: number) =>
+    GH.forEach(([shot, x, y, w], i) => {
+      const d = 4 / (2 * tan * asp * w);
+      ga.set([x * d * tan * asp, y * d * tan, (phone ? 10.5 * clamp(1 - (asp - 0.46) * 1.6, 0.5, 1) : -0.6) - d], i * 3);
+      gc.set([shot, 0], i * 2);
+    });
+  placeGhosts(canvas.clientWidth / Math.max(1, canvas.clientHeight));
+  gg.setAttribute("cell", new THREE.InstancedBufferAttribute(gc, 2));
+  gg.setAttribute("a", new THREE.InstancedBufferAttribute(ga, 3));
+  gg.instanceCount = GH.length;
+  const gm = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: { uSheet: { value: sheet }, uShow: { value: 0 }, uLight: qm.uniforms.uLight, uDot: { value: new THREE.Color() } },
+    vertexShader: cm.vertexShader,
+    fragmentShader: `
+      uniform sampler2D uSheet; uniform float uShow,uLight; uniform vec3 uDot; varying vec2 vUv,vCell; varying float vDist,vY;
+      void main(){
+        vec2 g=vec2(mod(vCell.x,8.),7.-floor(vCell.x/8.)); vec2 n=vec2(40.,30.); vec2 k=floor(vUv*n);
+        vec3 q=texture2D(uSheet,(g+clamp((k+.5)/n,.004,.996))/8.).rgb; float l=dot(q,vec3(.3,.59,.11)); if(uLight>.5) l=pow(1.-l,1.6)*.7;
+        float R=sqrt(l)*.44; float d=1.-smoothstep(R-.1,R+.1,length(fract(vUv*n)-.5));
+        float h=fract(sin(dot(k,vec2(12.9,78.2)))*4e4);
+        float a=d*step(h,uShow*1.02)*mix(.42,.34,uLight)*smoothstep(-.62,-.42,vY); if(a<.02)discard; gl_FragColor=vec4(uDot,a); }`,
+  });
+  const ghosts = new THREE.Mesh(gg, gm);
+  ghosts.frustumCulled = false;
+  ghosts.renderOrder = 0;
+  scene.add(ghosts);
+
   // The words, once the dots have settled into them: solid, sharp letters.
-  const words = (lines: { t: string; x: number; y: number; px: number }[], W: number, H: number, scale: number, at: readonly number[]) => {
+  const words = (lines: { t: string; x: number; y: number; px: number }[], W: number, H: number, scale: number, at: readonly number[], font = MONO) => {
     const c = document.createElement("canvas");
     c.width = W * 2;
     c.height = H * 2;
@@ -428,7 +467,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     g.fillStyle = "#fff";
     g.textBaseline = "middle";
     for (const l of lines) {
-      g.font = `600 ${l.px}px ${MONO}`;
+      g.font = `600 ${l.px}px ${font}`;
       g.fillText(l.t, l.x, l.y);
     }
     const map = new THREE.CanvasTexture(c);
@@ -442,6 +481,13 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   };
   const ideaWords = ideas.map((o) => words([o.line], 1400, 100, TS, o.at));
   const listWords = words(listLines, 900, 660, phone ? 0.0078 : 0.0104, [phone ? 0.2 : 0.6, LIST_Y, -14]);
+  // Under each clip, the line of the plan it answers.
+  const CS = phone ? 0.0062 : 0.0046;
+  const sans = getComputedStyle(document.body).fontFamily;
+  const lineWords = PLAN.map((l, i) => {
+    const [x, y, z] = slotPos(i, phone);
+    return words([{ t: `${i + 1}  ${l.t}`, x: 0, y: 40, px: 64 }], 900, 80, CS, [x - SLOT_W / 2 + 450 * CS, y - SLOT_H / 2 - (phone ? 0.42 : 0.38), z], sans);
+  });
   const isPicked = (i: number) => (phone ? i === 1 || i === 2 : i === 1);
 
   // The covers of what he posted, one per week, in place of the dots.
@@ -505,7 +551,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     const visW = visH * cam.aspect;
     const u = visH / h; // world units to a screen pixel
     const top = ph ? 168 : 76;
-    const free = (h - top - (ph ? 214 : 160)) * u;
+    const free = (h - top - (ph ? 236 : 188)) * u;
     const cy = (ph ? 0.6 : 0.97) + (h / 2 - top) * u - free / 2;
     // A narrow phone gets the viewer and the timeline under it; everyone else the whole
     // window first, then closer in on the plan and the viewer.
@@ -556,7 +602,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     const tall = canvas.clientHeight || 900;
     const back = ph ? 15 * clamp(1 - (cam.aspect - 0.46) * 1.6, 0.5, 1) : clamp((880 - tall) / 70, 0, 3);
     const mid = ph ? 0.6 : 0.97;
-    const grid = ph ? 0 : -0.85;
+    const grid = ph ? 0.55 : -1.1;
     return [
       [0.0, 0, 0, 12, 0, 0, 0],
       [AT.hero, 0, 0, 7, 0, 0, -8],
@@ -564,8 +610,8 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
       [0.165, 0, 0.1, -0.8 + back * 0.85, 0, 0.1, -14],
       [0.2, 0, 0, back * 0.55, 0, 0, -14],
       [AT.slots, 0, 0, -0.5 + back * 0.55, 0, 0, -14],
-      [0.3, SLOT_X, grid, -0.6 + back * 0.9, SLOT_X, grid, -14],
-      [0.425, SLOT_X, grid, -1.4 + back * 0.9, SLOT_X, grid, -14],
+      [0.3, SLOT_X, grid, 1.7 + back * 0.9, SLOT_X, grid, -14],
+      [0.425, SLOT_X, grid, 1.1 + back * 0.9, SLOT_X, grid, -14],
       [0.447, TL_X - (ph ? 5 : 8), 0.5, ph ? 17 : 10, TL_X - (ph ? 3.5 : 5), -0.3, -4],
       [0.46, ...ride(TL_X + headAt(0) + 0.6)],
       [AT.ride, ...ride(TL_X + headAt(0))],
@@ -575,7 +621,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     ];
   };
   // Just ahead of the playhead, looking back. Phones face the strip, one clip at a time.
-  const ride = (x: number) => (cam.aspect < 1 ? [x - 0.2, 1.1, 11.6, x - 0.9, -0.25, 0] : [x + 4.2, 0.9, 7.4 + clamp((880 - canvas.clientHeight) / 200, 0, 1), x - 2.1, -0.42, 0]);
+  const ride = (x: number) => (cam.aspect < 1 ? [x + 3.4, 1.5, 15, x - 1.7, -0.4, 0] : [x + 4.2, 0.9, 7.4 + clamp((880 - canvas.clientHeight) / 200, 0, 1), x - 2.1, -0.42, 0]);
   let keys = path();
   const look = new THREE.Vector3();
   const place = (p: number) => {
@@ -605,7 +651,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     [AT.slots - 0.005, 0.3, 3],
     [0.318, 0.336, 4],
     [AT.cut, 0.475, 5],
-    [0.885, 0.94, 6],
+    [0.903, 0.95, 6],
   ];
   const render = (p: number) => {
     last = p;
@@ -616,18 +662,20 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     // Grey in the open field, ink for words, orange for pictures and (in the dark) the floor.
     const floor = clamp(t - 4);
     pm.uniforms.uMix.value = t < 1 ? mix(0.1, 0.03, t) : t < 2 ? mix(0.03, 0, t - 1) : t < 5 ? clamp((t - 2) * 2.5) * 1.01 * (light ? 1 - floor : 1) : light ? 0 : (1 - clamp((t - 5) * 1.6)) * 1.01;
-    pm.uniforms.uBand.value = ss(0.038, 0.056, p) * (1 - ss(0.89, 0.93, p));
+    pm.uniforms.uBand.value = ss(0.038, 0.056, p) ;
     pm.uniforms.uPick.value = ss(AT.pick, AT.pick + 0.012, p) * (1 - ss(0.178, 0.195, p));
     cloud.visible = p < 0.1;
     points.renderOrder = p < 0.16 ? 0 : 2; // no specks on the footage
     cm.uniforms.uShow.value = 1 - ss(0.052, 0.09, p);
+    gm.uniforms.uShow.value = ss(0.075, 0.1, p) * (1 - ss(0.262, 0.285, p));
+    ghosts.visible = p > 0.07 && p < 0.29;
     pm.uniforms.uInk.value = clamp(t * 1.6);
     place(p);
     const open = 1 - ss(0.044, 0.07, p);
     pm.uniforms.uClear.value.set(0, zb() ? 0.0 : -0.04, zb() ? 1.1 * open : 0.72 * open, zb() ? 0.72 * open : 0.8 * open);
     qm.uniforms.uShow.value = ss(0.332, 0.356, p);
     // The dots go as the clips arrive, come back as the floor, and go again before the app.
-    pm.uniforms.uFade.value = 1 - ss(0.334, 0.352, p) * (1 - ss(0.455, 0.475, p)) - ss(AT.end - 0.005, 0.672, p) * (1 - ss(0.882, 0.9, p));
+    pm.uniforms.uFade.value = 1 - ss(0.334, 0.352, p) * (1 - ss(0.455, 0.475, p)) - ss(AT.end - 0.005, 0.672, p) * (1 - ss(0.902, 0.915, p));
     // Settled words are letters, not dots.
     const idea = ss(0.098, 0.108, p) * (1 - ss(0.16, 0.167, p));
     const list = ss(0.199, 0.209, p) * (1 - ss(0.254, 0.261, p));
@@ -637,18 +685,25 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
       m.material.opacity = idea * (isPicked(i) ? 1 : 1 - chosen * 0.72);
       m.material.color.copy(pm.uniforms.uFull.value).lerp(pm.uniforms.uAccent.value, isPicked(i) ? chosen : 0);
     });
+    const under = ss(0.345, 0.36, p) * (1 - ss(0.425, 0.435, p));
+    lineWords.forEach((m) => {
+      m.visible = under > 0;
+      m.material.opacity = under;
+      m.material.color.copy(pm.uniforms.uFull.value);
+    });
     listWords.visible = list > 0;
     listWords.material.opacity = list;
     listWords.material.color.copy(pm.uniforms.uFull.value);
     pm.uniforms.uFade.value *= 1 - Math.max(idea, list);
-    wm.uniforms.uShow.value = ss(0.932, 0.965, p);
+    wm.uniforms.uShow.value = ss(0.945, 0.975, p);
     weeks.visible = p > 0.93;
     qm.uniforms.uMove.value = ss(0.425, 0.475, p);
     const flying = p > 0.42;
     const px = TL_X + headAt(p);
     qm.uniforms.uPlay.value = flying ? px : -1;
     if (flying && p < AT.ride) qm.uniforms.uShow.value = 1;
-    qm.uniforms.uFix.value = ss(AT.fix + 0.02, AT.fix + 0.042, p);
+    qm.uniforms.uFix.value = ss(AT.press + 0.006, AT.press + 0.024, p);
+    qm.uniforms.uFocus.value = ss(AT.fix - 0.006, AT.fix + 0.008, p) * (1 - ss(AT.fixed - 0.004, AT.fixed + 0.008, p));
     const pack = clamp((p - AT.end) / 0.055);
     qm.uniforms.uPack.value = pack;
     qm.uniforms.uOut.value = ss(0.712, 0.722, p);
@@ -657,7 +712,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     head.lookAt(cam.position.x, 0, cam.position.z);
     head.visible = p > 0.455 && p < AT.end + 0.01;
     headMat.opacity = ss(0.455, 0.47, p) * (1 - ss(AT.end - 0.01, AT.end + 0.008, p));
-    const zoom = ss(0.727, 0.752, p);
+    const zoom = ss(0.716, 0.742, p);
     if (zoom !== zoomed) fitApp(canvas.clientWidth, canvas.clientHeight, (zoomed = zoom));
     app.visible = p > 0.68 && p < 0.84;
     appMat.uniforms.uO.value = ss(0.684, 0.7, p) * (1 - ss(AT.grow + 0.006, AT.grow + 0.024, p));
@@ -665,7 +720,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     // The picture in the app's viewer grows into the reel, plays, then shrinks into this week's dot.
     const g = ss(AT.grow, AT.reel, p);
     reel.visible = p > AT.grow - 0.006;
-    const s = ss(0.885, 0.945, p);
+    const s = ss(0.903, 0.953, p);
     const [wx, wy] = weekPos(REEL_WEEK, !!zb());
     const dot = DOT * 2;
     const rw = mix(view.w, big.w, g);
@@ -692,6 +747,8 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     fitApp(w, h);
     zoomed = 0;
     placeCloud(cam.aspect);
+    placeGhosts(cam.aspect);
+    (gg.getAttribute("a") as THREE.InstancedBufferAttribute).needsUpdate = true;
     (cg.getAttribute("a") as THREE.InstancedBufferAttribute).needsUpdate = true;
     if (last >= 0) render(last);
   };
@@ -701,7 +758,9 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     pm.uniforms.uFull.value.set(t.text);
     pm.uniforms.uAccent.value.set(t.accent);
     qm.uniforms.uDot.value.set(t.accent);
+    qm.uniforms.uFrame.value.set(t.text);
     cm.uniforms.uDot.value.set(t.muted);
+    gm.uniforms.uDot.value.set(t.muted);
     qm.uniforms.uBg.value.set(t.bg);
     qm.uniforms.uLight.value = t.light ? 1 : 0;
     headMat.color.set(t.accent);

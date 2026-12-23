@@ -18,7 +18,7 @@ function tokens(): Theme {
 const IN_APP = 8.64;
 const FACE = 5.45;
 
-export type Cue = { id: string; from: number; to: number; text: ReactNode; note?: string; plays?: boolean };
+export type Cue = { id: string; from: number; to: number; text: ReactNode; note?: string; plays?: boolean; /** Which device this step happens on. */ where?: string; /** The app's own button, pressed at AT.press. */ press?: string };
 
 /** at: where its button goes. from: when it lights up. */
 export type Stage = { label: string; at: number; from: number };
@@ -122,6 +122,10 @@ export function Scene({ title, cues, stages, still }: { title: ReactNode; cues: 
     if (v.paused) v.play().then(() => (raf.current ||= requestAnimationFrame(tick.current))).catch(() => {});
     else v.pause();
   };
+  const go = (at: number) => {
+    const el = root.current;
+    if (el) window.scrollTo({ top: el.offsetTop + at * (el.offsetHeight - window.innerHeight), behavior: "smooth" });
+  };
   useScrub(root, onScrub);
 
   return (
@@ -135,10 +139,16 @@ export function Scene({ title, cues, stages, still }: { title: ReactNode; cues: 
         <ol className="n2-cues">
           {cues.map((c) => (
             <li key={c.id} data-from={c.from} data-to={c.to}>
+              {c.where && <em>{c.where}</em>}
               <p>
                 <span>{c.text}</span>
               </p>
               {c.note && <small>{c.note}</small>}
+              {c.press && (
+                <button type="button" className="n2-press" data-from={AT.press} data-to="2" onClick={() => go(AT.fixed - 0.004)}>
+                  {c.press}
+                </button>
+              )}
               {c.plays && (
                 <button type="button" onClick={toggle}>
                   {state === "playing" ? "Pause" : state === "ended" ? "Play it again" : "Play"}
@@ -166,10 +176,7 @@ export function Scene({ title, cues, stages, still }: { title: ReactNode; cues: 
               type="button"
               data-from={g.from}
               data-to={stages[i + 1]?.from ?? 2}
-              onClick={() => {
-                const el = root.current;
-                if (el) window.scrollTo({ top: el.offsetTop + g.at * (el.offsetHeight - window.innerHeight), behavior: "smooth" });
-              }}
+              onClick={() => go(g.at)}
             >
               {g.label}
             </button>

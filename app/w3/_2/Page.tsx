@@ -12,17 +12,18 @@ import "./v2.css";
 const posted = POST_WEEKS.filter((w) => w[1] > 0).length;
 
 // There is always one on screen: each starts where the last one ends.
+const COMPUTER = "On your computer";
 const CUES: Cue[] = [
-  { id: "ideas", from: 0.056, to: AT.pick, text: "Tell Cobble what happened this week. It finds the ideas worth posting." },
-  { id: "pick", from: AT.pick, to: 0.178, text: "You pick one." },
-  { id: "list", from: 0.178, to: AT.slots, text: "It becomes a plan, shot by shot." },
-  { id: "slots", from: AT.slots, to: AT.clips, text: "Every line gets a place to land." },
-  { id: "clips", from: AT.clips, to: AT.cut, text: "You film it. Your clips fill the gaps." },
-  { id: "tl", from: AT.cut, to: AT.fix - 0.01, text: "Cobble lays them down in order." },
-  { id: "check", from: AT.fix - 0.01, to: AT.fix + 0.018, text: "Then it checks the cut. Line 5 got the wrong clip." },
-  { id: "fix", from: AT.fix + 0.018, to: AT.end, text: "One press puts the right one in." },
-  { id: "app", from: AT.end, to: AT.reel - 0.012, text: "Here it is in the real app. Six lines planned, six lines ticked.", note: "We worked this plan back from a reel Peter had already finished." },
-  { id: "post", from: AT.reel - 0.012, to: AT.again, text: "That’s your reel. Post it.", plays: true },
+  { id: "ideas", where: COMPUTER, from: 0.056, to: AT.pick, text: "Tell Cobble what happened this week. It finds the ideas worth posting." },
+  { id: "pick", where: COMPUTER, from: AT.pick, to: 0.178, text: "You pick one." },
+  { id: "list", where: COMPUTER, from: 0.178, to: AT.slots, text: "It becomes a plan, shot by shot." },
+  { id: "slots", where: COMPUTER, from: AT.slots, to: AT.clips, text: "Every line gets a place to land." },
+  { id: "clips", where: "With your phone", from: AT.clips, to: AT.cut, text: "You film it. Your clips fill the gaps." },
+  { id: "tl", where: COMPUTER, from: AT.cut, to: AT.fix - 0.006, text: "Cobble lays them down in order." },
+  { id: "check", where: COMPUTER, from: AT.fix - 0.006, to: AT.press + 0.008, text: "Then it checks the cut. This clip doesn’t match line 5.", press: "Use the plan" },
+  { id: "fix", where: COMPUTER, from: AT.press + 0.008, to: AT.end + 0.02, text: "One press, and the right one is in." },
+  { id: "app", where: COMPUTER, from: 0.69, to: AT.grow + 0.012, text: "Here it is in the real app. Six lines planned, six lines ticked.", note: "We worked this plan back from a reel Peter had already finished." },
+  { id: "post", from: AT.grow + 0.012, to: AT.again, text: "That’s your reel. Post it.", plays: true },
   { id: "weeks", from: AT.again, to: 1.1, text: `Then do it again. Peter posted in ${posted} of the last 26 weeks.` },
 ];
 const STAGES: Stage[] = [
