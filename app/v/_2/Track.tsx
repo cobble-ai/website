@@ -81,7 +81,7 @@ export function Track({ sections }: { sections: TrackSection[] }) {
     <nav className="v2t" aria-label="Sections">
       <div className="v2t-bar" ref={bar}>
         {sections.map((s, i) => (
-          <a key={s.id} href={`#${s.id}`} className="v2t-clip" style={{ flexGrow: widths[i] }} data-active={i === active} aria-current={i === active ? "true" : undefined}>
+          <a key={s.id} href={`#${s.id}`} aria-label={s.label} className="v2t-clip" style={{ flexGrow: widths[i] }} data-active={i === active} aria-current={i === active ? "true" : undefined}>
             <span className="v2t-label">{s.label}</span>
           </a>
         ))}

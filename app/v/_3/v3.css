@@ -83,7 +83,6 @@
 .rc-at { font-size: 15px; color: var(--text-muted); }
 .rc-line[data-on="true"] .rc-at { color: var(--accent-text); }
 .rc-words { font-size: clamp(22px, 2.5vw, 38px); line-height: 1.1; }
-.rc-line:not([data-on="true"]) .rc-words { opacity: 0.6; }
 .rc-line { padding-left: 16px; }
 .rc-line[data-on="true"] { box-shadow: inset 3px 0 0 var(--accent); }
 .rc-line { transition: color var(--dur-base) var(--ease-snap), padding var(--dur-base) var(--ease-snap); }
