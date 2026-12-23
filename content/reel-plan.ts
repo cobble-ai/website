@@ -41,9 +41,17 @@ export const REEL = {
   duration: 32.83,
   width: 540,
   height: 960,
-  /** Shot changes ffmpeg finds in main.mp4 at scene score 0.06 or more. */
-  shotChanges: 43,
 } as const;
+
+/**
+ * Every cut in main.mp4, in seconds: ffmpeg scene detection at score 0.1,
+ * minus the phones being set down in the first half second and with doubles
+ * less than 0.15 s apart merged. 22 cuts, so 23 shots.
+ */
+export const CUTS: readonly number[] = [
+  0.57, 1.6, 2.17, 3.17, 3.83, 4.93, 7.07, 8.63, 9.73, 10.7, 11.33, 12.7, 14.3, 18.5, 19.77, 20.77, 22.7, 24.23, 25.53,
+  26.83, 29.27, 30.6,
+];
 
 const seg = (n: number) => ({
   clip: `/v/reel/seg-${n}.mp4`,
