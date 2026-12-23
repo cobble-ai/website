@@ -85,6 +85,7 @@ export function Cut() {
       if (!live) {
         [c.width, c.height] = [board.width, board.height];
         c.getContext("2d")!.drawImage(board, 0, 0);
+        finished();
         return;
       }
       const macro = cw / (cw < 130 ? 15 : 22);
@@ -94,6 +95,53 @@ export function Cut() {
       r.resize(2);
       r.source(board);
       draw();
+    };
+    /** The clips on their way to their places in the cut (q = 1: there), and what he says in each. */
+    const track = (g: CanvasRenderingContext2D, cs: CSSStyleDeclaration, q: number, alpha: number, edge: number, tw: number, th: number, ty: number, cell: (i: number) => readonly [number, number], [cw, ch]: [number, number]) => {
+      const phone = th < 50;
+      const muted = cs.getPropertyValue("--text-muted").trim();
+      const fly = (items: typeof MAIN, y1: number, wait: number) =>
+        items.forEach(([sec, len, i], n) => {
+          const k = out3((q - wait - (n / items.length) * 0.45) / 0.4);
+          const [x0, y0] = cell(i % N);
+          const x = mix(x0, edge + (sec / SECONDS) * tw, k);
+          const y = mix(y0, y1, k);
+          const bw2 = mix(cw, Math.max(2, (len / SECONDS) * tw - 1.5), k);
+          const bh2 = mix(ch, th, k);
+          // A long clip repeats its picture, like on any timeline: whole ones only, no slivers.
+          const n1 = Math.max(1, Math.round(bw2 / (bh2 * 1.4)));
+          for (let a = 0; a < n1; a++) from(g, i, x + (a * bw2) / n1, y, bw2 / n1, bh2);
+        });
+      // Dozens of very short shots: show every few, wide enough to see.
+      const wide = ((phone ? 20 : 34) / tw) * SECONDS;
+      const over: [number, number, number][] = [];
+      for (const c of OVER) {
+        const last = over[over.length - 1];
+        const joined = last && c[0] - (last[0] + last[1]) < 0.05;
+        if (joined && last[1] < wide) last[1] = c[0] + c[1] - last[0];
+        else over.push([...c]);
+      }
+      fly(over, ty, 0.15);
+      fly(MAIN, ty + th + 4, 0);
+      g.font = `500 ${phone ? 13 : 15}px ${cs.fontFamily}`;
+      g.fillStyle = muted;
+      g.globalAlpha = alpha * ss(0.75, 1, q);
+      if (!phone) MAIN.forEach(([sec, len], n) => g.fillText(LINES[n], edge + (sec / SECONDS) * tw, ty - 9, (len / SECONDS) * tw - 6));
+    };
+    /** Without motion: the cut as it ended up, as one still picture. */
+    const finished = () => {
+      const t = cut.current;
+      if (!t) return;
+      const w = t.clientWidth;
+      const phone = w < 800;
+      const [th, ty] = [phone ? 44 : 66, phone ? 4 : 30];
+      const s = Math.min(2, window.devicePixelRatio || 1);
+      t.style.height = `${ty + th * 2 + 8}px`;
+      [t.width, t.height] = [Math.round(w * s), Math.round((ty + th * 2 + 8) * s)];
+      const g = t.getContext("2d")!;
+      g.setTransform(s, 0, 0, s, 0, 0);
+      const edge = parseFloat(getComputedStyle(el.querySelector(".n3-say")!).paddingLeft);
+      track(g, getComputedStyle(el), 1, 1, edge, w - edge * 2, th, ty, () => [0, 0], [th, th]);
     };
     // Everything after the wall: plain pictures moving on a 2D canvas.
     const edit = () => {
@@ -165,12 +213,18 @@ export function Cut() {
         const [x, y] = cell(i);
         if (i === OUT) {
           g.globalAlpha = stay;
-          if (left) g.drawImage(left, x, y, cw, ch);
+          // On a phone it makes itself small, beside the reel's place and not on it.
+          const pw = (ph * 9) / 16;
+          const k = phone ? ss(0, 0.3, q) : 0;
+          const lw = mix(cw, Math.min(cw, (w - pw) / 2 - 14), k);
+          const lh = (ch * lw) / cw;
+          const lx = mix(x, w - lw - 6, k);
+          if (left) g.drawImage(left, lx, y, lw, lh);
           if (q > 0.5) {
             g.globalAlpha = stay * ss(0.5, 0.8, q);
             g.font = `500 ${phone ? 14 : 16}px ${cs.fontFamily}`;
             g.fillStyle = muted;
-            g.fillText("Left out", x, y + ch + (phone ? 20 : 24));
+            g.fillText("Left out", lx, y + lh + (phone ? 20 : 24));
           }
         } else if (q < 0.5 || !USED.has(i)) {
           g.globalAlpha = USED.has(i) ? (q <= 0 ? 1 : 0) : 1 - clamp(q * 3);
@@ -182,36 +236,10 @@ export function Cut() {
       const gone = ss(AT.grow[0], AT.grow[0] + 0.03, now); // the timeline makes room for the reel
       if (q > 0 && gone < 1) {
         g.globalAlpha = 1 - gone;
-        const fly = (items: typeof MAIN, y1: number, wait: number) =>
-          items.forEach(([sec, len, i], n) => {
-            const k = out3((q - wait - (n / items.length) * 0.45) / 0.4);
-            const [x0, y0] = cell(i % N);
-            const x = mix(x0, edge + (sec / SECONDS) * tw, k);
-            const y = mix(y0, y1, k);
-            const bw2 = mix(cw, Math.max(2, (len / SECONDS) * tw - 1.5), k);
-            const bh2 = mix(ch, th, k);
-            // A long clip repeats its picture, like on any timeline.
-            const one = Math.max(bh2 * (4 / 3), Math.min(bw2, bh2 * 1.4));
-            for (let a = 0; a < bw2 - 0.5; a += one) from(g, i, x + a, y, Math.min(one, bw2 - a), bh2);
-          });
-        // Dozens of very short shots: show every few, wide enough to see.
-        const wide = ((phone ? 20 : 34) / tw) * SECONDS;
-        const over: [number, number, number][] = [];
-        for (const c of OVER) {
-          const last = over[over.length - 1];
-          const joined = last && c[0] - (last[0] + last[1]) < 0.05;
-          if (joined && last[1] < wide) last[1] = c[0] + c[1] - last[0];
-          else over.push([...c]);
-        }
-        fly(over, ty, 0.15);
-        fly(MAIN, ty + th + 4, 0);
-        g.font = `500 ${phone ? 13 : 15}px ${cs.fontFamily}`;
-        g.fillStyle = muted;
-        g.globalAlpha = (1 - gone) * ss(0.75, 1, q);
-        if (!phone) MAIN.forEach(([sec, len], n) => g.fillText(LINES[n], edge + (sec / SECONDS) * tw, ty - 9, (len / SECONDS) * tw - 6));
+        track(g, cs, q, 1 - gone, edge, tw, th, ty, cell, [cw, ch]);
         g.globalAlpha = (1 - gone) * up;
         g.fillStyle = theme === "light" ? accent : cs.getPropertyValue("--accent").trim();
-        g.fillRect(edge + clamp((vid.dataset.began ? vid.currentTime : 0) / SECONDS) * tw - 1, ty - 6, 2, th * 2 + 16);
+        g.fillRect(edge + clamp((vid.dataset.began ? vid.currentTime : 0) / SECONDS) * tw - 1, ty, 2, th * 2 + 14);
         g.globalAlpha = 1;
       }
     };
@@ -267,7 +295,7 @@ export function Cut() {
   const onScrub = useCallback((at: number) => {
     v.current = at;
     const small = window.innerWidth < 861; // there the words wait for the reel to pass
-    setBeat(at < AT.fold[0] ? 0 : at < AT.grow[0] + (small ? 0.045 : -0.01) ? 1 : at < AT.grow[0] + (small ? 0.085 : 0.03) ? 3 : 2);
+    setBeat(at < AT.fold[0] ? 0 : at < AT.grow[0] + (small ? -0.005 : -0.01) ? 1 : at < AT.grow[0] + (small ? 0.106 : 0.03) ? 3 : 2);
     paint.current();
   }, []);
   useScrub(root, onScrub);
@@ -285,14 +313,14 @@ export function Cut() {
     <section className="n3-cut" ref={root} data-still={still || undefined} aria-label="How a cut is made">
       <div className="n3-wall">
         <canvas ref={wall} key={`${theme}${live}`} role="img" aria-label="Stills from Peter's clips: talking to camera on a driveway, and shots of a morning at his desk" />
-        {live && <canvas ref={cut} className="n3-table" aria-hidden="true" />}
+        {webgl !== null && <canvas ref={cut} key={`t${live}`} className="n3-table" aria-hidden="true" />}
         <div className="n3-say" {...say(0)}>
-          <h2>Thirteen clips go in.</h2>
-          <p>Eight of Peter talking, and five long ones full of short b‑roll shots. Cutting a 20 second reel by hand took him three hours.</p>
+          <h2>The clips go in.</h2>
+          <p>Thirteen of them: eight of Peter talking, and five long ones full of short b‑roll shots. Cutting a 20 second reel by hand took him three hours.</p>
         </div>
         <div className="n3-say" {...say(1)}>
-          <h2>Twelve make the cut.</h2>
-          <p>Cobble puts his lines in the order he planned, then lays the b‑roll over them. The one it left out wasn’t in the plan.</p>
+          <h2>One stays out.</h2>
+          <p>Cobble puts his lines in the order he planned, then lays the b‑roll over them. The one that stays out wasn’t in the plan.</p>
         </div>
         <div className="n3-final" {...say(2)}>
           <h2>

@@ -79,10 +79,11 @@ export default function V1Page() {
         </section>
 
         <section className="n1-sec n1-hand" aria-labelledby="hand-h">
-          <h2 id="hand-h" className="n1-h2">
-            It’s your edit. Move anything.
-          </h2>
           <div className="n1-tools">
+            <div>
+            <h2 id="hand-h" className="n1-h2">
+              It’s your edit. Move anything.
+            </h2>
             <ul>
               <li>
                 <h3>A real timeline</h3>
@@ -93,10 +94,11 @@ export default function V1Page() {
                 <p>Cobble adds them. Change any of them by hand.</p>
               </li>
               <li>
-                <h3>Out in up to 4K</h3>
-                <p>Straight to your camera roll, ready to post.</p>
+                <h3>Straight to your camera roll</h3>
+                <p>Ready to post. In HD on Free, up to 4K on Pro.</p>
               </li>
             </ul>
+            </div>
             <Shot src="captions" alt="The editor in Cobble on iPhone: Peter talking, the caption We build this, the timeline under it, and buttons for auto captions and the transcript" />
             <Shot src="export" alt="Cobble's export screen: up to 4K, up to 60 frames a second, saved to Photos" />
           </div>

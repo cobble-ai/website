@@ -23,6 +23,7 @@ export function Strip() {
   const [playing, setPlaying] = useState(false);
   const vids = useRef<(HTMLVideoElement | null)[]>([]);
   const dots = useRef<(HTMLCanvasElement | null)[]>([]);
+  const faces = useRef<(HTMLCanvasElement | null)[]>([]); // the same picture again, whole, for the small tile it ends up in
   const reel = useRef<HTMLVideoElement>(null);
   const run = useRef(0);
   const paused = useRef(false); // the visitor pressed Pause
@@ -41,7 +42,12 @@ export function Strip() {
         if (!c) return;
         const im = new Image();
         im.src = f.poster;
-        im.decode().then(() => live && halftone(c, im, im.naturalWidth, im.naturalHeight, theme, c.clientWidth < 140 ? 3.4 : 4.6), () => {});
+        im.decode().then(() => {
+          if (!live) return;
+          halftone(c, im, im.naturalWidth, im.naturalHeight, theme, c.clientWidth < 140 ? 3.4 : 4.6);
+          const s = faces.current[i];
+          if (s) halftone(s, im, im.naturalWidth, im.naturalHeight, theme, s.clientWidth < 100 ? 2.6 : 3.4);
+        }, () => {});
       });
     draw();
     window.addEventListener("resize", draw);
@@ -133,6 +139,7 @@ export function Strip() {
           <figure key={f.src} className="n1-cell" data-gone={i < goneNow || undefined} data-now={(now === i && i >= goneNow) || undefined} style={{ "--i": i } as React.CSSProperties}>
             <div className="n1-pic">
               <canvas ref={(el) => void (dots.current[i] = el)} aria-hidden="true" />
+              <canvas className="n1-face" ref={(el) => void (faces.current[i] = el)} aria-hidden="true" />
               <video ref={(el) => void (vids.current[i] = el)} src={f.src} poster={f.poster} muted playsInline preload="none" width={640} height={640} aria-label={`Peter, on camera, gets as far as: ${f.said}`} />
             </div>
             <figcaption>“{f.said}”</figcaption>
@@ -143,8 +150,8 @@ export function Strip() {
             <video ref={reel} src={LEFT.on} poster={LEFT.onPoster} muted playsInline preload="none" width={1080} height={608} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setEnded(true)} aria-label={`The good one, playing on into the finished reel. Peter says: ${KEPT_LINE}`} />
           </div>
           <figcaption>
-            <b aria-hidden={!openNow}>The good one.</b>
-            <span className="n1-line">“…the worst decision I’ve ever made.”</span>
+            <b aria-hidden={!openNow}>The good one, in the finished reel.</b>
+            <span className="n1-line">“…I’ve ever made.”</span>
           </figcaption>
         </figure>
         <p className="n1-five" aria-hidden="true">
@@ -152,7 +159,7 @@ export function Strip() {
         </p>
         {/* Phones have no room for a line under each clip: one line for all six. */}
         <p className="n1-saying" aria-hidden="true">
-          “{now >= 0 && now < 5 ? FUMBLES[now].said : FUMBLES[0].said}”
+          {openNow ? "Five didn’t work. The good one is in the reel." : `“${now === 5 ? "I’ve ever made." : FUMBLES[Math.max(0, now)].said}”`}
         </p>
       </div>
       <div className="n1-strip-foot">

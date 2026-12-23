@@ -54,6 +54,10 @@
 .n1-pic video { object-fit: cover; object-position: 50% 50%; transition: opacity 420ms var(--ease-snap), clip-path 420ms var(--ease-snap); clip-path: inset(0 0 0 0); max-width: none; }
 .n1-pic canvas { object-fit: cover; object-position: 50% 84%; opacity: 0; }
 .n1-cell[data-gone] canvas { opacity: 1; }
+.n1-pic .n1-face { inset: 0 auto auto 0; width: var(--t); height: var(--t); }
+.n1-cell[data-gone] .n1-face { opacity: 0; transition: opacity 300ms var(--ease-snap); }
+[data-open] .n1-cell[data-gone] .n1-face { opacity: 1; }
+[data-open] .n1-cell[data-gone] canvas:not(.n1-face) { opacity: 0; transition: opacity 300ms var(--ease-snap); }
 .n1-saying { display: none; }
 .n1-kept video { object-position: 57% 50%; }
 /* The good one ends up on a phone, on its side: an outline, nothing on the picture. */
@@ -72,19 +76,20 @@
 .n1-strip-foot .n1-quiet:disabled { opacity: 0; pointer-events: none; }
 
 /* Sections */
-.n1-sec { padding: clamp(88px, 9vw, 128px) var(--edge) 0; }
+.n1-sec { padding: clamp(80px, 7.6vw, 112px) var(--edge) 0; }
 .n1-h2 { font-size: clamp(34px, 4.4vw, 64px); line-height: 1.02; max-width: 18ch; }
 .n1-note { text-wrap: pretty; color: var(--text-muted); font-size: 14px; line-height: 1.5; max-width: 68ch; }
 
 .n1-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: clamp(32px, 4vw, 48px) !important; }
-.n1-steps li > :is(.ps, img) { width: 100%; height: auto; aspect-ratio: 680 / 840; object-fit: cover; border-radius: var(--radius-xl); }
-.n1-steps li > :is(.ps, img) { outline: 1px solid var(--line); outline-offset: -1px; }
+.n1-steps li > :is(.ps, img) { width: 100%; height: auto; aspect-ratio: 680 / 840; object-fit: cover; border-radius: 40px; }
+/* Every app screen stands in the same plain rim, so black screens don't sink into the page or sit on it as slabs. */
+.n1-steps li > :is(.ps, img), .n1-change > img, .n1-ready { outline: 1px solid var(--line); border: 9px solid var(--surface-1); }
 .n1-steps h3 { font-size: clamp(21px, 1.8vw, 26px); font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; margin: 20px 0 8px; }
 .n1-steps li > p { font-size: 17px; line-height: 1.5; max-width: 38ch; text-wrap: pretty; }
 
 /* The app's own answer, large and sharp. Beside it, things people have asked, in chat bubbles like the app's. */
 .n1-change { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: 1fr auto auto 1fr; column-gap: clamp(32px, 6vw, 96px); }
-.n1-change > img { grid-column: 1; grid-row: 1 / -1; width: 100%; height: auto; border-radius: var(--radius-xl); outline: 1px solid var(--line); outline-offset: -1px; }
+.n1-change > img { grid-column: 1; grid-row: 1 / -1; width: 100%; height: auto; border-radius: 46px; }
 .n1-change > h2 { grid-column: 2; grid-row: 2; }
 .n1-change > div { grid-column: 2; grid-row: 3; }
 .n1-change > div > p:first-child { margin-top: 24px; font-size: clamp(18px, 1.6vw, 23px); line-height: 1.4; font-weight: 500; max-width: 34ch; text-wrap: pretty; }
@@ -101,8 +106,9 @@
 .n1-secs i[data-cut] { border-radius: 0; background: radial-gradient(circle, var(--dither-dot) 3px, transparent 3.5px) 0 0 / 9px 9px; }
 
 /* Two whole phones, and what they are, in words. */
-.n1-tools { margin-top: clamp(32px, 4vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 24px clamp(20px, 2.4vw, 36px); align-items: center; }
-.n1-tools li { padding: 24px 0; border-top: 1px solid var(--line); }
+.n1-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 24px clamp(20px, 2.4vw, 36px); align-items: center; }
+.n1-tools ul { margin-top: clamp(28px, 3vw, 44px); }
+.n1-tools li { padding: 20px 0; border-top: 1px solid var(--line); }
 .n1-tools li:last-child { border-bottom: 1px solid var(--line); }
 .n1-tools h3 { font-size: clamp(21px, 1.8vw, 26px); font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 6px; }
 .n1-tools li p { font-size: 17px; line-height: 1.5; max-width: 34ch; }
@@ -142,7 +148,7 @@
 .n1-end p { font-size: clamp(19px, 1.75vw, 26px); font-weight: 500; margin: 24px 0 28px; }
 .n1-end p span { display: inline-block; }
 .n1-end .vdl-qr-note { font-size: inherit; font-weight: 400; margin: 0; }
-.n1-ready { width: clamp(300px, 38vw, 520px); height: auto; border-radius: 40px; outline: 1px solid var(--line); outline-offset: -1px; }
+.n1-ready { width: clamp(300px, 38vw, 520px); height: auto; border-radius: 46px; }
 
 .n1-mark { padding: 0 var(--edge); }
 .n1-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px 32px; flex-wrap: wrap; padding: 20px var(--edge) 32px; border-top: 1px solid var(--line); }
@@ -157,7 +163,7 @@
   .n1-clock-top { flex-direction: column-reverse; align-items: start; }
   .n1-clock-top p { max-width: 36ch; }
   .n1-strip .n1-saying { display: block; position: absolute; top: 100%; left: 0; padding-top: 10px; font-size: 15px; line-height: 1.35; }
-  .n1-strip[data-open] .n1-saying { display: none; }
+  .n1-strip[data-open] .n1-saying { color: var(--text); font-weight: 600; }
 
   /* Phone: 3 × 2 at first; then the five fold into a row of dots above the reel. */
   .n1-strip { margin-bottom: 44px; height: calc(var(--w) * 0.86); }
@@ -166,9 +172,10 @@
   .n1-cell:nth-child(n + 4) { left: calc((var(--i) - 3) * (var(--w) + 8px) / 3); top: calc(var(--w) * 0.43 + 4px); }
   .n1-strip:not([data-open]) .n1-kept video { object-position: 74% 50%; }
   .n1-strip[data-open] .n1-cell { width: calc((var(--w) - 32px) / 5); height: calc(var(--w) * 0.2975 - 8px); left: calc(var(--i) * (var(--w) + 8px) / 5); top: 0; }
-  .n1-strip[data-open] .n1-cell { transition: all 420ms var(--ease-snap); }
-  .n1-strip[data-open] .n1-cell:nth-child(n + 4):not(.n1-kept) { transition-delay: 240ms; }
-  .n1-strip[data-open] .n1-kept { transition: all 520ms var(--ease-snap) 480ms; }
+  /* The five go out together and come back as one row; then the good one opens. Nothing crosses. */
+  .n1-strip[data-open] .n1-cell { transition: none; animation: n1-row 520ms var(--ease-snap) both; }
+  .n1-strip[data-open] .n1-kept { transition: all 480ms var(--ease-snap) 200ms; animation: none; }
+  .n1-pic .n1-face { width: calc((var(--w) - 32px) / 5); height: calc(var(--w) * 0.2975 - 8px); }
   .n1-strip[data-open] .n1-kept { width: var(--w); height: calc(var(--w) * 0.5625); left: 0; top: calc(var(--w) * 0.2975); }
   .n1-cell figcaption { display: none; }
   .n1-strip-foot p { max-width: 640px; text-wrap: pretty; }
@@ -196,3 +203,4 @@
   .n1-secs i[data-cut] { width: 6px; background: radial-gradient(circle, var(--dither-dot) 2px, transparent 2.4px) 0 0 / 6px 6px; }
 }
 .n1-wide { max-width: none; }
+@keyframes n1-row { from, 12% { opacity: 0; } to { opacity: 1; } }

@@ -2,7 +2,7 @@
 // Dark mode: bright parts get big dots. Light mode: dark parts do, so the
 // picture still reads on the light page instead of turning into a negative.
 export function halftone(canvas: HTMLCanvasElement, img: CanvasImageSource & { width: number; height: number }, iw: number, ih: number, theme: "light" | "dark", grid = 9, focus = 0.5) {
-  const r = canvas.getBoundingClientRect();
+  const r = { width: canvas.clientWidth, height: canvas.clientHeight }; // not the moving size
   if (!r.width || !r.height) return;
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   canvas.width = Math.round(r.width * dpr);

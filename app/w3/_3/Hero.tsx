@@ -4,14 +4,12 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { useReducedMotion, useTheme, useWebGL } from "../_shared/hooks";
 import { Renderer } from "./renderer";
 
-// The first picture. It arrives as characters. Then it develops from the top down, as far
-// as his chin. The rest is the visitor's: moving over it or scrolling finishes it. When most
-// of it is clean, the rest follows and the clip plays once more.
-/** His head in the clip, as shares of its width and height. */
-const FACE = { x: 0.42, y: 0.5, w: 0.24, h: 0.33 };
-
-/** How far down the clip it is clean before anyone touches the page: just past his chin. */
-const CHIN = 0.72;
+// The first picture: six clips of one of Peter's reels. Each arrives as characters and
+// develops from the top down while it plays; the strip beside it fills up clip by clip.
+// It runs once. Moving over the picture develops it sooner, and scrolling moves on to the
+// next clip. A clip that is clean is never covered again.
+const CLIPS = 6;
+const SEG = 1.3; // seconds of each, in six.mp4
 
 /** The picture is pinned while it develops, so it's seen whole and clean before the
  *  page moves on. The words beside it come in as children. */
@@ -34,50 +32,48 @@ export function Hero({ children }: { children?: ReactNode }) {
     if (!live || !cv || !v || !box) return;
     let r: Renderer;
     try {
-      r = new Renderer(cv, { gain: 1.7, focusY: -0.9 });
+      r = new Renderer(cv, { gain: 1.7 });
     } catch {
       return;
     }
-    // A wide, low picture is cropped around the face.
+    // A wide, low picture is cropped around the faces.
     const fit = () => {
       r.resize();
-      r.opt.focusY = r.w > r.h * 1.2 ? -0.15 : -0.9;
+      r.opt.focusY = r.w > r.h * 1.2 ? 0.1 : 0;
     };
     fit();
     r.source(v);
-    const rest = () => (Math.min(0.84, r.down(CHIN)) + 0.18) / 1.18;
     let raf = 0;
     let dirty = true;
-    let finishing = 0;
     let t0 = 0;
-    let done = false;
-    let intro = performance.now() + 700; // the person develops by themselves, once
+    let at = 0; // the clip on screen
+    let born = 0; // when it arrived; 0 until the first one starts
+    const starts = performance.now() + 700;
     v.pause();
     const frame = () => {
       raf = 0;
-      if (finishing && !done) {
-        const k = Math.min(1, (performance.now() - finishing) / 1100);
-        r.raise((x) => k * 2.2 - x * 1.2);
-        dirty = true;
-        if (k >= 1) {
-          done = true;
-          if (pin.current) pin.current.dataset.done = "";
-        }
+      const now = performance.now();
+      if (!born && now > starts && v.readyState > 1) {
+        born = now;
+        v.play().catch(() => {});
       }
-      if (intro) {
-        const k = Math.min(1, Math.max(0, (performance.now() - intro) / 1500));
-        if (k > 0.1 && v.paused && !v.ended) v.play().catch(() => {});
-        r.me = Math.max(r.me, k * rest());
-        dirty = true;
-        if (k >= 1) intro = 0;
+      // A hair early, so a new clip is never seen clean first.
+      const i = v.seeking ? at : Math.min(CLIPS - 1, Math.floor((v.currentTime + 0.03) / SEG));
+      if (i > at) {
+        at = i;
+        born = now;
+        r.dev.fill(0);
+        r.me = 0;
       }
-      if (dirty || !v.paused) {
+      if (born) r.me = Math.max(r.me, Math.min(1, (now - born) / (at ? 720 : 1000)));
+      if (dirty || !v.paused || r.me < 1) {
         dirty = false;
         r.draw();
         strip.current?.style.setProperty("--at", String(v.duration ? Math.min(1, v.currentTime / v.duration) : 0));
         box.dataset.ready = "";
       }
-      if (!v.paused || intro || (finishing && !done)) ask();
+      if (v.ended && r.me >= 1 && pin.current) pin.current.dataset.done = "";
+      if (!v.paused || !born || r.me < 1) ask();
     };
     const ask = () => {
       if (!raf) raf = requestAnimationFrame(frame);
@@ -87,33 +83,24 @@ export function Hero({ children }: { children?: ReactNode }) {
       ask();
     };
     kick.current = paint;
-    const finish = () => {
-      if (finishing) return;
-      finishing = performance.now();
-      v.currentTime = 0;
-      v.play().catch(() => {});
-      paint();
-    };
-    const move = (x: number, y: number, by: number) => {
+    const onMove = (e: PointerEvent) => {
       const b = cv.getBoundingClientRect();
       const now = performance.now();
       const dt = Math.min(50, now - t0);
       t0 = now;
-      r.brush(x - b.left, y - b.top, Math.max(150, b.width * 0.24), by * (dt / 16));
-      if (r.average() > 0.6) finish();
+      r.brush(e.clientX - b.left, e.clientY - b.top, Math.max(150, b.width * 0.24), 0.24 * (dt / 16));
       paint();
     };
-    const onMove = (e: PointerEvent) => move(e.clientX, e.clientY, 0.2);
     const onScroll = () => {
-      const el = pin.current ?? box;
+      const el = pin.current;
+      if (!el || !v.duration) return;
       const b = el.getBoundingClientRect();
-      const room = pin.current ? Math.max(1, (b.height - window.innerHeight) * 0.72) : b.height * 0.55;
-      const p = Math.min(1, Math.max(0, -b.top / room));
-      if (p <= 0) return;
-      // From the face outwards.
-      r.raisePic((x, y) => p * 2.9 - Math.hypot((x - FACE.x) / FACE.w, (y - FACE.y) / FACE.h) * (1.3 - p * 0.55));
-      r.me = Math.max(r.me, rest() + Math.min(1, p * 1.6) * (1 - rest()));
-      if (p >= 1) finish();
+      const p = Math.min(1, Math.max(0, -b.top / Math.max(1, (b.height - window.innerHeight) * 0.86)));
+      const next = Math.min(CLIPS - 1, Math.floor(p * CLIPS));
+      if (next <= at || v.seeking) return;
+      if (!born) born = performance.now();
+      v.currentTime = next * SEG + 0.01;
+      v.play().catch(() => {});
       paint();
     };
     const onSize = () => {
@@ -121,6 +108,7 @@ export function Hero({ children }: { children?: ReactNode }) {
       paint();
     };
     v.addEventListener("playing", ask);
+    v.addEventListener("ended", paint);
     v.addEventListener("loadeddata", paint);
     v.addEventListener("seeked", paint);
     cv.addEventListener("pointermove", onMove);
@@ -130,6 +118,7 @@ export function Hero({ children }: { children?: ReactNode }) {
     return () => {
       cancelAnimationFrame(raf);
       v.removeEventListener("playing", ask);
+      v.removeEventListener("ended", paint);
       v.removeEventListener("loadeddata", paint);
       v.removeEventListener("seeked", paint);
       cv.removeEventListener("pointermove", onMove);
@@ -144,8 +133,8 @@ export function Hero({ children }: { children?: ReactNode }) {
   const pic = (
     <div className="n3-pic" ref={wrap} data-still={still}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/w3/dev/chair.jpg" width={1000} height={1112} alt="Peter looks up at the camera from his desk chair: a clip from one of his reels" />
-      <video ref={video} src="/w3/dev/chair.mp4" muted playsInline preload={still ? "none" : "auto"} width={1000} height={1112} aria-hidden="true" tabIndex={-1} />
+      <img src="/w3/dev/chair.jpg" width={1000} height={1112} alt="Peter looks up at the camera from his desk chair: the first of six clips from one of his reels" />
+      <video ref={video} src="/w3/dev/six.mp4" muted playsInline preload={still ? "none" : "auto"} width={900} height={1000} aria-hidden="true" tabIndex={-1} />
       <canvas ref={canvas} aria-hidden="true" />
     </div>
   );

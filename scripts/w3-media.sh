@@ -83,11 +83,12 @@ node -e 'require("sharp")("assets-in/sheet-l.jpg").webp({quality:78}).toFile("pu
 # /w3/3: the hero clip (reel DdDyyMxpeB0, no captions in the crop), and the Mac
 # editor without its chat column (whole, then viewer and timeline for phones).
 ffmpeg -nostdin -v error -y -ss 15.69 -i assets-in/instagram/DdDyyMxpeB0.mp4 -frames:v 1 -vf "crop=1080:1200:0:140,scale=1000:1112" -q:v 3 public/w3/dev/chair.jpg
-# The same moment moving, and its strip of frames.
-T=$(mktemp -d); mkdir "$T/in"
-ffmpeg -nostdin -v error -y -ss 15.34 -t 1.5 -i assets-in/instagram/DdDyyMxpeB0.mp4 -an -vf "crop=1080:1200:0:140,scale=1000:1112" -r 30 "$T/in/%03d.png"
-ffmpeg -nostdin -v error -y -framerate 30 -i "$T/in/%03d.png" -c:v libx264 -pix_fmt yuv420p -preset slow -crf 22 -g 15 -movflags +faststart public/w3/dev/chair.mp4
-node scripts/w3-strip.mjs "$T/in"
+# Six clips of that reel, 1.3 s each (39 frames, a keyframe at every cut), and the strip of them. No captions in the crop.
+T=$(mktemp -d); i=0
+for c in "15.45 140" "6.95 180" "12.0 180" "23.45 180" "34.75 180" "40.0 156"; do set -- $c
+  ffmpeg -nostdin -v error -y -ss $1 -i assets-in/instagram/DdDyyMxpeB0.mp4 -an -vf "crop=1080:1200:0:$2,scale=900:1000,fps=30" -frames:v 39 "$T/$i-%02d.png"; i=$((i+1)); done
+ffmpeg -nostdin -v error -y -framerate 30 -pattern_type glob -i "$T/*.png" -c:v libx264 -pix_fmt yuv420p -preset slow -crf 24 -g 39 -keyint_min 39 -sc_threshold 0 -movflags +faststart public/w3/dev/six.mp4
+node scripts/w3-strip.mjs "$T"
 
 # --- Real recordings for /w3/3 (its phone clip is made by scripts/w3-ask.mts): the Mac editor playing a cut, and the cut it exported.
 R=assets-in/w3-app; O=public/w3/dev; V="-an -c:v libx264 -pix_fmt yuv420p -preset slow -movflags +faststart"
@@ -95,6 +96,8 @@ R=assets-in/w3-app; O=public/w3/dev; V="-an -c:v libx264 -pix_fmt yuv420p -prese
 ffmpeg -nostdin -v error -y -ss 0.3 -i $R/edit/trim-hand.raw.mp4 -vf "crop=2162:1441:706:241,scale=1500:-2,fps=30" $V -crf 26 -g 60 $O/mac.mp4
 ffmpeg -nostdin -v error -y -ss 0.3 -i $R/edit/trim-hand.raw.mp4 -filter_complex "[0:v]fps=30,split[a][b];[a]crop=938:1096:1352:160,scale=900:-2[v];[b]crop=938:336:1690:1346,scale=900:-2,pad=900:ih+12:0:12:0x121110[t];[v][t]vstack" $V -crf 27 -g 60 $O/mac-s.mp4
 ffmpeg -nostdin -v error -y -ss 0.3 -i $R/v2/export.mp4 -vf "scale=810:-2,fps=30" $V -crf 28 -g 60 $O/reel.mp4
+# The last frame of each, for people who asked for less motion.
+for f in mac mac-s ask; do ffmpeg -nostdin -v error -y -sseof -0.15 -i $O/$f.mp4 -update 1 -q:v 4 $O/$f-end.jpg; done
 for f in mac mac-s reel ask; do ffmpeg -nostdin -v error -y -i $O/$f.mp4 -frames:v 1 -q:v 4 $O/$f.jpg; done
 
 # /w3/2: the real Mac app with the "2 days" reel and its six lines in it.

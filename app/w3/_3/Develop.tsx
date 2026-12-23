@@ -122,8 +122,10 @@ export function Develop({
 
   return (
     <div ref={box} className={`n3-dev${className ? ` ${className}` : ""}`} data-clean={clean || still || undefined} data-dark={dark || undefined} style={{ aspectRatio: `${width} / ${height}` }}>
-      {poster ? (
-        <video ref={media} src={src} poster={poster} width={width} height={height} muted playsInline preload="none" controls={still} aria-label={alt} onEnded={() => setEnded(true)} />
+      {poster && still ? (
+        <img src={poster.replace(".jpg", "-end.jpg")} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+      ) : poster ? (
+        <video ref={media} src={src} poster={poster} width={width} height={height} muted playsInline preload="none" aria-label={alt} onEnded={() => setEnded(true)} />
       ) : (
         <img ref={media} src={file} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
       )}
