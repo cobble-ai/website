@@ -127,3 +127,11 @@ Worst first (from the review and my own look):
 ## Round 9
 
 Fixed: the app's own answer is large and sharp, and the three filmed clips are small beside it. The editor is two whole phones next to a short list. Step 3 says it is another reel. The page ends on the app's "Your first cut is ready". The seconds start on the margin. "Free: 3 AI videos a month" stands under the first button.
+
+## Independent review 7 (24 Dec, 02:37, a new reviewer)
+
+Scores: Wow 4 · Look 3 · Clarity 5 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 5 · Phone 4 · Light 4 = 40.
+
+## Round 10
+
+Fixed: the soft pictures filmed off a phone are gone; the app's own answer stands large next to three real requests. The tools section shows the captions screen, so one shot isn't used three times. The end card is only the app's words, with no second button. The fifth clip has turned to dots before anything moves, and the good one has its full line and a label. No line of text is cut in half. Dotted faces read in light mode.

@@ -116,3 +116,11 @@ Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 3 · Bra
 ## Round 9
 
 Fixed: the lines were the same trick seven times. Now one large clip, five in a quick run on one screen, and the last one fills the screen. One left margin. No empty boxes. Every line starts to turn as the camera arrives, so no screen waits empty.
+
+## Independent review 7 (24 Dec, 02:37, a new reviewer)
+
+Scores: Wow 4 · Look 3 · Clarity 4 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 38.
+
+## Round 10
+
+Fixed: the clips land on one grid. The camera holds on to the reel while the board opens around it. The empty place for line 4 says what is missing before it's filled. The first screen's pictures line up and their lines reach the chat box.

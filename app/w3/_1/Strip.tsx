@@ -41,7 +41,7 @@ export function Strip() {
         if (!c) return;
         const im = new Image();
         im.src = f.poster;
-        im.decode().then(() => live && halftone(c, im, im.naturalWidth, im.naturalHeight, theme, c.clientWidth < 140 ? 3.4 : 6), () => {});
+        im.decode().then(() => live && halftone(c, im, im.naturalWidth, im.naturalHeight, theme, c.clientWidth < 140 ? 3.4 : 4.6), () => {});
       });
     draw();
     window.addEventListener("resize", draw);
@@ -80,7 +80,7 @@ export function Strip() {
       setGone(i + 1);
     }
     setNow(5);
-    await wait(260);
+    await wait(620); // the fifth has turned into dots before anything moves
     if (!mine()) return;
     setOpen(true);
     if (r) {
@@ -142,7 +142,10 @@ export function Strip() {
           <div className="n1-pic">
             <video ref={reel} src={LEFT.on} poster={LEFT.onPoster} muted playsInline preload="none" width={1080} height={608} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setEnded(true)} aria-label={`The good one, playing on into the finished reel. Peter says: ${KEPT_LINE}`} />
           </div>
-<figcaption>“Most of my friends…”</figcaption>
+          <figcaption>
+            <b aria-hidden={!openNow}>The good one.</b>
+            <span className="n1-line">“…the worst decision I’ve ever made.”</span>
+          </figcaption>
         </figure>
         <p className="n1-five" aria-hidden="true">
           Five that didn’t work.
@@ -153,7 +156,7 @@ export function Strip() {
         </p>
       </div>
       <div className="n1-strip-foot">
-        <p>One line from Peter’s reel about leaving school. Here are six of his tries: five that didn’t work, and the good one, in the reel it ended up in.</p>
+        <p>Six of Peter’s tries at one line, from his reel about leaving school. Picking the good one is the job Cobble does for you.</p>
         <button type="button" className="n1-quiet" data-on={openNow || undefined} disabled={!openNow} onClick={toggle}>
           {playing ? "Pause" : ended ? "Watch it again" : "Play"}
         </button>

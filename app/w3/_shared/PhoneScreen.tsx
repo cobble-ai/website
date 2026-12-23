@@ -84,8 +84,9 @@ export function AskScreen({ play = true, still, onEnd, state }: { play?: boolean
   return (
     <div className="ps" role="img" aria-label="Cobble on iPhone asks: How much you on camera, and how much of your shots? Balanced. How much should the picture move? A slow zoom on key lines. Then: Make the cut.">
       <div className="ps-in ps-ask" aria-hidden="true" key={s >> 1}>
-        <p>Got your reference. I’ll match its captions and pace.</p>
-        <p>Music for this one?</p>
+        {/* Scrolled up as the talk goes on; nothing is left cut in half at the top. */}
+        {s < 2 && <p>Got your reference. I’ll match its captions and pace.</p>}
+        {s < 2 && <p>Music for this one?</p>}
         <i>Decide later</i>
         {s < 2 ? (
           ask(Q1, s === 1)

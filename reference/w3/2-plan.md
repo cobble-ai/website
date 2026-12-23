@@ -137,3 +137,11 @@ Worst first (from the review and my own look):
 ## Round 9
 
 Fixed: a clean picture stands over the timeline and shows the clip under the playhead, from the real reel, with the plan beside it. That is how the real app is laid out, so it settles straight into it. The wrong clip stops it. Each line of the plan has its own small dotted picture, which flies to its place. No dots under any words. Quick cuts keep their colour in light mode. The app window holds for a beat. The iPhone picture is the editor, and the credits are two sentences.
+
+## Independent review 7 (24 Dec, 02:37, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 39.
+
+## Round 10
+
+Fixed: the camera rides close along the clips at an angle, then steps back to the whole timeline. The cut gets more of the scroll. The app window is the only one with a frame. The phone's first screen has six clips and nothing on top of anything.

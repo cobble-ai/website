@@ -121,3 +121,11 @@ Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 3 · Bra
 ## Round 9
 
 Fixed: the visitor finishes the first picture by scrolling or pointing. The person's outline is clean. The clip that is left out never develops. The reel's empty place is there before the clips land. On phones the words wait until the reel has passed.
+
+## Independent review 7 (24 Dec, 02:37, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 5 · Craft 3 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 40.
+
+## Round 10
+
+Fixed: the first picture has no cutout any more. It develops from the top down over a clean band, as far as the chin; the visitor does the rest. The editor is a whole phone. The Mac window stands on the page's margin. The words say what the clips were and that the captions were on them. The ask screen never cuts a line in half.

@@ -63,19 +63,16 @@ export default function V1Page() {
         </section>
 
         <section className="n1-sec" aria-labelledby="change-h">
-          <h2 id="change-h" className="n1-h2">
-            Then just say what to change.
-          </h2>
           <Ask />
         </section>
 
         <section className="n1-sec" aria-labelledby="gone-h">
           <h2 id="gone-h" className="n1-h2">
-            {APP_FACTS.before} seconds in. {APP_FACTS.after} out.
+            Four stumbles, gone.
           </h2>
           <Seconds>
             <p>
-              Cobble found {APP_FACTS.stumbles} stumbles, cut them out and put the captions on. Nobody dragged a thing.
+              {APP_FACTS.before} seconds in, {APP_FACTS.after} out. Cobble found the stumbles, cut them out and put the captions on. Nobody dragged a thing.
             </p>
           </Seconds>
           <p className="n1-note">One mark is one second. The dots are what it cut, moved to the end. The numbers come from the app’s own “first cut” screen; yours will be different.</p>
@@ -100,7 +97,7 @@ export default function V1Page() {
                 <p>Straight to your camera roll, ready to post.</p>
               </li>
             </ul>
-            <Shot src="editor" alt="The editor in Cobble on iPhone: a clip with the caption Hey, I'm Peter, the timeline under it, and a box that says Ask Cobble to edit" />
+            <Shot src="captions" alt="The editor in Cobble on iPhone: Peter talking, the caption We build this, the timeline under it, and buttons for auto captions and the transcript" />
             <Shot src="export" alt="Cobble's export screen: up to 4K, up to 60 frames a second, saved to Photos" />
           </div>
         </section>
@@ -191,7 +188,7 @@ export default function V1Page() {
             </div>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="n1-ready" src="/w3/ui/ready.webp" alt="Cobble on iPhone says: Your first cut is ready. 0:44 to 0:37. 4 stumbles cut, captions on. The button says Open it." width={940} height={1230} loading="lazy" decoding="async" />
+          <img className="n1-ready" src="/w3/ui/ready.webp" alt="Cobble on iPhone says: Your first cut is ready. 0:44 to 0:37. 4 stumbles cut, captions on." width={940} height={640} loading="lazy" decoding="async" />
         </section>
       </main>
 

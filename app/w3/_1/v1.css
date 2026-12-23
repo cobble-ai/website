@@ -62,7 +62,9 @@
 .n1-cell[data-gone] video { clip-path: inset(0 0 0 100%); }
 .n1-cell figcaption { position: absolute; top: 100%; left: 0; right: 0; padding-top: 10px; font-size: 15px; line-height: 1.35; color: var(--text-muted); transition: opacity var(--dur-base) var(--ease-snap), color var(--dur-base) var(--ease-snap); }
 .n1-cell[data-now] figcaption { color: var(--text); }
-.n1-cell[data-gone] figcaption, [data-open] figcaption { opacity: 0; }
+.n1-cell[data-gone] figcaption, [data-open] figcaption .n1-line { opacity: 0; }
+.n1-kept figcaption b { position: absolute; left: 0; font-weight: 600; font-size: clamp(15px, 1.4vw, 21px); line-height: 1.2; color: var(--text); opacity: 0; white-space: nowrap; transition: opacity var(--dur-base) var(--ease-snap) 800ms; }
+[data-open] .n1-kept figcaption b { opacity: 1; }
 .n1-strip-foot p { max-width: 640px; text-wrap: pretty; }
 .n1-strip-foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 56px; color: var(--text-muted); font-size: 15px; min-height: 44px; }
 .n1-quiet { min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-l); background: var(--surface-2); color: var(--text); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap; }
@@ -80,23 +82,19 @@
 .n1-steps h3 { font-size: clamp(21px, 1.8vw, 26px); font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; margin: 20px 0 8px; }
 .n1-steps li > p { font-size: 17px; line-height: 1.5; max-width: 38ch; text-wrap: pretty; }
 
-/* The app's own answer, large and sharp. Beside it, what Peter said and what it did to one line. */
-.n1-change { margin-top: clamp(32px, 4vw, 56px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
-.n1-change > img { width: 100%; height: auto; border-radius: var(--radius-xl); outline: 1px solid var(--line); outline-offset: -1px; }
-.n1-change > div > p:first-child { font-size: clamp(18px, 1.6vw, 23px); line-height: 1.4; font-weight: 500; max-width: 34ch; text-wrap: pretty; }
-.n1-ask { margin: 28px 0 20px !important; }
-.n1-ask li { border-top: 1px solid var(--line); }
-.n1-ask button { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 16px 24px; align-items: center; width: 100%; padding: 12px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.n1-ask span { justify-self: start; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
-/* His words, in a chat bubble like the app's. */
-.n1-ask .n1-said { padding: 13px 20px; border-radius: 26px 26px 26px 8px; background: var(--surface-2); transform-origin: 0 100%; transition: opacity var(--dur-base) var(--ease-snap), transform var(--dur-base) var(--ease-snap); }
-.n1-ask video { display: block; width: 100%; height: auto; aspect-ratio: 900 / 676; object-fit: cover; border-radius: var(--radius-m); background: var(--footage-bg); transition: opacity var(--dur-base) var(--ease-snap); }
-.n1-ask li:not([data-on]) .n1-said { opacity: 0; transform: scale(0.92); }
-.n1-ask li:not([data-on]) video { opacity: 0.35; }
+/* The app's own answer, large and sharp. Beside it, things people have asked, in chat bubbles like the app's. */
+.n1-change { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: 1fr auto auto 1fr; column-gap: clamp(32px, 6vw, 96px); }
+.n1-change > img { grid-column: 1; grid-row: 1 / -1; width: 100%; height: auto; border-radius: var(--radius-xl); outline: 1px solid var(--line); outline-offset: -1px; }
+.n1-change > h2 { grid-column: 2; grid-row: 2; }
+.n1-change > div { grid-column: 2; grid-row: 3; }
+.n1-change > div > p:first-child { margin-top: 24px; font-size: clamp(18px, 1.6vw, 23px); line-height: 1.4; font-weight: 500; max-width: 34ch; text-wrap: pretty; }
+.n1-ask { display: grid; justify-items: start; gap: 12px; margin: clamp(28px, 3vw, 44px) 0 24px !important; }
+.n1-ask li { padding: 16px 26px; border-radius: 34px 34px 34px 8px; background: var(--surface-2); font-size: clamp(20px, 2vw, 30px); line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; transform-origin: 0 100%; transition: opacity var(--dur-base) var(--ease-snap) calc(var(--i) * 260ms), transform var(--dur-base) var(--ease-snap) calc(var(--i) * 260ms); }
+.n1-ask:not([data-on]) li { opacity: 0; transform: scale(0.92); }
 
 .n1-clock { margin-top: 32px; }
 .n1-clock-top { display: flex; align-items: end; justify-content: space-between; gap: 16px 48px; }
-.n1-clock-top p { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4; max-width: 26ch; padding-bottom: 1.6vw; font-weight: 500; text-wrap: pretty; }
+.n1-clock-top p { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4; max-width: 29ch; padding-bottom: 1.6vw; font-weight: 500; text-wrap: pretty; }
 .n1-clock-top > span { display: block; font-family: var(--font-display); font-weight: 900; letter-spacing: -0.045em; font-size: clamp(120px, 21vw, 300px); line-height: 0.92; font-variant-numeric: tabular-nums; }
 .n1-secs { display: grid; grid-template-columns: repeat(44, 1fr); height: 108px; margin: 32px 0 24px; }
 .n1-secs i { justify-self: start; width: 9px; border-radius: 4px; background: var(--text); }
@@ -144,7 +142,7 @@
 .n1-end p { font-size: clamp(19px, 1.75vw, 26px); font-weight: 500; margin: 24px 0 28px; }
 .n1-end p span { display: inline-block; }
 .n1-end .vdl-qr-note { font-size: inherit; font-weight: 400; margin: 0; }
-.n1-ready { width: clamp(300px, 34vw, 460px); height: auto; border-radius: 40px; outline: 1px solid var(--line); outline-offset: -1px; }
+.n1-ready { width: clamp(300px, 38vw, 520px); height: auto; border-radius: 40px; outline: 1px solid var(--line); outline-offset: -1px; }
 
 .n1-mark { padding: 0 var(--edge); }
 .n1-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px 32px; flex-wrap: wrap; padding: 20px var(--edge) 32px; border-top: 1px solid var(--line); }
@@ -178,9 +176,10 @@
 
   .n1-steps { gap: 40px; }
   .n1-change, .n1-tools { grid-template-columns: minmax(0, 1fr); }
-  .n1-ask button { grid-template-columns: minmax(0, 1fr) 150px; gap: 12px; }
-  .n1-ask span { font-size: 16px; }
-  .n1-ask .n1-said { padding: 11px 16px; }
+  .n1-change { grid-template-rows: none; row-gap: 28px; }
+  .n1-change > :is(h2, img, div) { grid-column: 1; grid-row: auto; }
+  .n1-change > div > p:first-child { margin-top: 0; }
+  .n1-ask li { padding: 13px 20px; border-radius: 28px 28px 28px 8px; }
   .n1-tools .n1-phone { width: min(100%, 300px); justify-self: center; }
   .n1-tools .n1-phone:last-child { display: none; }
   .n1-end { grid-template-columns: minmax(0, 1fr); }

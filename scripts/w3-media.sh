@@ -37,7 +37,7 @@ done
 # --- The app in his hand, same demo. Close on the phone, above the demo's own captions.
 
 # The real app screens, cropped to the part being talked about.
-for v in "1-first-cut first 133 616 940 1161" "3-ask-cobble said 133 860 940 1410" "2-best-takes ready 133 1210 940 1230" "6-export export 133 470 940 2036"; do set -- $v
+for v in "1-first-cut first 133 500 940 1161" "3-ask-cobble said 133 860 940 1410" "2-best-takes ready 133 1206 940 640" "6-export export 133 470 940 2036"; do set -- $v
 node -e 'const [s,o,l,t,w,h]=process.argv.slice(1);require("sharp")(`assets-in/appstore/${s}.png`).extract({left:+l,top:+t,width:+w,height:+h}).webp({quality:90}).toFile(`public/w3/ui/${o}.webp`)' $1 $2 $3 $4 $5 $6; done
 # Before/after of one line in the app's preview (picture only). All three stop on the same moment.
 cut DgKvDvxsQDm 58.8 0.6 "crop=784:588:138:257,scale=900:-2" 21 demo/line-before 15
@@ -46,7 +46,7 @@ cut DgKvDvxsQDm 87.46 0.36 "crop=784:588:148:228,scale=900:-2" 21 demo/line-red 
 for v in before pop red; do ffmpeg -v error -y -sseof -0.05 -i $OUT/demo/line-$v.mp4 -frames:v 1 -q:v 3 $OUT/demo/line-$v.jpg; done
 
 # --- Screens of the app that is in the App Store today (inside of the drawn phone only).
-for n in 3-ask-cobble:ask 1-first-cut:editor; do
+for n in 1-first-cut:editor 4-captions:captions; do
   node -e 'require("sharp")(process.argv[1]).extract({left:133,top:470,width:940,height:2036}).webp({quality:86}).toFile(process.argv[2])' "assets-in/appstore/${n%%:*}.png" "$OUT/ui/${n##*:}.webp"
 done
 
@@ -89,13 +89,12 @@ ffmpeg -nostdin -v error -y -ss 15.34 -t 1.5 -i assets-in/instagram/DdDyyMxpeB0.
 ffmpeg -nostdin -v error -y -framerate 30 -i "$T/in/%03d.png" -c:v libx264 -pix_fmt yuv420p -preset slow -crf 22 -g 15 -movflags +faststart public/w3/dev/chair.mp4
 node scripts/w3-strip.mjs "$T/in"
 
-# --- Real recordings for /w3/3: the phone, the Mac editor playing a cut, and the cut it exported.
+# --- Real recordings for /w3/3 (its phone clip is made by scripts/w3-ask.mts): the Mac editor playing a cut, and the cut it exported.
 R=assets-in/w3-app; O=public/w3/dev; V="-an -c:v libx264 -pix_fmt yuv420p -preset slow -movflags +faststart"
 # One edit by hand: line 4 runs two seconds long, its end is dragged in, the rest closes up, and it plays over the join.
 ffmpeg -nostdin -v error -y -ss 0.3 -i $R/edit/trim-hand.raw.mp4 -vf "crop=2162:1441:706:241,scale=1500:-2,fps=30" $V -crf 26 -g 60 $O/mac.mp4
 ffmpeg -nostdin -v error -y -ss 0.3 -i $R/edit/trim-hand.raw.mp4 -filter_complex "[0:v]fps=30,split[a][b];[a]crop=938:1096:1352:160,scale=900:-2[v];[b]crop=938:336:1690:1346,scale=900:-2,pad=900:ih+12:0:12:0x121110[t];[v][t]vstack" $V -crf 27 -g 60 $O/mac-s.mp4
 ffmpeg -nostdin -v error -y -ss 0.3 -i $R/v2/export.mp4 -vf "scale=810:-2,fps=30" $V -crf 28 -g 60 $O/reel.mp4
-ffmpeg -nostdin -v error -y -f concat -safe 0 -i /tmp/w3-ask.txt $V -crf 21 -g 30 $O/ask.mp4
 for f in mac mac-s reel ask; do ffmpeg -nostdin -v error -y -i $O/$f.mp4 -frames:v 1 -q:v 4 $O/$f.jpg; done
 
 # /w3/2: the real Mac app with the "2 days" reel and its six lines in it.

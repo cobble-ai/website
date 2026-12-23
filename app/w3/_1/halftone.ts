@@ -28,7 +28,7 @@ export function halftone(canvas: HTMLCanvasElement, img: CanvasImageSource & { w
   for (let y = 0; y < ny; y++)
     for (let x = 0; x < nx; x++) {
       let l = Math.min(1, Math.max(0, (lum[y * nx + x] - lo) / (hi - lo || 1)));
-      l = theme === "light" ? Math.pow(1 - l, 1) : Math.pow(l, 2);
+      l = theme === "light" ? Math.pow(1 - l, 0.72) : Math.pow(l, 2);
       const rad = Math.sqrt(l) * grid * 0.46;
       if (rad < 0.45) continue;
       c.beginPath();

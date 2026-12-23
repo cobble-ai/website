@@ -1,5 +1,5 @@
 // Variant 3's phone clip: the rebuilt ask screen (app/w3/_shared/PhoneScreen.tsx) shot in its
-// five states, then the real "Your first cut is ready" screen. Needs a dev server with a page
+// five states. Needs a dev server with a page
 // at /w3/cap that shows <AskScreen state={0..4} /> in #s0..#s4, 360px wide (removed after use).
 process.env.PLAYWRIGHT_BROWSERS_PATH = "0";
 import { execFileSync } from "node:child_process";
@@ -13,10 +13,9 @@ await p.goto(`${process.argv[2] ?? "http://localhost:3411"}/w3/cap`, { waitUntil
 await p.waitForTimeout(800);
 for (let i = 0; i < 5; i++) await p.locator(`#s${i} .ps`).screenshot({ path: `${T}/${i}.png` });
 await b.close();
-const hold = [0.9, 0.35, 1.3, 0.35, 1.7, 2.2];
-const f = (i: number) => (i < 5 ? `${i}.png` : "../../../public/w3/ui/first.webp");
+const hold = [0.9, 0.35, 1.3, 0.35, 1.7];
 const args = ["-nostdin", "-v", "error", "-y"];
-hold.forEach((s, i) => args.push("-loop", "1", "-framerate", "30", "-t", String(s), "-i", `${T}/${f(i)}`));
+hold.forEach((s, i) => args.push("-loop", "1", "-framerate", "30", "-t", String(s), "-i", `${T}/${i}.png`));
 const each = hold.map((_, i) => `[${i}]scale=1020:1260:flags=lanczos,setsar=1,format=yuv420p[v${i}]`).join(";");
 args.push("-filter_complex", `${each};${hold.map((_, i) => `[v${i}]`).join("")}concat=n=${hold.length}[o]`, "-map", "[o]", "-an", "-c:v", "libx264", "-crf", "20", "-preset", "slow", "-tune", "animation", "-movflags", "+faststart", "public/w3/dev/ask.mp4");
 execFileSync("ffmpeg", args);
