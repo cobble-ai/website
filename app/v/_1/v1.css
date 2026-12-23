@@ -134,7 +134,7 @@
 .t-phone-wrap { position: relative; }
 .t-phone { position: relative; z-index: 1; outline: 1px solid var(--line); outline-offset: -1px; }
 /* Cut ready: a dither floor rises under the phone (05-texture: "Done / cut ready"). */
-.t-floor { position: absolute; left: -14%; right: -14%; bottom: 0; height: 60%; clip-path: inset(100% 0 0 0); transition: clip-path 700ms var(--ease-snap); }
+.t-floor { position: absolute; left: -30%; right: -30%; bottom: 0; height: 36%; clip-path: inset(100% 0 0 0); transition: clip-path 700ms var(--ease-snap); }
 .t-stage[data-phase="done"] .t-floor { clip-path: inset(0 0 0 0); }
 .t-phone { padding: 6px; border-radius: 26px; }
 .t-phone .t-screen { border-radius: 20px; }

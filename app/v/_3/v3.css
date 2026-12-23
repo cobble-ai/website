@@ -42,6 +42,8 @@
 .af-phone { position: relative; z-index: 1; background: var(--surface-2); padding: 8px; border-radius: 36px; width: min(260px, calc((100vh - 470px) * 0.56)); min-width: 200px; }
 .af-screen { aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden; background: var(--footage-bg); }
 .af-screen video { width: 100%; height: 100%; object-fit: contain; }
+/* Until the characters land, the screen is empty; then a hard cut to the reel. */
+.js .af:not([data-state="floor"]) .af-screen video { opacity: 0; }
 .af-floor { position: absolute; left: 50%; width: min(1100px, 100vw); transform: translateX(-50%); bottom: 0; height: 62%; --fill: 0; opacity: calc(var(--fill) * var(--dither-strength)); }
 .af[data-state="floor"] .af-floor { opacity: var(--dither-strength); }
 .af-canvas { position: absolute; left: 50%; transform: translateX(-50%); top: -20px; width: min(1440px, 100vw); height: calc(100% + 20px); pointer-events: none; z-index: 2; }

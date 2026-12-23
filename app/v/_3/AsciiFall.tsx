@@ -18,6 +18,7 @@ export function AsciiFall() {
   const floor = useRef<HTMLDivElement>(null);
   const lines = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
+  const screen = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -29,12 +30,20 @@ export function AsciiFall() {
     let raf = 0;
     let gone = false;
     const run = async () => {
+      // Phones hide the lines: show the reel at once.
+      if (lines.current && !lines.current.offsetParent) {
+        floor.current?.style.setProperty("--fill", "1");
+        setState("floor");
+        return;
+      }
       await document.fonts?.ready;
       await new Promise((r) => setTimeout(r, 1600));
       const c = canvas.current, w = wrap.current, f = floor.current, l = lines.current;
       if (gone || !c || !w || !f || !l) return;
       const cr = c.getBoundingClientRect();
-      const fr = f.getBoundingClientRect();
+      // X7: the characters become the reel's first frame. They land inside the
+      // empty phone screen, then the screen hard-cuts to the footage.
+      const sr = (screen.current ?? f).getBoundingClientRect();
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       c.width = Math.round(cr.width * dpr);
       c.height = Math.round(cr.height * dpr);
@@ -56,9 +65,8 @@ export function AsciiFall() {
           const y = r.top + r.height / 2 - cr.top;
           ps.push({
             ch: t[i], x, y,
-            // Land somewhere across the floor, drifting toward its centre.
-            tx: fr.left - cr.left + fr.width * (0.15 + 0.7 * Math.random()),
-            ty: fr.top - cr.top + fr.height * (0.55 + 0.4 * Math.random()),
+            tx: sr.left - cr.left + sr.width * (0.14 + 0.72 * Math.random()),
+            ty: sr.top - cr.top + sr.height * (0.12 + 0.76 * Math.random()),
             d: Math.random() * 380 + (x / cr.width) * 200,
           });
         }
@@ -74,7 +82,7 @@ export function AsciiFall() {
       setState("falling");
       const dur = 900;
       const t0 = performance.now();
-      const total = 600 + dur;
+      const total = 600 + dur + 250;
       const frame = (now: number) => {
         if (gone) return;
         const t = now - t0;
@@ -87,7 +95,13 @@ export function AsciiFall() {
         let landed = 0;
         for (const p of ps) {
           const k = Math.min(1, Math.max(0, (t - p.d) / dur));
-          if (k >= 1) { landed++; continue; } // landed: it is part of the floor now
+          if (k >= 1) {
+            // Landed: it holds its place in the screen until the cut.
+            landed++;
+            g.globalAlpha = 0.7;
+            g.fillText(p.ch, p.tx, p.ty);
+            continue;
+          }
           const e = k * k; // falls: gravity, ease-in
           const x = p.x + (p.tx - p.x) * (1 - (1 - k) * (1 - k));
           const y = p.y + (p.ty - p.y) * e;
@@ -117,10 +131,11 @@ export function AsciiFall() {
     const v = video.current;
     if (!v) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (state !== "floor") return;
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.25 });
     io.observe(v);
     return () => io.disconnect();
-  }, []);
+  }, [state]);
 
   return (
     <div className="af" ref={wrap} data-state={state}>
@@ -132,7 +147,7 @@ export function AsciiFall() {
         ))}
       </div>
       <div className="af-phone">
-        <div className="af-screen">
+        <div className="af-screen" ref={screen}>
           <video ref={video} src={REEL.src} poster={REEL.poster} muted playsInline preload="metadata" aria-label="Our reel, edited in Cobble" disablePictureInPicture />
         </div>
       </div>
