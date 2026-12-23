@@ -141,6 +141,11 @@ export function Hero({ children }: { children?: ReactNode }) {
     <div className="n3-pic" ref={wrap} data-still={still}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/w3/dev/chair.jpg" width={1000} height={1112} alt="Peter looks up at the camera from his desk chair: the first of six clips from one of his reels" />
+      {/* Without motion the picture stays half developed: that is the idea. */}
+      {["dark", "light"].map((m) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={m} className={`n3-half n3-half-${m}`} src={`/w3/dev/still-${m}.webp`} width={1021} height={1350} alt="Peter holds up a globe. The lower part of the picture is still characters" loading="lazy" />
+      ))}
       <video ref={video} src="/w3/dev/six.mp4" muted playsInline preload={still ? "none" : "auto"} width={900} height={1000} aria-hidden="true" tabIndex={-1} />
       <canvas ref={canvas} aria-hidden="true" />
     </div>

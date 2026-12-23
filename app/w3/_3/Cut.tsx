@@ -9,6 +9,8 @@ const SRC = "/w3/dev/clips.webp"; // 8 across, 288 x 216 each
 const [TW, TH] = [288, 216];
 /** What he says in each line, in a word or three. */
 const LINES = ["I just dropped out", "worst decision", "23 users", "all in", "leaving school", "documenting", "day one"];
+/** When the last clip that uses still i leaves the wall. */
+const lastUse = (i: number) => Math.max(...[...MAIN, ...OVER].filter((c) => c[2] === i).map((c) => LEAVE(lineOf(c[0]))));
 const USED = new Set([...MAIN, ...OVER].map((c) => c[2]));
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
@@ -19,8 +21,12 @@ const ss = (a: number, b: number, v: number) => {
 const out3 = (x: number) => 1 - (1 - clamp(x)) ** 3;
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
+/** The cut is made one line at a time: when line n's clips leave the wall, and how long they fly (shares of the cut). */
+const LEAVE = (n: number) => 0.1 + n * 0.105;
+const FLY = 0.2;
+const lineOf = (sec: number) => MAIN.reduce((n, c, i) => (sec >= c[0] - 0.05 ? i : n), 0);
 /** Where each part of the section starts and ends, as shares of its scroll. */
-const AT = { dev: 0.3, fold: [0.36, 0.56], up: [0.5, 0.575], play: 0.575, grow: [0.68, 0.8] } as const;
+const AT = { dev: 0.3, fold: [0.36, 0.56], up: [0.392, 0.42], play: 0.585, grow: [0.68, 0.8] } as const;
 
 // The centerpiece. The clips of one real project develop on a wall. Cobble's cut
 // happens in front of you: each clip flies to the place it has in that cut (from the
@@ -113,8 +119,9 @@ export function Cut() {
       const phone = th < 50;
       const muted = cs.getPropertyValue("--text-muted").trim();
       const fly = (items: typeof MAIN, y1: number, wait: number) =>
-        items.forEach(([sec, len, i], n) => {
-          const k = out3((q - wait - (n / items.length) * 0.45) / 0.4);
+        items.forEach(([sec, len, i]) => {
+          const k = ss(0, 1, (q - LEAVE(lineOf(sec)) - wait) / FLY);
+          if (k <= 0) return; // still on the wall
           const [x0, y0] = cell(i % N);
           const x = mix(x0, edge + (sec / SECONDS) * tw, k);
           const y = mix(y0, y1, k);
@@ -133,12 +140,15 @@ export function Cut() {
         if (joined && last[1] < wide) last[1] = c[0] + c[1] - last[0];
         else over.push([...c]);
       }
-      fly(over, ty, 0.15);
+      fly(over, ty, 0.03);
       fly(MAIN, ty + th + 4, 0);
       g.font = `500 ${phone ? 13 : 15}px ${cs.fontFamily}`;
       g.fillStyle = muted;
-      g.globalAlpha = alpha * ss(0.75, 1, q);
-      if (!phone) MAIN.forEach(([sec, len], n) => g.fillText(LINES[n], edge + (sec / SECONDS) * tw, ty - 9, (len / SECONDS) * tw - 6));
+      if (!phone)
+        MAIN.forEach(([sec, len], n) => {
+          g.globalAlpha = alpha * ss(0.7, 1, (q - LEAVE(n)) / FLY);
+          g.fillText(LINES[n], edge + (sec / SECONDS) * tw, ty - 9, (len / SECONDS) * tw - 6);
+        });
     };
     /** Without motion: the cut as it ended up, as one still picture. */
     const finished = () => {
@@ -188,12 +198,20 @@ export function Cut() {
       if (now > AT.play) {
         if (!vid.dataset.began) {
           vid.dataset.began = "1";
+          delete vid.dataset.line;
           vid.currentTime = 0;
           vid.play().catch(() => {});
         }
-      } else if (now < AT.up[0] && vid.dataset.began) {
+      } else if (now < AT.play && vid.dataset.began) {
         delete vid.dataset.began;
         vid.pause();
+      } else if (now > AT.up[0] && vid.readyState) {
+        // While the cut is being made, the picture stands on the line that just landed.
+        const n = MAIN.findLastIndex((_, i) => (now - AT.fold[0]) / (AT.fold[1] - AT.fold[0]) > LEAVE(i) + FLY * 0.7);
+        if (n >= 0 && vid.dataset.line !== String(n) && !vid.seeking) {
+          vid.dataset.line = String(n);
+          vid.currentTime = MAIN[n][0] + Math.min(0.9, MAIN[n][1] / 2);
+        }
       } else if (now > AT.fold[0] - 0.1 && vid.preload === "none") vid.preload = "auto";
       if (!on) return;
 
@@ -208,18 +226,8 @@ export function Cut() {
       const ch = parseFloat(c.style.height) / rows;
       const cell = (i: number) => [(at(i) % cols) * cw, Math.floor(at(i) / cols) * ch] as const;
       const q = (now - AT.fold[0]) / (AT.fold[1] - AT.fold[0]);
-      const stay = 1 - (phone ? up : ss(AT.grow[0] - 0.02, AT.grow[0] + 0.03, now));
+      const stay = 1 - ss(AT.grow[0] - 0.02, AT.grow[0] + 0.03, now);
 
-      // The reel's own place, empty until the cut is there.
-      const place = ss(0.05, 0.35, q) * (1 - ss(AT.grow[0], AT.grow[0] + 0.03, now));
-      if (place > 0) {
-        const pw = (ph * 9) / 16;
-        g.globalAlpha = place;
-        g.fillStyle = cs.getPropertyValue("--surface-1").trim();
-        g.beginPath();
-        g.roundRect((w - pw) / 2, 8, pw, ph, 16);
-        g.fill();
-      }
       // What stays behind: doubles of a shot fade, and the line that wasn't in the plan.
       for (let i = 0; i < N; i++) {
         const [x, y] = cell(i);
@@ -228,20 +236,37 @@ export function Cut() {
           // On a phone it makes itself small, beside the reel's place and not on it.
           const pw = (ph * 9) / 16;
           const k = phone ? ss(0, 0.3, q) : 0;
-          const lw = mix(cw, Math.min(cw, (w - pw) / 2 - 14), k);
+          const lw = mix(cw, Math.min(cw, (w - pw) / 2 - edge - 10), k);
           const lh = (ch * lw) / cw;
-          const lx = phone ? mix(x, w - lw - 6, k) : mix(x, w - edge - cw, ss(0, 0.4, q));
+          const lx = phone ? mix(x, w - edge - lw, k) : mix(x, w - edge - cw, ss(0, 0.4, q));
           if (left) g.drawImage(left, lx, y, lw, lh);
           if (q > 0.5) {
             g.globalAlpha = stay * ss(0.5, 0.8, q);
             g.font = `500 ${phone ? 14 : 16}px ${cs.fontFamily}`;
             g.fillStyle = muted;
-            g.fillText("Left out", lx, y + lh + (phone ? 20 : 24));
+            g.textAlign = phone ? "right" : "left";
+            g.fillText("Left out", phone ? lx + lw : lx, y + lh + (phone ? 20 : 24));
+            g.textAlign = "left";
           }
-        } else if (q < 0.5 || !USED.has(i)) {
-          g.globalAlpha = USED.has(i) ? (q <= 0 ? 1 : 0) : 1 - clamp(q * 3);
+        } else {
+          // The ones to come step back and wait their turn.
+          g.globalAlpha = (USED.has(i) ? (q < lastUse(i) ? 1 : 0) * mix(1, 0.34, ss(0, 0.1, q)) : 1 - clamp(q * 8));
           if (g.globalAlpha > 0) from(g, i, x, y, cw, ch);
         }
+      }
+      // The timeline's ground, so what waits behind it doesn't get in its way.
+      g.globalAlpha = 0.8 * ss(0, 0.1, q);
+      g.fillStyle = bg;
+      g.fillRect(0, ty - labels, w, h);
+      // The reel's own place, clear of everything else.
+      const place = ss(0, 0.1, q) * (1 - ss(AT.grow[0], AT.grow[0] + 0.03, now));
+      if (place > 0) {
+        const pw = (ph * 9) / 16;
+        g.globalAlpha = place;
+        g.fillStyle = cs.getPropertyValue("--surface-1").trim();
+        g.beginPath();
+        g.roundRect((w - pw) / 2, 8, pw, ph, 16);
+        g.fill();
       }
       g.globalAlpha = 1;
 
@@ -251,7 +276,7 @@ export function Cut() {
         track(g, cs, q, 1 - gone, edge, tw, th, ty, cell, [cw, ch]);
         g.globalAlpha = (1 - gone) * up;
         g.fillStyle = theme === "light" ? accent : cs.getPropertyValue("--accent").trim();
-        g.fillRect(edge + clamp((vid.dataset.began ? vid.currentTime : 0) / SECONDS) * tw - 1, ty, 2, th * 2 + 14);
+        g.fillRect(edge + clamp((vid.dataset.began || vid.dataset.line ? vid.currentTime : 0) / SECONDS) * tw - 1, ty, 2, th * 2 + 14);
         g.globalAlpha = 1;
       }
     };
@@ -307,7 +332,7 @@ export function Cut() {
   const onScrub = useCallback((at: number) => {
     v.current = at;
     const small = window.innerWidth < 861; // there the words wait for the reel to pass
-    setBeat(at < AT.fold[0] ? 0 : at < AT.grow[0] + (small ? -0.005 : -0.01) ? 1 : at < AT.grow[0] + (small ? 0.056 : 0.03) ? 3 : 2);
+    setBeat(at < AT.fold[0] ? 0 : at < AT.grow[0] + (small ? 0.008 : -0.01) ? 1 : at < AT.grow[0] + (small ? 0.044 : 0.03) ? 3 : 2);
     paint.current();
   }, []);
   useScrub(root, onScrub);
@@ -328,11 +353,11 @@ export function Cut() {
         {webgl !== null && <canvas ref={cut} key={`t${live}`} className="n3-table" aria-hidden="true" />}
         <div className="n3-say" {...say(0)}>
           <h2>The clips go in.</h2>
-          <p>Thirteen of them: eight of Peter talking, and five long ones full of short b‑roll shots. Cutting a 20 second reel by hand took him three hours.</p>
+          <p>This is what’s in thirteen of them: eight of Peter talking, five of b‑roll. Cutting a 20 second reel by hand took him three hours.</p>
         </div>
         <div className="n3-say" {...say(1)}>
           <h2>Cobble cuts them.</h2>
-          <p>His lines go in the order he planned, with the b‑roll laid over them. One clip stays out: it wasn’t in the plan.</p>
+          <p>One line at a time, in the order he planned, with the b‑roll laid over it. One clip stays out: it wasn’t in the plan.</p>
         </div>
         <div className="n3-final" {...say(2)}>
           <h2>
