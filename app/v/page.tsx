@@ -8,12 +8,13 @@ const VARIANTS = [
   { n: 1, name: "Try it", angle: "You press one button and watch your plan become the cut." },
   { n: 2, name: "The timeline", angle: "The page is a reel: scroll is the playhead, and the clips snap into the plan." },
   { n: 3, name: "Proof", angle: "One real reel, its real plan and its real numbers, side by side." },
+  { n: 4, name: "The script (wildcard)", angle: "The page is the plan in giant type; each line builds its clip out of characters as you scroll." },
 ];
 
 export default function VIndex() {
   return (
     <main className="v-root vi">
-      <h1 className="vi-h1">Three directions for the home page</h1>
+      <h1 className="vi-h1">Three directions for the home page, plus a wildcard</h1>
       <p className="vi-lede">
         Each one is live below at iPhone size. Open it full screen to see desktop. The report is
         reference/w2-report.md.

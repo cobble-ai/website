@@ -1,0 +1,118 @@
+{
+  "url": "http://localhost:3312/v/4",
+  "at": "2026-12-23T06:11:37.751Z",
+  "screens": [
+    {
+      "w": 375,
+      "h": 812,
+      "scheme": "dark",
+      "overflow": {
+        "scrollWidth": 375,
+        "clientWidth": 375,
+        "wide": []
+      },
+      "errors": []
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "scheme": "dark",
+      "overflow": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "wide": []
+      },
+      "errors": []
+    },
+    {
+      "w": 1280,
+      "h": 800,
+      "scheme": "dark",
+      "overflow": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "wide": []
+      },
+      "errors": []
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "scheme": "dark",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "wide": []
+      },
+      "errors": []
+    },
+    {
+      "w": 375,
+      "h": 812,
+      "scheme": "light",
+      "overflow": {
+        "scrollWidth": 375,
+        "clientWidth": 375,
+        "wide": []
+      },
+      "errors": []
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "scheme": "light",
+      "overflow": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "wide": []
+      },
+      "errors": []
+    },
+    {
+      "w": 1280,
+      "h": 800,
+      "scheme": "light",
+      "overflow": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "wide": []
+      },
+      "errors": []
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "scheme": "light",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "wide": []
+      },
+      "errors": []
+    },
+    {
+      "w": 375,
+      "reduced": true,
+      "errors": []
+    },
+    {
+      "w": 1440,
+      "reduced": true,
+      "errors": []
+    }
+  ],
+  "moments": [
+    {
+      "name": "line-build",
+      "errors": []
+    },
+    {
+      "name": "line-build-phone",
+      "errors": []
+    },
+    {
+      "name": "the-cut",
+      "errors": []
+    }
+  ]
+}

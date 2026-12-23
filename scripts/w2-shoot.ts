@@ -43,6 +43,28 @@ type Moment = {
 
 // Wow moments per variant. Edited as the variants change.
 const MOMENTS: Record<string, Moment[]> = {
+  "4": [
+    {
+      name: "line-build",
+      trigger: [{ kind: "scrollTo", selector: ".v4-line", block: "center" }],
+      frames: 12,
+      interval: 150,
+    },
+    {
+      name: "line-build-phone",
+      width: 375,
+      height: 812,
+      trigger: [{ kind: "scrollTo", selector: ".v4-line", block: "center" }],
+      frames: 12,
+      interval: 150,
+    },
+    {
+      name: "the-cut",
+      trigger: [{ kind: "scrollTo", selector: ".v4-cut", block: "center" }],
+      frames: 12,
+      interval: 1500,
+    },
+  ],
   "1": [
     { name: "hero-load", trigger: [], frames: 12, interval: 150 },
     {
@@ -112,15 +134,6 @@ const MOMENTS: Record<string, Moment[]> = {
       trigger: [{ kind: "scrollTo", selector: "#count", block: "center" }],
       frames: 12,
       interval: 150,
-    },
-  ],
-  "4": [
-    { name: "hero-load", trigger: [], frames: 12, interval: 250 },
-    {
-      name: "scroll-resolve",
-      between: [{ kind: "scrollBy", y: 300 }],
-      frames: 12,
-      interval: 200,
     },
   ],
 };

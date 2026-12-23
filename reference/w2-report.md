@@ -4,14 +4,15 @@
 
 - Three complete, different home pages are live on the branch preview at `/v/1`, `/v/2` and `/v/3`, with a side-by-side page at `/v`. Each one shows our real reel's plan becoming the cut.
 - All three pass the build, Lighthouse mobile (performance 100 / 100 / 94, accessibility 100 on all three) and both colour modes. None reaches the bar (Wow and Edge = 5): in the last round, fresh independent reviewers scored them 32, 35 and 32 out of 50 (reviews 10–12, on the final build; every fix has now had a fresh review). Wow is 2–3 on all three; Edge visible is 3 on V1 and V2 and 2 on V3. Reviewer scores move about ±3 between rounds.
+- **Wildcard `/v/4`, "The script"** (Phase 5) is done too. The page is the reel's plan in giant type, one line per screen. As each line scrolls in, its clip builds up beside it out of orange characters taken from that clip's own frame, coarse to fine and left to right. Then the real clip plays, and a cut strip at the bottom fills. One fresh review scored it 33 out of 50 (Wow 3, Edge 3). Lighthouse is 100/100.
 - The limit is the material, not the build. Adding the live site's real Cobble screen recordings lifted the scores, but reviewers then hit what is in those recordings: garbled transcript lines, the word "takes", old-brand teal. A fresh 20-second recording of the current app turning a plan into a cut is the one thing that would move Wow and Edge.
 
 ## 2. How to look
 
-- Preview (needs your Vercel login): https://website-gjma815us-cobble1.vercel.app/v, then `/v/1`, `/v/2`, `/v/3`.
+- Preview (needs your Vercel login): https://website-gjma815us-cobble1.vercel.app/v, then `/v/1`, `/v/2`, `/v/3` and the wildcard `/v/4`.
 - Or locally: `git checkout t3/w2-variants`, `npm install`, `npm run dev`, open http://localhost:3000/v.
 - Static shots: `reference/w2-shots/final/grid-desktop.png` and `grid-phone.png` (first screens side by side), and `reference/w2-shots/final/<n>/` for every width, both modes, reduced motion and the moment contact sheets.
-- What to do on each: on `/v/1` just watch the first screen. On `/v/2` scroll slowly through "Your plan, snapped to your clips." On `/v/3` let the reel play in "Its plan, and the parts it became."
+- What to do on each: on `/v/1` just watch the first screen. On `/v/2` scroll slowly through "Your plan, snapped to your clips." On `/v/3` let the reel play in "Its plan, and the parts it became." On `/v/4` scroll down one line at a time.
 
 ## 3. Each variant
 
@@ -31,6 +32,30 @@
 - **Idea:** show the receipts. A centred poster hero (on desktop, three plan lines fall into the empty phone screen and become its first frame, then it cuts to the reel), then the reel playing next to its six plan lines; the current line lights up, a filmstrip under the reel fills clip by clip, and a record shows line, times, lines played and cuts so far (n of 22, measured with ffmpeg). Then "And the app it was made in.": the two real screen recordings, big, each with a one-line record. Then a dot-matrix counter: 160 first-time downloads ("Our goal: 1,000."), with source and date.
 - **Wow set:** the hero's plan lines falling into the phone; the receipts; the counter counting up once.
 - **Strongest:** the most honest and factual page. **Weakest:** the lowest wow; reviewers called the centerpiece "subtitles next to a video".
+
+### 4 · Wildcard: The script — "Cobble cuts your clips to the plan you wrote."
+- **Idea:** the whole page is the plan. Each of the six lines takes a screen, in type as big as the headline: beat, line, timecode and what is said.
+  - When a line scrolls in, the frame beside it fills with orange characters. They are sampled from that line's real clip, in three passes from coarse to fine, each sweeping left to right (P6).
+  - Then the characters go and the real clip plays once. Nothing is ever drawn over footage (X4).
+  - A strip at the bottom of the screen ("The cut 3 of 6") fills with each line's thumbnail as it lands.
+  - Then "Six lines in. One cut out.": the joined reel plays, big, and each plan line is ticked as the reel reaches it.
+  - Line 1 builds on the first screen on desktop. No three.js: it's canvas 2D. Each pass is drawn once ahead of time, so a frame only copies part of an image.
+- **Why it's the wildcard:** it's the boldest idea I had that didn't fit 1–3. It grew out of dropped sketch 4 ("the plan in giant type becomes footage"). Its mechanic, characters becoming the actual image, is used nowhere else.
+- **Review 13** (fresh, one review as Phase 5 asks): **33/50**.
+  - Scores: Wow 3, Edge 3, Clarity 4, Product 3, Craft 3, Brand 3, Restraint 4, Conversion 4, Phone 3, Light 3.
+  - Fixed after the review:
+    - The lede no longer says Cobble "put" these clips there.
+    - The footage sits on `--footage-bg`, not a grey card with an outline.
+    - The floating closing mascot is gone (K2).
+    - The timecode moved out of the eyebrow spot.
+    - Lines got bottom room, so the cut strip no longer covers their clips.
+    - The strip stays hidden until line 1 lands.
+    - The reel is bigger.
+    - "Matches the plan" is large and only shows once the reel plays, counting from 1.
+  - Not fixed:
+    - The reviewer wanted the line's own letters to travel into the frame. That is V1's mechanic, so it would break the variance gate.
+    - On phones the first clip is below the first screen.
+    - Six builds in a row stop feeling special after the second.
 
 ## 4. Variance scores
 
@@ -132,7 +157,7 @@ Why none reaches 5 on Wow or Edge: the reviewers now score the footage itself. O
 - **Committed `docs/design/`** (the build needs its tokens) and copied the mascot files to `public/v/mascot/`.
 - **three.js** is only in V2: 135 KB gzipped, loaded after the page, skipped on reduced motion, weak devices and no WebGL.
 - **Real app recordings:** reused the live site's `public/demos/best-takes.mp4` and `dead-air.mp4` (both listed under "Works today" in `content/landing.ts`). Every use is labelled "screen recording, another project". I left out `learns-style.mp4`, because that feature is listed as "Coming soon". The recordings show the app's own "Use best takes" label; our copy says "clips", and I cropped the label out where I could.
-- **Not done:** the optional wildcard `/v/4`. I spent the time on review fixes instead.
+- **Wildcard `/v/4` built** in Phase 5, after the twelve review rounds on 1–3 levelled off. It shares only behaviour with 1–3 (download control, mascot, theme toggle, the plan data).
 
 ## 6. Optional from Peter
 
@@ -155,13 +180,14 @@ Why none reaches 5 on Wow or Edge: the reviewers now score the footage itself. O
 | /v/1 | 100 | 100 | 0.9 s | 10 ms | 0 |
 | /v/2 | 100 | 100 | 0.9 s | 40 ms | 0 |
 | /v/3 | 94 | 100 | 3.0 s | 0 ms | 0 |
+| /v/4 (wildcard) | 100 | 100 | 0.9 s | 10 ms | 0 |
 
 `npm run build` passes. `npm run lint` has 2 errors and 2 warnings, all in `app/api/waitlist/route.ts` and `components/IntroAnimation.tsx`, which this branch doesn't touch; `app/v` is clean.
 
 ## 9. What you do now
 
 **Do now:**
-1. Open https://website-gjma815us-cobble1.vercel.app/v and pick one variant (or say which parts to combine).
+1. Open https://website-gjma815us-cobble1.vercel.app/v and pick one variant, the wildcard included (or say which parts to combine).
 2. If you can, send a 20-second screen recording of Cobble turning a plan into a cut.
 
 **Optional (merge plan):** once you pick, I port that variant to `/` on a new branch off `brand-v2`, swap in your recording, and push it for a preview. `/v` stays out of production (it is noindex and can be deleted at merge).
