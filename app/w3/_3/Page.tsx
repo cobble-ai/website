@@ -61,7 +61,7 @@ export default function V3Page() {
           <div className="n3-out-in">
             <div>
               <h2 id="out-h">Out comes a reel.</h2>
-              <p>Eleven of Peter’s clips went in. Cobble cut them. Post yours, then film the next one.</p>
+              <p>Peter’s clips went in. Cobble cut them to the plan. Post yours, then film the next one.</p>
             </div>
             <Develop src="/w3/dev/reel.mp4" poster="/w3/dev/reel.jpg" alt="The finished reel: Peter talks to camera about leaving school, over shots of his morning" width={810} height={1440} order="down" pin replay="Play it again" />
           </div>
