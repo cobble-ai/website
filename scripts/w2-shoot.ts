@@ -182,17 +182,40 @@ async function main() {
   async function overflow(p: import("playwright").Page) {
     return p.evaluate(() => {
       const doc = document.documentElement;
+      const W = doc.clientWidth;
       const wide: string[] = [];
-      if (doc.scrollWidth > doc.clientWidth + 1) {
-        for (const el of Array.from(document.querySelectorAll("body *"))) {
-          const r = el.getBoundingClientRect();
-          if (r.right > doc.clientWidth + 1 && getComputedStyle(el).position !== "fixed") {
-            wide.push(`${el.tagName.toLowerCase()}.${(el as HTMLElement).className?.toString().slice(0, 40)} → ${Math.round(r.right)}`);
-            if (wide.length > 6) break;
+      // Readable text that runs past the screen edge (the pages clip sideways
+      // overflow, so the document never scrolls; check the text itself).
+      for (const el of Array.from(document.querySelectorAll("h1,h2,h3,p,a,button,li,dt,dd,summary"))) {
+        if (el.closest("[aria-hidden='true']")) continue;
+        const cs = getComputedStyle(el);
+        if (cs.visibility === "hidden" || cs.display === "none" || cs.position === "fixed") continue;
+        if (!(el.textContent ?? "").trim()) continue;
+        // Measure the text itself, not the box (boxes can be wider than their text).
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const rects = Array.from(range.getClientRects()).filter((q) => q.width > 0);
+        if (!rects.length) continue;
+        const r = { left: Math.min(...rects.map((q) => q.left)), right: Math.max(...rects.map((q) => q.right)) };
+        if (r.left < -500) continue; // visually hidden skip links
+        // Text clipped by an ancestor (ellipsis rows) only shows inside that ancestor.
+        let clip: Element | null = el;
+        let clipped = false;
+        while (clip && clip !== document.body) {
+          const o = getComputedStyle(clip).overflowX;
+          if (o === "hidden" || o === "clip") {
+            const b = clip.getBoundingClientRect();
+            if (b.right <= W + 1 && b.left >= -1) { clipped = true; break; }
           }
+          clip = clip.parentElement;
+        }
+        if (clipped) continue;
+        if (r.right > W + 1 || r.left < -1) {
+          wide.push(`${el.tagName.toLowerCase()} "${(el.textContent ?? "").trim().slice(0, 30)}" ${Math.round(r.left)}→${Math.round(r.right)}`);
+          if (wide.length > 6) break;
         }
       }
-      return { scrollWidth: doc.scrollWidth, clientWidth: doc.clientWidth, wide };
+      return { scrollWidth: doc.scrollWidth, clientWidth: W, wide };
     });
   }
 

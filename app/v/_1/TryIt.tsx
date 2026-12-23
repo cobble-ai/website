@@ -138,6 +138,10 @@ export function TryIt({ cta }: { cta: ReactNode }) {
     setChecked(N);
     setPhase("done");
     setPlaying(0);
+    // Phones: the phone is below the timeline; bring it into view for the payoff.
+    if (window.matchMedia("(max-width: 899px)").matches) {
+      v?.closest(".t-right")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
     if (v) {
       v.currentTime = 0;
       setHead(0);

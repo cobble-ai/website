@@ -34,3 +34,22 @@ Sticky stage 260vh. Plan lines in a row on top, the six real clips in a row belo
 
 ## Light mode
 Track surface-1 white blocks on off-white; characters in text at low opacity + dither-dot; footage black.
+
+## Rounds
+
+Rounds 1–3: first build, then the hero was rebuilt for the variance gate ("Your plan in." · phone · "Your reel out.").
+
+### Round 4
+Scores: Wow 4 · Edge 4 · Clarity 4 · Product 4 · Craft 3 · Brand 4 · Restraint 4 · Conversion 4 · Phone 3 · Light 4.
+Worst 3:
+1. On phones the scattered clips fly past the screen edge before the snap.
+2. The hero headline touches the dot ring at 1440.
+3. The snap is quick to miss: scrolling fast past 42% fires it while the stage is moving. It needs a beat where nothing else moves.
+
+### Round 5
+Fixed: scatter scale `--k` 0.3 on phones (clips stay on screen), column gap 420 px, desktop headline `clamp(48px, 4.4vw, 80px)` so "Your reel out." no longer runs to the screen edge at 1280/1440 (caught by the new text-edge check).
+Scores: Wow 4 · Edge 4 · Clarity 4 · Product 4 · Craft 4 · Brand 4 · Restraint 4 · Conversion 4 · Phone 4 · Light 4.
+Worst 3:
+1. The snap moment still has no held beat.
+2. The hero 3D dots finish fast; after that the hero is a static phone.
+3. The section tab bar under the nav is dense on phones.

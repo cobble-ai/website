@@ -20,3 +20,22 @@
 
 ## Light mode
 Giant type in `text`; muted lines in text-muted; dither 70%; footage black.
+
+## Rounds
+
+Rounds 1–3: first build; then the hero was rebuilt as a centred poster for the variance gate (headline "This reel was cut from its plan, in Cobble."). Round 2 removed the "PLAN → CUT" eyebrow (T10) and put the plan lines back in their original case (T6).
+
+### Round 4
+Scores: Wow 4 · Edge 4 · Clarity 4 · Product 4 · Craft 3 · Brand 4 · Restraint 4 · Conversion 4 · Phone 3 · Light 4.
+Worst 3:
+1. On phones the lede ran past the right edge (the grid track sized itself to the widest line).
+2. The falling characters land on a floor that is wider than the phone shows; fine, but the hero leaves a big empty band under the button on phones.
+3. The receipts timecodes are small and faint next to the giant plan.
+
+### Round 5
+Fixed: hero grid track `minmax(0,1fr)` (lede), and the same fix on `.af` (the phone sat 23 px right of centre on phones because the one-line plan rows widened the track). The shot script now flags any visible text past the screen edge.
+Scores: Wow 4 · Edge 4 · Clarity 4 · Product 4 · Craft 4 · Brand 4 · Restraint 4 · Conversion 4 · Phone 4 · Light 4.
+Worst 3:
+1. Wow is 4: the receipts centerpiece is honest but calm; the moment the lit line changes is the only event.
+2. The counter scrolls under the sticky nav on phones in the middle of its count.
+3. Timecodes next to the plan are too faint to read as proof.
