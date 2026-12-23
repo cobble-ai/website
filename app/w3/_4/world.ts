@@ -160,6 +160,15 @@ export const span = (p: number, a: number, b: number) => clamp((p - a) / (b - a)
 
 /** The last part of the scroll: the map stands still and the line runs through it. */
 export const TAIL = 0.06;
+/** The zoom out at the end gets more scroll than the rest: it's what the page was for.
+ *  In screens of scroll: the whole way without it, where the zoom starts and ends, and what it gets on top.
+ *  Together with it that's the height of .n4-film, less one screen. */
+const ZOOM = { wide: [14.45, 13.03, 13.4, 0.8], phone: [13.7, 12.21, 12.69, 0.6] } as const;
+export function unroll(l: Layout, raw: number) {
+  const [all, a, b, more] = l === WIDE ? ZOOM.wide : ZOOM.phone;
+  const y = raw * (all + more);
+  return (y < a ? y : y < b + more ? a + ((y - a) * (b - a)) / (b - a + more) : y - more) / all;
+}
 
 /** The board is laid out as soon as the camera starts to pull back (wide screens). */
 const PULL = [0.9592, 0.9867] as const;

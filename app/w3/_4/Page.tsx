@@ -186,7 +186,7 @@ export default function V4Page() {
             <Later data-at="0.8721" src="/w3/canvas/check-b.jpg" alt="Line 4 after: a hand typing on a keyboard" width={396} height={660} />
           </At>
 
-          <At d={[5088, 2590, 420]} m={[-167, 5940, 334]}>
+          <At d={[5088, 2590, 420]} m={[-167, 5940, 334]} className="n4-last">
             <Head mine h="Your reel is ready" p="Peter makes Cobble. These are his clips, cut by it. Post it, then film the next one." />
           </At>
           <At d={[...REEL]} m={[-131, 6106, 262]} at={0.9049} className="n4-reel n4-piece" data-map={SPOT.reel.join()} data-video="" data-until="1.1">

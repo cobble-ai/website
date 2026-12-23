@@ -1,7 +1,7 @@
 .n4 { --edge: 20px; }
 .n4 h1, .n4 h2 { font-family: var(--font-display); font-weight: 900; letter-spacing: var(--display-tracking); margin: 0; text-wrap: balance; }
 .n4 p { margin: 0; }
-.n4-film { height: 1545vh; }
+.n4-film { height: 1625vh; }
 .n4-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; cursor: grab; }
 .n4-film[data-drag] .n4-stage { cursor: grabbing; }
 .n4-stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -125,7 +125,7 @@
 .n4-said ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
 .n4-said li { font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; color: var(--text-muted); transition: color var(--dur-base) var(--ease-snap); }
 .n4-said li[data-now] { color: var(--text); }
-.n4-said { filter: opacity(var(--said, 1)); }
+.n4-said, .n4-last { filter: opacity(var(--said, 1)); }
 /* The map at the end: one name for each stop, and the line in the middle. */
 .n4-names { opacity: var(--map, 0); font-family: var(--font-display); font-weight: 900; letter-spacing: var(--display-tracking); pointer-events: none; }
 .n4-names > * { position: absolute; white-space: nowrap; line-height: 1; }
@@ -215,7 +215,7 @@
   .n4-map strong { left: -48px; top: 7100px; width: 215px; font-family: var(--font-display); font-weight: 900; font-size: 44px; line-height: 1; letter-spacing: var(--display-tracking); }
   .n4-map b { display: block; font-size: 15px; line-height: 22px; font-weight: 600; white-space: nowrap; }
   .n4-m { right: 16px; width: 64px; }
-  .n4-film { height: 1470vh; }
+  .n4-film { height: 1530vh; }
   .n4 h1 { font-size: 36px; }
   .n4-hero { gap: 16px; }
   .n4-lede { font-size: 16px; line-height: 1.35; }

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import { useReducedMotion, useScrub, useTheme } from "../_shared/hooks";
-import { CUT_AT, FAR, LINES, LIT, OUT, TAIL, PHONE, WIDE, camera, clamp, ease, mapAt, slot, span, tile, turn, words, type Layout } from "./world";
+import { CUT_AT, FAR, LINES, LIT, OUT, TAIL, PHONE, WIDE, camera, clamp, ease, mapAt, slot, span, tile, turn, unroll, words, type Layout } from "./world";
 
 type Pt = [number, number];
 const RAMP = " .:-=+*#%@";
@@ -438,8 +438,9 @@ export function Canvas({ children }: { children: ReactNode }) {
   }, [reduced, paint]);
 
   const onScrub = useCallback(
-    (raw: number) => {
+    (at: number) => {
       if (!st.current) return;
+      const raw = unroll(st.current.l, at);
       st.current.p = Math.min(1, raw / (1 - TAIL));
       st.current.tail = span(raw, 1 - TAIL, 1);
       const [x, y] = st.current.pan;
