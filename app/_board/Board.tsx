@@ -349,7 +349,7 @@ export function Board({ hero }: { hero: ReactNode }) {
 
     // 6. The cut: the playhead runs over the clips and develops them. Then you see the app it's in.
     const m = Math.max(ease(at(p, "app")), o);
-    css(q(".cb-app"), "app", "opacity", A(span(p, 0.791, 0.804)).toFixed(3));
+    css(q(".cb-app"), "app", "opacity", A(span(p, 0.797, 0.806)).toFixed(3));
     if (p > 0.578 || o > 0) strip(m);
 
     // 7. The change you ask for, and the reel.

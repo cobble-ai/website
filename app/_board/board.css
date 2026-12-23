@@ -122,6 +122,13 @@
   .cb-plans article { padding: 24px; }
 }
 
+/* Short phones: the headline and the button come first. */
+@media (max-width: 899px) and (max-height: 720px) {
+  .cb-hero { gap: 16px; }
+  .cb-hero h1 { font-size: 38px; }
+  .cb-hero .cb-small { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cb-film, .cb-stage { height: auto; }
   .cb-stage { position: static; overflow: visible; cursor: auto; touch-action: auto; }
