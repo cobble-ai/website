@@ -30,7 +30,7 @@ export type Layout = {
 
 /** When each line turns into its shot: the first slowly, the middle five in a
  *  quick volley, the last one large. */
-const TURNS = [[0.427, 0.046], [0.51, 0.042], [0.527, 0.042], [0.544, 0.042], [0.561, 0.042], [0.578, 0.042], [0.666, 0.046]] as const;
+const TURNS = [[0.427, 0.046], [0.51, 0.042], [0.527, 0.042], [0.544, 0.042], [0.561, 0.042], [0.578, 0.042], [0.657, 0.049]] as const;
 export const turn = (p: number, i: number) => clamp((p - TURNS[i][0]) / TURNS[i][1]);
 
 /** On the first screen, wide: the reel that comes out of the box (left, top, width; it's 9:16). */
@@ -64,8 +64,8 @@ export const WIDE: Layout = {
     { p: 0.8997, x: 60, y: 2600, s: 1 },
     { p: 0.9295, x: -1424, y: 2610, s: 1 },
     { p: 0.9592, x: -1424, y: 2610, s: 1 },
-    { p: 0.9867, x: 1458, y: 664, s: 0.29 },
-    { p: 1, x: 1458, y: 664, s: 0.29 },
+    { p: 0.9867, x: 1528, y: 495, s: 0.29 },
+    { p: 1, x: 1528, y: 495, s: 0.29 },
   ],
   route: [
     { pts: [[716, 112], [788, 112]], a: 0.12, b: 0.19 },
@@ -74,14 +74,15 @@ export const WIDE: Layout = {
     { pts: [[2204, 2600], [2130, 2600]], a: 0.74, b: 0.7697 },
     { pts: [[800, 2600], [740, 2600]], a: 0.8255, b: 0.8515 },
     { pts: [[-656, 2600], [-704, 2600]], a: 0.8997, b: 0.9257 },
-    // On the map one line runs through all seven, and back to the start.
-    { pts: [[760, 60], [900, 60]], a: 0.9832, b: 0.99, map: true },
-    { pts: [[2680, -110], [2820, -110]], a: 0.985, b: 0.992, map: true },
-    { pts: [[3430, 580], [3430, 970]], a: 0.987, b: 0.994, map: true },
-    { pts: [[2820, 1460], [2680, 1460]], a: 0.989, b: 0.996, map: true },
-    { pts: [[1200, 1460], [1060, 1460]], a: 0.991, b: 0.998, map: true },
-    { pts: [[120, 1460], [-24, 1460]], a: 0.993, b: 0.999, map: true },
-    { pts: [[-270, 970], [-270, 420]], a: 0.994, b: 1, map: true },
+    // On the map one line runs through all seven, into the reel. Here a and b count along the last screen of scroll.
+    { pts: [[730, -20], [880, -20]], a: 0, b: 0.08, map: true },
+    { pts: [[1574, 90], [1574, 440]], a: 0.1, b: 0.17, map: true },
+    { pts: [[1574, 440], [-444, 440]], a: 0.17, b: 0.34, map: true },
+    { pts: [[-444, 440], [-444, 570]], a: 0.34, b: 0.37, map: true },
+    { pts: [[-160, 1090], [-84, 1090]], a: 0.42, b: 0.46, map: true },
+    { pts: [[480, 1090], [556, 1090]], a: 0.5, b: 0.54, map: true },
+    { pts: [[1450, 1090], [1526, 1090]], a: 0.58, b: 0.62, map: true },
+    { pts: [[2350, 1090], [2500, 1090]], a: 0.68, b: 0.75, map: true },
   ],
   board: { x: 2660, y: 850, w: 856, h: 482, step: 0 },
   app: { x: 1180, y: 2248, w: 936, h: 705, top: 0.8635, bottom: 0.928, clips: [[232, 430], [433, 574], [577, 730], [732, 828], [831, 938], [941, 1073], [1076, 1162]].map(([a, b]) => [a / 1440, b / 1440] as const) },
@@ -90,25 +91,25 @@ export const WIDE: Layout = {
 /** Where each piece moves to on the map at the end (left, top, width), so the
  *  pictures are big enough to read and stand under their names. */
 export const SPOT = {
-  cards: [940, -400, 1700],
-  script: [2860, -400, 760],
-  cut: [1240, 1010, 1400],
-  check: [160, 978, 420],
-  fixed: [600, 978, 420],
-  reel: [-704, 1010, 640],
-  slot: (i: number) => [2860 + (i % 2) * 390, 1010 + Math.floor(i / 2) * 228, 370],
+  cards: [904, -400, 1340],
+  script: [-704, 770, 520],
+  cut: [576, 770, 850],
+  check: [1546, 739, 380],
+  fixed: [1946, 739, 380],
+  reel: [2523, -400, 1237],
+  slot: (i: number) => [-64 + (i % 2) * 270, 770 + Math.floor(i / 2) * 161, 250],
 } as const;
+/** When the line reaches stop n (1 to 7) on the map, along the last screen of scroll. */
+export const LIT = [0, 0, 0.08, 0.37, 0.46, 0.54, 0.62, 0.75] as const;
 
-/** The map at the end, on phones: name, picture, left, top. Three to the right,
- *  three back to the left, then the reel, large. */
+/** The map at the end, on phones: six steps down the left, and the reel. */
 export const MAP = [
-  ["1. You", "/w3/canvas/p-day1.jpg", -167, 7110],
-  ["2. Story", "/w3/canvas/l1.jpg", -49, 7110],
-  ["3. Script", "/w3/canvas/script.jpg", 69, 7110],
-  ["4. Clips", "/w3/canvas/l3.jpg", 69, 7236],
-  ["5. Cut", "/w3/canvas/cut.jpg", -49, 7236],
-  ["6. Check", "/w3/canvas/check.jpg", -167, 7236],
-  ["7. Reel", "/w3/canvas/reel.jpg", -167, 7362],
+  ["1. You", "/w3/canvas/p-day1.jpg"],
+  ["2. Story", "/w3/canvas/l1.jpg"],
+  ["3. Script", "/w3/canvas/script.jpg"],
+  ["4. Clips", "/w3/canvas/l3.jpg"],
+  ["5. Cut", "/w3/canvas/cut.jpg"],
+  ["6. Check", "/w3/canvas/check-b.jpg"],
 ] as const;
 
 export const PHONE: Layout = {
@@ -144,11 +145,10 @@ export const PHONE: Layout = {
     { pts: [[0, 2226], [0, 2256]], a: 0.39, b: 0.43 },
     { pts: [[0, 4290], [0, 4474]], a: 0.786, b: 0.7995 },
     { pts: [[0, 5112], [0, 5206]], a: 0.818, b: 0.8403 },
-    { pts: [[0, 5870], [0, 5926]], a: 0.89, b: 0.9108 },
+    { pts: [[0, 5908], [0, 5930]], a: 0.89, b: 0.9108 },
     { pts: [[0, 6574], [0, 7060]], a: 0.948, b: 0.9717 },
-    // From one row of the map to the next.
-    { pts: [[154, 7212], [154, 7258]], a: 0.988, b: 0.994 },
-    { pts: [[-84, 7338], [-84, 7384]], a: 0.993, b: 0.999 },
+    // On the map: down past all six, into the reel.
+    { pts: [[-60, 7156], [-60, 7620]], a: 0, b: 0.75, map: true },
   ],
   board: { x: -167, y: 2538, w: 334, h: 188, step: 276 },
   app: { x: -167, y: 4622, w: 334, h: 474, top: 0.9436, bottom: 0.9937, clips: [[4, 214], [217, 366], [370, 531], [533, 635], [637, 751], [754, 894], [896, 987]].map(([a, b]) => [a / 1000, b / 1000] as const) },
@@ -156,6 +156,9 @@ export const PHONE: Layout = {
 
 export const ease = (t: number) => t * t * (3 - 2 * t);
 export const span = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
+
+/** The last part of the scroll: the map stands still and the line runs through it. */
+export const TAIL = 0.06;
 
 /** The board is laid out as soon as the camera starts to pull back (wide screens). */
 const PULL = [0.9592, 0.9867] as const;

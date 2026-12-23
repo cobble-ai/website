@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import { useReducedMotion, useScrub, useTheme } from "../_shared/hooks";
-import { CUT_AT, FAR, LINES, OUT, PHONE, WIDE, camera, clamp, ease, mapAt, slot, span, tile, turn, words, type Layout } from "./world";
+import { CUT_AT, FAR, LINES, LIT, OUT, TAIL, PHONE, WIDE, camera, clamp, ease, mapAt, slot, span, tile, turn, words, type Layout } from "./world";
 
 const RAMP = " .:-=+*#%@";
 const MONO = '"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace';
@@ -47,9 +47,10 @@ export function Canvas({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
   const cv = useRef<HTMLCanvasElement>(null);
+  const ink = useRef<{ theme: string; dot: string; text: string; face: string } | null>(null);
   const reduced = useReducedMotion();
   const theme = useTheme();
-  const st = useRef<{ p: number; pan: Pt; tones: number[][]; /** Where each printed letter of each line stands. */ letters: [number, number, string][][]; /** The first screen: the told line, and the frame its letters fill. */ told: { at: [number, number, string][]; box: { x: number; y: number; w: number; h: number }; fs: number; /** The right edge of the box it was typed in. */ edge: number } | null; intro: number; toldTones: number[]; l: Layout; paths: Pt[][]; webs: { pts: Pt[]; word: string; side: number; el: HTMLElement }[]; stops: { el: HTMLElement; x: number }[] } | null>(null);
+  const st = useRef<{ p: number; /** The last screen of scroll, 0 to 1. */ tail: number; pan: Pt; tones: number[][]; /** Where each printed letter of each line stands. */ letters: [number, number, string][][]; /** The first screen: the told line, and the frame its letters fill. */ told: { at: [number, number, string][]; box: { x: number; y: number; w: number; h: number }; fs: number; /** The right edge and the bottom of the box it was typed in. */ edge: number; foot: number } | null; intro: number; toldTones: number[]; l: Layout; paths: Pt[][]; webs: { pts: Pt[]; word: string; side: number; el: HTMLElement }[]; stops: { el: HTMLElement; x: number }[] } | null>(null);
 
   const paint = useCallback(() => {
     const s = st.current;
@@ -83,6 +84,17 @@ export function Canvas({ children }: { children: ReactNode }) {
         const at = (n: string) => parseFloat(el.style.getPropertyValue(n));
         el.style.transform = map ? `translate(${(x - at("--x")) * map}px,${(y - at("--y")) * map}px) scale(${1 + (wd / at("--w") - 1) * map})` : "";
       });
+    // The map: the line lights one step after the other, and the reel plays from the top when it gets there.
+    w.querySelectorAll<HTMLElement>("[data-step]").forEach((el) => el.toggleAttribute("data-dim", p > 0.97 && s.tail < LIT[Number(el.dataset.step)]));
+    const end = s.tail >= LIT[7];
+    if (end !== w.hasAttribute("data-end")) {
+      w.toggleAttribute("data-end", end);
+      const v = w.querySelector<HTMLVideoElement>(l === WIDE ? ".n4-reel video" : ".n4-map video");
+      if (v && end) {
+        v.currentTime = 0;
+        v.play().catch(() => {});
+      }
+    }
     // At a stop only that stop is on screen: whatever belongs to the next one waits.
     s.stops.forEach(({ el, x }) => el.toggleAttribute("data-away", l === WIDE && !map && Math.abs(x - cam.x) > (el.classList.contains("n4-src") ? 1000 : 640)));
 
@@ -101,6 +113,7 @@ export function Canvas({ children }: { children: ReactNode }) {
     w.querySelectorAll<HTMLElement>("[data-scrub]").forEach((el) => {
       const v = el.querySelector("video");
       const [a, b, t0, t1, cutA, cutB] = el.dataset.scrub!.split(",").map(Number);
+      el.toggleAttribute("data-done", p >= b);
       if (!v || p < a - 0.12 || p > b + 0.12) return;
       if (v.preload !== "auto") v.preload = "auto";
       // The app's own second of thinking is skipped.
@@ -113,10 +126,14 @@ export function Canvas({ children }: { children: ReactNode }) {
     w.querySelectorAll<HTMLElement>("[data-slot]").forEach((el) => {
       const i = Number(el.dataset.slot);
       const on = turn(p, i) > 0.94;
-      if (on === el.hasAttribute("data-on")) return;
+      const box = slot(l, i);
+      // A clip that has left the screen stops: phones have one decoder to spare, not five.
+      const live = on && p < CUT_AT[0] && (box.y + box.h) * k + oy > 0 && box.y * k + oy < vh;
+      if (on === el.hasAttribute("data-on") && live === el.hasAttribute("data-live")) return;
       el.toggleAttribute("data-on", on);
+      el.toggleAttribute("data-live", live);
       const v = el.querySelector("video");
-      if (on && p < CUT_AT[0]) v?.play().catch(() => {});
+      if (live) v?.play().catch(() => {});
       else v?.pause();
     });
     w.querySelectorAll<HTMLElement>("[data-tile]").forEach((el) => {
@@ -138,27 +155,33 @@ export function Canvas({ children }: { children: ReactNode }) {
     const g = c.getContext("2d")!;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, vw, vh);
-    const css = getComputedStyle(c);
-    const orange = css.getPropertyValue("--dither-dot");
+    // Reading styles makes the browser lay the page out again: once per colour mode is enough.
+    if (ink.current?.theme !== theme) {
+      const css = getComputedStyle(c);
+      ink.current = { theme, dot: css.getPropertyValue("--dither-dot"), text: css.getPropertyValue("--accent-text"), face: css.fontFamily };
+    }
+    const { dot: orange, text: accent, face } = ink.current;
     const X = (x: number) => x * k + ox;
     const Y = (y: number) => y * k + oy;
     const seen = (x: number, y: number) => x > -20 && x < vw + 20 && y > -20 && y < vh + 20;
     g.fillStyle = orange;
     const R = Math.max(1.1, 2.1 * Math.min(1, k * 1.2));
-    const line = (pts: Pt[], t: number, gap?: { x: number; y: number; w: number }) => {
+    const line = (pts: Pt[], t: number, gap?: { x: number; y: number; w: number }, r = R) => {
       const n = Math.floor(pts.length * t);
       const skip = k < 0.45 ? 2 : 1;
+      g.beginPath();
       for (let i = 0; i < n; i += skip) {
         const [x, y] = [X(pts[i][0]), Y(pts[i][1])];
         if (!seen(x, y) || (gap && Math.abs(x - gap.x) < gap.w && Math.abs(y - gap.y) < 13)) continue;
-        g.beginPath();
-        g.arc(x, y, R, 0, 7);
-        g.fill();
+        g.moveTo(x + r, y);
+        g.arc(x, y, r, 0, 7);
       }
+      g.fill();
     };
     s.paths.forEach((pts, i) => {
-      g.globalAlpha = l.route[i].map ? map : 1 - map;
-      if (g.globalAlpha) line(pts, ease(span(p, l.route[i].a, l.route[i].b)));
+      const r = l.route[i];
+      g.globalAlpha = r.map ? 1 : 1 - map;
+      if (g.globalAlpha) line(pts, r.map ? span(s.tail, r.a, r.b) : ease(span(p, r.a, r.b)), undefined, r.map && l === WIDE ? 1.7 : R);
     });
     // The web of sources: lines come in, then words travel along them to the chat.
     // They stand further out while the camera is back, so a word has room on its line.
@@ -185,7 +208,7 @@ export function Canvas({ children }: { children: ReactNode }) {
       const at = pts[Math.floor((l === WIDE ? 0.24 + t * 0.4 : 0.2 + t * 0.55) * (n + far))];
       const [x, y] = [X(at[0]), Y(at[1])];
       line(pts, 1, { x, y, w: g.measureText(word).width / 2 + 8 });
-      g.fillStyle = css.getPropertyValue("--accent-text");
+      g.fillStyle = accent;
       g.fillText(word, x, y);
       g.fillStyle = orange;
     });
@@ -198,6 +221,8 @@ export function Canvas({ children }: { children: ReactNode }) {
       // A dark clip would be a solid block of ink on the light page: hold the average down.
       const mean = isLight ? tones.reduce((a, v) => a + Math.pow(1 - v, 1.2), 0) / tones.length : 0;
       const hold = mean > 0.5 ? 0.5 / mean : 1;
+      const round = new Path2D(); // all the dots at once
+      let font = "";
       for (let y = 0; y < rows; y++)
         for (let x = 0; x < cols; x++) {
           const n = y * cols + x;
@@ -219,16 +244,18 @@ export function Canvas({ children }: { children: ReactNode }) {
           const glyph = f < 0.6 ? letter : RAMP[Math.floor(clamp(v, 0, 0.999) * 10)];
           const toDot = span(t, 0.74, 0.9);
           if (toDot > rnd) {
-            g.beginPath();
-            g.arc(px, py, Math.sqrt(clamp(v)) * cw * 0.5 * k, 0, 7);
-            g.fill();
+            const r = Math.sqrt(clamp(v)) * cw * 0.5 * k;
+            round.moveTo(px + r, py);
+            round.arc(px, py, r, 0, 7);
           } else {
-            const size = fs + (Math.max(6, ch * (isLight ? 1.3 : 1.15)) - fs) * Math.min(1, f * 5);
-            g.font = f < 0.2 ? `500 ${size * k}px ${css.fontFamily}` : `${isLight ? 700 : 500} ${size * k}px ${MONO}`;
+            const size = Math.round((fs + (Math.max(6, ch * (isLight ? 1.3 : 1.15)) - fs) * Math.min(1, f * 5)) * k * 2) / 2;
+            const want = f < 0.2 ? `500 ${size}px ${face}` : `${isLight ? 700 : 500} ${size}px ${MONO}`;
+            if (want !== font) g.font = font = want;
             g.fillText(glyph, px, py);
           }
         }
       g.globalAlpha = 1;
+      g.fill(round);
     };
     // A line becomes a shot.
     LINES.forEach((ln, i) => {
@@ -253,6 +280,16 @@ export function Canvas({ children }: { children: ReactNode }) {
           g.arc(X(x), Y(y), R, 0, 7);
           g.fill();
         }
+        g.globalAlpha = 1;
+      } else if (l !== WIDE && p > 0.04 && p < 0.3) {
+        // On a phone the box and the clip are joined once the button has left.
+        g.globalAlpha = span(p, 0.045, 0.06);
+        g.beginPath();
+        for (let y = s.told.foot; y < s.told.box.y - 6; y += 10) {
+          g.moveTo(X(0) + R, Y(y));
+          g.arc(X(0), Y(y), R, 0, 7);
+        }
+        g.fill();
         g.globalAlpha = 1;
       }
       const [cols, rows] = l === WIDE ? [OC, OR] : [COLS, ROWS];
@@ -315,7 +352,8 @@ export function Canvas({ children }: { children: ReactNode }) {
         const box = { x: bx, y: by, w: bw, h: l === WIDE ? (bw * 16) / 9 : (bw * 9) / 16 };
         out.style.translate = `${box.x - parseFloat(out.style.getPropertyValue(l === WIDE ? "--x" : "--mx"))}px ${box.y - parseFloat(out.style.getPropertyValue(l === WIDE ? "--y" : "--my"))}px`;
         const at = old?.told?.at.length && old.p > 0.02 ? old.told.at : measure(say, world.current!.getBoundingClientRect());
-        told = { at, box, fs: parseFloat(getComputedStyle(say).fontSize), edge: (hero?.querySelector<HTMLElement>(".n4-chat")?.offsetWidth ?? 750) / 2 + 6 };
+        const chat = hero!.querySelector<HTMLElement>(".n4-chat")!;
+        told = { at, box, fs: parseFloat(getComputedStyle(say).fontSize), edge: chat.offsetWidth / 2 + 6, foot: chat.offsetTop + chat.offsetHeight - half + 10 };
       }
       const stops = Array.from(world.current?.querySelectorAll<HTMLElement>(":scope > .n4-at") ?? []).map((el) => ({ el, x: el.offsetLeft + el.offsetWidth / 2 }));
       // The printed letters, measured, in canvas pixels.
@@ -334,7 +372,7 @@ export function Canvas({ children }: { children: ReactNode }) {
           return [[el.offsetLeft + p.offsetLeft + ((q.left + q.right) / 2 - box.left) / z, el.offsetTop + p.offsetTop + ((q.top + q.bottom) / 2 - box.top) / z, ch]];
         });
       });
-      st.current = { stops, letters, told, intro: old?.intro ?? 0, toldTones: old?.toldTones ?? [], p: old?.p ?? 0, pan: [0, 0], tones: old?.tones ?? [], l, paths: l.route.map((r) => dots(r.pts, 10)), webs };
+      st.current = { stops, letters, told, intro: old?.intro ?? 0, toldTones: old?.toldTones ?? [], p: old?.p ?? 0, tail: old?.tail ?? 0, pan: [0, 0], tones: old?.tones ?? [], l, paths: l.route.map((r) => dots(r.pts, 10)), webs };
       paint();
     };
     setup();
@@ -384,9 +422,10 @@ export function Canvas({ children }: { children: ReactNode }) {
   }, [reduced, paint]);
 
   const onScrub = useCallback(
-    (p: number) => {
+    (raw: number) => {
       if (!st.current) return;
-      st.current.p = p;
+      st.current.p = Math.min(1, raw / (1 - TAIL));
+      st.current.tail = span(raw, 1 - TAIL, 1);
       const [x, y] = st.current.pan;
       st.current.pan = [x * 0.86, y * 0.86]; // a panned canvas drifts back as you scroll on
       if (!reduced) paint();
