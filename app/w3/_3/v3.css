@@ -1,0 +1,13 @@
+.n3 { --edge: clamp(20px, 3.4vw, 56px); overflow-x: clip; }
+.n3 h1, .n3 h2 { font-family: var(--font-display); font-weight: 900; letter-spacing: -0.04em; margin: 0; }
+.n3 p { margin: 0; }
+.n3-hero { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 0.66fr) minmax(0, 1fr); }
+.n3-pic { position: relative; grid-column: 2; grid-row: 1; background: var(--bg); overflow: hidden; cursor: crosshair; }
+.n3-pic video, .n3-pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.n3-pic video { object-fit: cover; object-position: 50% 50%; opacity: 0; }
+.n3-pic[data-still] video { opacity: 1; }
+.n3-pic[data-still] canvas { display: none; }
+.n3-band { grid-column: 1; grid-row: 1; padding: 28px 0 40px var(--edge); display: flex; flex-direction: column; justify-content: space-between; z-index: 1; }
+.n3 h1 { font-size: clamp(56px, 8.1vw, 150px); line-height: 0.88; margin-left: -0.04em; }
+.n3-band p { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.4; max-width: 34ch; margin-bottom: 24px; }
+@media (max-width: 860px) { .n3-hero { display: flex; flex-direction: column; } .n3-pic { height: 52svh; } .n3-band { padding: 18px var(--edge) 24px; gap: 14px; } .n3 h1 { font-size: 15.6vw; } }

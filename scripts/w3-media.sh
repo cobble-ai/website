@@ -79,3 +79,13 @@ subprocess.run(["ffmpeg","-v","error","-y","-i","public/w3/day/s/%02d.jpg","-vf"
 print("export const DAY_CUTS =",json.dumps(cuts))
 PY
 echo cuts done
+
+# --- "Serial underachiever" (9 Sep), for /w3/3: the globe and the magnifying glass.
+# Cropped to the part of the picture with no captions on it.
+mkdir -p $OUT/dev
+cut DdDyyMxpeB0 6.84 1.76 "crop=1080:980:0:400" 23 dev/globe 6
+cut DdDyyMxpeB0 29.70 1.04 "crop=1080:850:0:530" 23 dev/glass 6
+
+# The same reel from the kept line on, for the hero of /w3/1.
+cut De_zhchzRbR 5.1 23.5 "$LEFT" 27 left/on 15
+still De_zhchzRbR 6.0 "$LEFT" left/kept-face

@@ -31,6 +31,9 @@ export const LEFT = {
   duration: 28.6,
   kept: "/w3/left/kept.mp4",
   keptPoster: "/w3/left/kept.jpg",
+  /** The reel from the kept line to the end (23.5 s), and a still of the line. */
+  on: "/w3/left/on.mp4",
+  onPoster: "/w3/left/kept-face.jpg",
   /** When the kept line starts in the reel. */
   keptAt: 5.1,
 } as const;

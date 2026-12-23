@@ -1,0 +1,8 @@
+@import "/docs/design/tokens/tokens.css";
+@font-face{font-family:"Nunito";font-weight:900;src:url(/public/fonts/nunito-latin-900-normal.woff2)}
+@font-face{font-family:"Geist";font-weight:400;src:url(/public/fonts/geist-sans-latin-400-normal.woff2)}
+@font-face{font-family:"Geist";font-weight:600;src:url(/public/fonts/geist-sans-latin-600-normal.woff2)}
+@font-face{font-family:"Geist Mono";font-weight:400;src:url(/public/fonts/geist-mono-latin-400-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--text);font:400 17px/1.5 Geist;height:900px;width:1440px;overflow:hidden;position:relative}
+h1{font:900 104px/.95 Nunito;letter-spacing:-.03em}.btn{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:600;padding:14px 24px;border-radius:14px}
+.m{font:400 13px "Geist Mono"}.mut{color:var(--text-muted)}img,video,canvas{display:block}

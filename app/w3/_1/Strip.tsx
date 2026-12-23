@@ -1,0 +1,142 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { FUMBLES, KEPT_LINE, LEFT } from "@/content/w3";
+import { useReducedMotion, useSeenOnce, useTheme } from "../_shared/hooks";
+import { halftone } from "./halftone";
+
+// The centerpiece. Six real clips of one line, side by side. The five fumbles
+// play in turn, each turns into dots and folds up; the good one opens out into
+// the reel it ended up in. Plays once. Before the script runs, and with
+// reduced motion, the picture already makes sense as a still.
+const MOVE = 900;
+const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+export function Strip() {
+  const [root, seen] = useSeenOnce<HTMLDivElement>(0.3);
+  const reduced = useReducedMotion();
+  const theme = useTheme();
+  const [now, setNow] = useState(-1); // which clip is playing
+  const [gone, setGone] = useState(0); // how many have turned into dots
+  const [open, setOpen] = useState(false); // the good one has opened out
+  const [ended, setEnded] = useState(false);
+  const vids = useRef<(HTMLVideoElement | null)[]>([]);
+  const dots = useRef<(HTMLCanvasElement | null)[]>([]);
+  const reel = useRef<HTMLVideoElement>(null);
+  const run = useRef(0);
+
+  const goneNow = reduced ? 5 : gone;
+  const openNow = reduced || open;
+
+  // The dot pictures, from each clip's own still.
+  useEffect(() => {
+    let live = true;
+    const draw = () =>
+      FUMBLES.forEach((f, i) => {
+        const c = dots.current[i];
+        if (!c) return;
+        const im = new Image();
+        im.src = f.poster;
+        im.decode().then(() => live && halftone(c, im, im.naturalWidth, im.naturalHeight, theme), () => {});
+      });
+    draw();
+    window.addEventListener("resize", draw);
+    return () => {
+      live = false;
+      window.removeEventListener("resize", draw);
+    };
+  }, [theme]);
+
+  const play = useCallback(async () => {
+    const me = ++run.current;
+    const mine = () => me === run.current;
+    setOpen(false);
+    setGone(0);
+    setEnded(false);
+    const r = reel.current;
+    if (r) {
+      r.preload = "auto";
+      r.pause();
+      r.currentTime = 0.9;
+    }
+    await wait(500);
+    for (let i = 0; i < FUMBLES.length; i++) {
+      if (!mine()) return;
+      const v = vids.current[i];
+      setNow(i);
+      if (v) {
+        v.currentTime = 0;
+        await Promise.race([v.play().catch(() => {}), wait(700)]);
+        await Promise.race([new Promise<void>((res) => v.addEventListener("ended", () => res(), { once: true })), wait(FUMBLES[i].s * 1000 + 350)]);
+        v.pause();
+      }
+      if (!mine()) return;
+      setGone(i + 1);
+    }
+    setNow(5);
+    await wait(260);
+    if (!mine()) return;
+    setOpen(true);
+    if (r) {
+      r.currentTime = 0;
+      await wait(MOVE * 0.45);
+      if (mine()) r.play().catch(() => {});
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!seen || reduced) return;
+    const t = setTimeout(play, 50);
+    return () => {
+      clearTimeout(t);
+      run.current++;
+    };
+  }, [seen, reduced, play]);
+
+  // The reel stops when it leaves the screen, and carries on when it's back.
+  useEffect(() => {
+    const el = root.current;
+    const v = reel.current;
+    if (!el || !v || !open || reduced) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) v.pause();
+      else if (!v.ended && v.currentTime > 0) v.play().catch(() => {});
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [open, reduced, root]);
+
+  return (
+    <div className="n1-strip-wrap" ref={root}>
+      <div className="n1-strip" data-open={openNow || undefined}>
+        {FUMBLES.map((f, i) => (
+          <figure key={f.src} className="n1-cell" data-gone={i < goneNow || undefined} data-now={(now === i && i >= goneNow) || undefined} style={{ "--i": i } as React.CSSProperties}>
+            <div className="n1-pic">
+              <canvas ref={(el) => void (dots.current[i] = el)} aria-hidden="true" />
+              <video ref={(el) => void (vids.current[i] = el)} src={f.src} poster={f.poster} muted playsInline preload="none" width={640} height={640} aria-label={`Peter, on camera, gets as far as: ${f.said}`} />
+            </div>
+            <figcaption>“{f.said}”</figcaption>
+          </figure>
+        ))}
+        <figure className="n1-cell n1-kept" data-now={openNow || undefined}>
+          <div className="n1-pic">
+            <video ref={reel} src={LEFT.on} poster={LEFT.onPoster} muted playsInline preload="none" width={1080} height={608} onEnded={() => setEnded(true)} aria-label={`The good one, playing on into the finished reel. Peter says: ${KEPT_LINE}`} />
+          </div>
+          <figcaption>“{KEPT_LINE}”</figcaption>
+        </figure>
+      </div>
+      <div className="n1-strip-foot">
+        <p>One line of Peter’s reel about leaving school: five of the clips that didn’t work, and the one that did.</p>
+        {reduced ? (
+          <button type="button" className="n1-quiet" onClick={() => (reel.current?.paused ? reel.current.play() : reel.current?.pause())}>
+            Play or pause the reel
+          </button>
+        ) : (
+          <button type="button" className="n1-quiet" data-on={ended || undefined} tabIndex={ended ? 0 : -1} aria-hidden={!ended} onClick={play}>
+            Watch it again
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
