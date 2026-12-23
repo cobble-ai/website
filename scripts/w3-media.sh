@@ -38,14 +38,17 @@ for s in "19.32 1.14" "20.54 0.70" "21.30 0.56" "21.94 1.02" "23.03 0.47"; do
   i=$((i+1))
 done
 
-# --- The app in his hand, same demo.
-P="scale=900:900"
-cut DgKvDvxsQDm 26.55 4.30 "$P" 25 demo/add
-cut DgKvDvxsQDm 31.05 3.30 "$P" 25 demo/asks
-cut DgKvDvxsQDm 34.42 6.30 "$P" 25 demo/cut
+# --- The app in his hand, same demo. Close on the phone, above the demo's own captions.
+P="crop=680:840:200:0"; P3="crop=776:958:146:0,scale=680:840"
+cut DgKvDvxsQDm 27.60 1.62 "$P" 23 demo/add
+cut DgKvDvxsQDm 31.05 3.30 "$P" 23 demo/asks
+cut DgKvDvxsQDm 34.45 0.78 "$P3" 22 demo/cut 6
 still DgKvDvxsQDm 28.6 "$P" demo/add
 still DgKvDvxsQDm 31.9 "$P" demo/asks
-still DgKvDvxsQDm 36.2 "$P" demo/cut
+still DgKvDvxsQDm 35.2 "$P3" demo/cut
+# The real app screens, cropped to the part being talked about.
+for v in "editor tl 0 1186 940 772" "captions cap 0 240 940 860" "export out 0 1016 940 570"; do set -- $v
+node -e 'const [s,o,l,t,w,h]=process.argv.slice(1);require("sharp")(`public/w3/ui/${s}.webp`).extract({left:+l,top:+t,width:+w,height:+h}).webp({quality:90}).toFile(`public/w3/ui/${o}.webp`)' $1 $2 $3 $4 $5 $6; done
 # Before/after of one line in the app's preview (picture only).
 cut DgKvDvxsQDm 66.42 1.3 "crop=1060:596:10:246" 23 demo/line-before 15
 cut DgKvDvxsQDm 68.70 1.3 "crop=1060:596:10:220" 23 demo/line-pop 15
@@ -93,8 +96,6 @@ for t in 0.6 1.6 2.6 3.3 4.1 4.8 6.9 7.6 8.3 9.0 9.8 10.6 11.2 11.9 12.6 13.6 14
 done
 ffmpeg -v error -y -i "$W/%02d.png" -vf "tile=8x6" -frames:v 1 -q:v 5 public/w3/dev/wall.jpg
 # The reel the founders say was edited in Cobble (public/hero/main.mp4), cropped to its two phones.
-ffmpeg -v error -y -ss 1.3 -t 14 -i public/hero/main.mp4 -an -vf "crop=720:760:0:130" -c:v libx264 -crf 28 -preset slow -pix_fmt yuv420p -movflags +faststart -g 30 public/w3/dev/out.mp4
-ffmpeg -v error -y -ss 0.05 -i public/w3/dev/out.mp4 -frames:v 1 -q:v 4 public/w3/dev/out.jpg
 # The two edits of one line, at the moment they rest on.
 for a in pop red; do ffmpeg -v error -y -ss 0.22 -i public/w3/demo/line-$a.mp4 -frames:v 1 -q:v 3 public/w3/dev/$a.jpg; done
 
@@ -106,4 +107,12 @@ node -e 'require("sharp")("assets-in/sheet-l.jpg").webp({quality:78}).toFile("pu
 # editor without its chat column (whole, then viewer and timeline for phones).
 ffmpeg -nostdin -v error -y -ss 15.34 -t 1.5 -i assets-in/instagram/DdDyyMxpeB0.mp4 -an -vf "crop=1080:1200:0:140,scale=1000:-2" -c:v libx264 -pix_fmt yuv420p -preset slow -crf 22 -g 15 -movflags +faststart public/w3/dev/chair.mp4
 ffmpeg -nostdin -v error -y -ss 0.35 -i public/w3/dev/chair.mp4 -frames:v 1 -q:v 3 public/w3/dev/chair.jpg
-node -e 'const s=require("sharp"),p="assets-in/w3-app/stills/full-editor-dark.png",c=(l,t,w,h,o)=>s(p).extract({left:l,top:t,width:w,height:h}).webp({quality:86}).toFile("public/w3/dev/"+o+".webp");c(706,160,2162,1628,"mac");c(1352,160,938,1096,"mac-view");c(1048,1346,1420,336,"mac-line")'
+
+# --- Real recordings for /w3/3: the phone, the Mac editor playing a cut, and the cut it exported.
+R=assets-in/w3-app; O=public/w3/dev; V="-an -c:v libx264 -pix_fmt yuv420p -preset slow -movflags +faststart"
+ffmpeg -nostdin -v error -y -ss 0.45 -i $R/play-dark.raw.mp4 -vf "crop=2162:1628:706:160,scale=1440:-2,fps=30" $V -crf 27 -g 60 $O/mac.mp4
+ffmpeg -nostdin -v error -y -ss 0.45 -i $R/play-dark.raw.mp4 -filter_complex "[0:v]fps=30,split[a][b];[a]crop=938:1096:1352:160,scale=900:-2[v];[b]crop=1420:336:1048:1346,scale=900:-2,pad=900:ih+12:0:12:0x121110[t];[v][t]vstack" $V -crf 27 -g 60 $O/mac-s.mp4
+ffmpeg -nostdin -v error -y -ss 0.42 -i $R/export-dark.mp4 -vf "scale=810:-2,fps=30" $V -crf 27 -g 60 $O/reel.mp4
+printf "file '%s'\nfile '%s'\n" "$PWD/public/w3/demo/asks.mp4" "$PWD/public/w3/demo/cut.mp4" > /tmp/w3-ask.txt
+ffmpeg -nostdin -v error -y -f concat -safe 0 -i /tmp/w3-ask.txt $V -crf 21 -g 30 $O/ask.mp4
+for f in mac mac-s reel ask; do ffmpeg -nostdin -v error -y -i $O/$f.mp4 -frames:v 1 -q:v 4 $O/$f.jpg; done

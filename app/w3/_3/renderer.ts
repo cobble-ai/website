@@ -21,6 +21,7 @@ uniform float light;   // 1 = light mode
 uniform float gain;
 uniform vec3 ink, bg;
 uniform float macro;
+uniform float faint;   // how strong the ink is before anything has developed
 vec2 cover(vec2 u){ return (u-.5)*fit + .5 + focus; }
 float lum(vec2 u){ vec3 c = texture(vid, clamp(cover(u),0.001,.999)).rgb; return dot(c, vec3(.3,.59,.11)); }
 float avg(vec2 c, float s){ // four taps across the cell
@@ -51,7 +52,7 @@ void main(){
   d = d<=0. ? 0. : d>=1. ? 1. : clamp(d+j, .001, .999);
   vec3 clean = texture(vid, clamp(cover(uv),0.001,.999)).rgb;
   vec3 c;
-  if(d < .26) c = mix(bg, ink, glyph(px, macro, 1.));
+  if(d < .26) c = mix(bg, ink, glyph(px, macro, mix(faint, 1., smoothstep(0., .2, d))));
   else if(d < .52) c = mix(bg, ink, glyph(px, macro*.5, 1.));
   else if(d < .80){
     float s = macro/3.; vec2 g = floor(px/s); vec2 f = fract(px/s)-.5;
@@ -63,7 +64,7 @@ void main(){
 }`;
 
 export type Source = HTMLVideoElement | HTMLImageElement | HTMLCanvasElement;
-export type RendererOptions = { gain?: number; focusX?: number; focusY?: number; macro?: number };
+export type RendererOptions = { gain?: number; focusX?: number; focusY?: number; macro?: number; faint?: number; /** Draw on black in both modes: for the app's own dark screens. */ dark?: boolean };
 
 export class Renderer {
   readonly gl: WebGL2RenderingContext;
@@ -107,7 +108,7 @@ export class Renderer {
     const loc = gl.getAttribLocation(this.prog, "p");
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    for (const n of ["vid", "atlas", "dev", "res", "fit", "focus", "grid", "light", "gain", "ink", "bg", "macro"]) this.u[n] = gl.getUniformLocation(this.prog, n);
+    for (const n of ["vid", "atlas", "dev", "res", "fit", "focus", "grid", "light", "gain", "ink", "bg", "macro", "faint"]) this.u[n] = gl.getUniformLocation(this.prog, n);
     const tex = (filter: number) => {
       const t = gl.createTexture()!;
       gl.bindTexture(gl.TEXTURE_2D, t);
@@ -228,7 +229,7 @@ export class Renderer {
       const v = cs.getPropertyValue(n).trim();
       return [1, 3, 5].map((i) => parseInt(v.slice(i, i + 2), 16) / 255) as [number, number, number];
     };
-    const bg = hex("--bg");
+    const bg = hex(this.opt.dark ? "--footage-bg" : "--bg");
     const isLight = bg[0] > 0.5;
     const ca = this.w / this.h;
     const va = sw / sh;
@@ -238,6 +239,7 @@ export class Renderer {
     gl.uniform2f(u.focus, ((1 - fit[0]) / 2) * (this.opt.focusX ?? 0), ((1 - fit[1]) / 2) * (this.opt.focusY ?? 0));
     gl.uniform2f(u.grid, this.cols, this.rows);
     gl.uniform1f(u.macro, this.macro);
+    gl.uniform1f(u.faint, this.opt.faint ?? 1);
     // The grid may not divide the picture exactly; sample it in cells, not in uv.
     gl.uniform1f(u.light, isLight ? 1 : 0);
     gl.uniform1f(u.gain, this.opt.gain ?? 1.25);

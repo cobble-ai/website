@@ -33,14 +33,14 @@ export function Steps() {
               <h3>{s.h}</h3>
               <p>{s.p}</p>
             </div>
-            <Clip className="n1-step-in" src={`/w3/demo/${s.id}.mp4`} poster={`/w3/demo/${s.id}.jpg`} label={s.alt} width={900} height={900} />
+            <Clip className="n1-step-in" src={`/w3/demo/${s.id}.mp4`} poster={`/w3/demo/${s.id}.jpg`} label={s.alt} width={680} height={840} />
           </li>
         ))}
       </ol>
       <div className="n1-steps-pic" aria-hidden="true">
         {STEPS.map((s, i) => (
           <div key={s.id} data-on={at === i || undefined}>
-            <Clip src={`/w3/demo/${s.id}.mp4`} poster={`/w3/demo/${s.id}.jpg`} label={s.alt} width={900} height={900} play={at === i} />
+            <Clip src={`/w3/demo/${s.id}.mp4`} poster={`/w3/demo/${s.id}.jpg`} label={s.alt} width={680} height={840} play={at === i} />
           </div>
         ))}
       </div>

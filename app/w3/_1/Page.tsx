@@ -1,9 +1,8 @@
 import { APP_FACTS } from "@/content/w3";
 import { Download } from "../../v/_shared/Download";
 import { ThemeToggle } from "../../v/_shared/ThemeToggle";
-import { FAQ, FOOTER_LINKS, FOUNDERS, PLANS, PRICES, PRICING_SMALL, PRO_OFFER, REQUIRES } from "../_shared/facts";
-import { Change } from "./Change";
-import { Once } from "./Once";
+import { FAQ, FOOTER_LINKS, FOUNDERS, PLANS, PRICING_SMALL, PRO_OFFER, REQUIRES } from "../_shared/facts";
+import { Seconds } from "./Seconds";
 import { Steps } from "./Steps";
 import { Strip } from "./Strip";
 import { TopBar } from "./TopBar";
@@ -30,14 +29,10 @@ function Shot({ src, alt }: { src: string; alt: string }) {
   );
 }
 
-function CountDots({ n }: { n: number }) {
-  return (
-    <div className="n1-count" data-n={n} aria-hidden="true">
-      {Array.from({ length: n }, (_, i) => (
-        <i key={i} style={{ "--i": i } as React.CSSProperties} />
-      ))}
-    </div>
-  );
+/** A real app screen, cropped to the part being talked about. */
+function Part({ src, alt, h }: { src: string; alt: string; h: number }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className="n1-part" src={`/w3/ui/${src}.webp`} alt={alt} width={940} height={h} loading="lazy" decoding="async" />;
 }
 
 export default function V1Page() {
@@ -53,9 +48,12 @@ export default function V1Page() {
             You said it ten times. <span>Cobble keeps the good one.</span>
           </h1>
           <div className="n1-hero-row">
-            <p>Drop in your clips. Cobble picks the best ones and cuts the reel, on your iPhone.</p>
-            <div data-main-cta>
+            <p>Cobble is the iPhone app that cuts your clips into a reel. It picks the best ones, takes out the pauses and adds the captions.</p>
+            <div className="n1-hero-cta" data-main-cta>
               <Download id="hero-dl" />
+              <p className="n1-free">
+                Free to download. <span>{REQUIRES}.</span>
+              </p>
             </div>
           </div>
           <Strip />
@@ -72,74 +70,63 @@ export default function V1Page() {
           <h2 id="change-h" className="n1-h2">
             Then just say what to change.
           </h2>
-          <Change />
+          <div className="n1-change">
+            <div>
+              <blockquote>“Make the opening punchier.”</blockquote>
+              <p>Cobble cuts the slow lead‑in, so it opens on your first line, and adds a quick zoom.</p>
+              <p className="n1-also">Peter has also asked for:</p>
+              <ul>
+                <li>“Make this line pop”</li>
+                <li>“Use big, bold red captions”</li>
+                <li>“Zoom in on every single line”</li>
+              </ul>
+            </div>
+            <Shot src="ask" alt="Cobble on iPhone. Someone asks: Make the opening punchier. Cobble answers: Cut the slow lead-in so it opens on your first line, and added a quick zoom on it." />
+          </div>
         </section>
 
         <section className="n1-sec" aria-labelledby="gone-h">
-          <Once className="n1-gone" threshold={0.5}>
-            <div className="n1-gone-head">
-              <h2 id="gone-h" className="n1-h2">
-                The dots are what’s gone.
-              </h2>
-              <p>
-                {APP_FACTS.before} seconds went in, {APP_FACTS.after} came out. Cobble cut {APP_FACTS.stumbles} stumbles and put the captions on. Nobody dragged a thing.
-              </p>
-            </div>
-            <div className="n1-nums" aria-hidden="true">
-              <span className="n1-was">
-                <b>0:{APP_FACTS.before}</b>
-                <b>0:{APP_FACTS.before}</b>
-              </span>
-              <span className="n1-is">0:{APP_FACTS.after}</span>
-            </div>
-            <div className="n1-secs" aria-hidden="true">
-              {Array.from({ length: APP_FACTS.before }, (_, i) => (
-                <i key={i} data-cut={i >= APP_FACTS.after || undefined} style={{ "--i": i } as React.CSSProperties} />
-              ))}
-            </div>
-            <p className="n1-note">One mark a second. The numbers are from the app’s own “Your first cut is ready” screen in our App Store pictures. Yours will be different.</p>
-          </Once>
+          <div className="n1-gone-head">
+            <h2 id="gone-h" className="n1-h2">
+              The dots are what’s gone.
+            </h2>
+            <p>
+              {APP_FACTS.before} seconds went in, {APP_FACTS.after} came out. Cobble cut {APP_FACTS.stumbles} stumbles and put the captions on. Nobody dragged a thing.
+            </p>
+          </div>
+          <Seconds />
+          <p className="n1-note">One mark is one second. The numbers are from the app’s own “Your first cut is ready” screen in our App Store pictures. Yours will be different.</p>
         </section>
 
         <section className="n1-sec n1-hand" aria-labelledby="hand-h">
           <h2 id="hand-h" className="n1-h2">
             It’s your edit. Move anything.
           </h2>
-          <Once className="n1-floor" threshold={0.25}>
-            <div className="n1-floor-dots dither" aria-hidden="true" />
-            <ul tabIndex={0} aria-label="Three screens of the app">
-              <li>
-                <Shot src="editor" alt="The Cobble editor on iPhone: the video on top, the timeline underneath" />
-                <div>
-                  <h3>A real timeline</h3>
-                  <p>Trim, split and move clips by hand. No AI needed, no limit.</p>
-                </div>
-              </li>
-              <li>
-                <Shot src="captions" alt="The captions screen in Cobble" />
-                <div>
-                  <h3>Captions from what you said</h3>
-                  <p>Cobble adds them. Change any of them by hand.</p>
-                </div>
-              </li>
-              <li>
-                <Shot src="export" alt="The export screen in Cobble" />
-                <div>
-                  <h3>Out in up to 4K</h3>
-                  <p>Straight to your camera roll, ready to post.</p>
-                </div>
-              </li>
-            </ul>
-          </Once>
+          <ul className="n1-parts">
+            <li>
+              <Part src="tl" h={772} alt="The timeline in Cobble on iPhone, with the clips, the playhead and the tools under it" />
+              <h3>A real timeline</h3>
+              <p>Trim, split and move clips by hand. No AI needed, no limit.</p>
+            </li>
+            <li>
+              <Part src="cap" h={860} alt="A clip in Cobble with the caption: We build this" />
+              <h3>Captions from what you said</h3>
+              <p>Cobble adds them. Change any of them by hand.</p>
+            </li>
+            <li>
+              <Part src="out" h={570} alt="Cobble's export screen: up to 4K, up to 60 frames a second" />
+              <h3>Out in up to 4K</h3>
+              <p>Straight to your camera roll, ready to post.</p>
+            </li>
+          </ul>
         </section>
 
         <section className="n1-sec n1-price" aria-labelledby="price-h">
           <h2 id="price-h" className="n1-h2">
-            Start free. Count the dots.
+            Start free.
           </h2>
-          <Once className="n1-plans" threshold={0.4}>
+          <div className="n1-plans">
             <article>
-              <CountDots n={PRICES.freeAiVideos} />
               <h3>
                 {PLANS.free.name} <span>{PLANS.free.price}</span>
               </h3>
@@ -149,8 +136,7 @@ export default function V1Page() {
                 ))}
               </ul>
             </article>
-            <article>
-              <CountDots n={PRICES.proAiVideos} />
+            <article className="n1-pro">
               <h3>
                 {PLANS.pro.name} <span>{PLANS.pro.price}</span> <small>{PLANS.pro.note}</small>
               </h3>
@@ -161,8 +147,8 @@ export default function V1Page() {
               </ul>
               <p className="n1-offer">{PRO_OFFER}.</p>
             </article>
-          </Once>
-          <p className="n1-note">One dot is one AI video a month. {PRICING_SMALL}</p>
+          </div>
+          <p className="n1-note">{PRICING_SMALL}</p>
         </section>
 
         <section className="n1-sec n1-us" aria-labelledby="us-h">

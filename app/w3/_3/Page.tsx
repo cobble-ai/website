@@ -24,6 +24,7 @@ export default function V3Page() {
                 <div data-main-cta="">
                   <Download id="hero-dl" />
                 </div>
+                <p className="n3-now">On iPhone now. On a Mac, it works with your own Claude.</p>
                 <p className="n3-cue">
                   <span>Move over the picture, or just scroll.</span>
                   <b>Scroll to develop it.</b>
@@ -34,37 +35,35 @@ export default function V3Page() {
         </section>
 
         <Wall>
-          <h2 id="wall-h">“Almost none of that is filming.”</h2>
-          <p>Peter, 9 September, day 1 of building Cobble. A 20 second reel took him three hours. Most of it was deciding what clip goes where. So Cobble does that part first.</p>
+          <h2 id="wall-h">Three hours, for a 20 second reel.</h2>
+          <p>“Almost none of that is filming,” Peter said on day 1 of building Cobble. Most of it was deciding what clip goes where. So Cobble does that part first.</p>
         </Wall>
+
+        <section className="n3-ask" aria-labelledby="ask-h">
+          <Develop src="/w3/dev/ask.mp4" poster="/w3/dev/ask.jpg" alt="Peter's phone: Cobble asks how much of him and how much movement, he answers, and the first cut plays" width={680} height={840} order="down" from={0.95} to={0.16} />
+          <div>
+            <h2 id="ask-h">It asks. Then it cuts.</h2>
+            <p>How much of you? How much movement? Tap an answer, or let Cobble decide. Then say what to change, or change it by hand.</p>
+            <p className="n3-small">Cobble on iPhone, out now. Filmed on Peter’s.</p>
+          </div>
+        </section>
 
         <section className="n3-app" aria-labelledby="app-h">
           <div className="n3-head">
-            <h2 id="app-h">First cut, done.</h2>
-            <p>Every clip on the timeline, in the order of your plan. Your own Claude does the cutting, on your own computer. You move anything you like.</p>
+            <h2 id="app-h">Open it up. Move anything.</h2>
+            <p>On a Mac, every clip lands on a real timeline, with your plan above it. Your own Claude does the cutting, on your own computer.</p>
           </div>
-          <Develop className="n3-mac" src="/w3/dev/mac.webp" alt="Cobble's editor on a Mac: the clips, the reel in the middle, and the timeline with the plan above it" width={2162} height={1628} order="down" from={0.9} to={0.1} />
-          <Develop className="n3-mac-s" src="/w3/dev/mac-view.webp" alt="The reel in Cobble's editor on a Mac" width={938} height={1096} order="down" from={0.9} to={0.2} />
-          <Develop className="n3-mac-s n3-mac-t" src="/w3/dev/mac-line.webp" alt="The timeline, with the plan above it" width={1420} height={336} order="right" from={0.9} to={0.55} />
-          <p className="n3-small">Cobble on a Mac, with Peter’s footage.</p>
+          <Develop className="n3-mac" src="/w3/dev/mac.mp4" poster="/w3/dev/mac.jpg" alt="Cobble's editor on a Mac, playing a cut: the clips, the reel in the middle, and the timeline with the plan above it" width={1440} height={1084} order="down" from={0.9} to={0.12} dark />
+          <Develop className="n3-mac-s" src="/w3/dev/mac-s.mp4" poster="/w3/dev/mac-s.jpg" alt="Cobble's editor on a Mac, playing a cut: the reel, and the timeline with the plan above it" width={900} height={1276} order="down" from={0.9} to={0.16} dark />
         </section>
 
-        <section className="n3-ask" aria-labelledby="ask-h">
-          <div className="n3-phone">
-            <Develop src="/w3/ui/ask.webp" alt="Cobble on iPhone. Asked to make the opening punchier, it cut the slow lead-in and added a quick zoom." width={940} height={2036} order="down" from={0.85} to={-0.15} />
-          </div>
-          <div>
-            <h2 id="ask-h">Say it. It’s edited.</h2>
-            <p>“Make the opening punchier.” Cobble cuts the slow lead-in and adds a zoom. Then you say the next thing, or do it by hand.</p>
-            <p className="n3-small">Cobble on iPhone, out today.</p>
-          </div>
-        </section>
-
-        <section className="n3-out" aria-labelledby="out-h">
-          <Develop src="/w3/dev/out.mp4" poster="/w3/dev/out.jpg" alt="A reel by Peter and Sid, edited in Cobble" width={720} height={760} order="right" from={0.85} to={0.1} />
-          <div>
-            <h2 id="out-h">Out comes a reel.</h2>
-            <p>Peter and Sid’s own, edited in Cobble. Export yours, post it, film the next one.</p>
+        <section className="n3-out" data-pin="" aria-labelledby="out-h">
+          <div className="n3-out-in">
+            <div>
+              <h2 id="out-h">Out comes a reel.</h2>
+              <p>Eleven of Peter’s clips went in. Cobble cut them. Post yours, then film the next one.</p>
+            </div>
+            <Develop src="/w3/dev/reel.mp4" poster="/w3/dev/reel.jpg" alt="The finished reel: Peter talks to camera about leaving school, over shots of his morning" width={810} height={1440} order="down" pin replay="Play it again" />
           </div>
         </section>
 

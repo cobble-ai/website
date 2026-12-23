@@ -19,7 +19,9 @@ export type Layout = {
   /** Plan board: first tile's corner, tile size, row step, and where the words
    *  sit (left, width, middle measured from the tile's top, type size). */
   board: { x: number; y: number; w: number; h: number; step: number; tx: number; tw: number; ty: number; fs: number };
-  strip: { x: number; y: number; w: number; h: number };
+  /** The app's window at the cut, and where its timeline has each of the seven
+   *  clips (left and right, as shares of the window's width). */
+  app: { x: number; y: number; w: number; h: number; top: number; bottom: number; clips: readonly (readonly [number, number])[] };
   vw: number;
   vh: number;
 };
@@ -51,14 +53,25 @@ export const WIDE: Layout = {
     { pts: [[410, 112], [860, 112]], a: 0.12, b: 0.19 },
     { pts: [[2062, 96], [2750, 96]], a: 0.265, b: 0.315 },
     { pts: [[3200, 434], [3200, 890]], a: 0.39, b: 0.435 },
-    { pts: [[2250, 2500], [2100, 2500]], a: 0.65, b: 0.69 },
-    { pts: [[820, 2600], [634, 2600]], a: 0.765, b: 0.8 },
-    { pts: [[-480, 2600], [-826, 2600]], a: 0.865, b: 0.9 },
-    { pts: [[-1040, 2280], [-1040, 1200], [-1040, 56], [-724, 56]], a: 0.945, b: 0.985 },
+    { pts: [[2250, 2600], [2174, 2600]], a: 0.65, b: 0.69 },
+    { pts: [[760, 2600], [642, 2600]], a: 0.765, b: 0.8 },
+    { pts: [[-480, 2600], [-752, 2600]], a: 0.865, b: 0.9 },
+    { pts: [[-990, 2226], [-990, 1200], [-990, 56], [-724, 56]], a: 0.945, b: 0.985 },
   ],
   board: { x: 2960, y: 900, w: 480, h: 270, step: 292, tx: 2334, tw: 540, ty: 135, fs: 34 },
-  strip: { x: 830, y: 2240, w: 1260, h: 220 },
+  app: { x: 1196, y: 2242, w: 960, h: 723, top: 0.8635, bottom: 0.928, clips: [[233, 430], [432, 572], [575, 726], [729, 825], [828, 935], [938, 1073], [1076, 1161]].map(([a, b]) => [a / 1440, b / 1440] as const) },
 };
+
+/** The map at the end, on phones: name, picture, left, top. */
+export const MAP = [
+  ["You", "/w3/canvas/p-day1.jpg", -167, 7126],
+  ["Story", "/w3/canvas/ui-angle1.webp", 17, 7200],
+  ["Script", "/w3/canvas/script.jpg", -167, 7274],
+  ["Clips", "/w3/canvas/l1.jpg", 17, 7348],
+  ["Cut", "/w3/canvas/cut.jpg", -167, 7422],
+  ["Check", "/w3/canvas/check.jpg", 17, 7496],
+  ["Reel", "/w3/canvas/reel.jpg", -167, 7570],
+] as const;
 
 export const PHONE: Layout = {
   vw: 375,
@@ -74,23 +87,28 @@ export const PHONE: Layout = {
     { p: 0.39, x: 0, y: 1840, s: 1 },
     { p: 0.435, x: 0, y: 2600, s: 1 },
     { p: 0.65, x: 0, y: 3890, s: 1 },
-    { p: 0.7, x: 0, y: 4700, s: 1 },
-    { p: 0.775, x: 0, y: 4700, s: 1 },
-    { p: 0.82, x: 0, y: 5420, s: 1 },
-    { p: 0.89, x: 0, y: 5420, s: 1 },
-    { p: 0.935, x: 0, y: 6140, s: 1 },
-    { p: 1, x: 0, y: 6140, s: 1 },
+    { p: 0.69, x: 0, y: 4700, s: 1 },
+    { p: 0.755, x: 0, y: 4700, s: 1 },
+    { p: 0.795, x: 0, y: 5420, s: 1 },
+    { p: 0.852, x: 0, y: 5420, s: 1 },
+    { p: 0.89, x: 0, y: 6160, s: 1 },
+    { p: 0.935, x: 0, y: 6160, s: 1 },
+    { p: 0.975, x: 0, y: 7300, s: 1 },
+    { p: 1, x: 0, y: 7300, s: 1 },
   ],
   route: [
     { pts: [[0, 580], [0, 696]], a: 0.12, b: 0.18 },
     { pts: [[0, 1400], [0, 1560]], a: 0.265, b: 0.31 },
     { pts: [[0, 2130], [0, 2250]], a: 0.39, b: 0.43 },
-    { pts: [[0, 4210], [0, 4430]], a: 0.65, b: 0.69 },
-    { pts: [[0, 4990], [0, 5090]], a: 0.775, b: 0.81 },
-    { pts: [[0, 5732], [0, 5810]], a: 0.89, b: 0.93 },
+    { pts: [[0, 4210], [0, 4410]], a: 0.65, b: 0.685 },
+    { pts: [[0, 5040], [0, 5110]], a: 0.755, b: 0.785 },
+    { pts: [[0, 5748], [0, 5846]], a: 0.852, b: 0.88 },
+    { pts: [[0, 6530], [0, 6990]], a: 0.935, b: 0.968 },
+    // The way back past every stop, on a map that fits a phone.
+    { pts: MAP.map(([, , x, y]) => [x < 0 ? -20 : 20, y + 42] as [number, number]), a: 0.95, b: 0.995 },
   ],
   board: { x: -167, y: 2444, w: 334, h: 188, step: 262, tx: -167, tw: 334, ty: -32, fs: 18 },
-  strip: { x: -167, y: 4450, w: 334, h: 112 },
+  app: { x: -167, y: 4552, w: 334, h: 474, top: 0.9436, bottom: 0.9937, clips: [[6, 213], [216, 364], [367, 527], [531, 631], [634, 748], [751, 894], [897, 987]].map(([a, b]) => [a / 1000, b / 1000] as const) },
 };
 
 export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -107,16 +125,15 @@ export function camera(l: Layout, p: number) {
   return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, s: a.s * Math.pow(b.s / a.s, t) };
 }
 
-const total = LINES.reduce((s, l) => s + l.s, 0);
-/** Tile i on the board (q = 0) and in the reel (q = 1). */
+/** Clip i on the board (q = 0) and on the app's own timeline (q = 1). */
 export function tile(l: Layout, i: number, q: number) {
   const b = l.board;
-  const s = l.strip;
-  const before = LINES.slice(0, i).reduce((x, y) => x + y.s, 0);
-  const tx = s.x + (before / total) * s.w;
-  const tw = (LINES[i].s / total) * s.w - 4;
+  const a = l.app;
+  const [c0, c1] = a.clips[i];
+  const y0 = b.y + i * b.step;
   const t = ease(q);
-  return { x: b.x + (tx - b.x) * t, y: b.y + i * b.step + (s.y - b.y - i * b.step) * t, w: b.w + (tw - b.w) * t, h: b.h + (s.h - b.h) * t };
+  const mix = (u: number, v: number) => u + (v - u) * t;
+  return { x: mix(b.x, a.x + c0 * a.w), y: mix(y0, a.y + a.top * a.h), w: mix(b.w, (c1 - c0) * a.w), h: mix(b.h, (a.bottom - a.top) * a.h) };
 }
 /** When line i turns into its shot. */
 export const lineAt = (i: number) => 0.42 + i * 0.031;

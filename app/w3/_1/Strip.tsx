@@ -39,7 +39,7 @@ export function Strip() {
         if (!c) return;
         const im = new Image();
         im.src = f.poster;
-        im.decode().then(() => live && halftone(c, im, im.naturalWidth, im.naturalHeight, theme), () => {});
+        im.decode().then(() => live && halftone(c, im, im.naturalWidth, im.naturalHeight, theme, 6), () => {});
       });
     draw();
     window.addEventListener("resize", draw);
@@ -131,7 +131,7 @@ export function Strip() {
           </div>
           <figcaption>
             <span className="n1-short">“Most of my friends…”</span>
-            <span className="n1-long">“{KEPT_LINE}”</span>
+            <span className="n1-long">The reel it ended up in.</span>
           </figcaption>
         </figure>
         {/* Phones have no room for a line under each clip: one line for all six. */}

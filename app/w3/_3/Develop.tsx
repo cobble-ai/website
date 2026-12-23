@@ -18,6 +18,9 @@ export function Develop({
   order = "right",
   from = 0.95,
   to = 0.3,
+  dark,
+  pin,
+  replay,
   className,
 }: {
   src: string;
@@ -32,12 +35,19 @@ export function Develop({
   /** Where the top edge is (share of the screen height) when it starts and when it's done. */
   from?: number;
   to?: number;
+  /** The app's own screens are dark in both modes, so they develop on black. */
+  dark?: boolean;
+  /** Develops over the scroll of the pinned block around it ([data-pin]) instead. */
+  pin?: boolean;
+  /** Offers to play a clip again once it has ended. */
+  replay?: string;
   className?: string;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const cv = useRef<HTMLCanvasElement>(null);
   const media = useRef<HTMLVideoElement & HTMLImageElement>(null);
   const [clean, setClean] = useState(false);
+  const [ended, setEnded] = useState(false);
   const webgl = useWebGL();
   const reduced = useReducedMotion();
   const theme = useTheme();
@@ -57,7 +67,8 @@ export function Develop({
       raf = 0;
       if (!r) return;
       const h = window.innerHeight;
-      const p = Math.min(1, Math.max(0, (from * h - el.getBoundingClientRect().top) / ((from - to) * h)));
+      const held = pin ? el.closest("[data-pin]")?.getBoundingClientRect() : null;
+      const p = Math.min(1, Math.max(0, held ? (0.45 * h - held.top) / (0.45 * h + (held.height - h) * 0.6) : (from * h - el.getBoundingClientRect().top) / ((from - to) * h)));
       r.raise((x, y) => (p * (1 + front) - (order === "right" ? x : y)) / front);
       r.draw();
       el.dataset.ready = "";
@@ -78,7 +89,7 @@ export function Develop({
       ([e]) => {
         if (!e.isIntersecting || r) return;
         try {
-          r = new Renderer(c, { macro: el.clientWidth < 600 ? 12 : 18 });
+          r = new Renderer(c, { macro: el.clientWidth < 600 ? 12 : 18, dark });
         } catch {
           setClean(true);
           return;
@@ -107,15 +118,33 @@ export function Develop({
       window.removeEventListener("resize", size);
       r?.dispose();
     };
-  }, [webgl, reduced, clean, order, from, to, poster, theme]);
+  }, [webgl, reduced, clean, order, from, to, poster, theme, dark, pin]);
 
   return (
-    <div ref={box} className={`n3-dev${className ? ` ${className}` : ""}`} data-clean={clean || still || undefined} style={{ aspectRatio: `${width} / ${height}` }}>
+    <div ref={box} className={`n3-dev${className ? ` ${className}` : ""}`} data-clean={clean || still || undefined} data-dark={dark || undefined} style={{ aspectRatio: `${width} / ${height}` }}>
       {poster ? (
-        <video ref={media} src={src} poster={poster} width={width} height={height} muted playsInline preload="none" controls={still} aria-label={alt} />
+        <video ref={media} src={src} poster={poster} width={width} height={height} muted playsInline preload="none" controls={still} aria-label={alt} onEnded={() => setEnded(true)} />
       ) : (
         <img ref={media} src={file} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
       )}
+      {replay && clean && !still ? (
+        <button
+          type="button"
+          className="n3-again"
+          data-on={ended || undefined}
+          tabIndex={ended ? 0 : -1}
+          aria-hidden={!ended}
+          onClick={() => {
+            const v = media.current;
+            if (!v) return;
+            v.currentTime = 0;
+            v.play().catch(() => {});
+            setEnded(false);
+          }}
+        >
+          {replay}
+        </button>
+      ) : null}
       {clean || still ? null : <canvas ref={cv} key={theme} aria-hidden="true" />}
     </div>
   );

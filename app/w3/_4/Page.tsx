@@ -8,7 +8,7 @@ import { Bar } from "./Bar";
 import { Chat } from "./Chat";
 import { Film } from "./Film";
 import { Mascot } from "../../v/_shared/Mascot";
-import { LINES, PHONE, WIDE } from "./world";
+import { LINES, MAP, PHONE, WIDE } from "./world";
 import "./v4.css";
 
 type Box = [x: number, y: number, w: number];
@@ -38,8 +38,8 @@ const SOURCES = [
   { src: "/w3/canvas/p-day1.jpg", t: "Your last reels", word: "day 1", d: [-704, -330, 210] as Box, m: [-215, -560, 150] as Box },
   { src: "/w3/day/s/12.jpg", t: "The notebook", word: "locked in", d: [-712, -30, 200] as Box, m: [-60, -600, 150] as Box },
   { src: "/w3/canvas/p-demo.jpg", t: "What you filmed", word: "22 clips", d: [-690, 236, 170] as Box, m: [125, -550, 130] as Box },
-  { src: "/w3/day/s/00.jpg", t: "This morning", word: "7:41", d: [506, -400, 190] as Box, m: [-215, 330, 130] as Box },
-  { src: "/w3/left/reel.jpg", t: "The big one", word: "I left school", d: [500, -150, 214] as Box, m: [-60, 370, 160] as Box },
+  { src: "/w3/day/s/00.jpg", t: "This morning", word: "7:41", d: [506, -368, 190] as Box, m: [-215, 330, 130] as Box },
+  { src: "/w3/left/reel.jpg", t: "The big one", word: "I left school", d: [500, -128, 214] as Box, m: [-60, 370, 160] as Box },
   { src: "/w3/day/s/29.jpg", t: "A sketch", word: "shot 2", d: [510, 200, 200] as Box, m: [125, 330, 130] as Box },
 ];
 /** Names on the map at the end: one word for each stop on the way. */
@@ -52,6 +52,12 @@ const NAMES: [string, number, number][] = [
   ["Check", -490, 1980],
   ["Reel", -1740, 1980],
 ];
+/** Lines 2 to 4 as they stand in the recorded script. */
+const SHOTS = [
+  ["2", 2, "Face, full frame", "on the grass"],
+  ["3", 3, "Face, full frame", "walking away down the path"],
+  ["4", 4, "B-roll", "hands typing on the keyboard"],
+] as const;
 const [B, M] = [WIDE.board, PHONE.board];
 
 export default function V4Page() {
@@ -68,7 +74,9 @@ export default function V4Page() {
             <Chat />
             <div className="n4-hero-cta" data-main-cta="">
               <Download id="hero-dl" />
-              <p>The iPhone editor is out today.</p>
+              <p>
+                The editor is on iPhone now. <span>The planning runs on your computer, with your own Claude.</span>
+              </p>
             </div>
           </div>
           {SOURCES.map((s) => (
@@ -78,13 +86,10 @@ export default function V4Page() {
             </At>
           ))}
 
-          <At d={[872, -330, 900]} m={[-167, 712, 334]}>
+          <At d={[872, -330, 900]} m={[-167, 712, 334]} at={0.162} className="n4-piece">
             <Head h="It finds the story" p="Three ways into what you told it. Pick one, mix two, or say no." />
           </At>
-          <At d={[870, -150, 1180]} m={[-167, 920, 334]} at={0.16} className="n4-piece n4-wide">
-            <Piece name="angles" alt="Three angles in Cobble: Everyone thinks I'm wrong; 23 users, then I shut it down; Day one of going all in" w={1448} h={416} />
-          </At>
-          <At d={[0, 0, 0]} m={[-150, 838, 300]} at={0.16} className="n4-piece n4-small">
+          <At d={[870, -140, 1180]} m={[-150, 838, 300]} at={0.16} className="n4-piece n4-cards">
             <Piece name="angle1" alt="Angle 1: Everyone thinks I'm wrong. Let's find out." w={472} h={262} />
             <Piece name="angle2" alt="Angle 2: 23 users, then I shut it down" w={472} h={262} />
             <Piece name="angle3" alt="Angle 3: Day one of going all in" w={472} h={262} />
@@ -93,8 +98,21 @@ export default function V4Page() {
           <At d={[2210, -250, 480]} m={[-167, 1570, 334]}>
             <Head h="It writes it in your words" p="Seven lines, and a shot for every line." />
           </At>
-          <At d={[2762, -372, 700]} m={[-167, 1706, 334]} at={0.285} className="n4-piece" data-video="" data-until="0.43">
+          <At d={[2762, -372, 700]} m={[-167, 1706, 334]} at={0.285} className="n4-piece n4-script" data-video="" data-until="0.43">
             <Film name="script" w={1036} h={1200} alt="Cobble writing the script: seven lines, each with a shot under it" />
+          </At>
+          {/* The same screen for phones, where the recording would be too small to read. */}
+          <At d={[0, 0, 0]} m={[-167, 1706, 334]} at={0.285} className="n4-piece n4-script-s">
+            <ul>
+              {SHOTS.map(([n, i, frame, note]) => (
+                <li key={n}>
+                  <small>{n}</small>
+                  <p>{LINES[i].t}</p>
+                  <span>{frame}</span>
+                  <span>{note}</span>
+                </li>
+              ))}
+            </ul>
           </At>
 
           <At d={[2270, 762, 640]} m={[-167, 2270, 334]}>
@@ -119,29 +137,29 @@ export default function V4Page() {
             ))}
           </div>
 
-          <At d={[830, 2560, 480]} m={[-167, 4592, 334]}>
+          <At d={[776, 2480, 380]} m={[-167, 4420, 334]}>
             <Head h="Then it cuts" p="Best clips, pauses out, in the order you planned." />
           </At>
-          <At d={[1390, 2520, 700]} m={[-167, 4720, 334]} at={0.67} className="n4-piece n4-making">
-            <picture>
-              <source media="(max-width: 999px)" srcSet="/w3/canvas/ui-making-s.webp" width={700} height={430} />
-              <img src="/w3/canvas/ui-making.webp" alt="Cobble making the cut: matched clips to your 7 lines, kept the best clip for each line, cut the pauses, built the layouts, captions in your style" width={1150} height={640} decoding="async" />
-            </picture>
+          <At d={[WIDE.app.x, WIDE.app.y, WIDE.app.w]} m={[PHONE.app.x, PHONE.app.y, PHONE.app.w]} at={0.655} className="n4-piece n4-cut n4-lg" data-video="" data-play="0.715" data-until="0.8">
+            <Film name="cut" w={1440} h={1084} alt="Cobble's editor on a Mac, playing the cut: seven clips on the timeline, under the plan" />
+          </At>
+          <At d={[WIDE.app.x, WIDE.app.y, WIDE.app.w]} m={[PHONE.app.x, PHONE.app.y, PHONE.app.w]} at={0.655} className="n4-piece n4-cut n4-sm" data-video="" data-play="0.715" data-until="0.8">
+            <Film name="cut-s" w={900} h={1276} alt="Cobble's editor on a Mac, playing the cut: seven clips on the timeline, under the plan" />
           </At>
 
           <At d={[-470, 2440, 500]} m={[-167, 5130, 334]}>
             <Head h="It checks its own work" p="Line 4 was meant to be b‑roll. Cobble noticed. One press, and all seven lines match." />
           </At>
-          <At d={[104, 2226, 520]} m={[-167, 5312, 334]} at={0.79} className="n4-piece n4-crop" data-video="" data-until="0.9">
-            <Film name="check" w={780} h={1154} alt="Cobble's check: six of seven lines match. Line 4 is fixed, and all seven match." />
+          <At d={[104, 2226, 520]} m={[-167, 5312, 334]} at={0.775} className="n4-piece n4-crop" data-scrub="0.8,0.848,1.6,4.4">
+            <Film name="check" ready w={780} h={1154} alt="Cobble's check: six of seven lines match. Line 4 is fixed, and all seven match." />
           </At>
 
-          <At d={[-1790, 2470, 480]} m={[-167, 5830, 334]}>
-            <Head h="You post it" p="Peter’s clips, cut by Cobble. Then you start on the next one." />
+          <At d={[-1800, 2470, 460]} m={[-167, 5866, 334]}>
+            <Head h="You post it" p="Peter makes Cobble. These are his clips, cut by it. Now film the next one." />
           </At>
-          <At d={[-1240, 2296, 400]} m={[-125, 5966, 250]} at={0.885} className="n4-reel n4-piece" data-video="" data-until="1.1">
+          <At d={[-1205, 2290, 430]} m={[-131, 6016, 262]} at={0.872} className="n4-reel n4-piece" data-video="" data-until="1.1">
             <Mascot mood="wow" size={84} className="n4-m" />
-            <Film name="reel" w={608} h={1080} alt="The finished reel Cobble cut from Peter's clips" />
+            <Film name="reel" w={810} h={1440} alt="The finished reel Cobble cut from Peter's clips" />
           </At>
 
           <div className="n4-names" aria-hidden="true">
@@ -152,10 +170,19 @@ export default function V4Page() {
             ))}
             <strong>One reel, start to post.</strong>
           </div>
+          <div className="n4-map" aria-hidden="true">
+            <strong>One reel, start to post.</strong>
+            {MAP.map(([n, src, x, y]) => (
+              <figure key={n} style={{ left: x, top: y }} data-side={x < 0 ? "l" : "r"}>
+                <img src={src} alt="" loading="lazy" />
+                <b>{n}</b>
+              </figure>
+            ))}
+          </div>
         </Canvas>
         <section className="n4-end" aria-labelledby="end-h">
           <h2 id="end-h">So, what happened this week?</h2>
-          <p>Cobble runs on your computer with your own Claude. The iPhone editor is out today.</p>
+          <p>The editor is on iPhone now. The planning runs on your computer, with your own Claude.</p>
           <p className="n4-small-print">Everything here is the real app and Peter’s real footage. Claude’s lines were written for the recording.</p>
           <div data-main-cta="">
             <Download id="end-dl" />
