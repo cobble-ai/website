@@ -18,7 +18,7 @@ function tokens(): Theme {
 const IN_APP = 8.64;
 const FACE = 5.45;
 
-export type Cue = { id: string; from: number; to: number; text: ReactNode; plays?: boolean };
+export type Cue = { id: string; from: number; to: number; text: ReactNode; note?: string; plays?: boolean };
 
 /** at: where its button goes. from: when it lights up. */
 export type Stage = { label: string; at: number; from: number };
@@ -138,6 +138,7 @@ export function Scene({ title, cues, stages, still }: { title: ReactNode; cues: 
               <p>
                 <span>{c.text}</span>
               </p>
+              {c.note && <small>{c.note}</small>}
               {c.plays && (
                 <button type="button" onClick={toggle}>
                   {state === "playing" ? "Pause" : state === "ended" ? "Play it again" : "Play"}

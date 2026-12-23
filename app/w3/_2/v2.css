@@ -29,8 +29,11 @@
 .n2-title .n2-scroll { font-size: 15px; color: var(--text-muted); max-width: 46ch; }
 
 /* Subtitles: one at a time. The scene fades out behind them. */
-.n2-cues li { position: absolute; left: 0; right: 0; bottom: 92px; padding: 0 var(--edge); text-align: center; opacity: 0; visibility: hidden; transition: opacity 200ms var(--ease-snap), visibility 200ms; }
-.n2-cues li[data-on] { opacity: 1; visibility: visible; }
+.n2-cues li { position: absolute; left: 0; right: 0; bottom: 92px; padding: 0 var(--edge); text-align: center; opacity: 0; visibility: hidden; transition: opacity 120ms var(--ease-snap), visibility 120ms; }
+/* The old line is gone before the new one comes. */
+.n2-cues li[data-on] { opacity: 1; visibility: visible; transition: opacity 200ms var(--ease-snap) 140ms, visibility 0ms 140ms; }
+.n2-cues small { display: block; font-size: 15px; line-height: 1.4; color: var(--text-muted); margin-top: 2px; }
+.n2-cues li:has(small) { bottom: 74px; }
 .n2-cues button { min-height: 44px; margin-top: 8px; padding: 0 18px; border: 0; border-radius: var(--radius-l); background: var(--surface-2); color: var(--text); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
 .n2-cues li:has(button) { bottom: 66px; }
 .n2-cues p { font-size: clamp(21px, 2.1vw, 32px); font-weight: 500; line-height: 1.5; text-wrap: balance; max-width: 56ch; margin: 0 auto; }
@@ -39,8 +42,7 @@
 .n2-plan li { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 500; color: var(--text-muted); transition: color var(--dur-base) var(--ease-snap); }
 .n2-plan li[data-on] { color: var(--text); }
 .n2-plan li { transition: color var(--dur-base) var(--ease-snap), opacity var(--dur-base) var(--ease-snap); }
-/* While the check has stopped on one line, the others step back. */
-.n2-film[data-beat="fix"] .n2-plan li:not([data-off]) { opacity: 0.35; }
+/* While the check has stopped on one line, that one steps forward. */
 .n2-film[data-beat="fix"] .n2-plan li[data-off] { color: var(--text); font-weight: 700; }
 /* The real app shows its own plan, so ours goes. */
 @media (min-width: 600px) { .n2-film[data-beat="app"] .n2-plan { opacity: 0; visibility: hidden; } }
@@ -75,6 +77,10 @@
 .n2-still-weeks i[data-on] { border: 0; background: var(--text); }
 @media (prefers-reduced-motion: reduce) { .n2-film { height: auto; } }
 
+.n2-now { padding: clamp(96px, 10vw, 144px) var(--edge) 0; display: grid; grid-template-columns: 300px minmax(0, 560px); justify-content: center; align-items: center; gap: clamp(32px, 7vw, 112px); }
+.n2-now img { width: 100%; height: auto; border-radius: 40px; border: 9px solid var(--surface-2); }
+.n2-now h2 { font-size: clamp(34px, 4.2vw, 60px); line-height: 1.02; }
+.n2-now p { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; margin-top: 20px; max-width: 40ch; }
 .n2-credits { padding: clamp(96px, 10vw, 128px) var(--edge) 0; text-align: center; }
 .n2-credits h2, .n2-faq h2 { font-size: clamp(34px, 4.6vw, 64px); line-height: 1; }
 .n2-credits dl { display: grid; gap: 26px; margin: 48px auto 0; max-width: 880px; }
@@ -102,6 +108,8 @@
 
 @media (max-height: 780px) { .n2-title { gap: 14px; } .n2-title h1 { font-size: clamp(46px, 5.6vw, 84px); } }
 @media (max-width: 760px) {
+  .n2-now { grid-template-columns: minmax(0, 1fr); }
+  .n2-now img { width: 240px; justify-self: center; order: 1; }
   .n2-film { height: 1000vh; }
   .n2-film[data-still] .n2-still-hero { grid-template-columns: repeat(3, 1fr); }
   .n2-rail button { padding: 0 8px; font-size: 14px; }

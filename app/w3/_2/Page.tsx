@@ -3,6 +3,7 @@ import { POST_WEEKS, dayShot } from "@/content/w3";
 import { Download } from "../../v/_shared/Download";
 import { ThemeToggle } from "../../v/_shared/ThemeToggle";
 import { FAQ, FOOTER_LINKS } from "../_shared/facts";
+import { FooterMark } from "../_shared/FooterMark";
 import { Bar } from "./Bar";
 import { Scene, type Cue, type Stage } from "./Scene";
 import { AT } from "./plan";
@@ -18,10 +19,11 @@ const CUES: Cue[] = [
   { id: "slots", from: AT.slots, to: AT.clips, text: "Every line gets a place to land." },
   { id: "clips", from: AT.clips, to: AT.cut, text: "You film it. Your clips fill the gaps." },
   { id: "tl", from: AT.cut, to: AT.fix - 0.01, text: "Cobble lays them down in order." },
-  { id: "check", from: AT.fix - 0.01, to: AT.end, text: "It checks the cut against the plan, and puts back what’s off." },
-  { id: "app", from: AT.end, to: AT.reel - 0.012, text: "Here it is in the real app. Six lines planned, six lines ticked." },
+  { id: "check", from: AT.fix - 0.01, to: AT.fix + 0.018, text: "Then it checks the cut. Line 5 got the wrong clip." },
+  { id: "fix", from: AT.fix + 0.018, to: AT.end, text: "One press puts the right one in." },
+  { id: "app", from: AT.end, to: AT.reel - 0.012, text: "Here it is in the real app. Six lines planned, six lines ticked.", note: "We worked this plan back from a reel Peter had already finished." },
   { id: "post", from: AT.reel - 0.012, to: AT.again, text: "That’s your reel. Post it.", plays: true },
-  { id: "weeks", from: AT.again, to: 1.1, text: `Then do it again. Peter’s last 26 weeks: a reel went up in ${posted}.` },
+  { id: "weeks", from: AT.again, to: 1.1, text: `Then do it again. Peter posted in ${posted} of the last 26 weeks.` },
 ];
 const STAGES: Stage[] = [
   { label: "Idea", at: 0.115, from: -1 },
@@ -43,7 +45,7 @@ export default function V2Page() {
   return (
     <div className="v-root n2" id="top">
       <Bar>
-        <Download label="Get Cobble" showQr={false} />
+        <Download label="Get the iPhone app" showQr={false} />
       </Bar>
       <main>
         <Scene
@@ -83,15 +85,23 @@ export default function V2Page() {
                 </li>
               </ol>
               <video src="/w3/day/reel.mp4" poster="/w3/day/reel.jpg" width={960} height={720} controls muted playsInline preload="none" aria-label="The finished reel: Pov, your app launches in 2 days" />
-              <div className="n2-still-weeks" role="img" aria-label={`A reel went up in ${posted} of Peter's last 26 weeks`}>
+              <div className="n2-still-weeks" role="img" aria-label={`Peter posted in ${posted} of the last 26 weeks`}>
                 {POST_WEEKS.map(([d, n]) => (
                   <i key={d} data-on={n > 0 || undefined} />
                 ))}
               </div>
-              <p>Post it. Then do it again. Peter’s last 26 weeks: a reel went up in {posted}.</p>
+              <p>Post it. Then do it again. Peter posted in {posted} of the last 26 weeks.</p>
             </>
           }
         />
+
+        <section className="n2-now" aria-labelledby="now-h">
+          <img src="/w3/ui/ask.webp" alt="Cobble on iPhone. Someone asks: Make the opening punchier. Cobble answers: Cut the slow lead-in so it opens on your first line, and added a quick zoom on it." width={940} height={2036} loading="lazy" />
+          <div>
+            <h2 id="now-h">The cut and the captions are on your iPhone today.</h2>
+            <p>Drop in your clips and Cobble makes the first cut. Then ask for changes, or move anything by hand.</p>
+          </div>
+        </section>
 
         <section className="n2-credits" aria-labelledby="cr-h">
           <h2 id="cr-h">Credits</h2>
@@ -129,13 +139,13 @@ export default function V2Page() {
 
         <section className="n2-end" aria-labelledby="end-h">
           <h2 id="end-h">Your turn.</h2>
-          <div data-main-cta="">
+          <div className="w3-cta" data-mid="" data-main-cta="">
             <Download id="end-dl" />
           </div>
         </section>
       </main>
+      <FooterMark />
       <footer className="n2-foot">
-        <strong>cobble</strong>
         <nav aria-label="Footer">
           {FOOTER_LINKS.map((l) => (
             <a key={l.label} href={l.href}>

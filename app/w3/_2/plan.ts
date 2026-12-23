@@ -24,7 +24,7 @@ export const AT = {
   cut: 0.43,
   ride: 0.47,
   fix: 0.555,
-  fixed: 0.6,
+  fixed: 0.607,
   end: 0.655,
   app: 0.665,
   grow: 0.785,
@@ -52,7 +52,7 @@ export function headAt(p: number) {
 }
 /** The scroll position at which a line is ticked. */
 export function passes(shot: number) {
-  if (shot === OFF) return AT.fix + 0.024;
+  if (shot === OFF) return AT.fix + 0.042;
   let p: number = AT.ride;
   while (p < AT.end && headAt(p) < shot * STEP + 1.4) p += 0.001;
   return Number(p.toFixed(3));
