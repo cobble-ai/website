@@ -34,7 +34,7 @@ export function Canvas({ children }: { children: ReactNode }) {
   const cv = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
   const theme = useTheme();
-  const st = useRef<{ p: number; pan: Pt; tones: number[][]; l: Layout; paths: Pt[][]; webs: { pts: Pt[]; word: string; side: number; el: HTMLElement }[] } | null>(null);
+  const st = useRef<{ p: number; pan: Pt; tones: number[][]; l: Layout; paths: Pt[][]; webs: { pts: Pt[]; word: string; side: number; el: HTMLElement }[]; stops: { el: HTMLElement; x: number }[] } | null>(null);
 
   const paint = useCallback(() => {
     const s = st.current;
@@ -57,8 +57,17 @@ export function Canvas({ children }: { children: ReactNode }) {
       window.dispatchEvent(new CustomEvent("n4-far", { detail: p > FAR }));
     }
     stage.toggleAttribute("data-out", p > 0.01);
-    const map = l === WIDE ? span(p, 0.955, 0.98) : 0;
+    const map = l === WIDE ? ease(span(p, 0.95, 0.978)) : 0;
     w.style.setProperty("--map", String(map));
+    // On the way back to the map every piece moves under its name, and grows.
+    if (l === WIDE)
+      w.querySelectorAll<HTMLElement>("[data-map]").forEach((el) => {
+        const [x, y, wd] = el.dataset.map!.split(",").map(Number);
+        const at = (n: string) => parseFloat(el.style.getPropertyValue(n));
+        el.style.transform = map ? `translate(${(x - at("--x")) * map}px,${(y - at("--y")) * map}px) scale(${1 + (wd / at("--w") - 1) * map})` : "";
+      });
+    // At a stop only that stop is on screen: whatever belongs to the next one waits.
+    s.stops.forEach(({ el, x }) => el.toggleAttribute("data-away", l === WIDE && !map && Math.abs(x - cam.x) > (el.classList.contains("n4-src") ? 1000 : 640)));
 
     // Pieces that wait for their moment.
     w.querySelectorAll<HTMLElement>("[data-at]").forEach((el) => {
@@ -128,17 +137,22 @@ export function Canvas({ children }: { children: ReactNode }) {
         g.fill();
       }
     };
-    s.paths.forEach((pts, i) => line(pts, ease(span(p, l.route[i].a, l.route[i].b))));
+    s.paths.forEach((pts, i) => {
+      g.globalAlpha = l.route[i].map ? map : 1 - map;
+      if (g.globalAlpha) line(pts, ease(span(p, l.route[i].a, l.route[i].b)));
+    });
     // The web of sources: lines come in, then words travel along them to the chat.
     // They stand further out while the camera is back, so a word has room on its line.
     const go = span(p, 0.05, 0.15);
-    const out = ease(span(p, 0.03, 0.085)) * (1 - ease(span(p, 0.145, 0.175))) * (l === WIDE ? 250 : 130);
+    const out = ease(span(p, 0.03, 0.085)) * (1 - ease(span(p, 0.145, 0.175))) * (l === WIDE ? 250 : 60);
     g.textAlign = "center";
     g.textBaseline = "middle";
     g.font = `500 ${Math.max(13, 22 * k)}px ${MONO}`;
-    const shows = (l === WIDE ? vw >= 1240 : vw < 500 || vh > 899) ? 1 : span(p, 0.01, 0.03); // no pictures beside the box yet, no lines
+    const shows = (l === WIDE ? vw >= 1400 : vw < 500 || vh > 899) ? 1 : span(p, 0.01, 0.03); // no pictures beside the box yet, no lines
     g.globalAlpha = shows;
     s.webs.forEach(({ pts: base, word, side, el }, i) => {
+      // On a phone the pictures above the box are under the bar until it zooms out: so are their lines.
+      g.globalAlpha = shows * (l !== WIDE && side < 0 ? span(p, 0.03, 0.06) : 1);
       el.style.marginLeft = l === WIDE ? `${side * out}px` : "";
       el.style.marginTop = l === WIDE ? "" : `${side * out}px`;
       const n = base.length - 1;
@@ -186,7 +200,7 @@ export function Canvas({ children }: { children: ReactNode }) {
           let v = tones[n];
           v = isLight ? Math.pow(1 - v, 1.2) * hold : Math.pow(v, 0.8) * 1.2;
           const rnd = ((n * 7919) % 101) / 101;
-          const f = ease(clamp((t - 0.05 - rnd * 0.3) / 0.45));
+          const f = ease(clamp((t - 0.09 - rnd * 0.28) / 0.45));
           const chars = ln.t.length;
           const src = n % chars;
           const sx = b.tx + (src % per) * adv;
@@ -194,7 +208,7 @@ export function Canvas({ children }: { children: ReactNode }) {
           const dx = b.x + (x + 0.5) * cw;
           const dy = y0 + (y + 0.5) * ch;
           const px = X(sx + (dx - sx) * f);
-          const py = Y(sy + (dy - sy) * f - Math.sin(f * 3.14) * 26 * (rnd - 0.3));
+          const py = Y(sy + (dy - sy) * f - Math.sin(f * 3.14) * (l === WIDE ? 26 : 0) * (rnd - 0.3));
           if (!seen(px, py) || (n >= chars * 2 && f < 0.05)) continue;
           const glyph = f < 0.6 ? ln.t[src] : RAMP[Math.floor(clamp(v, 0, 0.999) * 10)];
           const toDot = span(t, 0.74, 0.9);
@@ -223,7 +237,7 @@ export function Canvas({ children }: { children: ReactNode }) {
       // On phones the sources stand clear of whatever height the first screen has.
       if (small)
         world.current?.querySelectorAll<HTMLElement>("[data-src]").forEach((el, i) => {
-          const top = i < 3 ? -half - 178 + [16, 0, 10][i] : half + [40, 62, 30][i - 3];
+          const top = i < 3 ? -half - 154 + [16, 0, 10][i] : half + [30, 44, 22][i - 3];
           // Moved with translate, so nothing counts as a layout shift.
           el.style.translate = `0px ${top - parseFloat(el.style.getPropertyValue("--my"))}px`;
         });
@@ -249,7 +263,8 @@ export function Canvas({ children }: { children: ReactNode }) {
         return { pts: dots([from, to], 10), word: el.dataset.src ?? "", side: (wide ? cx > 0 : cy > 0) ? 1 : -1, el };
       });
       const old = st.current;
-      st.current = { p: old?.p ?? 0, pan: [0, 0], tones: old?.tones ?? [], l, paths: l.route.map((r) => dots(r.pts, 10)), webs };
+      const stops = Array.from(world.current?.querySelectorAll<HTMLElement>(":scope > .n4-at") ?? []).map((el) => ({ el, x: el.offsetLeft + el.offsetWidth / 2 }));
+      st.current = { stops, p: old?.p ?? 0, pan: [0, 0], tones: old?.tones ?? [], l, paths: l.route.map((r) => dots(r.pts, 10)), webs };
       paint();
     };
     setup();

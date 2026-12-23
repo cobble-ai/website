@@ -11,8 +11,10 @@ m=dark
   ffmpeg -nostdin -v error -y -i $R/start-$m.raw.mp4 -t 5.4 -i $R/angles-$m.raw.mp4 -filter_complex \
     "[0]trim=start=1.2,setpts=PTS-STARTPTS,crop=1400:892:740:520,scale=1200:764,setsar=1,fps=30[a];[1]crop=1584:1009:0:330,scale=1200:764,setsar=1,fps=30[b];[a][b]concat=n=2:v=1" $X -crf 24 $O/flow.mp4
   ffmpeg -nostdin -v error -y -ss 4.2 -i $R/script-$m.raw.mp4 -vf "crop=1296:1500:1584:200,scale=1036:-2,fps=30" $X -crf 24 $O/script.mp4
-  ffmpeg -nostdin -v error -y -ss 0.9 -i $R/v2/check.raw.mp4 -vf "crop=880:640:2000:88,fps=20" ${X/-g 30/-g 4} -crf 21 $O/check.mp4
-  for v in script check; do ffmpeg -nostdin -v error -y -sseof -0.2 -i $O/$v.mp4 -frames:v 1 -q:v 3 $O/$v.jpg; done
+  # The check, with the picture beside it: his face goes, the b-roll comes. Phones get the two stacked.
+  ffmpeg -nostdin -v error -y -ss 0.9 -i $R/v2/check.raw.mp4 -filter_complex "[0:v]fps=20,split[a][b];[b]crop=408:762:1592:280,scale=-2:700,pad=iw+12:ih:0:0:0x121110[v];[a]crop=880:700:2000:88[p];[v][p]hstack" ${X/-g 30/-g 4} -crf 22 $O/check.mp4
+  ffmpeg -nostdin -v error -y -ss 0.9 -i $R/v2/check.raw.mp4 -filter_complex "[0:v]fps=20,split[a][b];[a]crop=880:500:2000:88[p];[b]crop=408:300:1592:372,scale=880:-2,pad=880:ih+12:0:12:0x121110[v];[p][v]vstack" ${X/-g 30/-g 4} -crf 22 $O/check-s.mp4
+  for v in script check check-s; do ffmpeg -nostdin -v error -y -sseof -0.2 -i $O/$v.mp4 -frames:v 1 -q:v 3 $O/$v.jpg; done
   ffmpeg -nostdin -v error -y -ss 1.0 -i $O/flow.mp4 -frames:v 1 -q:v 3 $O/flow.jpg
 # One still and one short silent clip for each of the seven lines.
 i=0; for t in "1.0 1.5" "6.1 1.6" "9.9 1.5" "12.3 1.6" "15.36 1.3" "24.86 1.0" "27.0 0.66"; do set -- $t
