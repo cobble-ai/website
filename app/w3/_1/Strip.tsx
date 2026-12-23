@@ -46,7 +46,11 @@ export function Strip() {
           if (!live) return;
           halftone(c, im, im.naturalWidth, im.naturalHeight, theme, c.clientWidth < 140 ? 3.4 : 4.6);
           const s = faces.current[i];
-          if (s) halftone(s, im, im.naturalWidth, im.naturalHeight, theme, s.clientWidth < 100 ? 2.6 : 3.4);
+          if (s) {
+            // On a phone it is tiny: come in closer on the face.
+            const tiny = s.clientWidth < 100;
+            halftone(s, im, im.naturalWidth, im.naturalHeight, theme, tiny ? 2.2 : 3.4, 0.5, tiny ? 1.6 : 1, tiny ? 0.72 : 0.5);
+          }
         }, () => {});
       });
     draw();

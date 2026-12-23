@@ -150,3 +150,16 @@ Worst first:
 ## Round 12
 
 Fixed: the timeline is empty until the clips land. Dotted frames wait for each clip. The still version has before and after side by side, one Play button and a sharp picture of the reel. Tablets get the first screen’s flight too.
+
+## Independent review 10 (24 Dec, 03:50, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 5 · Craft 3 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 40.
+
+Worst first:
+1. The end was a small diagram, not a payoff.
+2. The solved check looked emptier than the problem.
+3. The still version’s first screen had no reel in it.
+
+## Round 13
+
+Fixed: the end is one line that runs through six steps into a large reel, which then plays from the top. “7 of 7 match.” is now the biggest thing in the check. The still page shows the reel, and the lines beside it.

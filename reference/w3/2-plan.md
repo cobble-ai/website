@@ -172,3 +172,16 @@ Worst first:
 ## Round 12
 
 Fixed: the camera holds on the corrected clip until the tick stands beside line 5, then steps back. Four large clips on the first screen. Labels fade at the margin.
+
+## Independent review 10 (24 Dec, 03:50, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 39.
+
+Worst first:
+1. From the six clips to the timeline everything flew at once and overlapped.
+2. The real app faded in like a ghost.
+3. “The right one is in” showed before it was.
+
+## Round 13
+
+Fixed: the six slide into the timeline in one row, in order, and the quick shots come up between them. The app slides in solid. The words wait for the picture. One clip on the first screen is half dots, with the playhead on it.

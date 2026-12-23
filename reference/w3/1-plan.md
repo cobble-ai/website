@@ -161,3 +161,16 @@ Worst first:
 ## Round 12
 
 Fixed: three rows show the line before, after the first request and after the second. The second phone went, so the one left is larger. The clock has room.
+
+## Independent review 10 (24 Dec, 03:50, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 5 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 5 · Phone 4 · Light 3 = 40.
+
+Worst first:
+1. The “say what to change” pictures were small, and not the same moment.
+2. The dotted tiles had an empty strip while they shrank, and a caption was cut in half.
+3. In light mode the five rejected clips faded to nothing.
+
+## Round 13
+
+Fixed: one request, one moment, before and after, twice as large. No strips. The good clip opens faster. The five stay readable in light mode and on phones. A line says which screens are redrawn.

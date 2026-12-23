@@ -155,3 +155,16 @@ Worst first:
 ## Round 12
 
 Fixed: every clip gets its own tone range and finer characters, so a face reads as a face. The gap is gone. The left‑out clip stays inside the margin and says why it’s out.
+
+## Independent review 10 (24 Dec, 03:50, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 5 · Craft 4 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 41.
+
+Worst first:
+1. The cut was a scatter of clips over the empty reel.
+2. “Thirteen clips” above forty pictures.
+3. The still version had no characters left in it.
+
+## Round 13
+
+Fixed: the cut is made one line at a time. The clips that wait step back, and the reel shows each line as it lands. The words say what the pictures are. The still page keeps its first picture half developed.

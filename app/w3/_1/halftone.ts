@@ -1,7 +1,7 @@
 // Draws a picture as round dots on a 9px grid (docs/design tokens: dither-grid).
 // Dark mode: bright parts get big dots. Light mode: dark parts do, so the
 // picture still reads on the light page instead of turning into a negative.
-export function halftone(canvas: HTMLCanvasElement, img: CanvasImageSource & { width: number; height: number }, iw: number, ih: number, theme: "light" | "dark", grid = 9, focus = 0.5) {
+export function halftone(canvas: HTMLCanvasElement, img: CanvasImageSource & { width: number; height: number }, iw: number, ih: number, theme: "light" | "dark", grid = 9, focus = 0.5, zoom = 1, down = 0.5) {
   const r = { width: canvas.clientWidth, height: canvas.clientHeight }; // not the moving size
   if (!r.width || !r.height) return;
   const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -9,14 +9,14 @@ export function halftone(canvas: HTMLCanvasElement, img: CanvasImageSource & { w
   canvas.height = Math.round(r.height * dpr);
   const nx = Math.ceil(r.width / grid);
   const ny = Math.ceil(r.height / grid);
-  const s = Math.max(nx / iw, ny / ih);
+  const s = Math.max(nx / iw, ny / ih) * zoom;
   const small = document.createElement("canvas");
   small.width = nx;
   small.height = ny;
   const g = small.getContext("2d", { willReadFrequently: true });
   const c = canvas.getContext("2d");
   if (!g || !c) return;
-  g.drawImage(img, (nx - iw * s) * focus, (ny - ih * s) / 2, iw * s, ih * s);
+  g.drawImage(img, (nx - iw * s) * focus, (ny - ih * s) * down, iw * s, ih * s);
   const d = g.getImageData(0, 0, nx, ny).data;
   c.scale(dpr, dpr);
   c.fillStyle = getComputedStyle(canvas).getPropertyValue("--dither-dot");

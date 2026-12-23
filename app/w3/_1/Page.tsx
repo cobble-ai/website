@@ -60,6 +60,7 @@ export default function V1Page() {
             Drop in your clips. Get back a cut.
           </h2>
           <Steps />
+          <p className="n1-note">The first two screens are redrawn from the app. The third is from another of Peter’s reels.</p>
         </section>
 
         <section className="n1-sec" aria-labelledby="change-h">
@@ -130,7 +131,7 @@ export default function V1Page() {
               <p className="n1-offer">{PRO_OFFER}.</p>
             </article>
           </div>
-          <p className="n1-note n1-wide">{PRICING_SMALL}</p>
+          <p className="n1-note n1-wide">{PRICING_SMALL.replace(/'/g, "’")}</p>
         </section>
 
         <section className="n1-sec n1-us" aria-labelledby="us-h">
@@ -148,7 +149,7 @@ export default function V1Page() {
               We make reels too.
             </h2>
             {FOUNDERS.paragraphs.map((t) => (
-              <p key={t}>{t}</p>
+              <p key={t}>{t.replace(/'/g, "’")}</p>
             ))}
             <p className="n1-links">
               {FOUNDERS.handles.map((h) => (
@@ -172,7 +173,7 @@ export default function V1Page() {
                   <Crack />
                   {f.q}
                 </summary>
-                <p>{f.a}</p>
+                <p>{f.a.replace(/'/g, "’")}</p>
               </details>
             ))}
           </div>
