@@ -6,16 +6,18 @@ import { useReducedMotion, useSeenOnce } from "../_shared/hooks";
 // One real line, three real versions, each filmed in the app (25 Nov 2026).
 const VERSIONS = [
   { id: "before", ask: null, label: "First cut", poster: "/w3/demo/line-before.jpg", src: "/w3/demo/line-before.mp4", w: 1060 },
-  { id: "pop", ask: "Make this line pop", label: "Make this line pop", poster: "/w3/demo/line-pop.jpg", src: "/w3/demo/line-pop.mp4", w: 1060 },
+  { id: "pop", ask: "Make this line pop", label: "Make this line pop", poster: "/w3/dev/pop.jpg", src: "/w3/demo/line-pop.mp4", w: 1060 },
   {
     id: "red",
     ask: "Make this video fast and punchy, use big, bold red captions, zoom in on every single line",
     label: "Fast and punchy, big bold red captions, zoom in on every line",
-    poster: "/w3/demo/line-red.jpg",
+    poster: "/w3/dev/red.jpg",
     src: "/w3/demo/line-red.mp4",
     w: 1060,
   },
 ] as const;
+/** Where a change stops: Peter's face, mid-word, the same in both. */
+const REST = 0.22;
 
 export function Change() {
   const [ref, seen] = useSeenOnce<HTMLDivElement>(0.55);
@@ -36,15 +38,13 @@ export function Change() {
     });
   };
 
-  // On first sight: the first cut plays, then the first change. Once.
+  // On first sight: the first cut plays, then each change. Once.
   useEffect(() => {
     if (!seen || reduced) return;
     const v = vids.current[0];
     v?.play().catch(() => {});
-    const t = setTimeout(() => {
-      if (!touched.current) show(1);
-    }, 2300);
-    return () => clearTimeout(t);
+    const ts = [1, 2].map((i) => setTimeout(() => !touched.current && show(i), i * 1900));
+    return () => ts.forEach(clearTimeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seen, reduced]);
 
@@ -76,6 +76,7 @@ export function Change() {
             poster={v.poster}
             width={1060}
             height={596}
+            onEnded={(e) => i > 0 && (e.currentTarget.currentTime = REST)}
             muted
             playsInline
             preload={seen ? "auto" : "none"}

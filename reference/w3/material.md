@@ -33,9 +33,18 @@ Speech was transcribed on this Mac with a local Whisper model. Shot changes are 
 
 ## Already in the repo
 
-- `public/hero/main.mp4` is the phones-on-a-table reel. The brief calls it "the leaving-school reel", but the leaving-school reel is De_zhchzRbR. W3 doesn't use `main.mp4`.
+- `public/hero/main.mp4` is the phones-on-a-table reel. The brief calls it "the leaving-school reel", but the leaving-school reel is De_zhchzRbR. Variant 3 ends on it, because it's the one reel the site already says was edited in Cobble.
 - `assets-in/` had no files from Peter.
 
 ## Other footage seen and left alone
 
 `~/Desktop` holds files named like raw clips (`IMG_60xx.MOV`) and a Cobble export. They aren't in the brief's list and aren't public, so I didn't open them.
+
+## Cobble Desktop (worked, dark only)
+
+- All eight beats of the story were recorded in the real app, run from its own code, with Peter's public footage. Full notes: `assets-in/w3-app/NOTES.md` (local only).
+- **The app has no light mode yet.** Its Light setting still draws the dark colours. So the pages show the dark app in both modes. Only the planning boards have a real light version (`public/w3/app/board-*-light.webp`).
+- **Claude's replies are scripted.** The app's own stand-in agent gave them. The pages say so.
+- **Transcribing was staged** with the known word timings. Matching, cutting, checking and exporting are real.
+- One b-roll clip was removed on purpose so the check had something to find.
+- Seen on the way: split-screen playback went black on top in headless Chrome with WebGPU on. It may be a real bug in the app.

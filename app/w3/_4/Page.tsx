@@ -21,14 +21,9 @@ function At({ d, m, at, className, children, ...rest }: { d: Box; m: Box; at?: n
     </div>
   );
 }
-/** A real piece of Cobble Desktop, in both modes. */
+/** A real piece of Cobble on a Mac (dark in both modes: the app has no light mode yet). */
 function Piece({ name, alt, w, h }: { name: string; alt: string; w: number; h: number }) {
-  return (
-    <>
-      <img className="n4-dark" src={`/w3/canvas/ui-${name}-dark.webp`} alt={alt} width={w} height={h} decoding="async" />
-      <img className="n4-light" src={`/w3/canvas/ui-${name}-light.webp`} alt="" width={w} height={h} decoding="async" loading="lazy" />
-    </>
-  );
+  return <img src={`/w3/canvas/ui-${name}.webp`} alt={alt} width={w} height={h} decoding="async" />;
 }
 function Head({ h, p }: { h: string; p: string }) {
   return (
@@ -84,7 +79,7 @@ export default function V4Page() {
           </At>
 
           <At d={[2690, -330, 440]} m={[-167, 1540, 334]}>
-            <Head h="It writes it in your words" p="Seven lines, about 24 seconds, and a shot for every line." />
+            <Head h="It writes it in your words" p="Seven lines, and a shot for every line." />
           </At>
           <At d={[3220, -370, 640]} m={[-167, 1720, 334]} at={0.31} className="n4-piece" data-video="" data-until="0.44">
             <Film name="script" w={1036} h={1200} alt="Cobble writing the script: seven lines, each with a shot under it" />
@@ -136,6 +131,7 @@ export default function V4Page() {
         <section className="n4-end" aria-labelledby="end-h">
           <h2 id="end-h">So, what happened this week?</h2>
           <p>Cobble runs on your computer with your own Claude. The iPhone editor is out today.</p>
+          <p className="n4-small-print">Everything here is the real app and Peter’s real footage. Claude’s lines were written for the recording.</p>
           <div data-main-cta="">
             <Download id="end-dl" />
           </div>

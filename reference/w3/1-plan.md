@@ -37,3 +37,16 @@ Dots are drawn from the dark parts of the picture, not the bright ones, so the c
 ## Round 1
 Wow 4, looks 3, clarity 4, product 5, texture 4, craft 3, brand 4, conversion 4, phone 3, light 4. **38/50** (mine).
 Worst: (1) the "44 seconds" bar was a block of stripes; now it's the numbers themselves, one drawn in dots. (2) The three "change" clips ended on a shot of the ground; cut shorter. (3) A scrap of caption showed on the sixth clip on phones, and "0:37" ran off the screen.
+
+## Round 2 (23 Dec, 23:11)
+Scores: Wow 3, Great to look at 4, Clarity 5, Product as hero 4, Texture 4, Craft 3, On brand 4, Conversion 4, Phone 4, Light 4. Total 39.
+
+Worst first:
+1. "Then just say what to change" stopped on the weakest picture: a path, a small caption and the app's own hint text.
+2. The 0:37 ran off a phone screen (fixed after round 1, checked now).
+3. Phone: the sixth clip was cropped.
+
+Fixed: the section now plays the first cut, then both changes, and stops on Peter's face with the big red caption.
+
+## Round 3 (23 Dec, 23:19)
+Scores: Wow 4, Great to look at 4, Clarity 5, Product as hero 4, Texture 4, Craft 4, On brand 4, Conversion 4, Phone 4, Light 4. Total 41. Sent to the first outside reviewer.

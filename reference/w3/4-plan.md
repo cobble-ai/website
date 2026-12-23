@@ -30,3 +30,18 @@ Real light-mode recordings of the app, so its pieces sit on the page with no box
 
 ## Dropped sketch
 Five columns, Idea to Posted: that's a kanban board. Nothing in it flows.
+
+## Round 1 (23 Dec, 23:12)
+Scores: Wow 5, Great to look at 4, Clarity 4, Product as hero 4, Texture 4, Craft 3, On brand 4, Conversion 4, Phone 3, Light 3. Total 38.
+
+Worst first:
+1. Light mode: raw dark crops with text touching their edges. (The Mac app has no light mode, so the pieces stay dark. That's the truth.)
+2. The last recording opened on a small clip between two black bars.
+3. Reduced motion on a phone was 20px too wide.
+
+Fixed: each piece sits in a frame of the app's own window colour. The recording starts later. The page fits.
+
+## Round 2 (23 Dec, 23:20)
+Scores: Wow 5, Great to look at 4, Clarity 4, Product as hero 5, Texture 4, Craft 4, On brand 4, Conversion 4, Phone 4, Light 4. Total 42. Sent to the first outside reviewer. 60 fps at both widths.
+
+**Honest label added:** the app and the footage are real, Claude's lines were written for the recording. It says so in the box and at the end of the page.

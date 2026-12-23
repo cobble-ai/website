@@ -35,6 +35,7 @@ export function Hero() {
     let finishing = 0;
     let t0 = 0;
     let done = false;
+    let intro = performance.now() + 500; // one small spot develops by itself, once, to show what's under there
     const frame = () => {
       raf = 0;
       if (finishing && !done) {
@@ -43,12 +44,19 @@ export function Hero() {
         dirty = true;
         if (k >= 1) done = true;
       }
+      if (intro) {
+        const k = Math.min(1, Math.max(0, (performance.now() - intro) / 1300));
+        const R = (r.w < 600 ? 0.36 : 0.3) * k;
+        r.raise((x, y) => 1.5 - (Math.hypot((x - 0.4) * (r.w / r.h), y - 0.27) / Math.max(0.001, R)) * 1.2);
+        dirty = true;
+        if (k >= 1) intro = 0;
+      }
       if (dirty || !v.paused) {
         dirty = false;
         r.draw();
         box.dataset.ready = "";
       }
-      if (!v.paused || (finishing && !done)) ask();
+      if (!v.paused || intro || (finishing && !done)) ask();
     };
     const ask = () => {
       if (!raf) raf = requestAnimationFrame(frame);
@@ -71,7 +79,7 @@ export function Hero() {
       const dt = Math.min(50, now - t0);
       t0 = now;
       r.brush(x - b.left, y - b.top, Math.max(110, b.width * 0.13), by * (dt / 16));
-      if (r.average() > 0.62) finish();
+      if (r.average() > 0.6) finish();
       paint();
     };
     const onMove = (e: PointerEvent) => move(e.clientX, e.clientY, 0.11);

@@ -1,46 +1,45 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useTheme } from "../_shared/hooks";
 
 // The box in the middle of the canvas. Each prompt plays a real recording. If
 // someone types their own words, it says plainly that this page is a recording.
 type Flow = { id: string; ask: string; w: number; h: number; parts: { src: string; poster: string; label: string }[]; where: string };
 
+const FLOWS: Flow[] = [
+  {
+    id: "left",
+    ask: "I left school to build a startup",
+    w: 1200,
+    h: 764,
+    where: "Recorded in Cobble on a Mac. Claude’s lines were written for the recording",
+    parts: [{ src: "/w3/canvas/flow.mp4", poster: "/w3/canvas/flow.jpg", label: "It finds three ways in" }],
+  },
+  {
+    id: "pop",
+    ask: "Make this line pop",
+    w: 1060,
+    h: 596,
+    where: "Filmed in the iPhone app",
+    parts: [
+      { src: "/w3/demo/line-before.mp4", poster: "/w3/demo/line-before.jpg", label: "Before" },
+      { src: "/w3/demo/line-pop.mp4", poster: "/w3/demo/line-pop.jpg", label: "After" },
+    ],
+  },
+  {
+    id: "red",
+    ask: "Big, bold red captions",
+    w: 1060,
+    h: 596,
+    where: "Filmed in the iPhone app",
+    parts: [
+      { src: "/w3/demo/line-before.mp4", poster: "/w3/demo/line-before.jpg", label: "Before" },
+      { src: "/w3/demo/line-red.mp4", poster: "/w3/demo/line-red.jpg", label: "After" },
+    ],
+  },
+];
+
 export function Chat() {
-  const theme = useTheme();
-  const FLOWS: Flow[] = [
-    {
-      id: "left",
-      ask: "I left school to build a startup",
-      w: 1200,
-      h: 764,
-      where: "Recorded in Cobble on Peter’s Mac",
-      parts: [{ src: `/w3/canvas/flow-${theme}.mp4`, poster: `/w3/canvas/flow-${theme}.jpg`, label: "It finds three ways in" }],
-    },
-    {
-      id: "pop",
-      ask: "Make this line pop",
-      w: 1060,
-      h: 596,
-      where: "Filmed in the iPhone app",
-      parts: [
-        { src: "/w3/demo/line-before.mp4", poster: "/w3/demo/line-before.jpg", label: "Before" },
-        { src: "/w3/demo/line-pop.mp4", poster: "/w3/demo/line-pop.jpg", label: "After" },
-      ],
-    },
-    {
-      id: "red",
-      ask: "Big, bold red captions",
-      w: 1060,
-      h: 596,
-      where: "Filmed in the iPhone app",
-      parts: [
-        { src: "/w3/demo/line-before.mp4", poster: "/w3/demo/line-before.jpg", label: "Before" },
-        { src: "/w3/demo/line-red.mp4", poster: "/w3/demo/line-red.jpg", label: "After" },
-      ],
-    },
-  ];
   const [on, setOn] = useState<string | null>(null);
   const [part, setPart] = useState(0);
   const [text, setText] = useState("");

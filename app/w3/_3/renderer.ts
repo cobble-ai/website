@@ -4,7 +4,7 @@
 // cell) that only ever goes up: once footage is clean it is never covered again.
 
 const RAMP = " .:-=+*#%@";
-const MACRO = 24; // css px; small characters are 12, dots are 8
+const MACRO = 18; // css px; small characters are 9, dots are 6
 
 const VERT = `#version 300 es
 in vec2 p; out vec2 uv; void main(){ uv = p*.5+.5; uv.y = 1.-uv.y; gl_Position = vec4(p,0.,1.); }`;
@@ -32,7 +32,7 @@ float tone(vec2 c, float s){
   vec2 d = s*2.2/res;
   float n = .25*(lum(c+vec2(d.x,0.))+lum(c-vec2(d.x,0.))+lum(c+vec2(0.,d.y))+lum(c-vec2(0.,d.y)));
   float v = smoothstep(.05, .82/gain, a + (a-n)*1.3);
-  return light>.5 ? pow(1.-v, 1.5) : pow(v, .9);
+  return pow(1.-v, light>.5 ? 1.5 : 1.35); // a negative, both modes: ink where the picture is dark
 }
 float hash(vec2 q){ return fract(sin(dot(q, vec2(41.3,289.1)))*43758.5453); }
 float glyph(vec2 px, float s, float l){
@@ -41,7 +41,7 @@ float glyph(vec2 px, float s, float l){
   float v = tone((g+.5)*cell/res, s);
   float k = floor(clamp(v,0.,.999)*10.);
   float a = texture(atlas, vec2((k+clamp(f.x,.02,.98))/10., f.y)).r;
-  return a * mix(.42,1.,v) * l;
+  return a * mix(.55,1.,v) * l;
 }
 void main(){
   vec2 px = uv*res;
@@ -62,6 +62,7 @@ void main(){
   o = vec4(c,1.);
 }`;
 
+export type Source = HTMLVideoElement | HTMLImageElement | HTMLCanvasElement;
 export type RendererOptions = { gain?: number; focusX?: number; focusY?: number; macro?: number };
 
 export class Renderer {
@@ -70,7 +71,8 @@ export class Renderer {
   private u: Record<string, WebGLUniformLocation | null> = {};
   private vidTex: WebGLTexture;
   private devTex: WebGLTexture;
-  private src: HTMLVideoElement | HTMLImageElement | null = null;
+  private src: Source | null = null;
+  private sent = false;
   cols = 1;
   rows = 1;
   /** Develop value per cell, 0 to 1. Only goes up. */
@@ -130,7 +132,7 @@ export class Renderer {
     c.fillStyle = "#000";
     c.fillRect(0, 0, a.width, a.height);
     c.fillStyle = "#fff";
-    c.font = `500 ${CH * 0.98}px "Geist Mono", ui-monospace, monospace`;
+    c.font = `700 ${CH}px "Geist Mono", ui-monospace, monospace`;
     c.textAlign = "center";
     c.textBaseline = "middle";
     [...RAMP].forEach((ch, i) => c.fillText(ch, CW * (i + 0.5), CH * 0.53));
@@ -162,8 +164,9 @@ export class Renderer {
     }
   }
 
-  source(el: HTMLVideoElement | HTMLImageElement) {
+  source(el: Source) {
     this.src = el;
+    this.sent = false;
   }
 
   /** Develops everything within r css px of (x, y) by up to `by`. */
@@ -207,13 +210,15 @@ export class Renderer {
   draw() {
     const { gl, u, src } = this;
     if (!src) return;
-    const sw = src instanceof HTMLVideoElement ? src.videoWidth : src.naturalWidth;
-    const sh = src instanceof HTMLVideoElement ? src.videoHeight : src.naturalHeight;
+    const sw = src instanceof HTMLVideoElement ? src.videoWidth : src instanceof HTMLImageElement ? src.naturalWidth : src.width;
+    const sh = src instanceof HTMLVideoElement ? src.videoHeight : src instanceof HTMLImageElement ? src.naturalHeight : src.height;
     if (!sw) return;
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, this.vidTex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
+    // Pictures go up once. Video goes up every frame that's drawn.
+    if (!this.sent) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
+    this.sent = !(src instanceof HTMLVideoElement);
     for (let i = 0; i < this.dev.length; i++) this.bytes[i] = Math.round(this.dev[i] * 255);
     gl.activeTexture(gl.TEXTURE2);
     gl.bindTexture(gl.TEXTURE_2D, this.devTex);
