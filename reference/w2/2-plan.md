@@ -75,3 +75,8 @@ Fixed after: the phone shows each placed line's frame (no black at any point); r
 Wow 3 · Edge 3 · Clarity 4 · Product 3 · Craft 3 · Brand 4 · Restraint 4 · Conversion 4 · Phone 4 · Light 4.
 Worst: hero recording small and letterboxed (~9 px UI text); clips overlap before the snap; reel preview mostly wood; CTA on the fold at 1440×900; section bar uses internal names.
 Fixed after: shorter caption; section names "Cobble" and "Get it". Not re-reviewed.
+
+### Review 5 (final build) — 31/50
+Wow 3 · Edge 3 · Clarity 3 · Product 3 · Craft 2 · Brand 3 · Restraint 4 · Conversion 3 · Phone 4 · Light 3.
+Worst: the playhead is drawn over the clips; the clips pile up before the snap; "Use best takes" shows in the hero; the CTA sits on the fold at 800–900 px high with the QR cut off.
+Fixed after: unplaced clips wait in their own lane under the plan; the playhead sits behind the clips; the hero recording is cropped above the "Use best takes" bar; the hero phone is shorter so the CTA and QR clear the fold at 1440×900. Also found while checking: a CSS rule I added kept the hero recording invisible (it showed the reel under an "In:" label), and the reel's wood showed around the cropped recording. Both fixed. Not re-reviewed.

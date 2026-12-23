@@ -12,19 +12,9 @@ import { PlayButton } from "../_shared/PlayButton";
 // follows the video. The snap plays once (M14) and stays.
 
 const total = REEL.duration;
-// Before the playhead reaches them, the clips sit in a pile below the plan, in
-// the order they were shot (not the plan's order). As the playhead enters each
-// line, that line's clip snaps up under it; at the end the cut plays.
-const SHOT_ORDER = [3, 0, 5, 1, 4, 2];
-const BEFORE: number[] = (() => {
-  const left: number[] = [];
-  let x = 0;
-  for (const i of SHOT_ORDER) {
-    left[i] = (x / total) * 100;
-    x += PLAN[i].end - PLAN[i].start;
-  }
-  return left;
-})();
+// Before the playhead reaches them, the clips wait in a row below the plan, each
+// in its own lane. As the playhead enters each line, that line's clip snaps up
+// under it; at the end the cut plays.
 const SNAP_AT = 0.6;
 
 export function Snap() {
@@ -167,7 +157,6 @@ export function Snap() {
                   data-in={snapped || i < lit}
                   style={{
                     width: `${((l.end - l.start) / total) * 100}%`,
-                    ["--l0" as string]: `${BEFORE[i]}%`,
                     ["--l1" as string]: `${(l.start / total) * 100}%`,
                   }}
                 >

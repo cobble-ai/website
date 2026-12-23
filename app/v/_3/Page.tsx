@@ -57,7 +57,7 @@ export default function V3Page() {
             </h2>
             <Counter />
             <p className="v3-count-of">
-              {DOWNLOADS.what}. <span className="v3-mono">Our goal: {DOWNLOADS.goal.toLocaleString("en-US")}.</span>
+              {DOWNLOADS.what}. Our goal: <span className="v3-mono">{DOWNLOADS.goal.toLocaleString("en-US")}</span>.
             </p>
             <p className="v3-small">
               {DOWNLOADS.source}, {DOWNLOADS.date}.

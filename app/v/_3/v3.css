@@ -34,7 +34,7 @@
 .v3-hero-dl { justify-content: center; }
 
 .af { position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; margin-top: 32px; padding-bottom: 40px; }
-.af-lines { position: absolute; inset: 0; font-family: var(--font-mono); font-size: 16px; line-height: 1.5; color: var(--text); pointer-events: none; }
+.af-lines { position: absolute; inset: 0; font-family: var(--font-ui); font-size: 17px; line-height: 1.5; color: var(--text); pointer-events: none; }
 .af-lines p { position: absolute; margin: 0; max-width: 28ch; top: calc(18% + var(--row) * 26%); }
 .af-lines p[data-side="left"] { right: calc(50% + 190px); text-align: right; }
 .af-lines p[data-side="right"] { left: calc(50% + 190px); text-align: left; }

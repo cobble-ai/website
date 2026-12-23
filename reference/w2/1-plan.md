@@ -95,3 +95,8 @@ Fixed after: flight spread 160 → 60 px and lift 40 → 16 px; hero clip plays 
 Wow 3 · Edge 3 · Clarity 4 · Product 3 · Craft 3 · Brand 4 · Restraint 3 · Conversion 4 · Phone 3 · Light 3.
 Worst: the recording's transcript is garbled and shows "Use best takes"; the reel is a phone on wood; plan text wiped while placed; too much orange mid-build; at 375 plan and cut never share a screen.
 Fixed after: recording cropped above the button bar; line text stays while placed; empty slots dashed. Not re-reviewed.
+
+### Review 5 (final build) — 33/50
+Wow 3 · Edge 3 · Clarity 4 · Product 3 · Craft 3 · Brand 3 · Restraint 3 · Conversion 4 · Phone 3 · Light 4.
+Worst: flying characters cross plan text; the recording is cropped mid-row and its transcript is garbled; the reel is phones on a wooden table; too much orange at the end.
+Not changed after: these come from the footage or from the core mechanic.

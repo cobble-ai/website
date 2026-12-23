@@ -62,3 +62,8 @@ Fixed after: "Our goal: 1,000."; no loops. Not re-reviewed.
 Wow 3 · Edge 3 · Clarity 4 · Product 3 · Craft 3 · Brand 3 · Restraint 4 · Conversion 4 · Phone 2 · Light 4.
 Worst: at 375 reel and lit line never share a screen; no moment where a line becomes a clip; recordings show "takes", old teal and a cut-off panel; half-empty filmstrip; four small stats.
 Fixed after: recordings cropped from the top; filmstrip shows all six clips; record cut to two stats; reel smaller on phones. Not re-reviewed.
+
+### Review 5 (final build) — 33/50
+Wow 3 · Edge 2 · Clarity 4 · Product 3 · Craft 3 · Brand 3 · Restraint 4 · Conversion 4 · Phone 3 · Light 4.
+Worst: the plan was written from the captions after the cut, so there is no real plan → cut moment; teal in the recordings; mono type used for whole sentences (T5).
+Fixed after: the hero's falling plan lines and the counter sentence use Geist; only the goal number stays mono. Not re-reviewed.
