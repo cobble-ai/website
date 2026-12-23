@@ -37,7 +37,7 @@ export const turn = (p: number, i: number) => clamp((p - TURNS[i][0]) / TURNS[i]
 export const OUT = [424, -262, 278] as const;
 
 /** The finished reel on wide screens (left, top, width), and the camera in front of it. */
-export const REEL = [-1590, 2222, 440] as const;
+export const REEL = [-1572, 2312, 392] as const;
 const POST = { x: -1424, y: 2610 };
 
 export const WIDE: Layout = {
@@ -71,9 +71,11 @@ export const WIDE: Layout = {
     { pts: [[716, 112], [788, 112]], a: 0.12, b: 0.19 },
     { pts: [[2130, 96], [2750, 96]], a: 0.265, b: 0.315 },
     { pts: [[3088, 434], [3088, 838]], a: 0.39, b: 0.43 },
-    { pts: [[2204, 2600], [2130, 2600]], a: 0.74, b: 0.7697 },
-    { pts: [[800, 2600], [740, 2600]], a: 0.8255, b: 0.8515 },
-    { pts: [[-656, 2600], [-704, 2600]], a: 0.8997, b: 0.9257 },
+    // From here the board runs back to the left. The line turns first, so you see it coming,
+    // and passes under everything: never through a word.
+    { pts: [[2196, 3004], [962, 3004], [962, 2730]], a: 0.738, b: 0.7772 },
+    { pts: [[930, 3004], [-380, 3004], [-380, 2900]], a: 0.8225, b: 0.8588 },
+    { pts: [[-412, 3004], [-960, 3004], [-960, 2936]], a: 0.8967, b: 0.9295 },
     // On the map one line runs through all seven, into the reel. Here a and b count along the last screen of scroll.
     { pts: [[730, -20], [880, -20]], a: 0, b: 0.08, map: true },
     { pts: [[1574, 90], [1574, 440]], a: 0.1, b: 0.17, map: true },
@@ -140,15 +142,13 @@ export const PHONE: Layout = {
   ],
   // Each line starts and stops clear of the piece above it and the name below it.
   route: [
-    { pts: [[0, 604], [0, 698]], a: 0.12, b: 0.18 },
-    { pts: [[0, 1260], [0, 1554]], a: 0.265, b: 0.31 },
-    { pts: [[0, 2226], [0, 2256]], a: 0.39, b: 0.43 },
-    { pts: [[0, 4290], [0, 4474]], a: 0.786, b: 0.7995 },
-    { pts: [[0, 5112], [0, 5206]], a: 0.818, b: 0.8403 },
-    { pts: [[0, 5908], [0, 5930]], a: 0.89, b: 0.9108 },
+    { pts: [[0, 604], [0, 676]], a: 0.12, b: 0.18 },
+    { pts: [[0, 1260], [0, 1530]], a: 0.265, b: 0.31 },
+    { pts: [[0, 4290], [0, 4450]], a: 0.786, b: 0.7995 },
+    { pts: [[0, 5112], [0, 5180]], a: 0.818, b: 0.8403 },
     { pts: [[0, 6574], [0, 7060]], a: 0.948, b: 0.9717 },
     // On the map: down past all six, into the reel.
-    { pts: [[-60, 7156], [-60, 7620]], a: 0, b: 0.75, map: true },
+    { pts: [[-60, 7156], [-60, 7700]], a: 0, b: 0.75, map: true },
   ],
   board: { x: -167, y: 2538, w: 334, h: 188, step: 276 },
   app: { x: -167, y: 4622, w: 334, h: 474, top: 0.9436, bottom: 0.9937, clips: [[4, 214], [217, 366], [370, 531], [533, 635], [637, 751], [754, 894], [896, 987]].map(([a, b]) => [a / 1000, b / 1000] as const) },
@@ -185,7 +185,10 @@ export function camera(l: Layout, p: number) {
   const [a, b] = [k[i], k[i + 1]];
   const t = ease(span(p, a.p, b.p));
   // Zoom moves in proportion, so a zoom feels even all the way through.
-  return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, s: a.s * Math.pow(b.s / a.s, t) };
+  // Between two stops the camera steps back, so for a moment both are in the picture: it's one board.
+  const far = Math.hypot(b.x - a.x, b.y - a.y);
+  const dip = a.s === 1 && b.s === 1 ? (l === WIDE ? (far > 1200 ? 0.32 : far > 500 ? 0.2 : 0) : far > 500 ? 0.2 : 0) : 0;
+  return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, s: a.s * Math.pow(b.s / a.s, t) * (1 - dip * Math.sin(Math.PI * t)) };
 }
 
 /** Where line i's clip goes. On wide screens: one large, five in a grid, and the

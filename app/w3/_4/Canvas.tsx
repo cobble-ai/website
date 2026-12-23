@@ -25,15 +25,25 @@ function measure(el: HTMLElement, zero: DOMRect): [number, number, string][] {
     return [[((q.left + q.right) / 2 - zero.left) / z, ((q.top + q.bottom) / 2 - zero.top) / z, ch]];
   });
 }
-/** Points every `gap` px along a smooth line through pts. */
-function dots(pts: Pt[], gap: number): Pt[] {
+/** Points every `gap` px along a line through pts that only runs straight across or down, with round corners. */
+function dots(pts: Pt[], gap: number, down = false): Pt[] {
   const out: Pt[] = [];
   const c = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  let d = `M${pts[0]}`;
-  for (let i = 1; i < pts.length; i++) {
-    const [a, b] = [pts[i - 1], pts[i]];
-    d += Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]) ? ` C${(a[0] + b[0]) / 2},${a[1]} ${(a[0] + b[0]) / 2},${b[1]} ${b}` : ` C${a[0]},${(a[1] + b[1]) / 2} ${b[0]},${(a[1] + b[1]) / 2} ${b}`;
+  const on: Pt[] = [pts[0]];
+  for (const b of pts.slice(1)) {
+    const a = on[on.length - 1];
+    if (Math.abs(a[0] - b[0]) > 1 && Math.abs(a[1] - b[1]) > 1) on.push(down ? [a[0], (a[1] + b[1]) / 2] : [(a[0] + b[0]) / 2, a[1]], down ? [b[0], (a[1] + b[1]) / 2] : [(a[0] + b[0]) / 2, b[1]]);
+    on.push(b);
   }
+  let d = `M${on[0]}`;
+  for (let i = 1; i < on.length - 1; i++) {
+    const [a, m, b] = [on[i - 1], on[i], on[i + 1]];
+    const [la, lb] = [Math.hypot(a[0] - m[0], a[1] - m[1]), Math.hypot(b[0] - m[0], b[1] - m[1])];
+    const r = Math.min(36, la / 2, lb / 2);
+    const to = (q: Pt, len: number) => `${m[0] + ((q[0] - m[0]) * r) / len},${m[1] + ((q[1] - m[1]) * r) / len}`;
+    if (r > 0.5) d += ` L${to(a, la)} Q${m} ${to(b, lb)}`;
+  }
+  d += ` L${on[on.length - 1]}`;
   c.setAttribute("d", d);
   const len = c.getTotalLength();
   for (let s = 0; s <= len; s += gap) {
@@ -96,7 +106,7 @@ export function Canvas({ children }: { children: ReactNode }) {
       }
     }
     // At a stop only that stop is on screen: whatever belongs to the next one waits.
-    s.stops.forEach(({ el, x }) => el.toggleAttribute("data-away", l === WIDE && !map && Math.abs(x - cam.x) > (el.classList.contains("n4-src") ? 1000 : 640)));
+    s.stops.forEach(({ el, x }) => el.toggleAttribute("data-away", l === WIDE && !map && Math.abs(x - cam.x) > (el.classList.contains("n4-src") ? 1000 : 640 + (1 - cam.s) * 1500)));
 
     // Pieces that wait for their moment.
     w.querySelectorAll<HTMLElement>("[data-at]").forEach((el) => {
@@ -205,7 +215,9 @@ export function Canvas({ children }: { children: ReactNode }) {
       // Phones: one word above and one below at a time. Wide: all six, a beat apart.
       const t = l === WIDE ? clamp(go * 1.5 - i * 0.08) : clamp(go * 3.6 - (i % 3) * 1.3);
       if (t <= 0 || t >= 1) return line(pts, 1);
-      const at = pts[Math.floor((l === WIDE ? 0.24 + t * 0.4 : 0.2 + t * 0.55) * (n + far))];
+      // A word never touches the picture it comes from.
+      const clear = l === WIDE ? Math.ceil((g.measureText(word).width / 2 / k + 14) / 10) : 0;
+      const at = pts[Math.min(pts.length - 1, Math.max(clear, Math.floor((l === WIDE ? 0.24 + t * 0.4 : 0.2 + t * 0.55) * (n + far))))];
       const [x, y] = [X(at[0]), Y(at[1])];
       line(pts, 1, { x, y, w: g.measureText(word).width / 2 + 8 });
       g.fillStyle = accent;
@@ -281,9 +293,9 @@ export function Canvas({ children }: { children: ReactNode }) {
           g.fill();
         }
         g.globalAlpha = 1;
-      } else if (l !== WIDE && p > 0.04 && p < 0.3) {
+      } else if (l !== WIDE && p > 0.06 && p < 0.3) {
         // On a phone the box and the clip are joined once the button has left.
-        g.globalAlpha = span(p, 0.045, 0.06);
+        g.globalAlpha = span(p, 0.06, 0.075);
         g.beginPath();
         for (let y = s.told.foot; y < s.told.box.y - 6; y += 10) {
           g.moveTo(X(0) + R, Y(y));
@@ -338,7 +350,7 @@ export function Canvas({ children }: { children: ReactNode }) {
         const wide = l === WIDE;
         const from: Pt = wide ? [cx > 0 ? x - 10 : x + w + 10, cy] : [cx, cy > 0 ? y - 8 : y + h + 8];
         const to: Pt = wide ? [(cx > 0 ? 1 : -1) * ((hero?.querySelector<HTMLElement>(".n4-chat")?.offsetWidth ?? 750) / 2 + 10), clamp(cy * 0.16, -40, 50) + 60] : [cx * 0.5, cy > 0 ? half + 16 : -half - 16];
-        return { pts: dots([from, to], 10), word: el.dataset.src ?? "", side: (wide ? cx > 0 : cy > 0) ? 1 : -1, el };
+        return { pts: dots([from, to], 10, !wide), word: el.dataset.src ?? "", side: (wide ? cx > 0 : cy > 0) ? 1 : -1, el };
       });
       const old = st.current;
       // The told line and its frame. In between phone and wide there's no room beside the box, so no flight.

@@ -85,8 +85,8 @@ node -e 'require("sharp")("assets-in/sheet-l.jpg").webp({quality:78}).toFile("pu
 ffmpeg -nostdin -v error -y -ss 15.69 -i assets-in/instagram/DdDyyMxpeB0.mp4 -frames:v 1 -vf "crop=1080:1200:0:140,scale=1000:1112" -q:v 3 public/w3/dev/chair.jpg
 # Six clips of that reel, 1.3 s each (39 frames, a keyframe at every cut), and the strip of them. No captions in the crop.
 T=$(mktemp -d); i=0
-for c in "15.45 140" "6.95 180" "12.0 180" "23.45 180" "34.75 180" "40.0 156"; do set -- $c
-  ffmpeg -nostdin -v error -y -ss $1 -i assets-in/instagram/DdDyyMxpeB0.mp4 -an -vf "crop=1080:1200:0:$2,scale=900:1000,fps=30" -frames:v 39 "$T/$i-%02d.png"; i=$((i+1)); done
+for c in "15.45 1080:1200:0:140" "6.95 1080:1200:0:180" "11.95 820:910:90:440" "27.8 820:910:180:330" "34.75 1080:1200:0:180" "40.0 1080:1200:0:156"; do set -- $c
+  ffmpeg -nostdin -v error -y -ss $1 -i assets-in/instagram/DdDyyMxpeB0.mp4 -an -vf "crop=$2,scale=900:1000,fps=30" -frames:v 39 "$T/$i-%02d.png"; i=$((i+1)); done
 ffmpeg -nostdin -v error -y -framerate 30 -pattern_type glob -i "$T/*.png" -c:v libx264 -pix_fmt yuv420p -preset slow -crf 24 -g 39 -keyint_min 39 -sc_threshold 0 -movflags +faststart public/w3/dev/six.mp4
 node scripts/w3-strip.mjs "$T"
 

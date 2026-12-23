@@ -168,3 +168,16 @@ Worst first:
 ## Round 13
 
 Fixed: the cut is made one line at a time. The clips that wait step back, and the reel shows each line as it lands. The words say what the pictures are. The still page keeps its first picture half developed.
+
+## Independent review 11 (24 Dec, 04:08, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 39.
+
+Worst first:
+1. The cut was hard to follow: clips on top of each other.
+2. For a frame, the old clip turned back into characters when the next one came.
+3. On a phone the reel covered a line of text.
+
+## Round 14
+
+Fixed: Clips in the air are small early and pass behind the ones that have landed; the waiting ones are fainter. The picture holds the last clean frame until the next clip is really there. The words wait for the reel. Two weak clips in the first picture are cropped to the face or swapped. The download button at the top comes in as soon as the big one is mostly gone.

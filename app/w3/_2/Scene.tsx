@@ -97,7 +97,7 @@ export function Scene({ title, cues, stages, still }: { title: ReactNode; cues: 
       if (on) el.dataset.on = "";
       else delete el.dataset.on;
     });
-    if (root.current) root.current.dataset.beat = at >= AT.app && at < AT.reel ? "app" : at >= AT.fix && at < AT.go ? "fix" : "";
+    if (root.current) root.current.dataset.beat = at >= AT.end - 0.002 && at < AT.reel ? "app" : at >= AT.fix && at < AT.go ? "fix" : "";
     // The line whose clip is playing.
     const now = at > AT.ride && at < AT.end ? (at > AT.fix - 0.012 && at < AT.go ? OFF : shotOf(timeAt(at))) : -1;
     root.current?.querySelectorAll<HTMLElement>(".n2-plan li").forEach((el) => {

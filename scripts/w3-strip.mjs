@@ -4,7 +4,7 @@ import sharp from "sharp";
 const [N, W, H, C, GAP] = [6, 168, 128, 8, 4];
 const dir = process.argv[2];
 // Which frame of each clip, and the crop of it: left, top, width (of 900 x 1000).
-const PICK = [[20, 130, 270, 600], [20, 60, 180, 780], [34, 230, 290, 560], [8, 280, 380, 620], [30, 230, 180, 620], [30, 60, 330, 760]];
+const PICK = [[20, 130, 270, 600], [20, 60, 180, 780], [36, 230, 200, 560], [8, 60, 60, 620], [30, 230, 180, 620], [30, 60, 330, 760]];
 const parts = await Promise.all(PICK.map(async ([f, left, top, width], i) => ({ left: i * W + (i ? GAP / 2 : 0), top: 0, input: await sharp(`${dir}/${i}-${String(f).padStart(2, "0")}.png`).extract({ left, top, width, height: Math.round((width * H) / (W - GAP)) }).resize(W - GAP, H).toBuffer() })));
 const strip = await sharp({ create: { width: N * W, height: H, channels: 4, background: "#0000" } }).composite(parts).png().toBuffer();
 await sharp(strip).webp({ quality: 82 }).toFile("public/w3/dev/strip.webp");

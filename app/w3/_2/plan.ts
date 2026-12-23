@@ -75,9 +75,11 @@ export function passes(shot: number) {
 }
 /** The cut and the check get more scroll than the rest: [from, to, how much more]. */
 const SLOW: readonly (readonly [number, number, number])[] = [
+  [0.422, AT.ride, 0.03],
   [AT.ride, AT.fix, 0.1],
   [AT.fix, AT.press, 0.035],
   [AT.press, AT.go, 0.035],
+  [AT.end, 0.7, 0.03],
 ];
 const ALL = 1 + SLOW.reduce((s, x) => s + x[2], 0);
 export function toScroll(p: number) {

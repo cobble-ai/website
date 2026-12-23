@@ -23,9 +23,10 @@ function At({ d, m, at, className, children, ...rest }: { d: Box; m: Box; at?: n
     </div>
   );
 }
-function Head({ h, p }: { h: string; p: string }) {
+function Head({ h, p, mine }: { h: string; p: string; /** Not a step on the computer. */ mine?: boolean }) {
   return (
     <>
+      {!mine && <small>On your computer</small>}
       <h2>{h}</h2>
       <p>{p}</p>
     </>
@@ -129,7 +130,7 @@ export default function V4Page() {
             </ul>
           </At>
 
-          <At d={[2204, 850, 410]} m={[-167, 2272, 334]}>
+          <At d={[2204, 850, 410]} m={[-167, 2290, 334]}>
             <Head h="Every line gets its clip" p="A line from the script, and the moment Peter says it." />
           </At>
           <At d={[3096, 2048, 420]} m={[0, 0, 0]} className="n4-lg n4-note">
@@ -185,15 +186,15 @@ export default function V4Page() {
             <Later data-at="0.8721" src="/w3/canvas/check-b.jpg" alt="Line 4 after: a hand typing on a keyboard" width={396} height={660} />
           </At>
 
-          <At d={[-2080, 2450, 420]} m={[-167, 5940, 334]}>
-            <Head h="Your reel is ready" p="Peter makes Cobble. These are his clips, cut by it. Post it, then film the next one." />
+          <At d={[-2080, 2480, 420]} m={[-167, 5940, 334]}>
+            <Head mine h="Your reel is ready" p="Peter makes Cobble. These are his clips, cut by it. Post it, then film the next one." />
           </At>
           <At d={[...REEL]} m={[-131, 6106, 262]} at={0.9049} className="n4-reel n4-piece" data-map={SPOT.reel.join()} data-video="" data-until="1.1">
             <Mascot mood="wow" size={84} className="n4-m" />
             <Film name="reel" still="reel-still" w={810} h={1440} alt="The finished reel Cobble cut from Peter's clips" />
           </At>
           {/* The plan again, each line lit while the reel says it. */}
-          <At d={[-1108, 2256, 340]} m={[0, 0, 0]} at={0.9108} className="n4-piece n4-said">
+          <At d={[-1108, 2322, 340]} m={[0, 0, 0]} at={0.9108} className="n4-piece n4-said">
             <ol>
               {LINES.map((l) => (
                 <li key={l.n} data-from={l.from}>
@@ -233,7 +234,7 @@ export default function V4Page() {
           </div>
           <div>
             <h2 id="end-h">So, what happened this week?</h2>
-            <p>The iPhone app cuts your clips and adds the captions today. The planning on this page runs on your computer, with your own Claude.</p>
+            <p>The iPhone app cuts your clips and adds the captions today. The planning on this page runs on your computer, with your own Claude. That part isn’t out yet.</p>
             <div className="w3-cta" data-main-cta="">
               <Download id="end-dl" />
             </div>

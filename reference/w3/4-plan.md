@@ -163,3 +163,16 @@ Worst first:
 ## Round 13
 
 Fixed: the end is one line that runs through six steps into a large reel, which then plays from the top. “7 of 7 match.” is now the biggest thing in the check. The still page shows the reel, and the lines beside it.
+
+## Independent review 11 (24 Dec, 04:08, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 5 · Craft 3 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 40.
+
+Worst first:
+1. The dotted line had kinks, touched words and left a stray dot.
+2. You didn't feel the board until the end.
+3. The page sells the computer, the button gives the iPhone app.
+
+## Round 14
+
+Fixed: One kind of line: straight, with round corners, under everything and never through a word. Between two stops the camera steps back, so both are in the picture. Every step on the computer says so, and the end says that part isn't out yet. Words on the lines never touch a photo. The reel has room under the bar, with the mascot on it.

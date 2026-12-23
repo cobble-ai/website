@@ -185,3 +185,16 @@ Worst first:
 ## Round 13
 
 Fixed: the six slide into the timeline in one row, in order, and the quick shots come up between them. The app slides in solid. The words wait for the picture. One clip on the first screen is half dots, with the playhead on it.
+
+## Independent review 11 (24 Dec, 04:08, a new reviewer)
+
+Scores: Wow 4 · Look 4 · Clarity 4 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 4 · Phone 4 · Light 4 = 39.
+
+Worst first:
+1. The clips didn't really become the timeline: the camera jumped away and came back.
+2. The arrival in the real app was messy: loose clips over its panels, the picture beside its viewer.
+3. The caption at the check lagged behind the picture.
+
+## Round 14
+
+Fixed: One unbroken move. The same clips stay in the picture while they line up, turn to dots and get played. The app opens out from behind the picture, its viewer exactly under it, and the clips drop into its timeline and nowhere else. The close view of the app comes sooner and stays. The caption changes with the press. The ideas share one left edge, the plan's numbers have their own column. The end says the planning part isn't out yet.

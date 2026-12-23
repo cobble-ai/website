@@ -5,6 +5,10 @@ export function halftone(canvas: HTMLCanvasElement, img: CanvasImageSource & { w
   const r = { width: canvas.clientWidth, height: canvas.clientHeight }; // not the moving size
   if (!r.width || !r.height) return;
   const dpr = Math.min(2, window.devicePixelRatio || 1);
+  // Phones send a resize every time their bar slides away: only draw again when something changed.
+  const drawn = `${theme} ${Math.round(r.width * dpr)} ${Math.round(r.height * dpr)}`;
+  if (canvas.dataset.drawn === drawn) return;
+  canvas.dataset.drawn = drawn;
   canvas.width = Math.round(r.width * dpr);
   canvas.height = Math.round(r.height * dpr);
   const nx = Math.ceil(r.width / grid);

@@ -174,3 +174,16 @@ Worst first:
 ## Round 13
 
 Fixed: one request, one moment, before and after, twice as large. No strips. The good clip opens faster. The five stay readable in light mode and on phones. A line says which screens are redrawn.
+
+## Independent review 11 (24 Dec, 04:08, a new reviewer)
+
+Scores: Wow 4 · Look 3 · Clarity 5 · Product 4 · Texture 4 · Craft 3 · Brand 4 · Conversion 5 · Phone 4 · Light 4 = 40.
+
+Worst first:
+1. The five rejected clips were missing from the full-page shots (the drawing was cleared when the window changed size).
+2. The before and after pair is soft: it is filmed off a phone.
+3. The good clip wasn't marked as good, and the middle of the move was a loose staircase.
+
+## Round 14
+
+Fixed: The five close up in one move, in their order, like the folds of a fan. The good one has a tick from the start. The dots are only drawn again when their size changes. Not fixed: the soft pair, there is no sharper recording (see the report).

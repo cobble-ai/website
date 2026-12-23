@@ -96,13 +96,14 @@ export function Cut() {
         const o = at(OUT);
         const [ox, oy] = [(o % cols) * cw * s, Math.floor(o / cols) * ch * s];
         g2.fillStyle = getComputedStyle(el).getPropertyValue("--bg");
-        g2.globalAlpha = 0.8;
         g2.fillRect(ox, oy, cw * s, ch * s);
+        g2.globalAlpha = 0.45;
+        from(g2, OUT, ox + cw * s * 0.21, oy + ch * s * 0.08, cw * s * 0.58, ch * s * 0.58);
         g2.globalAlpha = 1;
         g2.fillStyle = getComputedStyle(el).getPropertyValue("--text");
         g2.font = `600 ${(phone ? 14 : 16) * s}px ${getComputedStyle(el).fontFamily}`;
         g2.textAlign = "center";
-        g2.fillText("Left out", ox + (cw * s) / 2, oy + (ch * s) / 2 + 5 * s);
+        g2.fillText("Left out", ox + (cw * s) / 2, oy + ch * s * 0.88);
         finished();
         return;
       }
@@ -118,15 +119,17 @@ export function Cut() {
     const track = (g: CanvasRenderingContext2D, cs: CSSStyleDeclaration, q: number, alpha: number, edge: number, tw: number, th: number, ty: number, cell: (i: number) => readonly [number, number], [cw, ch]: [number, number]) => {
       const phone = th < 50;
       const muted = cs.getPropertyValue("--text-muted").trim();
-      const fly = (items: typeof MAIN, y1: number, wait: number) =>
+      const fly = (items: typeof MAIN, y1: number, wait: number, landed: boolean) =>
         items.forEach(([sec, len, i]) => {
           const k = ss(0, 1, (q - LEAVE(lineOf(sec)) - wait) / FLY);
-          if (k <= 0) return; // still on the wall
+          if (k <= 0 || k >= 1 !== landed) return; // still on the wall
           const [x0, y0] = cell(i % N);
           const x = mix(x0, edge + (sec / SECONDS) * tw, k);
           const y = mix(y0, y1, k);
-          const bw2 = mix(cw, Math.max(2, (len / SECONDS) * tw - 1.5), k);
-          const bh2 = mix(ch, th, k);
+          // It has its small size well before it lands, so it never covers its neighbours.
+          const z = ss(0, 0.62, k);
+          const bw2 = mix(cw, Math.max(2, (len / SECONDS) * tw - 1.5), z);
+          const bh2 = mix(ch, th, z);
           // A long clip repeats its picture, like on any timeline: whole ones only, no slivers.
           const n1 = Math.max(1, Math.round(bw2 / (bh2 * 1.4)));
           for (let a = 0; a < n1; a++) from(g, i, x + (a * bw2) / n1, y, bw2 / n1, bh2);
@@ -140,8 +143,11 @@ export function Cut() {
         if (joined && last[1] < wide) last[1] = c[0] + c[1] - last[0];
         else over.push([...c]);
       }
-      fly(over, ty, 0.03);
-      fly(MAIN, ty + th + 4, 0);
+      // The ones in the air pass behind the ones that have landed.
+      for (const landed of [false, true]) {
+        fly(over, ty, 0.03, landed);
+        fly(MAIN, ty + th + 4, 0, landed);
+      }
       g.font = `500 ${phone ? 13 : 15}px ${cs.fontFamily}`;
       g.fillStyle = muted;
       if (!phone)
@@ -179,7 +185,7 @@ export function Cut() {
       const edge = parseFloat(getComputedStyle(el.querySelector(".n3-say")!).paddingLeft);
       const tw = w - edge * 2;
       const th = phone ? 44 : 66;
-      const ty = parseFloat(c.style.height) - (phone ? 6 : 0) - th * 2 - 4;
+      const ty = parseFloat(c.style.height) - (phone ? 10 : 22) - th * 2 - 4;
       const labels = phone ? 20 : 26;
 
       // The reel: up out of the timeline, then as large as the screen allows.
@@ -250,7 +256,7 @@ export function Cut() {
           }
         } else {
           // The ones to come step back and wait their turn.
-          g.globalAlpha = (USED.has(i) ? (q < lastUse(i) ? 1 : 0) * mix(1, 0.34, ss(0, 0.1, q)) : 1 - clamp(q * 8));
+          g.globalAlpha = (USED.has(i) ? (q < lastUse(i) ? 1 : 0) * mix(1, theme === "light" ? 0.2 : 0.26, ss(0, 0.1, q)) : 1 - clamp(q * 12));
           if (g.globalAlpha > 0) from(g, i, x, y, cw, ch);
         }
       }
@@ -276,7 +282,7 @@ export function Cut() {
         track(g, cs, q, 1 - gone, edge, tw, th, ty, cell, [cw, ch]);
         g.globalAlpha = (1 - gone) * up;
         g.fillStyle = theme === "light" ? accent : cs.getPropertyValue("--accent").trim();
-        g.fillRect(edge + clamp((vid.dataset.began || vid.dataset.line ? vid.currentTime : 0) / SECONDS) * tw - 1, ty, 2, th * 2 + 14);
+        g.fillRect(edge + clamp((vid.dataset.began || vid.dataset.line ? vid.currentTime : 0) / SECONDS) * tw - 1, ty - 6, 2, th * 2 + 16);
         g.globalAlpha = 1;
       }
     };
@@ -332,7 +338,7 @@ export function Cut() {
   const onScrub = useCallback((at: number) => {
     v.current = at;
     const small = window.innerWidth < 861; // there the words wait for the reel to pass
-    setBeat(at < AT.fold[0] ? 0 : at < AT.grow[0] + (small ? 0.008 : -0.01) ? 1 : at < AT.grow[0] + (small ? 0.044 : 0.03) ? 3 : 2);
+    setBeat(at < AT.fold[0] ? 0 : at < AT.grow[0] + (small ? 0.008 : -0.01) ? 1 : at < AT.grow[0] + (small ? 0.072 : 0.03) ? 3 : 2);
     paint.current();
   }, []);
   useScrub(root, onScrub);
@@ -353,7 +359,7 @@ export function Cut() {
         {webgl !== null && <canvas ref={cut} key={`t${live}`} className="n3-table" aria-hidden="true" />}
         <div className="n3-say" {...say(0)}>
           <h2>The clips go in.</h2>
-          <p>This is what’s in thirteen of them: eight of Peter talking, five of b‑roll. Cutting a 20 second reel by hand took him three hours.</p>
+          <p>Stills from thirteen clips: eight of Peter talking, five of b‑roll. Cutting a 20 second reel by hand took him three hours.</p>
         </div>
         <div className="n3-say" {...say(1)}>
           <h2>Cobble cuts them.</h2>
@@ -364,7 +370,7 @@ export function Cut() {
             <span>Out comes</span> <span>a reel.</span>
           </h2>
           <div>
-            <p>Cobble cut this one on a Mac, from Peter’s clips. The captions were on them already. Post yours, then film the next one.</p>
+            <p>Cobble cut this one on a Mac, from clips Peter had already captioned. Post yours, then film the next one.</p>
             <button type="button" className="n3-quiet" onClick={toggle}>
               {state === "playing" ? "Pause" : state === "ended" ? "Play it again" : "Play"}
             </button>

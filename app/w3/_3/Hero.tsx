@@ -50,6 +50,16 @@ export function Hero({ children }: { children?: ReactNode }) {
     let born = 0; // when it arrived; 0 until the first one starts
     const starts = performance.now() + 700;
     v.pause();
+    // Which frame is really showing: a clip only turns into characters once its own first
+    // frame is there, never the last frame of the one before it.
+    let shown = -1;
+    let vf = 0;
+    const exact: boolean = typeof (v as Partial<HTMLVideoElement>).requestVideoFrameCallback === "function";
+    const onFrame = (_: number, m: { mediaTime: number }) => {
+      shown = m.mediaTime;
+      ask();
+      vf = v.requestVideoFrameCallback(onFrame);
+    };
     const frame = () => {
       raf = 0;
       const now = performance.now();
@@ -58,8 +68,7 @@ export function Hero({ children }: { children?: ReactNode }) {
         r.level();
         v.play().catch(() => {});
       }
-      // A hair early, so a new clip is never seen clean first.
-      const i = v.seeking ? at : Math.min(CLIPS - 1, Math.floor((v.currentTime + 0.03) / SEG));
+      const i = exact ? Math.max(at, Math.min(CLIPS - 1, Math.floor((shown + 0.008) / SEG))) : v.seeking ? at : Math.min(CLIPS - 1, Math.floor((v.currentTime + 0.03) / SEG));
       if (i > at) {
         at = i;
         born = now;
@@ -68,7 +77,9 @@ export function Hero({ children }: { children?: ReactNode }) {
         r.me = 0;
       }
       if (born) r.me = Math.max(r.me, Math.min(1, (now - born) / (at ? 720 : 1000)));
-      if (dirty || !v.paused || r.me < 1) {
+      // The clip is changing over: hold the last clean picture until the new one is there.
+      const hold = exact && i === at && at < CLIPS - 1 && v.currentTime > (at + 1) * SEG - 0.03;
+      if (!hold && (dirty || !v.paused || r.me < 1)) {
         dirty = false;
         r.draw();
         strip.current?.style.setProperty("--at", String(v.duration ? Math.min(1, v.currentTime / v.duration) : 0));
@@ -113,6 +124,7 @@ export function Hero({ children }: { children?: ReactNode }) {
       fit();
       paint();
     };
+    if (exact) vf = v.requestVideoFrameCallback(onFrame);
     v.addEventListener("playing", ask);
     v.addEventListener("ended", paint);
     v.addEventListener("loadeddata", first);
@@ -124,6 +136,7 @@ export function Hero({ children }: { children?: ReactNode }) {
     paint();
     return () => {
       cancelAnimationFrame(raf);
+      if (exact) v.cancelVideoFrameCallback(vf);
       v.removeEventListener("playing", ask);
       v.removeEventListener("ended", paint);
       v.removeEventListener("loadeddata", first);

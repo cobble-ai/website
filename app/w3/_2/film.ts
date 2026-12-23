@@ -131,11 +131,11 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   const ruler = document.createElement("canvas").getContext("2d")!;
   ruler.font = `600 72px ${SANS}`;
   const wide = (t: string) => ruler.measureText(t).width;
-  const TS = phone ? 0.0094 : 0.0118;
+  const TS = phone ? 0.0094 : 0.0142;
   const ideas = (
     phone
       ? [["day 1 of leaving school", 0, 5.2], ["pov: your app", 0, 2.35], ["launches in 2 days", 0, 1.55], ["wow I’m locked in", 0, -1.3]]
-      : [["day 1 of leaving school", -3.4, 3.7], ["pov: your app launches in 2 days", 0.6, 1.2], ["wow I’m locked in", -2.2, -1.3]]
+      : (["day 1 of leaving school", "pov: your app launches in 2 days", "wow I’m locked in"] as const).map((t, i) => [t, ((wide(t) - wide("pov: your app launches in 2 days")) / 2) * TS, 3.7 - i * 2.5])
   ).map(([t, x, y]) => {
     const line = { t: t as string, x: 700 - wide(t as string) / 2, y: 50, px: 72 };
     return { at: [x as number, y as number, -17], line, pts: textPoints(SANS, [line], 1400, 100, TS, phone ? 3 : 2) };
@@ -155,7 +155,10 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   const LS = phone ? 0.0062 : 0.0104;
   const LIST_STEP = phone ? 158 : 104;
   const LIST_H = LIST_STEP * 5 + 140;
-  const listLines = PLAN.map((l, i) => ({ t: `${i + 1}  ${l.t}`, x: 10, y: 60 + i * LIST_STEP, px: 64 }));
+  const listLines = PLAN.flatMap((l, i) => [
+    { t: `${i + 1}`, x: 10, y: 60 + i * LIST_STEP, px: 64 },
+    { t: l.t, x: 78, y: 60 + i * LIST_STEP, px: 64 },
+  ]);
   const listPts = textPoints(
     SANS,
     listLines,
@@ -359,26 +362,28 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   const qm = new THREE.ShaderMaterial({
     transparent: true,
     side: THREE.DoubleSide,
-    uniforms: { uSheet: { value: sheet }, uPicks: { value: picks }, uSharp: { value: 0 }, uMove: { value: 0 }, uShow: { value: 0 }, uPlay: { value: -1 }, uDot: { value: new THREE.Color() }, uBg: { value: new THREE.Color() }, uLight: { value: 0 }, uOut: { value: 0 }, uTurn: { value: 0.3 }, uFix: { value: 0 }, uFocus: { value: 0 }, uFrame: { value: new THREE.Color() }, uPack: { value: 0 }, uKeep: { value: 1 } },
+    uniforms: { uSheet: { value: sheet }, uPicks: { value: picks }, uSharp: { value: 0 }, uMove: { value: 0 }, uShow: { value: 0 }, uPlay: { value: -1 }, uDot: { value: new THREE.Color() }, uBg: { value: new THREE.Color() }, uLight: { value: 0 }, uOut: { value: 0 }, uTurn: { value: 0.3 }, uFix: { value: 0 }, uFocus: { value: 0 }, uFrame: { value: new THREE.Color() }, uPack: { value: 0 }, uKeep: { value: 1 }, uApp: { value: new THREE.Matrix4() }, uWin: { value: new THREE.Vector4(9, -9, 9, 0) }, uLane: { value: -9 } },
     vertexShader: `
-      attribute float cell; attribute vec3 a,b; attribute vec4 c; attribute vec2 how; uniform float uMove,uShow,uPlay,uTurn,uFix,uPack,uFocus,uKeep; varying vec2 vUv,vAll; varying float vCell; varying float vShow; varying float vX,vPick,vY,vG,vWrong,vOff,vSix,vF;
+      attribute float cell; attribute vec3 a,b; attribute vec4 c; attribute vec2 how; uniform mat4 uApp; uniform float uMove,uShow,uPlay,uTurn,uFix,uPack,uFocus,uKeep; varying vec2 vUv,vAll; varying float vCell; varying float vShow; varying float vX,vPick,vY,vG,vWrong,vOff,vSix,vF,vSx;
       void main(){ vCell=cell; vOff=cell==${OFF}.?1.:0.; vSix=how.x>1.?1.:0.; float f=clamp((uMove-how.y)/.46,0.,1.); f=f*f*(3.-2.*f);
         vF=vSix>.5?1.:clamp((uMove-how.y)/.18,0.,1.);
-        float g=clamp((uPack-(1.-cell/57.)*.45)/.55,0.,1.); g=1.-pow(1.-g,3.); vG=g;
+        float g=clamp((uPack-(1.-cell/57.)*.25)/.75,0.,1.); g=1.-pow(1.-g,3.); vG=g;
         float turn = f*uTurn*(1.-g); vec2 size=mix(vec2(mix(vSix>.5?4.:how.x,how.x,f),mix(3.,2.475,f)),c.zw,g); vec3 l=vec3(position.xy*size,0.);
         // Narrower than 4:3 shows the middle of the picture, not a squeezed one.
         vAll=uv; vUv=vec2(.5+(uv.x-.5)*min(1.,size.x/size.y*.75),uv.y);
         l = vec3(l.x*cos(turn), l.y, -l.x*sin(turn));
         vec3 q = mix(a,b,f); q.y = mix(a.y,b.y,how.y>.2?f:smoothstep(.72,1.,f)); vX=b.x+(uv.x-.5)*size.x;
-        float up=vOff*f*(1.-smoothstep(.5,1.,uFix)); q.y += .2*up; q.z += .7*vOff*max(up,uFocus)*(1.-g); q=mix(q,vec3(c.xy,.03),g); q.y += sin(g*3.14159)*.5; vShow = uShow; vPick = vSix*uKeep;
+        float up=vOff*f*(1.-smoothstep(.5,1.,uFix)); q.y += .2*up; q.z += .7*vOff*max(up,uFocus)*(1.-g); q=mix(q,(uApp*vec4(c.xy,.03,1.)).xyz,g); l=mix(l,mat3(uApp)*l,g); vShow = uShow; vPick = vSix*uKeep;
         vWrong=vOff*step(.985,f)*step(uFix,.5);
-        gl_Position=projectionMatrix*modelViewMatrix*vec4(q+l,1.); vY=gl_Position.y/gl_Position.w; }`,
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(q+l,1.); vY=gl_Position.y/gl_Position.w; vSx=gl_Position.x/gl_Position.w; }`,
     fragmentShader: `
-      uniform sampler2D uSheet,uPicks; uniform float uSharp; uniform float uPlay,uLight,uOut; uniform vec3 uDot,uBg,uFrame; uniform float uFocus,uFix; varying vec2 vUv,vAll; varying float vCell,vShow,vX,vPick,vY,vG,vWrong,vOff,vSix,vF;
+      uniform vec4 uWin; uniform float uLane; varying float vSx; uniform sampler2D uSheet,uPicks; uniform float uSharp; uniform float uPlay,uLight,uOut; uniform vec3 uDot,uBg,uFrame; uniform float uFocus,uFix; varying vec2 vUv,vAll; varying float vCell,vShow,vX,vPick,vY,vG,vWrong,vOff,vSix,vF;
       vec3 pic(vec2 u){ float id=vWrong>.5?${WRONG}.:vCell;
         if(uSharp>.5 && vSix>.5){ float k=vWrong>.5?6.:${PICKED.map((s, i) => `id==${s}.?${i}.:`).join("")}0.; return texture2D(uPicks,(vec2(mod(k,4.),1.-floor(k/4.))+clamp(u,.002,.998))/vec2(4.,2.)).rgb; }
         vec2 g=vec2(mod(id,8.),7.-floor(id/8.)); return texture2D(uSheet,(g+clamp(u,.004,.996))/8.).rgb; }
       void main(){
+        // Once the app has opened, clips only show in its timeline, never over its other panels.
+        if(vY<uWin.y || (vSx>uWin.x && vSx<uWin.z && vSx<uLane) || (uWin.w>.5 && (vSx<uWin.x || vSx>uWin.z))) discard;
         vec3 clean=pic(vUv);
         vec2 n=vec2(36.,27.); vec2 c=(floor(vUv*n)+.5)/n; vec3 q=pic(c); float l=dot(q,vec3(.3,.59,.11)); if(uLight>.5) l=pow(1.-l,1.3)*.6;
         float R=sqrt(l)*.46; float dd=length(fract(vUv*n)-.5); float dot_=1.-smoothstep(R-.08,R+.08,dd);
@@ -396,7 +401,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
         vec2 e=min(vAll,1.-vAll)*vec2(4.,3.); float w=fwidth(e.x)+fwidth(e.y);
         col = mix(mix(col,uBg,uFocus*.72*(1.-vOff)), uFrame, uFocus*vOff*(1.-smoothstep(.055,.055+w,min(e.x,e.y))));
         float a = (uPlay<0. ? step(h, vShow*1.02) : 1.)*step(h+.001, vF*1.02);
-        float band = mix(smoothstep(${phone ? "-.62,-.5" : "-.66,-.5"},vY),1.,smoothstep(0.,.3,vG));
+        float band = smoothstep(${phone ? "-.62,-.5" : "-.66,-.5"},vY);
         gl_FragColor=vec4(uPlay<0.?clean:col, a*(1.-uOut)*(uPlay<0.?1.:band)); if(gl_FragColor.a<.01)discard; }`,
   });
   const shots = new THREE.Mesh(ig, qm);
@@ -602,6 +607,9 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   app.renderOrder = 0;
   scene.add(app);
   const view = { x: 0, y: 0, w: 1, h: 1 };
+  const frame = { x: 0, y: 0, w: 1, h: 1, box: [0, 0, 1, 1], corner: 30 }; // the whole app, and the part of it that shows
+  const onApp = new THREE.Matrix4();
+  const uApp = qm.uniforms.uApp.value as THREE.Matrix4;
   const big = { y: 0, w: 1, h: 1 }; // the reel at its largest
   /** Fit the app between the bar and the caption, and find each clip's place on it. */
   const fitApp = (w: number, h: number, zoom = 0) => {
@@ -617,12 +625,11 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     const whole = w < 600 ? APP.phone : ([0, 0, APP.w, APP.h] as const);
     const part = w < 600 ? whole : whole.map((v, i) => mix(v, APP.plan[i], zoom));
     const k = Math.min((visW * (w < 600 ? 0.95 : 0.94)) / part[2], free / part[3]);
-    appMat.uniforms.uBox.value.set(part[0] + part[2] / 2, part[1] + part[3] / 2, part[2] / 2, part[3] / 2);
-    appMat.uniforms.uCorner.value = mix(30, 18, zoom);
+    frame.box = [part[0], part[1], part[0] + part[2], part[1] + part[3]];
+    frame.corner = mix(30, 18, zoom);
     const ox = REEL[0] - (part[0] + part[2] / 2) * k;
     const oy = cy + (part[1] + part[3] / 2) * k;
-    app.scale.set(APP.w * k, APP.h * k, 1);
-    app.position.set(ox + (APP.w / 2) * k, oy - (APP.h / 2) * k, 0);
+    Object.assign(frame, { x: ox + (APP.w / 2) * k, y: oy - (APP.h / 2) * k, w: APP.w * k, h: APP.h * k });
     Object.assign(view, { x: ox + (APP.view[0] + APP.view[2] / 2) * k, y: oy - (APP.view[1] + APP.view[3] / 2) * k, w: APP.view[2] * k, h: APP.view[3] * k });
     if (zoom > 0) return;
     const room = (h - 76 - (ph ? 190 : 132)) * u;
@@ -676,17 +683,21 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
       [AT.slots, 0, 0, -0.5 + back * 0.55, 0, 0, -14],
       [0.3, slotX(!!ph), grid, 15.7 + back * 0.9, slotX(!!ph), grid, 0],
       [0.422, slotX(!!ph), grid, 15.1 + back * 0.9, slotX(!!ph), grid, 0],
-      [0.45, TL_X + (ph ? 2 : 6), 1, ph ? 24 : 14, TL_X + (ph ? 2 : 5.4), -0.3, 0],
-      [0.458, TL_X + (ph ? 2 : 6), 1, ph ? 24 : 14, TL_X + (ph ? 2 : 5.4), -0.3, 0],
-      [AT.ride, ...ride(TL_X + headAt(0), 0)],
+      [0.445, ...row(!!ph)],
+      [0.462, ...row(!!ph)],
+      [AT.ride, ...row(!!ph)],
       [AT.end, ...ride(TL_X + headAt(1))],
-      [0.69, REEL[0], mid, ph ? 37 : 17, REEL[0], mid, 0],
+      // It stands still while the app opens around the picture and the clips drop into it. By
+      // then nothing on the screen is tied to the timeline, so the move to the end isn't seen.
+      [0.6995, ...ride(TL_X + headAt(1))],
+      [0.69951, REEL[0], mid, ph ? 37 : 17, REEL[0], mid, 0],
       [1.0, REEL[0], mid, ph ? 37 : 17, REEL[0], mid, 0],
     ];
   };
   // First close, just ahead of the playhead and looking back along the clips. Then square
   // on to the strip, with the playhead under the middle of the picture above it.
   // In between it stops, square on to the clip that is off.
+  const row = (ph: boolean) => (ph ? [TL_X + 2, 1, 24, TL_X + 2, -0.3, 0] : [TL_X + 6, 1, 14, TL_X + 5.4, -0.3, 0]);
   const ride = (x: number, back = 1, stop = 0) => {
     const [w, h] = [canvas.clientWidth || 1440, canvas.clientHeight || 900];
     const v = viewer(w, h);
@@ -703,7 +714,10 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   const v3 = new THREE.Vector3();
   const place = (p: number) => {
     if (p >= AT.ride && p <= AT.end) {
-      const v = ride(TL_X + headAt(p), ss(BACK[0], BACK[1], p), ss(AT.fix - 0.02, AT.fix, p));
+      // It starts from the row it was looking at, so the same clips stay in the picture.
+      const e = ss(AT.ride, AT.ride + 0.034, p);
+      const from = row(!!zb());
+      const v = ride(TL_X + headAt(p), ss(BACK[0], BACK[1], p), ss(AT.fix - 0.02, AT.fix, p)).map((to, i) => mix(from[i], to, e));
       cam.position.set(v[0], v[1], v[2]);
       cam.lookAt(look.set(v[3], v[4], v[5]));
       return;
@@ -830,7 +844,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
       m.material.opacity = ss(0.95, 0.965, p);
       m.material.color.copy(pm.uniforms.uText.value);
     });
-    qm.uniforms.uMove.value = clamp((p - 0.422) / 0.046);
+    qm.uniforms.uMove.value = clamp((p - 0.422) / 0.036);
     const flying = p > 0.42;
     const px = TL_X + headAt(p);
     qm.uniforms.uPlay.value = flying ? px : -1;
@@ -839,20 +853,20 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     if (flying && p < AT.ride) qm.uniforms.uShow.value = 1;
     qm.uniforms.uFix.value = clamp((p - AT.press - 0.004) / 0.028);
     qm.uniforms.uFocus.value = ss(AT.fix - 0.006, AT.fix + 0.008, p) * (1 - ss(AT.go - 0.004, AT.go + 0.006, p));
-    const pack = clamp((p - AT.end) / 0.038);
+    const pack = clamp((p - AT.end - 0.008) / 0.03);
     qm.uniforms.uPack.value = pack;
     // The six land as pictures, then wait as dots for the playhead.
-    qm.uniforms.uKeep.value = 1 - ss(0.456, 0.47, p);
+    qm.uniforms.uKeep.value = 1 - ss(0.457, 0.468, p);
     qm.uniforms.uOut.value = ss(0.7, 0.71, p);
     shots.visible = p > 0.33 && p < 0.725;
     head.position.set(px, 0.13, -0.1); // down to the clips' lower edge, clear of their words
     head.lookAt(cam.position.x, 0.13, cam.position.z);
     head.visible = p > 0.455 && p < AT.end + 0.01;
     headMat.opacity = (1 - qm.uniforms.uFocus.value) * ss(0.455, 0.47, p) * (1 - ss(AT.end - 0.01, AT.end + 0.008, p));
-    const zoom = ss(0.742, 0.753, p);
+    const zoom = ss(0.722, 0.736, p);
     if (zoom !== zoomed) fitApp(canvas.clientWidth, canvas.clientHeight, (zoomed = zoom));
-    app.visible = p > AT.end + 0.002 && p < 0.84;
-    appMat.uniforms.uO.value = ss(AT.end + 0.002, AT.end + 0.006, p) * (1 - ss(AT.grow + 0.006, AT.grow + 0.024, p));
+    app.visible = p > AT.end + 0.003 && p < 0.84;
+    appMat.uniforms.uO.value = 1 - ss(AT.grow + 0.006, AT.grow + 0.024, p);
     appMat.uniforms.uFill.value = p >= 0.699 ? 1 : 0;
     appMat.uniforms.uView.value = p >= 0.69 ? 1 : 0;
     // The picture in the app's viewer grows into the reel, plays, then shrinks into this week's dot.
@@ -868,12 +882,39 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     const far = zb() ? 37 : 17;
     const u = (2 * tan * far) / canvas.clientHeight;
     const v = viewer(canvas.clientWidth, canvas.clientHeight);
-    const into = over ? ss(AT.end + 0.002, 0.69, p) : 1;
+    const into = over ? ss(AT.end + 0.008, 0.694, p) : 1;
     const vx = mix(REEL[0] + (v.x - canvas.clientWidth / 2) * u, view.x, into);
     const vy = mix(mid - (v.y - canvas.clientHeight / 2) * u, view.y, into);
-    const rw = mix(mix(v.w * u, view.w, into), big.w, g);
+    const rw0 = mix(v.w * u, view.w, into);
+    const rw = mix(rw0, big.w, g);
     const rh = mix(mix(v.h * u, view.h, into), big.h, g);
     cam.updateMatrixWorld();
+    if (app.visible) {
+      // The app opens out from behind the picture, its viewer always exactly under it, and
+      // draws back until the whole window shows. It never covers the bar or the words below.
+      const k = rw0 / view.w;
+      const px = frame.w / APP.w; // a pixel of the recording
+      onApp.makeTranslation(-REEL[0], -mid, -far).premultiply(cam.matrixWorld);
+      uApp.makeScale(k, k, 1).setPosition(vx - view.x * k, vy - view.y * k, 0).premultiply(onApp);
+      app.matrixAutoUpdate = false;
+      app.matrix.makeScale(frame.w, frame.h, 1).setPosition(frame.x, frame.y, 0).premultiply(uApp);
+      const o = over ? ss(AT.end + 0.003, AT.end + 0.013, p) : 1;
+      const [H, W] = [canvas.clientHeight, canvas.clientWidth];
+      const sx = (x: number) => (REEL[0] + (x - W / 2) * u - (vx - view.x * k)) / k; // from the screen to the app's own place
+      const sy = (y: number) => (mid - (y - H / 2) * u - (vy - view.y * k)) / k;
+      const left = frame.x - frame.w / 2;
+      const top = frame.y + frame.h / 2;
+      const side = W * (zb() ? 0.025 : 0.03);
+      const safe = [(sx(side) - left) / px, (top - sy(zb() ? 168 : 76)) / px, (sx(W - side) - left) / px, (top - sy(H - (zb() ? 236 : 188))) / px];
+      const seat = [APP.view[0], APP.view[1], APP.view[0] + APP.view[2], APP.view[1] + APP.view[3]];
+      const b = frame.box.map((e, i) => mix(seat[i], i < 2 ? Math.max(e, safe[i] - 1) : Math.min(e, safe[i] + 1), o));
+      appMat.uniforms.uBox.value.set((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2, (b[3] - b[1]) / 2);
+      appMat.uniforms.uCorner.value = frame.corner / k;
+      const nx = (x: number) => ((left + x * px) * k + (vx - view.x * k) - REEL[0]) / ((W * u) / 2);
+      qm.uniforms.uWin.value.set(nx(b[0]), 1 - (2 * (H - (zb() ? 236 : 188))) / H, nx(b[2]), o < 1 ? 0 : 1);
+      qm.uniforms.uLane.value = nx(APP.row[0] - 2);
+    }
+    if (!app.visible) qm.uniforms.uWin.value.set(9, -9, 9, 0);
     reel.position.set(mix(mix(vx, REEL[0], g), wx, s) - REEL[0], mix(mix(vy, big.y, g), wy, s) - mid, 0.05 - far).applyMatrix4(cam.matrixWorld);
     reel.quaternion.copy(cam.quaternion);
     reel.scale.set(mix(rw, dot, s), mix(rh, dot, s), 1);

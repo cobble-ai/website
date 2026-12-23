@@ -33,20 +33,15 @@
   .n1-hero-cta:has(.vdl-qr) .n1-free { grid-column: 2; margin-top: 0 !important; font-size: 14px; }
 }
 
-/* Six clips side by side; then the five fold into a small block of dotted faces
-   and the good one opens out into the rest of the row. */
-.n1-strip { --w: calc(100vw - 2 * var(--edge)); --h: clamp(var(--w) / 3.45, 100svh - 478px, var(--w) / 2.62); --t: calc((var(--h) - 16px) / 3); position: relative; height: var(--h); }
+/* Six clips side by side; then the five close up like the folds of a fan, still in their
+   order, and the good one opens out into the rest of the row. One move, nothing crosses. */
+.n1-strip { --w: calc(100vw - 2 * var(--edge)); --h: clamp(var(--w) / 3.45, 100svh - 478px, var(--w) / 2.62); position: relative; height: var(--h); }
 .n1-cell { position: absolute; top: 0; left: calc(var(--i) * (var(--w) + 8px) / 6); width: calc((var(--w) - 40px) / 6); height: var(--h); }
-/* First each one shrinks into its row, then the rows close up to the left: nothing crosses. */
-.n1-strip[data-open] .n1-cell { transition: top 380ms var(--ease-snap), height 380ms var(--ease-snap), left 620ms var(--ease-snap) 340ms, width 620ms var(--ease-snap) 340ms; }
+.n1-strip { --s: clamp(40px, 4.4vw, 64px); }
+.n1-strip[data-open] .n1-cell { transition: left 560ms var(--ease-snap), width 560ms var(--ease-snap); width: var(--s); left: calc(var(--i) * (var(--s) + 8px)); }
 .n1-kept { --i: 5; z-index: 1; }
-.n1-strip[data-open] .n1-cell { width: var(--t); height: var(--t); left: calc(var(--c) * (var(--t) + 8px)); top: calc(var(--r) * (var(--t) + 8px)); --c: 0; --r: 0; }
-.n1-strip[data-open] .n1-cell:nth-child(2) { --c: 1; }
-.n1-strip[data-open] .n1-cell:nth-child(3) { --r: 1; }
-.n1-strip[data-open] .n1-cell:nth-child(4) { --c: 1; --r: 1; }
-.n1-strip[data-open] .n1-cell:nth-child(5) { --r: 2; }
-.n1-strip[data-open] .n1-kept { transition: left 420ms var(--ease-snap) 420ms, width 420ms var(--ease-snap) 420ms; left: calc(2 * (var(--t) + 8px)); top: 0; width: calc(var(--w) - 2 * (var(--t) + 8px)); height: var(--h); }
-.n1-five { position: absolute; left: calc(var(--t) + 8px); top: calc(2 * (var(--t) + 8px)); width: var(--t); height: var(--t); padding: 0 0 4px 4px; display: flex; align-items: end; font-size: clamp(15px, 1.4vw, 21px); line-height: 1.2; font-weight: 600; opacity: 0; transition: opacity var(--dur-base) var(--ease-snap) 800ms; }
+.n1-strip[data-open] .n1-kept { left: calc(5 * (var(--s) + 8px)); width: calc(var(--w) - 5 * (var(--s) + 8px)); }
+.n1-five { position: absolute; left: 0; top: 100%; padding-top: 10px; font-size: clamp(15px, 1.4vw, 21px); line-height: 1.2; font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity var(--dur-base) var(--ease-snap) 480ms; }
 [data-open] .n1-five { opacity: 1; }
 .n1-strip:not([data-open]) .n1-five { transition-delay: 0ms; }
 .n1-pic { position: relative; height: 100%; border-radius: var(--radius-m); overflow: hidden; background: var(--surface-1); }
@@ -59,20 +54,19 @@
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .n1-cell[data-gone] .n1-pic { opacity: 0.82; transition: opacity 700ms var(--ease-snap) 500ms; } }
 :root[data-theme="light"] .n1-cell[data-gone] .n1-pic { opacity: 0.82; transition: opacity 700ms var(--ease-snap) 500ms; }
 .n1-pic canvas { background: var(--surface-1); }
-.n1-pic .n1-face { border-radius: var(--radius-m); inset: 0 auto auto 0; width: var(--t); height: var(--t); }
-.n1-cell[data-gone] .n1-face { opacity: 0; transition: opacity 300ms var(--ease-snap); }
-[data-open] .n1-cell[data-gone] .n1-face { opacity: 1; }
-[data-open] .n1-cell[data-gone] canvas:not(.n1-face) { opacity: 0; transition: opacity 300ms var(--ease-snap); }
+.n1-pic .n1-face { display: none; }
 .n1-saying { display: none; }
 .n1-kept video { object-position: 57% 50%; }
 /* The good one ends up on a phone, on its side: an outline, nothing on the picture. */
-.n1-kept .n1-pic { border: 0 solid var(--surface-2); transition: border-width 900ms var(--ease-snap), border-radius 900ms var(--ease-snap); }
+.n1-kept .n1-pic { border: 0 solid var(--surface-2); transition: border-width 560ms var(--ease-snap), border-radius 560ms var(--ease-snap); }
 [data-open] .n1-kept .n1-pic { border-width: 9px; border-radius: 56px; }
 .n1-cell[data-gone] video { clip-path: inset(0 0 0 100%); }
 .n1-cell figcaption { position: absolute; top: 100%; left: 0; right: 0; padding-top: 10px; font-size: 15px; line-height: 1.35; color: var(--text-muted); transition: opacity var(--dur-base) var(--ease-snap), color var(--dur-base) var(--ease-snap); }
-.n1-cell[data-now] figcaption { color: var(--text); }
+.n1-cell[data-now] figcaption, .n1-kept figcaption { color: var(--text); }
+.n1-line { white-space: nowrap; font-weight: 600; }
+.n1-line svg { display: inline; color: var(--accent-text); vertical-align: -2px; margin-right: 6px; }
 .n1-cell[data-gone] figcaption, [data-open] figcaption .n1-line { opacity: 0; }
-.n1-kept figcaption b { position: absolute; left: 0; font-weight: 600; font-size: clamp(15px, 1.4vw, 21px); line-height: 1.2; color: var(--text); opacity: 0; white-space: nowrap; transition: opacity var(--dur-base) var(--ease-snap) 800ms; }
+.n1-kept figcaption b { position: absolute; left: 0; font-weight: 600; font-size: clamp(15px, 1.4vw, 21px); line-height: 1.2; color: var(--text); opacity: 0; white-space: nowrap; transition: opacity var(--dur-base) var(--ease-snap) 480ms; }
 [data-open] .n1-kept figcaption b { opacity: 1; }
 .n1-strip-foot p { max-width: 640px; text-wrap: pretty; }
 .n1-strip-foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 56px; color: var(--text-muted); font-size: 15px; min-height: 44px; }
@@ -184,8 +178,11 @@
   /* The five go out together and come back as one row; then the good one opens. Nothing crosses. */
   .n1-strip[data-open] .n1-cell { transition: none; animation: n1-row 520ms var(--ease-snap) both; }
   .n1-strip[data-open] .n1-kept { transition: all 480ms var(--ease-snap) 200ms; animation: none; }
-  .n1-pic .n1-face { width: calc((var(--w) - 32px) / 5); height: calc(var(--w) * 0.22 - 8px); }
+  .n1-pic .n1-face { display: block; inset: 0 auto auto 0; border-radius: var(--radius-m); width: calc((var(--w) - 32px) / 5); height: calc(var(--w) * 0.22 - 8px); }
   .n1-strip[data-open] .n1-kept { width: var(--w); height: calc(var(--w) * 0.5625); left: 0; top: calc(var(--w) * 0.22); }
+  .n1-cell[data-gone] .n1-face { opacity: 0; transition: opacity 300ms var(--ease-snap); }
+  [data-open] .n1-cell[data-gone] .n1-face { opacity: 1; }
+  [data-open] .n1-cell[data-gone] canvas:not(.n1-face) { opacity: 0; transition: opacity 300ms var(--ease-snap); }
   .n1-cell figcaption { display: none; }
   .n1-strip-foot p { max-width: 640px; text-wrap: pretty; }
 .n1-strip-foot { margin-top: 12px; flex-direction: column; align-items: start; gap: 12px; }
@@ -203,6 +200,8 @@
   .n1-links a { font-size: 16px; }
   .n1-faces img { width: calc((100vw - 2 * var(--edge) - 12px) / 2); }
   .n1-faces { width: 100%; }
+  .n1-free { font-size: 14px; letter-spacing: -0.01em; }
+  .n1-hero-row { gap: 18px; }
   [data-open] .n1-kept .n1-pic { border-width: 5px; border-radius: 28px; }
   .n1-plans article { padding: 24px; }
   .n1-clock-top > span { font-size: 40vw; }

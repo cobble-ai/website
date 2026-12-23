@@ -20,10 +20,10 @@ const CUES: Cue[] = [
   { id: "slots", where: COMPUTER, from: AT.slots, to: AT.clips, text: "Every line gets a place to land." },
   { id: "clips", where: "With your phone", from: AT.clips, to: AT.cut, text: "You film it. Your clips fill the gaps." },
   { id: "tl", where: COMPUTER, from: AT.cut, to: AT.fix - 0.012, text: "Cobble cuts them in the order you planned, with quick shots in between." },
-  { id: "check", where: COMPUTER, from: AT.fix - 0.012, to: AT.press + 0.024, text: "Then it checks the cut. This clip doesn’t match line 5.", press: "Use the plan" },
-  { id: "fix", where: COMPUTER, from: AT.press + 0.024, to: AT.go + 0.004, text: "One press, and the right one is in." },
-  { id: "rest", where: COMPUTER, from: AT.go + 0.004, to: 0.684, text: "Then on, to the last line." },
-  { id: "app", where: COMPUTER, from: 0.684, to: AT.grow + 0.012, text: "Here it is in the real app. Six lines planned, six lines ticked.", note: "We worked this plan back from a reel Peter had already finished." },
+  { id: "check", where: COMPUTER, from: AT.fix - 0.012, to: AT.press + 0.008, text: "Then it checks the cut. This clip doesn’t match line 5.", press: "Use the plan" },
+  { id: "fix", where: COMPUTER, from: AT.press + 0.008, to: AT.go + 0.004, text: "One press puts the right one in." },
+  { id: "rest", where: COMPUTER, from: AT.go + 0.004, to: 0.674, text: "Then on, to the last line." },
+  { id: "app", where: COMPUTER, from: 0.674, to: AT.grow + 0.012, text: "Here it is in the real app. Six lines planned, six lines ticked.", note: "We worked this plan back from a reel Peter had already finished." },
   { id: "post", from: AT.grow + 0.012, to: AT.again, text: "That’s your reel. Post it.", plays: true },
   { id: "weeks", from: AT.again, to: 1.1, text: `Then do it again. Peter, who makes Cobble, posted in ${posted} of the last 26 weeks.` },
 ];
@@ -128,7 +128,7 @@ export default function V2Page() {
           <div className="w3-cta" data-mid="" data-main-cta="">
             <Download id="end-dl" />
           </div>
-          <p>On iPhone today it cuts your clips and adds the captions.</p>
+          <p>On iPhone today it cuts your clips and adds the captions. Planning, on your computer, isn’t out yet.</p>
         </section>
       </main>
       <FooterMark />

@@ -9,7 +9,7 @@ import { halftone } from "./halftone";
 // play in turn, each turns into dots and folds up; the good one opens out into
 // the reel it ended up in. Plays once. Before the script runs, and with
 // reduced motion, the picture already makes sense as a still.
-const MOVE = 1000;
+const MOVE = 620;
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 export function Strip() {
@@ -155,7 +155,12 @@ export function Strip() {
           </div>
           <figcaption>
             <b aria-hidden={!openNow}>The good one, in the finished reel.</b>
-            <span className="n1-line">“…I’ve ever made.”</span>
+            <span className="n1-line">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                <path d="M2.5 8.6l3.6 3.6 7.4-8" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              “…I’ve ever made.”
+            </span>
           </figcaption>
         </figure>
         <p className="n1-five" aria-hidden="true">

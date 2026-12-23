@@ -26,7 +26,7 @@ export default function V3Page() {
                 </div>
               </div>
               <p className="n3-cue">
-                <span>Six clips from one reel. Move over the picture, or just scroll.</span>
+                <span>Six clips from one of Peter’s reels. Move over the picture, or just scroll.</span>
                 <b>Scroll to develop the next one.</b>
               </p>
             </div>

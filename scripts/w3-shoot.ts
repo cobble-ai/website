@@ -32,10 +32,10 @@ const MOMENTS: Record<string, Moment[]> = {
     { name: "seconds", start: center(".n1-clock") },
   ],
   "2": [
-    ...both({ name: "ideas-to-list", step: depth(0.06, 0.29), every: 60 }),
-    ...both({ name: "list-to-clips", step: depth(0.29, 0.47), every: 60 }),
-    ...both({ name: "timeline", step: depth(0.47, 0.83), every: 60 }),
-    { name: "weeks", step: depth(0.86, 1), every: 60 },
+    ...both({ name: "ideas-to-list", step: depth(0.06, 0.29), every: 320 }),
+    ...both({ name: "list-to-clips", step: depth(0.29, 0.47), every: 320 }),
+    ...both({ name: "timeline", step: depth(0.47, 0.83), every: 320 }),
+    { name: "weeks", step: depth(0.86, 1), every: 320 },
   ],
   "3": [
     { name: "arrive", every: 200, start: async () => {} },
@@ -51,10 +51,10 @@ const MOMENTS: Record<string, Moment[]> = {
 ...both({ name: "cut", every: 250, step: async (p, i) => p.evaluate((f) => { const el = document.querySelector<HTMLElement>(".n3-cut"); if (el) window.scrollTo(0, el.offsetTop + f * (el.offsetHeight - innerHeight)); }, i / 11) }),
   ],
   "4": [
-    ...both({ name: "web", step: depth(0.02, 0.2), every: 60 }),
-    ...both({ name: "lines", step: depth(0.42, 0.735), every: 60 }),
-    ...both({ name: "cut-and-check", step: depth(0.735, 0.9), every: 60 }),
-    { name: "loop", step: depth(0.92, 1), every: 60 },
+    ...both({ name: "web", step: depth(0.02, 0.2), every: 320 }),
+    ...both({ name: "lines", step: depth(0.42, 0.735), every: 320 }),
+    ...both({ name: "cut-and-check", step: depth(0.735, 0.9), every: 320 }),
+    { name: "loop", step: depth(0.92, 1), every: 320 },
   ],
 };
 const SCREENS = [[375, 812], [768, 1024], [1280, 800], [1440, 900]] as const;
@@ -170,6 +170,8 @@ async function main() {
           }
           await p.waitForTimeout(2500);
           await p.evaluate(() => window.scrollTo(0, 0));
+          // The shot is taken in a window as tall as the page: keep what is sized by the window's height as it was.
+          await p.evaluate(() => document.querySelectorAll<HTMLElement>(".n1-strip").forEach((el) => el.style.setProperty("--h", `${el.clientHeight}px`)));
           await p.waitForTimeout(500);
           await p.screenshot({ path: join(out, `full-${w}-${light ? "light" : "dark"}.png`), fullPage: true });
           await ctx.close();
@@ -219,6 +221,7 @@ async function main() {
         await m.start?.(p);
         for (let i = 0; i < (m.frames ?? 12); i++) {
           await m.step?.(p, i);
+          if (m.step && !i) await p.waitForTimeout(700); // the first one is a jump, not a scroll
           await p.waitForTimeout(m.every ?? 150);
           await p.screenshot({ path: join(dir, `${String(i).padStart(2, "0")}.png`) });
         }
