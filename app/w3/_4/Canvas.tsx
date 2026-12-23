@@ -5,8 +5,8 @@ import { useReducedMotion, useScrub, useTheme } from "../_shared/hooks";
 import { LINES, LINE_LEN, PHONE, WIDE, camera, clamp, ease, lineAt, span, tile, type Layout } from "./world";
 
 const RAMP = " .:-=+*#%@";
-const COLS = 26;
-const ROWS = 11;
+const COLS = 30;
+const ROWS = 13;
 
 type Pt = [number, number];
 /** Points every `gap` px along a smooth line through pts. */
@@ -103,20 +103,19 @@ export function Canvas({ children }: { children: ReactNode }) {
     };
     s.paths.forEach((pts, i) => line(pts, ease(span(p, l.route[i].a, l.route[i].b))));
     // The web of sources: lines come in, then words travel along them to the chat.
-    const web = span(p, 0.03, 0.1);
-    const go = span(p, 0.08, 0.16);
+    const go = span(p, 0.03, 0.15);
     g.textAlign = "center";
     g.textBaseline = "middle";
     s.webs.forEach(({ pts, word }, i) => {
-      line(pts, ease(clamp(web * 1.3 - i * 0.05)), 0.9);
+      line(pts, 1);
       const t = clamp(go * 1.5 - i * 0.08);
       if (t <= 0 || t >= 1) return;
       const css2 = getComputedStyle(c);
-      g.font = `500 ${Math.max(11, 17 * k)}px "Geist Mono", ui-monospace, monospace`;
+      g.font = `500 ${Math.max(13, 24 * k)}px "Geist Mono", ui-monospace, monospace`;
       [...word].forEach((ch, j) => {
-        const at = pts[Math.floor(clamp(t - j * 0.018) * (pts.length - 1))];
+        const at = pts[Math.floor(clamp(t - j * 0.034) * (pts.length - 1))];
         const [x, y] = [X(at[0]), Y(at[1])];
-        const r = 8.5 * Math.max(0.65, k);
+        const r = 11 * Math.max(0.6, k);
         g.fillStyle = css2.getPropertyValue("--bg");
         g.fillRect(x - r, y - r * 1.2, r * 2, r * 2.4);
         g.fillStyle = css2.getPropertyValue("--accent-text");
@@ -129,7 +128,10 @@ export function Canvas({ children }: { children: ReactNode }) {
     LINES.forEach((ln, i) => {
       const t = span(p, lineAt(i), lineAt(i) + LINE_LEN);
       const el = w.querySelector<HTMLElement>(`[data-line="${i}"]`);
-      if (el) el.toggleAttribute("data-spent", t > 0.12);
+      if (el) {
+        el.toggleAttribute("data-spent", t > 0.12);
+        el.toggleAttribute("data-flying", t > 0.08 && t < 0.6);
+      }
       if (t <= 0 || t >= 1) return;
       const tones = s.tones[i];
       if (!tones) return;
@@ -145,9 +147,9 @@ export function Canvas({ children }: { children: ReactNode }) {
           const f = ease(clamp((t - 0.05 - rnd * 0.3) / 0.45));
           const chars = ln.t.length;
           const src = n % chars;
-          const per = Math.floor(b.tw / (b.w > 150 ? 13 : 8.4));
+          const per = Math.floor(b.tw / (b.w > 150 ? 16.4 : 8.4));
           const sx = b.tx + ((src % per) / per) * b.tw;
-          const sy = y0 + b.h / 2 + (Math.floor(src / per) - 0.5) * (b.w > 150 ? 30 : 20);
+          const sy = y0 + b.h / 2 + (Math.floor(src / per) - 0.5) * (b.w > 150 ? 42 : 20);
           const dx = b.x + (x + 0.5) * cw;
           const dy = y0 + (y + 0.5) * ch;
           const px = X(sx + (dx - sx) * f);
@@ -180,7 +182,7 @@ export function Canvas({ children }: { children: ReactNode }) {
         const cy = y + h / 2;
         const wide = l === WIDE;
         const from: Pt = wide ? [cx > 0 ? x - 10 : x + w + 10, cy] : [cx, cy > 0 ? y - 8 : y + h + 8];
-        const to: Pt = wide ? [cx > 0 ? 344 : -344, clamp(cy * 0.2, -40, 110) + 30] : [cx * 0.5, cy > 0 ? 210 : -60];
+        const to: Pt = wide ? [cx > 0 ? 392 : -392, clamp(cy * 0.16, -40, 60) + 70] : [cx * 0.5, cy > 0 ? 250 : -270];
         return { pts: dots([from, to], 10), word: el.dataset.src ?? "" };
       });
       const old = st.current;
@@ -227,7 +229,7 @@ export function Canvas({ children }: { children: ReactNode }) {
     if (!el || reduced) return;
     let from: Pt | null = null;
     const down = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse" || e.button !== 0 || (e.target as HTMLElement).closest("a,button,input,textarea,form,h1,h2,p")) return;
+      if (e.pointerType !== "mouse" || e.button !== 0 || (e.target as HTMLElement).closest("a,button,input,textarea,form,h1,h2,p,.n4-play")) return;
       from = [e.clientX - (st.current?.pan[0] ?? 0), e.clientY - (st.current?.pan[1] ?? 0)];
       el.dataset.drag = "";
       e.preventDefault();

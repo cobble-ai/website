@@ -32,3 +32,29 @@ Reduced motion or no WebGL: the same story as a printed storyboard, real frames 
 
 ## Dropped sketch
 A tunnel of shots around the headline: pretty, but a tunnel has no left to right, so it can't show an edit.
+
+## Round 1 (23 Dec, 22:58)
+
+First full build: top bar, stage rail, still version, credits, questions, close, footer.
+
+Scores: Wow 4, Great to look at 3, Clarity 4, Product as hero 3, Texture 4, Craft 3, On brand 4, Conversion 3, Phone 2, Light 4. Total 34.
+
+Worst first:
+1. The timeline showed dots where it should show film. The camera looked ahead of the playhead, so finished clips were off screen.
+2. The phone used the desktop layout: words cut off, two of six clips cropped, 13 weeks in a row too wide.
+3. The idea lines and shot list were grey on a busy field and hard to read.
+
+Fixed: the camera now looks back, so what the playhead has passed trails away as clean film. Phones have their own layout (2 columns of clips, 7 weeks a row). Words are full ink and the field thins out behind them.
+
+## Round 2 (23 Dec, 23:05)
+
+Scores: Wow 5, Great to look at 4, Clarity 4, Product as hero 4, Texture 5, Craft 4, On brand 4, Conversion 3, Phone 4, Light 4. Total 41.
+
+Worst first:
+1. No download button in reach during the film: the hidden title still counted as "on screen".
+2. "It checks the cut" was words only. Nothing on screen was wrong.
+3. On a phone the wordmark sat on top of passing text after the film.
+
+Fixed: the button leaves with the title, so the small one takes over. Two clips now sit out of line until the playhead has passed them, then slide in. The bar gets a solid strip.
+
+Measured: 58 fps average at 1440 (95% of frames in 16.7 ms), 60 fps at phone width. No console errors, no sideways overflow at 1440, 1280, 768 and 375.

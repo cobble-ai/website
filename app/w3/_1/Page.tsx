@@ -42,7 +42,6 @@ function CountDots({ n }: { n: number }) {
 }
 
 export default function V1Page() {
-  const cut = APP_FACTS.before - APP_FACTS.after;
   return (
     <div className="v-root n1" id="top">
       <TopBar>
@@ -75,29 +74,31 @@ export default function V1Page() {
             Then just say what to change.
           </h2>
           <Change />
-          <p className="n1-note">Real asks, real results, from the same edit. Tap one.</p>
         </section>
 
         <section className="n1-sec" aria-labelledby="gone-h">
-          <Once className="n1-gone" threshold={0.6}>
+          <Once className="n1-gone" threshold={0.5}>
             <div className="n1-gone-head">
               <h2 id="gone-h" className="n1-h2">
-                {APP_FACTS.before} seconds in. {APP_FACTS.after} out.
+                The dots are what’s gone.
               </h2>
               <p>
-                Every column is a second. The dots are what Cobble took out: {APP_FACTS.stumbles} stumbles, {cut} seconds. You didn’t scrub for any of it.
+                {APP_FACTS.before} seconds went in, {APP_FACTS.after} came out. Cobble cut {APP_FACTS.stumbles} stumbles and put the captions on. Nobody dragged a thing.
               </p>
+            </div>
+            <div className="n1-nums" aria-hidden="true">
+              <span className="n1-was">
+                <b>0:{APP_FACTS.before}</b>
+                <b>0:{APP_FACTS.before}</b>
+              </span>
+              <span className="n1-is">0:{APP_FACTS.after}</span>
             </div>
             <div className="n1-secs" aria-hidden="true">
               {Array.from({ length: APP_FACTS.before }, (_, i) => (
                 <i key={i} data-cut={i >= APP_FACTS.after || undefined} style={{ "--i": i } as React.CSSProperties} />
               ))}
             </div>
-            <div className="n1-secs-key">
-              <span>0:{APP_FACTS.after} kept</span>
-              <span>0:0{cut} gone</span>
-            </div>
-            <p className="n1-note">The count from the app’s own “first cut is ready” screen in our App Store pictures. Your clips will have their own.</p>
+            <p className="n1-note">One mark a second. The numbers are from the app’s own “Your first cut is ready” screen in our App Store pictures. Yours will be different.</p>
           </Once>
         </section>
 
@@ -107,7 +108,7 @@ export default function V1Page() {
           </h2>
           <Once className="n1-floor" threshold={0.25}>
             <div className="n1-floor-dots dither" aria-hidden="true" />
-            <ul>
+            <ul tabIndex={0} aria-label="Three screens of the app">
               <li>
                 <Shot src="editor" alt="The Cobble editor on iPhone: the video on top, the timeline underneath" />
                 <div>
@@ -118,8 +119,8 @@ export default function V1Page() {
               <li>
                 <Shot src="captions" alt="The captions screen in Cobble" />
                 <div>
-                  <h3>Captions that keep up</h3>
-                  <p>Word by word, timed to your voice. Fix a word by tapping it.</p>
+                  <h3>Captions from what you said</h3>
+                  <p>Cobble adds them. Change any of them by hand.</p>
                 </div>
               </li>
               <li>

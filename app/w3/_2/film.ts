@@ -25,15 +25,20 @@ export const PICKED = [0, 1, 4, 11, 29, 41] as const;
 const SLOT_X = 30;
 const SLOT_W = 4;
 const SLOT_H = 3;
-const slotPos = (i: number) => [SLOT_X + (i % 3) * 4.7 - 4.7, 1.75 - Math.floor(i / 3) * 3.7, -14] as const;
+const slotPos = (i: number, phone: boolean) =>
+  phone ? ([SLOT_X + (i % 2) * 4.3 - 2.15, 5 - Math.floor(i / 2) * 3.35, -14] as const) : ([SLOT_X + (i % 3) * 4.7 - 4.7, 1.75 - Math.floor(i / 3) * 3.7, -14] as const);
 const TL_X = 62; // timeline starts here
-const TL_STEP = 1.9;
+const TL_STEP = 3.35;
+// Two clips sit out of line until the playhead has checked them.
+const OFF = [33, 46] as const;
 const N_SHOTS = DAY_CUTS.length;
 const TL_END = TL_X + (N_SHOTS - 1) * TL_STEP;
 const REEL = [TL_END + 26, 0, -14] as const;
 const REEL_W = 11.2;
 const REEL_H = 8.4;
 const GRID_X = REEL[0] + 30;
+// While the playhead runs, the camera keeps pace with it.
+const RIDE = [0.565, 0.745] as const;
 
 function textPoints(lines: { t: string; x: number; y: number; px: number; w?: string }[], W: number, H: number, scale: number, step = 2) {
   const c = document.createElement("canvas");
@@ -102,27 +107,28 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   }
   // 1: ideas. The first lines of three of his real posts, at three depths.
   const ideas = [
-    { t: "17 days until I launch", at: [-5.4, 3.3, -17] },
-    { t: "day 1 of leaving school", at: [4.2, 0.9, -21] },
-    { t: "wow I’m locked in", at: [-2.6, -2.2, -12] },
-  ].map((o) => ({ ...o, pts: textPoints([{ t: o.t, x: 10, y: 40, px: 54 }], 860, 80, 0.0132, phone ? 3 : 2) }));
+    { t: "17 days until I launch", at: phone ? [0.7, 4.8, -17] : [-3.2, 3.6, -17] },
+    { t: "day 1 of leaving school", at: phone ? [0.5, 1.6, -17] : [3.6, 0.7, -19] },
+    { t: "wow I’m locked in", at: phone ? [1.4, -1.6, -17] : [-1.4, -1.9, -15] },
+  ].map((o) => ({ ...o, pts: textPoints([{ t: o.t, x: 10, y: 40, px: 54 }], 860, 80, phone ? 0.0112 : 0.0132, 3) }));
   let n = 0;
   const ideaPts = ideas.flatMap((o) => o.pts.map(([x, y]) => [x + o.at[0], y + o.at[1], o.at[2]] as const));
   for (const q of ideaPts.sort(() => r() - 0.5)) {
     if (n >= N * 0.82) break;
-    put(1, n++, q[0], q[1], q[2], 2 + Math.floor(r() * 8), 0.2);
+    put(1, n++, q[0], q[1], q[2], 0, phone ? 0.047 : 0.057);
   }
   for (; n < N; n++) {
     const z = 0 - r() * 70;
-    put(1, n, (r() - 0.5) * 70, (r() - 0.5) * 40, z - 12, 1 + Math.floor(r() * 9), 0.45);
+    if (n % 3) hide(1, n, 0, 0, -30);
+    else put(1, n, (r() - 0.5) * 90, (r() - 0.5) * 50, z - 24, 1 + Math.floor(r() * 9), 0.5);
   }
   // 2: the shot list.
   const list = ["1  7:41. Alarm.", "2  Egg on.", "3  Toast, from above.", "4  Eye, close.", "5  Draw shot 2.", "6  Laptop, from above."];
-  const listPts = textPoints(list.map((t, i) => ({ t, x: 10, y: 45 + i * 74, px: 46 })), 720, 480, 0.0148, 2).sort(() => r() - 0.5);
+  const listPts = textPoints(list.map((t, i) => ({ t, x: 10, y: 45 + i * 74, px: 46 })), 640, 480, phone ? 0.0106 : 0.0165, 3).sort(() => r() - 0.5);
   n = 0;
   for (const q of listPts) {
-    if (n >= N * 0.9) break;
-    put(2, n++, q[0], q[1], -14, 2 + Math.floor(r() * 8), 0.21);
+    if (n >= N) break;
+    put(2, n++, q[0], q[1] + (phone ? 1.4 : 0.6), -14, 0, phone ? 0.045 : 0.066);
   }
   for (; n < N; n++) hide(2, n, 0, 0, -20);
   // 3 and 4: six frames as characters, then as dots.
@@ -132,7 +138,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   type Dot = [number, number, number, number, number];
   const chars: Dot[] = [];
   pics.forEach((d, s) => {
-    const [sx, sy, sz] = slotPos(s);
+    const [sx, sy, sz] = slotPos(s, phone);
     for (let y = 0; y < rows; y++)
       for (let x = 0; x < cols; x++) {
         const o = (y * cols + x) * 4;
@@ -158,9 +164,9 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   // 5: a dither floor under the timeline, then under the reel.
   for (let i = 0; i < N; i++) {
     if (i < N * 0.62) {
-      const gx = Math.floor(r() * 520);
+      const gx = Math.floor(r() * 560);
       const gz = Math.floor(Math.pow(r(), 1.6) * 26);
-      put(5, i, TL_X - 14 + gx * 0.36, -2.35, 2.2 - gz * 0.42, 0, 0.16 * (1 - gz / 30));
+      put(5, i, TL_X - 24 + gx * 0.42, -2.35, 2.2 - gz * 0.42, 0, 0.16 * (1 - gz / 30));
     } else {
       const gx = Math.floor(r() * 90) - 45;
       const gy = Math.floor(Math.pow(r(), 1.7) * 22);
@@ -173,8 +179,9 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     const w = Math.min(25, Math.floor(i / per));
     const k = i - w * per;
     const posted = POST_WEEKS[w][1] > 0;
-    const cx = GRID_X + ((w % 13) - 6) * 1.12;
-    const cy = 0.62 - Math.floor(w / 13) * 1.25;
+    const wide = phone ? 7 : 13;
+    const cx = GRID_X + ((w % wide) - (wide - 1) / 2) * 1.12;
+    const cy = (phone ? 3 : 0.62) - Math.floor(w / wide) * 1.25;
     const a = k * 2.39996;
     const rad = Math.sqrt(k / per) * 0.43;
     if (posted || k < 26) {
@@ -229,6 +236,9 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
       uAspect: { value: 1.6 },
       uFade: { value: 1 },
       uMaxPx: { value: 60 },
+      uMix: { value: 0.42 },
+      uInk: { value: 0 },
+      uFull: { value: new THREE.Color() },
     },
     vertexShader: `
       attribute vec2 id; uniform sampler2D uTex; uniform float uT,uSide,uScale,uFade,uAspect,uMaxPx; uniform vec4 uClear;
@@ -254,9 +264,9 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
         vM = fract(id.y*91.7);
       }`,
     fragmentShader: `
-      uniform sampler2D uAtlas; uniform vec3 uText,uAccent; varying float vG,vA,vM;
+      uniform sampler2D uAtlas; uniform vec3 uText,uAccent; uniform float uMix,uInk; uniform vec3 uFull; varying float vG,vA,vM;
       void main(){ vec2 u=gl_PointCoord; float a=texture2D(uAtlas,vec2((vG+u.x)/${GLYPHS.length}.,1.-u.y)).a*vA; if(a<.02)discard;
-        vec3 c = (vG<.5||vM<.42)?uAccent:uText; gl_FragColor=vec4(c,a); }`,
+        vec3 c = vM<uMix?uAccent:mix(uText,uFull,uInk); gl_FragColor=vec4(c,a); }`,
   });
   const points = new THREE.Points(geo, pm);
   points.frustumCulled = false;
@@ -277,7 +287,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   for (let i = 0; i < N_SHOTS; i++) {
     cell[i] = i;
     const s = (PICKED as readonly number[]).indexOf(i);
-    const a = s >= 0 ? slotPos(s) : ([TL_X + i * TL_STEP + (r() - 0.5) * 6, (r() > 0.5 ? 1 : -1) * (9 + r() * 8), -6 - r() * 24] as const);
+    const a = s >= 0 ? slotPos(s, phone) : ([TL_X + i * TL_STEP + (r() - 0.5) * 6, (r() > 0.5 ? 1 : -1) * (9 + r() * 8), -6 - r() * 24] as const);
     from.set(a, i * 3);
     to.set([TL_X + i * TL_STEP, 0, 0], i * 3);
   }
@@ -290,11 +300,12 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     side: THREE.DoubleSide,
     uniforms: { uSheet: { value: sheet }, uMove: { value: 0 }, uShow: { value: 0 }, uPlay: { value: -1 }, uDot: { value: new THREE.Color() }, uBg: { value: new THREE.Color() }, uLight: { value: 0 }, uOut: { value: 0 } },
     vertexShader: `
-      attribute float cell; attribute vec3 a,b; uniform float uMove,uShow; varying vec2 vUv; varying float vCell; varying float vShow; varying float vX;
+      attribute float cell; attribute vec3 a,b; uniform float uMove,uShow,uPlay; varying vec2 vUv; varying float vCell; varying float vShow; varying float vX;
       void main(){ vUv=uv; vCell=cell; float d=cell/58.*.5; float f=clamp((uMove-d)/.5,0.,1.); f=f*f*(3.-2.*f);
-        float turn = f*1.18; vec3 size=vec3(mix(4.,2.8,f),mix(3.,2.1,f),1.); vec3 l=position*size;
+        float turn = f*.3; vec3 size=vec3(mix(4.,3.3,f),mix(3.,2.475,f),1.); vec3 l=position*size;
         l = vec3(l.x*cos(turn)+0., l.y, -l.x*sin(turn));
-        vec3 p = mix(a,b,f)+l; p.y += sin(f*3.14159)*1.2; vX=b.x; vShow = uShow;
+        vec3 p = mix(a,b,f)+l; p.y += sin(f*3.14159)*1.2; vX=b.x;
+        float o = cell==${OFF[0]}. ? .95 : cell==${OFF[1]}. ? -.8 : 0.; p.y += o*f*(1.-smoothstep(b.x+.6,b.x+4.,uPlay)); vShow = uShow;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`,
     fragmentShader: `
       uniform sampler2D uSheet; uniform float uPlay,uLight,uOut; uniform vec3 uDot,uBg; varying vec2 vUv; varying float vCell,vShow,vX;
@@ -316,7 +327,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
 
   // The playhead.
   const headMat = new THREE.MeshBasicMaterial({ transparent: true });
-  const head = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 4.4), headMat);
+  const head = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 3.9), headMat);
   head.renderOrder = 3;
   scene.add(head);
 
@@ -335,21 +346,25 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   const path = (): number[][] => {
     const ph = zb();
     const back = ph ? 15 : 0; // phones stand further back
+    const ride = ph ? 9.6 : 7.4;
+    const side0 = ph ? 7.4 : 4.2;
+    const side1 = ph ? -1.6 : -2.1;
     return [
       [0.0, 0, 0, 12, 0, 0, 0],
       [0.09, 0, 0, 4, 0, 0, -10],
       [0.16, 0, 0.3, 0 + back * 0.8, 0, 0.3, -14],
       [0.21, 0, 0.3, -0.6 + back * 0.8, 0, 0.3, -14],
-      [0.27, 0, 0, 0 + back * 0.55, 0, 0, -14],
-      [0.32, 0.4, 0, 0 + back * 0.55, 0.4, 0, -14],
+      [0.27, 0, 0, back * 0.55, 0, 0, -14],
+      [0.32, ph ? 0 : 0.4, 0, back * 0.55, ph ? 0 : 0.4, 0, -14],
       [0.4, SLOT_X, 0, 1 + back * 0.75, SLOT_X, 0, -14],
       [0.49, SLOT_X + 0.5, 0, 0.4 + back * 0.75, SLOT_X + 0.5, 0, -14],
-      [0.57, TL_X - 6, 1.3, 7.2, TL_X + 10, 0, 0],
-      [0.72, TL_END - 12, 0.9, 5.4, TL_END + 6, 0.1, -0.6],
-      [0.785, REEL[0], 0, 1.5 + back * 0.6, REEL[0], -0.3, -14],
-      [0.87, REEL[0], 0, 0.8 + back * 0.6, REEL[0], -0.3, -14],
-      [0.95, GRID_X, 0, 4 + back, GRID_X, 0, -14],
-      [1.0, GRID_X, 0, 4 + back, GRID_X, 0, -14],
+      // Ahead of the playhead, looking back: what it has passed is film, and it trails away.
+      [RIDE[0], TL_X - 3.4 + side0, 0.9, ride, TL_X - 3.4 + side1, -0.2, 0],
+      [RIDE[1], TL_END + 4 + side0, 0.9, ride, TL_END + 4 + side1, -0.2, 0],
+      [0.79, REEL[0], 0, 1.5 + back * 1.05, REEL[0], -0.3, -14],
+      [0.87, REEL[0], 0, 0.8 + back * 1.05, REEL[0], -0.3, -14],
+      [0.95, GRID_X, 0.2, 1.6 + back * 0.62, GRID_X, 0.2, -14],
+      [1.0, GRID_X, 0.2, 1.6 + back * 0.62, GRID_X, 0.2, -14],
     ];
   };
   let keys = path();
@@ -358,7 +373,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     let i = 0;
     while (i < keys.length - 2 && p > keys[i + 1][0]) i++;
     const [a, b] = [keys[i], keys[i + 1]];
-    const t = ss(a[0], b[0], p);
+    const t = a[0] === RIDE[0] ? clamp((p - a[0]) / (b[0] - a[0])) : ss(a[0], b[0], p);
     cam.position.set(mix(a[1], b[1], t), mix(a[2], b[2], t), mix(a[3], b[3], t));
     look.set(mix(a[4], b[4], t), mix(a[5], b[5], t), mix(a[6], b[6], t));
     cam.lookAt(look);
@@ -370,7 +385,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   const T: [number, number, number][] = [
     [0.07, 0.16, 1],
     [0.21, 0.27, 2],
-    [0.32, 0.41, 3],
+    [0.325, 0.4, 3],
     [0.42, 0.455, 4],
     [0.49, 0.56, 5],
     [0.87, 0.95, 6],
@@ -381,21 +396,24 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
     for (const [a, b, k] of T) if (p >= a) t = k - 1 + clamp((p - a) / (b - a)) * 0.99999;
     if (p >= T[5][1]) t = 5.99999;
     pm.uniforms.uT.value = t;
+    // Grey and orange in the open field, plain ink for words, orange for pictures and dots.
+    pm.uniforms.uMix.value = t < 1 ? mix(0.42, 0.06, t) : t < 2 ? 0.06 : mix(0.06, 1.01, clamp((t - 2) * 2.5));
+    pm.uniforms.uInk.value = clamp(t * 1.6);
     place(p);
     const open = 1 - ss(0.03, 0.1, p);
-    pm.uniforms.uClear.value.set(0, zb() ? 0.08 : 0, zb() ? 1.05 * open : 0.62 * open, zb() ? 0.52 * open : 0.5 * open);
+    pm.uniforms.uClear.value.set(0, zb() ? 0.0 : -0.04, zb() ? 1.05 * open : 0.62 * open, zb() ? 0.66 * open : 0.6 * open);
     qm.uniforms.uShow.value = ss(0.455, 0.485, p);
     pm.uniforms.uFade.value = 1 - ss(0.462, 0.488, p) * (1 - ss(0.49, 0.53, p));
     qm.uniforms.uMove.value = ss(0.49, 0.57, p);
     const flying = p > 0.49;
-    const px = mix(TL_X - 8, TL_END + 4, clamp((p - 0.57) / (0.745 - 0.57)));
-    qm.uniforms.uPlay.value = flying ? (p < 0.57 ? TL_X - 8 : px) : -1;
-    if (flying && p < 0.57) qm.uniforms.uShow.value = 1;
+    const px = mix(TL_X - 3.4, TL_END + 4, clamp((p - RIDE[0]) / (RIDE[1] - RIDE[0])));
+    qm.uniforms.uPlay.value = flying ? px : -1;
+    if (flying && p < RIDE[0]) qm.uniforms.uShow.value = 1;
     qm.uniforms.uOut.value = ss(0.76, 0.79, p);
     shots.visible = p > 0.45 && p < 0.79;
     head.position.set(px, 0, 1.4);
     head.lookAt(cam.position.x, 0, cam.position.z);
-    head.visible = p > 0.56 && p < 0.76;
+    head.visible = p > 0.55 && p < 0.765;
     reel.visible = p > 0.74 && p < 0.95;
     reelMat.opacity = ss(0.745, 0.775, p) * (1 - ss(0.89, 0.93, p));
     if (reel.visible && video.readyState >= 2 && reelMat.map !== vtex) {
@@ -417,6 +435,7 @@ export async function makeFilm(canvas: HTMLCanvasElement, video: HTMLVideoElemen
   };
   const setTheme = (t: Theme) => {
     pm.uniforms.uText.value.set(t.muted);
+    pm.uniforms.uFull.value.set(t.text);
     pm.uniforms.uAccent.value.set(t.accent);
     qm.uniforms.uDot.value.set(t.accent);
     qm.uniforms.uBg.value.set(t.bg);

@@ -13,9 +13,11 @@ function tokens(): Theme {
   return { bg, text: v("--text"), muted: light ? v("--text") : v("--text-muted"), accent: light ? v("--dither-dot") : v("--accent"), light };
 }
 
-export type Cue = { id: string; from: number; to: number; tc: string; text: ReactNode };
+export type Cue = { id: string; from: number; to: number; text: ReactNode };
 
-export function Scene({ title, cues }: { title: ReactNode; cues: Cue[] }) {
+export type Stage = { label: string; at: number };
+
+export function Scene({ title, cues, stages, still }: { title: ReactNode; cues: Cue[]; stages: Stage[]; still: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -95,12 +97,30 @@ export function Scene({ title, cues }: { title: ReactNode; cues: Cue[] }) {
         <ol className="n2-cues">
           {cues.map((c) => (
             <li key={c.id} data-from={c.from} data-to={c.to}>
-              <span className="n2-tc">{c.tc}</span>
-              <p>{c.text}</p>
+              <p>
+                <span>{c.text}</span>
+              </p>
             </li>
           ))}
         </ol>
+        <nav className="n2-rail" aria-label="Stages">
+          {stages.map((g, i) => (
+            <button
+              key={g.label}
+              type="button"
+              data-from={i ? g.at - 0.03 : -1}
+              data-to={stages[i + 1] ? stages[i + 1].at - 0.03 : 2}
+              onClick={() => {
+                const el = root.current;
+                if (el) window.scrollTo({ top: el.offsetTop + g.at * (el.offsetHeight - window.innerHeight), behavior: "smooth" });
+              }}
+            >
+              {g.label}
+            </button>
+          ))}
+        </nav>
       </div>
+      <div className="n2-still">{still}</div>
     </div>
   );
 }

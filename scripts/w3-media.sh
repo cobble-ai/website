@@ -51,9 +51,9 @@ still DgKvDvxsQDm 31.9 "$P" demo/asks
 still DgKvDvxsQDm 36.2 "$P" demo/cut
 still DgKvDvxsQDm 59.4 "$P" demo/yellow
 # Before/after of one line in the app's preview (picture only).
-cut DgKvDvxsQDm 66.42 1.78 "crop=1060:596:10:246" 23 demo/line-before 15
-cut DgKvDvxsQDm 68.70 1.72 "crop=1060:596:10:220" 23 demo/line-pop 15
-cut DgKvDvxsQDm 87.40 1.75 "crop=1060:596:10:226" 23 demo/line-red 15
+cut DgKvDvxsQDm 66.42 1.3 "crop=1060:596:10:246" 23 demo/line-before 15
+cut DgKvDvxsQDm 68.70 1.3 "crop=1060:596:10:220" 23 demo/line-pop 15
+cut DgKvDvxsQDm 87.40 1.3 "crop=1060:596:10:226" 23 demo/line-red 15
 still DgKvDvxsQDm 67.3 "crop=1060:596:10:246" demo/line-before
 still DgKvDvxsQDm 69.3 "crop=1060:596:10:220" demo/line-pop
 still DgKvDvxsQDm 88.32 "crop=1060:596:10:226" demo/line-red

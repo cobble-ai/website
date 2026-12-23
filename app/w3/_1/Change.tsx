@@ -64,6 +64,7 @@ export function Change() {
             {v.ask ? `“${v.ask}”` : v.label}
           </button>
         ))}
+        <p className="n1-note">Real asks and real results, from the same edit. Tap one.</p>
       </div>
       <div className="n1-change-pic">
         {VERSIONS.map((v, i) => (

@@ -33,3 +33,7 @@ Dots are drawn from the dark parts of the picture, not the bright ones, so the c
 
 ## Dropped sketch
 "22 clips in, one reel out", a pile of tilted clips round a phone: looks like every app landing page, and the pile says "mess", not "it chose".
+
+## Round 1
+Wow 4, looks 3, clarity 4, product 5, texture 4, craft 3, brand 4, conversion 4, phone 3, light 4. **38/50** (mine).
+Worst: (1) the "44 seconds" bar was a block of stripes; now it's the numbers themselves, one drawn in dots. (2) The three "change" clips ended on a shot of the ground; cut shorter. (3) A scrap of caption showed on the sixth clip on phones, and "0:37" ran off the screen.

@@ -20,11 +20,15 @@ export function halftone(canvas: HTMLCanvasElement, img: CanvasImageSource & { w
   const d = g.getImageData(0, 0, nx, ny).data;
   c.scale(dpr, dpr);
   c.fillStyle = getComputedStyle(canvas).getPropertyValue("--dither-dot");
+  // Stretch the tones first, so the face reads even at a few dots across.
+  const lum = Array.from({ length: nx * ny }, (_, i) => d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11);
+  const sorted = [...lum].sort((a, b) => a - b);
+  const lo = sorted[Math.floor(sorted.length * 0.06)];
+  const hi = sorted[Math.floor(sorted.length * 0.96)];
   for (let y = 0; y < ny; y++)
     for (let x = 0; x < nx; x++) {
-      const i = (y * nx + x) * 4;
-      let l = (d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11) / 255;
-      l = theme === "light" ? Math.pow(1 - l, 1.5) : Math.pow(l, 1.3);
+      let l = Math.min(1, Math.max(0, (lum[y * nx + x] - lo) / (hi - lo || 1)));
+      l = theme === "light" ? Math.pow(1 - l, 1.7) : Math.pow(l, 2);
       const rad = Math.sqrt(l) * grid * 0.46;
       if (rad < 0.45) continue;
       c.beginPath();

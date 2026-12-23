@@ -122,7 +122,10 @@ export function Strip() {
           <div className="n1-pic">
             <video ref={reel} src={LEFT.on} poster={LEFT.onPoster} muted playsInline preload="none" width={1080} height={608} onEnded={() => setEnded(true)} aria-label={`The good one, playing on into the finished reel. Peter says: ${KEPT_LINE}`} />
           </div>
-          <figcaption>“{KEPT_LINE}”</figcaption>
+          <figcaption>
+            <span className="n1-short">“Most of my friends…”</span>
+            <span className="n1-long">“{KEPT_LINE}”</span>
+          </figcaption>
         </figure>
       </div>
       <div className="n1-strip-foot">

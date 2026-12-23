@@ -1,0 +1,19 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+/** True while no big download button ([data-main-cta]) is on screen, so a small
+ *  one can take over: always one within reach, never two at once. */
+export function useCtaAway(): boolean {
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    const vis = new Map<Element, boolean>();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => vis.set(e.target, e.isIntersecting));
+      setAway(![...vis.values()].some(Boolean));
+    });
+    document.querySelectorAll("[data-main-cta]").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return away;
+}
