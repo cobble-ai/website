@@ -72,7 +72,7 @@ Why none reaches 5 on Wow or Edge: every reviewer said some version of "there is
 - **V3's headline** changed from "This reel was cut from its plan, in Cobble" to "This reel was edited in Cobble." (a fact from `content/landing.ts`), because the plan was reconstructed.
 - **Pro offer** reads "First month $9.99 for new subscribers" (no "may"). **FAQ:** the answer that mentioned Mac was removed.
 - **Shared bug fixed:** in dark mode the download buttons showed light text on orange (3:1). It came from a link rule in the variants' base CSS, not the live site.
-- **Footage loops** inside the demos (the reel is 33 s); nothing else moves when idle. Reduced motion shows every end state, and footage plays only from a "Play the reel" button outside the frame.
+- **Footage plays once** and stops on its last frame (I had it looping until the final review caught it); nothing moves when idle. Reduced motion shows every end state, and footage plays only from a "Play the reel" button outside the frame.
 - **Reel re-encoded** with a keyframe at each plan line (2.5 MB, was 2.3 MB), so jumping to a line doesn't flash black.
 - **Committed `docs/design/`** (the build needs its tokens) and copied the mascot files to `public/v/mascot/`.
 - **three.js** is only in V2: 135 KB gzipped, loaded after the page, skipped on reduced motion, weak devices and no WebGL.
@@ -97,7 +97,7 @@ Why none reaches 5 on Wow or Edge: every reviewer said some version of "there is
 | | Performance | Accessibility | LCP | TBT | CLS |
 |---|---|---|---|---|---|
 | /v/1 | 98 | 100 | 2.5 s | 0 ms | 0 |
-| /v/2 | 100 | 100 | 0.9 s | 10 ms | 0.001 |
+| /v/2 | 100 | 100 | 0.9 s | 10 ms | 0 |
 | /v/3 | 99 | 100 | 2.3 s | 0 ms | 0 |
 
 `npm run build` passes. `npm run lint` has 2 errors and 2 warnings, all in `app/api/waitlist/route.ts` and `components/IntroAnimation.tsx`, which this branch doesn't touch; `app/v` is clean.
