@@ -8,7 +8,7 @@
 
 ## 2. How to look
 
-- Preview (needs your Vercel login): https://website-dqdkfh9kt-cobble1.vercel.app/v, then `/v/1`, `/v/2`, `/v/3`.
+- Preview (needs your Vercel login): https://website-4mvh366b4-cobble1.vercel.app/v, then `/v/1`, `/v/2`, `/v/3`.
 - Or locally: `git checkout t3/w2-variants`, `npm install`, `npm run dev`, open http://localhost:3000/v.
 - Static shots: `reference/w2-shots/final/grid-desktop.png` and `grid-phone.png` (first screens side by side), and `reference/w2-shots/final/<n>/` for every width, both modes, reduced motion and the moment contact sheets.
 - What to do on each: on `/v/1` press **Make the cut**. On `/v/2` scroll slowly through "Your plan, snapped to your clips." On `/v/3` let the reel play in "Its plan, and the parts it became."
@@ -119,7 +119,7 @@ Why none reaches 5 on Wow or Edge: the reviewers now score the footage itself. O
 ## 9. What you do now
 
 **Do now:**
-1. Open https://website-dqdkfh9kt-cobble1.vercel.app/v and pick one variant (or say which parts to combine).
+1. Open https://website-4mvh366b4-cobble1.vercel.app/v and pick one variant (or say which parts to combine).
 2. If you can, send a 20-second screen recording of Cobble turning a plan into a cut.
 
 **Optional (merge plan):** once you pick, I port that variant to `/` on a new branch off `brand-v2`, swap in your recording, and push it for a preview. `/v` stays out of production (it is noindex and can be deleted at merge).
