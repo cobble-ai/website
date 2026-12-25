@@ -52,6 +52,16 @@ export const REEL = { x: 3764, y: 700, w: 394, h: 700 } as const;
 /** All of it, for the whole-board view. */
 export const ALL = { x0: -1080, y0: -540, x1: 4260, y1: 1580 } as const;
 
+/** The parts of the board: where each stands, when the film is on it, and the moment a click on it goes to. */
+export const PARTS: { box: [x0: number, y0: number, x1: number, y1: number]; from: number; to: number; p: number }[] = [
+  { box: [-970, -485, 975, 490], from: 0, to: 0.142, p: 0.11 },
+  { box: [IDEA.x, -IDEA.step - IDEA.h / 2, IDEA.x + IDEA.w, IDEA.step + IDEA.h / 2], from: 0.142, to: 0.262, p: 0.24 },
+  { box: [LIST.x, LIST.y, LIST.x + LIST.w, LIST.y + LIST.pad * 2 + LIST.row * 6], from: 0.262, to: 0.36, p: 0.335 },
+  { box: [2876, -370, 3436, 510], from: 0.36, to: 0.51, p: 0.484 },
+  { box: [APP.x, APP.y, APP.x + APP.w, APP.y + APP.h], from: 0.51, to: 0.85, p: 0.815 },
+  { box: [REEL.x, REEL.y, REEL.x + REEL.w, REEL.y + REEL.h], from: 0.85, to: 0.935, p: 0.895 },
+];
+
 // The app's own timeline inside that recording.
 const U = APP.w / 1600;
 export const TL = { x: APP.x + 518.5 * U, y: APP.y + 726 * U, w: 896.5 * U, h: 156 * U } as const;

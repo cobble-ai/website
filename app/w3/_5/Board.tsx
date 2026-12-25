@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Later } from "../_shared/Later";
 import { useIdle, useReducedMotion, useScrub, useTheme } from "../_shared/hooks";
-import { ALL, APP, BOX, IDEA, IDEAS, LIST, OFF, PLAN, REEL, SHOTS, SOURCES, T, TL, WAY, WRONG, appCam, at, camera, clamp, clipBox, ease, headAt, lineOf, mix, place, rowY, span, type Cam, type Pt } from "./world";
+import { ALL, APP, BOX, IDEA, IDEAS, LIST, PARTS, OFF, PLAN, REEL, SHOTS, SOURCES, T, TL, WAY, WRONG, appCam, at, camera, clamp, clipBox, ease, headAt, lineOf, mix, place, rowY, span, type Cam, type Pt } from "./world";
 
 const RAMP = ".:-=+*#%@";
 const MONO = '"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace';
@@ -62,8 +62,9 @@ type State = {
   letters: [number, number, string][][];
   clipTones: number[][];
   shotTones: number[][];
-  /** The board when someone has taken hold of it. `o`: how far it has gone from the film to that, 0 to 1. */
-  free: { on: boolean; o: number; now: Cam; to: Cam };
+  /** The board when someone has taken hold of it. `o`: how far it has gone from the film to that, 0 to 1.
+   *  `from`: where it was taken hold of; let go near there and the film has it back. */
+  free: { on: boolean; o: number; now: Cam; to: Cam; from: Cam | null };
   /** The camera drawn last. */
   cam: Cam;
 };
@@ -614,7 +615,7 @@ export function Board({ hero }: { hero: ReactNode }) {
         ways: { toIdeas: ten(WAY.toIdeas), split: WAY.split.map(ten), toList: ten(WAY.toList), fan: WAY.fan.map(ten), out: WAY.out.map(ten), bus: ten(WAY.bus), toReel: ten(WAY.toReel), loop: ten(WAY.loop) },
         clipTones: old?.clipTones ?? [],
         shotTones: old?.shotTones ?? [],
-        free: old?.free ?? { on: false, o: 0, now: zero, to: zero },
+        free: old?.free ?? { on: false, o: 0, now: zero, to: zero, from: null },
         cam: old?.cam ?? zero,
       };
       paint();
@@ -751,6 +752,7 @@ export function Board({ hero }: { hero: ReactNode }) {
     s.free.on = true;
     s.free.now = s.free.o ? s.free.now : now;
     s.free.to = { ...s.free.now };
+    if (!s.free.o) s.free.from = { ...s.free.now };
     setOpen(true);
     setZoom(Math.round(s.free.to.s * 100));
     return s;
@@ -795,7 +797,38 @@ export function Board({ hero }: { hero: ReactNode }) {
     if (!s || !c) return;
     const { whole } = sizes(c.clientWidth, c.clientHeight, s.phone);
     move({ x: (ALL.x0 + ALL.x1) / 2, y: (ALL.y0 + ALL.y1) / 2, s: whole });
+    s.free.from = null; // asked for, so it stays open
   }, [move]);
+  /** Let go of close to where it was taken: a slip, or they came back. The film has it again. */
+  const settle = useCallback((fingers = false) => {
+    const f = st.current?.free;
+    if (!f?.on || !f.from) return;
+    if (Math.abs(Math.log(f.to.s / f.from.s)) < (fingers ? 0.22 : 0.1) && Math.hypot(f.to.x - f.from.x, f.to.y - f.from.y) * f.to.s < (fingers ? 90 : 48)) close();
+  }, [close]);
+  /** The part of the board under a point on the screen. */
+  const partAt = useCallback(([sx, sy]: Pt) => {
+    const [s, c] = [st.current, cv.current];
+    if (!s || !c) return;
+    const { x, y, s: k } = s.cam;
+    const [bx, by] = [x + (sx - c.clientWidth / 2) / k, y + (sy - middle(c.clientHeight, 1, 1)) / k];
+    const off = ([x0, y0, x1, y1]: (typeof PARTS)[number]["box"]) => Math.hypot(Math.max(x0 - bx, 0, bx - x1), Math.max(y0 - by, 0, by - y1)) * k;
+    return PARTS.filter((q) => off(q.box) < 12).sort((a, b) => off(a.box) - off(b.box))[0];
+  }, []);
+  /** A click on the open board: on a part, the story goes on from there; anywhere else, from where it was. */
+  const pick = useCallback(
+    (at: Pt) => {
+      const [s, el] = [st.current, root.current];
+      if (!s?.free.on || !el) return;
+      const part = partAt(at);
+      if (part && (aim.current < part.from || aim.current >= part.to)) {
+        const r = el.getBoundingClientRect();
+        window.scrollTo({ top: window.scrollY + r.top + part.p * (r.height - window.innerHeight), behavior: "instant" });
+        s.p = aim.current = part.p;
+      }
+      close();
+    },
+    [close, partAt],
+  );
 
   useEffect(() => {
     const el = stage.current;
@@ -804,30 +837,54 @@ export function Board({ hero }: { hero: ReactNode }) {
       const r = el.getBoundingClientRect();
       return [e.clientX - r.left, e.clientY - r.top];
     };
+    const held = new Map<number, Pt>();
+    let [ax, ay, last, pinched, sideways, rest] = [0, 0, 0, 0, false, 0];
     const wheel = (e: WheelEvent) => {
       const pinch = e.ctrlKey || e.metaKey;
       if (!pinch && !st.current?.free.on) return; // the scroll runs the film
       e.preventDefault();
+      const now = performance.now();
       const unit = e.deltaMode === 1 ? 18 : 1;
       const [dx, dy] = [e.deltaX * unit, e.deltaY * unit];
-      // A mouse wheel zooms. Two fingers on a trackpad move the board, and pinching zooms it.
-      const mouse = e.deltaMode === 1 || (!e.deltaX && Math.abs(e.deltaY) >= 80 && Number.isInteger(e.deltaY));
-      if (pinch || mouse) return zoomBy(Math.exp(-clamp(dy, -160, 160) * (mouse ? 0.0022 : 0.011)), ...where(e));
-      const to = st.current!.free.to;
-      move({ x: to.x + dx / to.s, y: to.y + dy / to.s }, true);
+      if (pinch) {
+        const mouse = e.deltaMode === 1 || (!e.deltaX && Math.abs(e.deltaY) >= 80 && Number.isInteger(e.deltaY));
+        zoomBy(Math.exp(-clamp(dy, -160, 160) * (mouse ? 0.0022 : 0.011)), ...where(e));
+        pinched = now;
+        clearTimeout(rest);
+        rest = window.setTimeout(settle, 240);
+        return;
+      }
+      if (held.size || now - pinched < 200) return; // the tail of a pinch, or a finger still on it
+      // Scrolling always runs the story, so it closes the board. Sideways, it moves the board along.
+      if (now - last > 180) [ax, ay, sideways] = [0, 0, false];
+      [ax, ay, last] = [ax + dx, ay + dy, now];
+      if (sideways || (Math.abs(ax) > 6 && Math.abs(ax) > Math.abs(ay))) {
+        sideways = true;
+        const to = st.current!.free.to;
+        move({ x: to.x + dx / to.s }, true);
+      } else if (Math.abs(ay) > 6) {
+        close();
+        window.scrollBy(0, ay);
+      }
     };
-    const held = new Map<number, Pt>();
-    let start: Pt | null = null;
+    let start: Pt = [0, 0];
+    /** This press has moved the board, or had two fingers in it: not a click. */
+    let moved = false;
     const down = (e: PointerEvent) => {
       if ((e.target as HTMLElement).closest("a,button,input") || (e.pointerType === "mouse" && e.button !== 0)) return;
       if (e.pointerType === "mouse" && (e.target as HTMLElement).closest("h1,.b5-lede")) return;
       held.set(e.pointerId, where(e));
-      start = where(e);
+      if (held.size === 1) [start, moved] = [where(e), false];
+      else moved = true;
       if (e.pointerType === "mouse") e.preventDefault();
     };
     const drag = (e: PointerEvent) => {
       const was = held.get(e.pointerId);
-      if (!was) return;
+      if (!was) {
+        const over = e.pointerType === "mouse" && st.current?.free.on && el.contains(e.target as Node) && !!partAt(where(e));
+        if (el.hasAttribute("data-over") !== !!over) el.toggleAttribute("data-over", !!over);
+        return;
+      }
       const now = where(e);
       const on = st.current?.free.on;
       if (e.pointerType !== "mouse" && held.size < 2 && !on) return; // one finger scrolls the page
@@ -838,7 +895,8 @@ export function Board({ hero }: { hero: ReactNode }) {
         if (a > 10) zoomBy(b / a, (now[0] + other[0]) / 2, (now[1] + other[1]) / 2, true);
         return;
       }
-      if (!on && start && Math.hypot(now[0] - start[0], now[1] - start[1]) < 6) return;
+      if (!moved && Math.hypot(now[0] - start[0], now[1] - start[1]) < 6) return;
+      moved = true;
       held.set(e.pointerId, now);
       const s = take();
       if (!s) return;
@@ -846,8 +904,10 @@ export function Board({ hero }: { hero: ReactNode }) {
       move({ x: s.free.to.x - (now[0] - was[0]) / s.free.to.s, y: s.free.to.y - (now[1] - was[1]) / s.free.to.s }, true);
     };
     const drop = (e: PointerEvent) => {
-      held.delete(e.pointerId);
-      if (!held.size) el.removeAttribute("data-drag");
+      if (!held.delete(e.pointerId) || held.size) return;
+      el.removeAttribute("data-drag");
+      if (moved) settle(e.pointerType !== "mouse");
+      else if (e.type === "pointerup") pick(where(e));
     };
     // Two fingers belong to the board; one keeps scrolling the page until the board is open.
     const touch = (e: TouchEvent) => {
@@ -880,6 +940,7 @@ export function Board({ hero }: { hero: ReactNode }) {
     window.addEventListener("pointercancel", drop);
     window.addEventListener("keydown", key);
     return () => {
+      clearTimeout(rest);
       el.removeEventListener("wheel", wheel);
       el.removeEventListener("pointerdown", down);
       el.removeEventListener("touchmove", touch);
@@ -888,7 +949,7 @@ export function Board({ hero }: { hero: ReactNode }) {
       window.removeEventListener("pointercancel", drop);
       window.removeEventListener("keydown", key);
     };
-  }, [reduced, zoomBy, move, take, close, all]);
+  }, [reduced, zoomBy, move, take, close, all, settle, partAt, pick]);
 
   const press = () => {
     const v = video.current;
@@ -964,13 +1025,13 @@ export function Board({ hero }: { hero: ReactNode }) {
           ))}
         </ol>
         <div className="b5-tools" data-on={begun || open || undefined} inert={!begun && !open} role="group" aria-label="The board">
-          <button type="button" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.5)}>
+          <button type="button" aria-label="Zoom out" onClick={() => (zoomBy(1 / 1.5), settle())}>
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
               <path d="M5 12h14" />
             </svg>
           </button>
           {open && <span role="status">{zoom}%</span>}
-          <button type="button" aria-label="Zoom in" onClick={() => zoomBy(1.5)}>
+          <button type="button" aria-label="Zoom in" onClick={() => (zoomBy(1.5), settle())}>
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
               <path d="M5 12h14M12 5v14" />
             </svg>
@@ -985,7 +1046,7 @@ export function Board({ hero }: { hero: ReactNode }) {
           <button type="button" onClick={close}>
             Back to the story
           </button>
-          <p>Drag to move. Scroll or pinch to zoom.</p>
+          <p>Or just scroll. Click a part to go to it.</p>
         </div>
       </div>
     </section>
