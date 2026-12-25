@@ -68,6 +68,17 @@ const MID = ASK.y + ASK.h / 2;
 /** All of it, for the whole-board view. */
 export const ALL = { x0: -1040, y0: -540, x1: 4260, y1: 1500 } as const;
 
+/** The parts of the board: where each stands, when the film is on it, and the moment a click on it goes to. */
+export const PARTS: { box: [x0: number, y0: number, x1: number, y1: number]; from: number; to: number; p: number }[] = [
+  { box: [-980, -430, 980, 430], from: 0, to: 0.142, p: 0.11 },
+  { box: [IDEA.x, -IDEA.step - IDEA.h / 2 - 78, IDEA.x + IDEA.w, IDEA.step + IDEA.h / 2], from: 0.142, to: 0.246, p: 0.215 },
+  { box: [LIST.x, LIST.y, LIST.x + LIST.w, LIST.y + LIST.pad * 2 + LIST.row * 6], from: 0.246, to: 0.365, p: 0.335 },
+  { box: [2976, -370, 3536, 510], from: 0.365, to: 0.528, p: 0.495 },
+  { box: [APP.x, APP.y, APP.x + APP.w, APP.y + APP.h], from: 0.528, to: 0.828, p: 0.812 },
+  { box: [ASK.x, ASK.y, ASK.x + ASK.w, ASK.y + ASK.h], from: 0.828, to: 0.886, p: 0.868 },
+  { box: [REEL.x, REEL.y, REEL.x + REEL.w, REEL.y + REEL.h], from: 0.886, to: 0.95, p: 0.922 },
+];
+
 // The timeline on that screen, and how many board pixels a second is there.
 const U = APP.w / 940;
 export const TL = { x: APP.x + 260.7 * U, y: APP.y + 1285 * U, h: 147 * U, sec: 140.2 * U } as const;

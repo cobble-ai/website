@@ -14,7 +14,8 @@
 .cb-film { height: 1350vh; }
 .cb-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .cb-stage[data-open] { touch-action: none; }
-.cb-stage[data-drag] { cursor: grabbing; }
+.cb-stage[data-open][data-over] { cursor: pointer; }
+.cb-stage[data-open][data-drag], .cb-stage[data-drag] { cursor: grabbing; }
 .cb-stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .cb-world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
 .cb-world > * { position: absolute; }
